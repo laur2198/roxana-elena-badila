@@ -12,11 +12,11 @@
  * Nu se emit: address, geo, openingHoursSpecification, hasMap, alternateName,
  * telephone, email — cât timp nu există valori reale.
  */
-import { SITE, CREDENTIALS, SAME_AS } from '../consts';
+import { siteConfig, SAME_AS } from '../site.config';
 import { withBase } from './url';
 
 /** URL absolut, ținând cont de `base` (ex. https://laur2198.github.io/roxana-elena-badila/despre). */
-const abs = (path: string) => new URL(withBase(path), SITE.url).href;
+const abs = (path: string) => new URL(withBase(path), siteConfig.urls.origin).href;
 
 /** Rădăcina site-ului cu base (ex. https://laur2198.github.io/roxana-elena-badila/). */
 const SITE_ROOT = abs('/');
@@ -33,7 +33,7 @@ export function websiteSchema() {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: SITE_ROOT,
-    name: SITE.name,
+    name: siteConfig.identity.name,
     inLanguage: 'ro-RO',
     publisher: { '@id': PERSON_ID },
   };
@@ -44,16 +44,16 @@ export function personSchema() {
   return {
     '@type': 'Person',
     '@id': PERSON_ID,
-    name: SITE.name,
-    jobTitle: CREDENTIALS.jobTitle,
+    name: siteConfig.identity.name,
+    jobTitle: siteConfig.identity.jobTitle,
     url: abs('/despre'),
-    image: abs(SITE.defaultOgImage),
-    alumniOf: { '@type': 'CollegeOrUniversity', name: CREDENTIALS.alumniOf },
+    image: abs(siteConfig.urls.ogImage),
+    alumniOf: { '@type': 'CollegeOrUniversity', name: siteConfig.professional.university },
     knowsAbout: ['Terapie cognitiv-comportamentală (CBT)', 'Psihologie clinică', 'Anxietate', 'Depresie'],
-    memberOf: { '@type': 'Organization', name: CREDENTIALS.copsiMembership },
+    memberOf: { '@type': 'Organization', name: siteConfig.professional.copsiMembership },
     hasOccupation: {
       '@type': 'Occupation',
-      name: CREDENTIALS.jobTitle,
+      name: siteConfig.identity.jobTitle,
       occupationalCategory: 'Psiholog / Psihoterapeut',
     },
     sameAs: SAME_AS,
@@ -122,7 +122,7 @@ export function articleSchema(opts: {
     '@type': 'Article',
     headline: opts.title,
     description: opts.description,
-    image: opts.image ? abs(opts.image) : abs(SITE.defaultOgImage),
+    image: opts.image ? abs(opts.image) : abs(siteConfig.urls.ogImage),
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     author: { '@id': PERSON_ID },

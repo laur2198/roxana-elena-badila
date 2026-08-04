@@ -1,5 +1,5 @@
 ---
-import { SITE, isLive } from '../consts';
+import { siteConfig, isLive } from '../site.config';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -16,9 +16,9 @@ interface Props {
 
 const {
   title,
-  description = SITE.defaultDescription,
+  description = siteConfig.identity.defaultDescription,
   canonicalPath,
-  image = SITE.defaultOgImage,
+  image = siteConfig.urls.ogImage,
   type = 'website',
   noindex = false,
   publishedTime,
@@ -26,12 +26,12 @@ const {
 } = Astro.props;
 
 // Title: pagina + brand; ≤ 60 caractere recomandat (truncăm doar logic, nu forțat)
-const fullTitle = title ? `${title} · ${SITE.shortName}` : SITE.defaultTitle;
+const fullTitle = title ? `${title} · ${siteConfig.identity.shortName}` : siteConfig.identity.defaultTitle;
 
 // canonicalPath e o cale „logică" (ex. /despre) — îi adăugăm base.
 // Fallback: Astro.url.pathname include deja base la build.
-const canonicalURL = new URL(canonicalPath ? withBase(canonicalPath) : Astro.url.pathname, SITE.url);
-const ogImageURL = new URL(withBase(image), SITE.url);
+const canonicalURL = new URL(canonicalPath ? withBase(canonicalPath) : Astro.url.pathname, siteConfig.urls.origin);
+const ogImageURL = new URL(withBase(image), siteConfig.urls.origin);
 
 // Cât timp `isLive` este false, TOATE paginile primesc noindex, indiferent de prop.
 const isNoindex = noindex || !isLive;
@@ -40,7 +40,7 @@ const isNoindex = noindex || !isLive;
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL.href} />
 {isNoindex && <meta name="robots" content="noindex, nofollow" />}
-<meta name="author" content={SITE.name} />
+<meta name="author" content={siteConfig.identity.name} />
 
 <!-- Open Graph -->
 <meta property="og:title" content={fullTitle} />
@@ -48,8 +48,8 @@ const isNoindex = noindex || !isLive;
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL.href} />
 <meta property="og:image" content={ogImageURL.href} />
-<meta property="og:locale" content={SITE.locale} />
-<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={siteConfig.identity.locale} />
+<meta property="og:site_name" content={siteConfig.identity.name} />
 {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 

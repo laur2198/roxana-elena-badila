@@ -28,26 +28,35 @@ pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.tx
 
 ## Structura proiectului
 ```
-├─ astro.config.mjs        # site (domeniu), integrări (sitemap, mdx)
+├─ CLAUDE.md               # regulile permanente ale proiectului
+├─ astro.config.mjs        # integrări (sitemap, mdx); adresa vine din site.config.ts
+├─ .nvmrc                  # versiunea Node (24)
+├─ scripts/
+│  └─ check-placeholders.mjs  # gardă de build: oprește build-ul dacă dist/ conține regresii
 ├─ public/
-│  ├─ robots.txt           # permite tot + indică sitemap-ul
-│  ├─ llms.txt             # rezumat pentru modelele AI (GEO/AEO)
 │  ├─ favicon.svg
 │  └─ images/              # imagini (portret, blog, OG) — de adăugat
 ├─ src/
-│  ├─ consts.ts            # ⚙️ CONFIG CENTRAL: NAP, credențiale, servicii, social
+│  ├─ site.config.ts       # ⚙️ SURSA UNICĂ DE ADEVĂR
+│  ├─ consts.ts            # servicii + navigație
 │  ├─ content.config.ts    # schema zod pentru blog
-│  ├─ styles/global.css    # design tokens + componente (din index.html)
+│  ├─ styles/global.css    # tokens + componente (portate din design-reference.html, șters)
 │  ├─ components/          # Header, Footer, SEO, JsonLd, Icon, Faq, Breadcrumbs, ContactCta
 │  ├─ layouts/Base.astro   # layout global (head, schema globală, reveal)
-│  ├─ lib/                 # schema.ts (JSON-LD), services-content.ts, reading-time.ts
+│  ├─ lib/                 # schema.ts (JSON-LD), services-content.ts, reading-time.ts, url.ts
 │  ├─ content/blog/*.md    # articolele de blog
 │  └─ pages/               # rutele site-ului
+│     ├─ robots.txt.ts     # robots.txt generat, controlat de isLive
+│     └─ llms.txt.ts       # rezumat pentru modelele AI (GEO/AEO), generat
 └─ README.md
 ```
 
-> **Config central:** aproape tot ce ține de date reale (telefon, e-mail, adresă, cod COPSI,
-> coordonate, profiluri sociale, lista de servicii) se editează într-un singur loc: `src/consts.ts`.
+> **Sursa unică de adevăr:** tot ce ține de date variabile — identitate, contact, credențiale,
+> prețuri, programare, adresa site-ului, `isLive` — se editează într-un singur loc:
+> **`src/site.config.ts`**. `astro.config.mjs` importă de acolo, nu invers.
+> `robots.txt` și `llms.txt` sunt rute generate, deci nu conțin URL-uri hardcodate.
+>
+> **Datele bancare nu intră în acest fișier și nici în repo.** Vezi `CLAUDE.md`.
 
 ## Cum adaugi un articol de blog
 1. Creează un fișier nou în `src/content/blog/`, de exemplu `burnout-semne-si-cauze.md`.
@@ -119,26 +128,23 @@ Node 18+. Pe aceste platforme site-ul stă în rădăcină ⇒ vezi „Trecere l
 Când cabinetul are un domeniu (ex. `roxanabadila.ro`), treci de la project site (cu subcale)
 la rădăcina domeniului (fără subcale). Pașii **exacți**:
 
-1. **`astro.config.mjs`** — comută de la setul (A) la (B), conform comentariilor din fișier:
-   - comentează cele 2 linii `SITE_URL` + `BASE_PATH` din (A);
-   - decomentează linia `export const SITE_URL = 'https://DOMENIU.ro';` din (B) și pune domeniul real;
-   - comentează (sau șterge) linia `base: BASE_PATH,` din `defineConfig()`.
-2. **`withBase()` — nimic de făcut manual.** Helper-ul citește `import.meta.env.BASE_URL`;
-   fără `base`, acesta devine `/`, deci `withBase()` devine automat no-op (`/despre` rămâne `/despre`,
-   fără `//`). Logica e deja pregătită în `src/lib/url.ts`.
-3. **`public/CNAME`** — creează fișierul cu o singură linie: domeniul, fără `https://` și fără slash:
+1. **`src/site.config.ts`** — două linii, în `urls`:
+   ```ts
+   origin: 'https://roxanabadila.ro',
+   basePath: '',
+   ```
+2. **`public/CNAME`** — creează fișierul cu o singură linie: domeniul, fără `https://` și fără slash:
    ```
    roxanabadila.ro
    ```
    (Astro îl copiază automat în `dist/`, iar GitHub Pages îl folosește ca domeniu propriu.)
-4. **`public/robots.txt`** — schimbă linia `Sitemap:` la `https://roxanabadila.ro/sitemap-index.xml`.
-5. **`public/llms.txt`** — înlocuiește toate URL-urile `https://laur2198.github.io/roxana-elena-badila/...`
-   cu `https://roxanabadila.ro/...`.
-6. **`src/consts.ts`** (opțional, dacă e cazul) — `SITE.url` este folosit doar ca origin; la domeniu
-   propriu setează-l pe `https://roxanabadila.ro` (sau lasă config-ul să dicteze, dacă preferi un singur loc).
-7. **GitHub → Settings → Pages → Custom domain** — introdu domeniul și bifează „Enforce HTTPS”.
+3. **GitHub → Settings → Pages → Custom domain** — introdu domeniul și bifează „Enforce HTTPS”.
    Configurează la registrar DNS-ul cerut de GitHub (CNAME spre `laur2198.github.io` sau înregistrările A).
-8. `npm run build` local pentru verificare, apoi `git commit` + `git push`. Workflow-ul redeployează.
+4. `npm run build` local pentru verificare, apoi `git commit` + `git push`. Workflow-ul redeployează.
+
+**Nimic altceva de modificat.** `astro.config.mjs` citește adresa din `site.config.ts`;
+`withBase()` devine no-op automat (`import.meta.env.BASE_URL` ajunge `/`); `robots.txt` și
+`llms.txt` sunt rute generate și își recompun singure URL-urile.
 
 > Verificare rapidă după build: în `dist/index.html`, căile de assets încep cu `/_astro/...`
 > (fără `/roxana-elena-badila`), iar `canonical`/sitemap arată domeniul propriu.

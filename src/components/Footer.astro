@@ -1,5 +1,6 @@
 ---
-import { SITE, CONTACT, CREDENTIALS, SERVICES } from '../consts';
+import { SERVICES } from '../consts';
+import { siteConfig } from '../site.config';
 import { withBase } from '../lib/url';
 const year = new Date().getFullYear();
 ---
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand-block">
-        <div class="foot-brand">{SITE.name}<span>{SITE.subtitle}</span></div>
+        <div class="foot-brand">{siteConfig.identity.name}<span>{siteConfig.identity.subtitle}</span></div>
         <p>Psihoterapie online pentru adulți din Brașov și din toată țara.</p>
       </div>
       <div class="foot-col">
@@ -24,12 +25,12 @@ const year = new Date().getFullYear();
       <div class="foot-col">
         <h5>Contact</h5>
         <a href={withBase('/contact')}>Contact</a>
-        <span class="foot-note">{CONTACT.addressLocality}, România</span>
+        <span class="foot-note">{siteConfig.identity.city}, {siteConfig.identity.country}</span>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© {year} {SITE.name}. Toate drepturile rezervate.</span>
-      <span>Membră {CREDENTIALS.copsiMembership}</span>
+      <span>© {year} {siteConfig.identity.name}. Toate drepturile rezervate.</span>
+      <span>Membră {siteConfig.professional.copsiMembership}</span>
     </div>
   </div>
 </footer>

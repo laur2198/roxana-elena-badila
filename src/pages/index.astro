@@ -3,7 +3,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
-import { SITE, SERVICES, CTA_LABEL } from '../consts';
+import { SERVICES } from '../consts';
+import { siteConfig, CTA_LABEL } from '../site.config';
 import { formatDate, readingTime } from '../lib/reading-time';
 import { withBase } from '../lib/url';
 
@@ -34,7 +35,7 @@ const faqItems = [
 ---
 <Base
   title={undefined}
-  description={SITE.defaultDescription}
+  description={siteConfig.identity.defaultDescription}
   canonicalPath="/"
 >
   <!-- HERO -->

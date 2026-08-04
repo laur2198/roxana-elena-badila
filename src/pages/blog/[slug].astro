@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import { SITE, CTA_LABEL } from '../../consts';
+import { siteConfig, CTA_LABEL } from '../../site.config';
 import { formatDate, readingTime } from '../../lib/reading-time';
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
@@ -59,7 +59,7 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
   title={post.data.title}
   description={post.data.description}
   canonicalPath={url}
-  image={post.data.cover ?? SITE.defaultOgImage}
+  image={post.data.cover ?? siteConfig.urls.ogImage}
   type="article"
   publishedTime={published.toISOString()}
   modifiedTime={updated.toISOString()}

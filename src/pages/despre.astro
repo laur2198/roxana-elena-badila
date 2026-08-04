@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import ContactCta from '../components/ContactCta.astro';
-import { CREDENTIALS } from '../consts';
+import { siteConfig } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 
 const crumbs = [
@@ -12,7 +12,7 @@ const crumbs = [
 ];
 
 const creds = [
-  { icon: 'cap', title: 'Master în psihologie', sub: CREDENTIALS.alumniOf },
+  { icon: 'cap', title: 'Master în psihologie', sub: siteConfig.professional.university },
   { icon: 'award', title: 'Psiholog clinician', sub: 'sub supervizare' },
   { icon: 'star', title: 'Psihoterapeut CBT', sub: 'formare în terapie cognitiv-comportamentală' },
 ];
@@ -84,7 +84,7 @@ const extraSchema = [
           </div>
         ))}
       </div>
-      <p class="cred-note">Membră a {CREDENTIALS.copsiMembership}.</p>
+      <p class="cred-note">Membră a {siteConfig.professional.copsiMembership}.</p>
     </div>
   </section>
 

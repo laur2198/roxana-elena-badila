@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { SITE } from '../consts';
+import { siteConfig } from '../site.config';
 import SEO from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Header from '../components/Header.astro';
@@ -39,7 +39,7 @@ const {
 const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
 ---
 <!DOCTYPE html>
-<html lang={SITE.lang}>
+<html lang={siteConfig.identity.lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />

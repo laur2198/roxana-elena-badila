@@ -1,5 +1,6 @@
 ---
-import { SITE, SERVICES, CTA_LABEL } from '../consts';
+import { SERVICES } from '../consts';
+import { siteConfig, CTA_LABEL } from '../site.config';
 import Icon from './Icon.astro';
 import { withBase } from '../lib/url';
 
@@ -13,7 +14,7 @@ const isActive = (href: string) => {
 <nav class="site-nav">
   <div class="wrap nav-in">
     <a href={withBase('/')} class="brand">
-      {SITE.name}<span>{SITE.subtitle}</span>
+      {siteConfig.identity.name}<span>{siteConfig.identity.subtitle}</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul" aria-expanded="false" aria-controls="navLinks">
       <Icon name="menu" width={26} height={26} />

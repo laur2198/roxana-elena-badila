@@ -1,0 +1,70 @@
+import type { APIRoute } from 'astro';
+import { siteConfig, isLive } from '../site.config';
+import { SERVICES } from '../consts';
+import { withBase } from '../lib/url';
+
+/**
+ * llms.txt generat — rezumat structurat pentru modelele de limbaj (GEO/AEO).
+ *
+ * Era fișier static în `public/`, cu 9 URL-uri absolute hardcodate care ar fi
+ * trebuit editate manual la mutarea pe domeniu propriu. Acum toate se compun
+ * din `siteConfig.urls`, deci urmează automat orice schimbare de adresă.
+ *
+ * Secțiunea de contact respectă `isLive`: cât timp e `false` nu există canale
+ * funcționale, deci nu se publică niciunul.
+ */
+export const GET: APIRoute = () => {
+  const { identity, professional } = siteConfig;
+  const abs = (path: string) => new URL(withBase(path), siteConfig.urls.origin).href;
+
+  const services = SERVICES.map((s) => `- ${s.title}: ${abs(`/servicii/${s.slug}`)}`).join('\n');
+
+  const contact = isLive
+    ? [
+        `- Telefon: ${siteConfig.contact.phone}`,
+        `- E-mail: ${siteConfig.contact.email}`,
+        `- Programare: ${siteConfig.booking.calendarUrl}`,
+        `- Fus orar: ${siteConfig.booking.baseTimezone}`,
+      ].join('\n')
+    : '- Programările nu sunt încă deschise. Datele de contact vor fi publicate pe pagina de contact.';
+
+  const body = `# ${identity.name} — Psiholog & Psihoterapeut CBT, ${identity.city}
+
+> ${identity.defaultDescription}
+
+## Despre
+- Specialist: ${identity.name}
+- Profesie: ${identity.jobTitle}
+- Formare: master în psihologie, ${professional.university}
+- Apartenență: ${professional.copsiMembership}
+- Bază geografică: ${identity.city}, ${identity.country}
+- Public: adulți
+- Modalități: exclusiv ședințe online (video). Nu există cabinet fizic.
+- Durata unei ședințe: ${siteConfig.commercial.sessionDurationMin} de minute
+
+## Servicii
+${services}
+
+## Arii de lucru
+Anxietate și atacuri de panică, depresie, stres și burnout, stimă de sine și relații,
+momente dificile de viață, reglare emoțională.
+
+## Pagini cheie
+- Acasă: ${abs('/')}
+- Despre mine: ${abs('/despre')}
+- Servicii: ${abs('/servicii')}
+- Blog: ${abs('/blog')}
+- Contact: ${abs('/contact')}
+
+## Contact
+${contact}
+
+## Note
+- Conținutul de blog are caracter informativ și nu înlocuiește consultația de specialitate.
+- Nu se oferă diagnostice sau tratamente online.
+`;
+
+  return new Response(body, {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};
