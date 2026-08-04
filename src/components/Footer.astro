@@ -23,8 +23,7 @@ const year = new Date().getFullYear();
       </div>
       <div class="foot-col">
         <h5>Contact</h5>
-        <a href={CONTACT.phoneHref} class="placeholder">{CONTACT.phone}</a>
-        <a href={CONTACT.emailHref} class="placeholder">{CONTACT.email}</a>
+        <a href={withBase('/contact')}>Contact</a>
         <span class="foot-note">{CONTACT.addressLocality}, România</span>
       </div>
     </div>

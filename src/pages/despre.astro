@@ -15,7 +15,6 @@ const creds = [
   { icon: 'cap', title: 'Master în psihologie', sub: CREDENTIALS.alumniOf },
   { icon: 'award', title: 'Psiholog clinician', sub: 'sub supervizare' },
   { icon: 'star', title: 'Psihoterapeut CBT', sub: 'formare în terapie cognitiv-comportamentală' },
-  { icon: 'shield', title: 'Cod Registrul psihologilor', sub: CREDENTIALS.copsiCode, placeholder: true },
 ];
 
 // `personSchema()` e emisă global din Base.astro — nu o adăugăm aici, ar duplica @id-ul.
@@ -80,12 +79,12 @@ const extraSchema = [
             <span class="ci"><Icon name={c.icon} width={21} height={21} /></span>
             <div>
               <strong>{c.title}</strong>
-              {c.placeholder ? <span class="placeholder">de completat (COPSI)</span> : <span>{c.sub}</span>}
+              <span>{c.sub}</span>
             </div>
           </div>
         ))}
       </div>
-      <p class="cred-note">Membră a {CREDENTIALS.copsiMembership}. <span class="placeholder">Numărul atestatului — de completat.</span></p>
+      <p class="cred-note">Membră a {CREDENTIALS.copsiMembership}.</p>
     </div>
   </section>
 

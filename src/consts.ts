@@ -41,26 +41,34 @@ export const SITE = {
  * coordonatele GEO, programul și URL-urile de hartă au fost ELIMINATE, nu golite:
  * erau placeholdere sau valori demonstrative publicate ca fapte, inclusiv în JSON-LD.
  * Nu se readaugă decât dacă apare o locație reală.
+ *
+ * Telefonul, WhatsApp-ul și e-mailul au fost de asemenea ELIMINATE: erau
+ * placeholdere randate ca date reale (`[[TELEFON]]`, `tel:+407XXXXXXXX`,
+ * `mailto:[[EMAIL]]`, `wa.me/407XXXXXXXX`). Un canal de contact fals e mai
+ * dăunător decât absența lui. Se readaugă doar cu valori verificate.
+ *
+ * NOTĂ: după eliminarea nodului de adresă din JSON-LD, cele două câmpuri rămase
+ * nu mai alimentează schema, ci doar afișarea din footer — numele `CONTACT`
+ * devine astfel înșelător. Datorie tehnică asumată; nu se redenumește acum.
  */
 export const CONTACT = {
-  phone: '[[TELEFON]]', // ex. +40 7XX XXX XXX
-  phoneHref: 'tel:+407XXXXXXXX', // [[TELEFON]] — format E.164 fără spații
-  email: '[[EMAIL]]', // ex. contact@roxanabadila.ro
-  emailHref: 'mailto:[[EMAIL]]',
-  whatsapp: '[[TELEFON]]',
-  whatsappHref: 'https://wa.me/407XXXXXXXX', // [[TELEFON]] — format internațional fără +
   addressLocality: 'Brașov',
   addressCountry: 'RO',
 } as const;
 
-/** Credențiale profesionale — afișate pentru E-E-A-T / YMYL. */
+/**
+ * Credențiale profesionale — afișate pentru E-E-A-T / YMYL.
+ *
+ * `copsiCode` (placeholder `[[COD COPSI]]`) și `copsiProfileUrl` (gol) au fost
+ * eliminate: se randau ca un chip „de completat" vizibil publicului.
+ *
+ * ATENȚIE: `copsiMembership` este afișată în footer ca afirmație („Membră ...").
+ * Este NEVERIFICATĂ și blochează trecerea `isLive` pe `true`.
+ */
 export const CREDENTIALS = {
   jobTitle: 'Psiholog clinician (sub supervizare) & Psihoterapeut CBT',
   alumniOf: 'Universitatea Babeș-Bolyai, Cluj-Napoca',
-  copsiCode: '[[COD COPSI]]', // cod în Registrul unic al psihologilor
   copsiMembership: 'Colegiul Psihologilor din România (COPSI)',
-  /** Profil oficial COPSI, dacă există public. */
-  copsiProfileUrl: '', // [[DE COMPLETAT]] — opțional
 } as const;
 
 /** Profiluri sociale / externe (folosite în schema `sameAs`). */
@@ -68,8 +76,8 @@ export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/roxana-elena-badila-542b5632b/',
 } as const;
 
-/** sameAs pentru JSON-LD — doar URL-urile completate. */
-export const SAME_AS: string[] = [SOCIAL.linkedin, CREDENTIALS.copsiProfileUrl].filter(Boolean);
+/** sameAs pentru JSON-LD — toate profilurile reale din SOCIAL. */
+export const SAME_AS: string[] = Object.values(SOCIAL).filter(Boolean);
 
 /** Navigația principală. */
 export const NAV_LINKS = [
