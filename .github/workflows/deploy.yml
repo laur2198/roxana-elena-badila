@@ -27,9 +27,13 @@ jobs:
       - name: Build with Astro
         uses: withastro/action@v3
         # Proiectul este în rădăcina repo-ului, deci nu e nevoie de `path:`.
-        # Dacă muți proiectul într-un subfolder, decomentează și ajustează:
-        # with:
-        #   path: .
+        with:
+          # Trebuie să rămână sincronizat cu .nvmrc și cu engines din
+          # package.json. Acțiunea NU citește .nvmrc — acceptă doar acest input.
+          # Vezi docs/patch-urgenta.md, datorie tehnică 14.
+          node-version: 24
+        # Acțiunea rulează `npm run build`, care include
+        # scripts/check-placeholders.mjs — deci o regresie oprește deploy-ul.
 
   deploy:
     needs: build

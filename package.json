@@ -3,7 +3,10 @@
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Site profesional Roxana Elena Bădilă — psiholog & psihoterapeut CBT, Brașov (Astro, static, SEO + GEO).",
+  "description": "Site profesional Roxana Elena Bădilă — psiholog & psihoterapeut CBT (Astro, static, exclusiv online, SEO + GEO).",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
