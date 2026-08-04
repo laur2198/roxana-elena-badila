@@ -3,7 +3,7 @@ import { siteConfig, isLive } from '../site.config';
 import { withBase } from '../lib/url';
 
 /**
- * robots.txt generat, controlat de `isLive` din src/consts.ts.
+ * robots.txt generat, controlat de `isLive` din src/site.config.ts.
  *
  * DE CE `Allow: /` CÂT TIMP `isLive === false`:
  * Obiectivul actual este DEZINDEXAREA, nu blocarea crawling-ului. Cele două nu sunt
@@ -32,7 +32,7 @@ export const GET: APIRoute = () => {
         '',
       ].join('\n')
     : [
-        '# Site nepublicat (isLive === false în src/consts.ts).',
+        '# Site nepublicat (isLive === false în src/site.config.ts).',
         '# Crawling PERMIS intenționat: fiecare pagină emite',
         '# <meta name="robots" content="noindex, nofollow">, iar crawlerul trebuie',
         '# să poată descărca pagina ca să citească acel meta. Un `Disallow: /` aici',

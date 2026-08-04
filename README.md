@@ -89,22 +89,29 @@ generează automat: meta tags, schema `Article`, breadcrumb, timp de citire și 
 schema `FAQPage`.
 
 ## Ce trebuie completat (placeholdere)
-Caută în cod marcajele `[[DE COMPLETAT]]` / `[[...]]`. Principalele:
-- **`src/consts.ts`** — telefon, e-mail, WhatsApp, adresă cabinet, cod poștal, **coordonate GEO**,
-  program, cod COPSI, link profil COPSI, URL embed Google Maps.
-- **`astro.config.mjs`** — `SITE_URL` (domeniul final, înlocuiește `https://roxanabadila.ro`).
-  Schimbă și `SITE.url` din `src/consts.ts`, plus URL-urile din `public/robots.txt` și `public/llms.txt`.
-- **`src/pages/contact.astro`** — `access_key` pentru Web3Forms (vezi mai jos).
-- **`public/images/`** — portret, fotografii cabinet, imagine OG reală (1200×630), covere blog.
+Toate placeholderele `[[...]]` sunt într-un singur fișier: **`src/site.config.ts`** —
+`contact` (telefon, e-mail, WhatsApp), `professional` (cod COPSI, număr atestat, supervizor),
+`booking` (URL calendar). Plus `commercial`, unde prețurile sunt `null`.
 
-## Conectarea formularului de contact
-Formularul de pe `/contact` trimite prin [Web3Forms](https://web3forms.com) (gratuit, fără server):
-1. Creează o cheie de acces gratuită pe web3forms.com (primești cheia pe e-mail).
-2. Înlocuiește `[[WEB3FORMS_ACCESS_KEY]]` din `src/pages/contact.astro` cu cheia ta.
-3. Gata — mesajele ajung pe e-mailul asociat cheii. Formularul afișează confirmare/eroare inline
-   (fără `alert()`), are honeypot anti-spam și nu necesită backend.
+**Datele bancare nu se completează aici și nu intră în repo.** Se transmit privat, din
+variabile de mediu. Vezi [CLAUDE.md](CLAUDE.md), regula 3.
 
-> Alternativ poți folosi Formspree sau o funcție serverless — schimbă doar `action`/endpoint-ul fetch.
+De adăugat separat, în **`public/images/`**: portret pentru hero și `/despre` (înlocuiesc
+casetele placeholder), imagine OG reală, covere de blog. Fără imagini de stock — regula 7.
+
+Garda de build (`npm run build`) oprește build-ul dacă vreun placeholder ajunge în `dist/`,
+deci nu poți publica din greșeală unul necompletat. Verificările stricte de lansare se
+activează când treci `isLive` pe `true`.
+
+## Formularul de contact
+**Nu există momentan.** Formularul Web3Forms a fost eliminat: rula cu `access_key` necompletată,
+deci eșua la fiecare trimitere. Pagina `/contact` afișează în schimb un bloc factual care spune
+că programările se deschid în curând.
+
+Când se reintroduce, ține cont de **regula 6 din [CLAUDE.md](CLAUDE.md)**: mesajele către un
+psihoterapeut pot conține date de sănătate (GDPR art. 9), deci nimic nu se stochează — fără
+bază de date, fără log-uri cu conținutul mesajelor, fără analytics pe câmpuri, fără terți care
+rețin submisiile.
 
 ## Deploy
 Site static (`output: 'static'`), output în `dist/`. Deploy curent: **GitHub Pages**
