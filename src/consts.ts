@@ -30,8 +30,12 @@ export const SITE = {
     'Psihoterapie individuală online pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).',
   locale: 'ro_RO',
   lang: 'ro',
-  /** Imagine OG implicită (în /public). Placeholder SVG — înlocuiește cu un .jpg/.png real 1200×630. */
-  defaultOgImage: '/images/og-default.svg',
+  /**
+   * Imagine OG implicită (în /public), PNG 1200×630.
+   * Card temporar, doar nume + titlu profesional, pe culorile din global.css.
+   * Fonturile sunt fallback de sistem (Fraunces/Inter nu sunt self-hosted încă).
+   */
+  defaultOgImage: '/images/og-default.png',
 } as const;
 
 /**
