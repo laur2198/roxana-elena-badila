@@ -33,10 +33,20 @@ h1, h2, h3, h4 {
   /* echilibrează rândurile în loc să lase un singur cuvânt pe ultimul rând */
   text-wrap: balance;
 }
+/* Strângere progresivă: cu cât corpul e mai mare, cu atât spațiile dintre
+   litere par mai largi. Toate titlurile aveau același -.01em, indiferent
+   că erau de 52px sau de 18px. */
+h1 { letter-spacing: -.022em; }
+h2 { letter-spacing: -.016em; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 /* evită orfanii la finalul paragrafelor */
 p, .lead { text-wrap: pretty; }
+
+/* Româna are cuvinte lungi („cognitiv-comportamentală", „psihoterapeut").
+   În coloane înguste apăreau goluri mari între cuvinte. Despărțirea se
+   aplică doar textului curgător, nu titlurilor sau elementelor de interfață. */
+.prose p, .prose li, .lead, .card p, .step p, .sec-head p { hyphens: auto; }
 
 /* =================================================================
    FOCUS VIZIBIL (WCAG 2.4.7)
@@ -246,7 +256,7 @@ nav.site-nav {
 /* PROCESS / STEPS */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: step; }
 .step { position: relative; padding-top: 12px; }
-.step .num { font-family: var(--font-display); font-size: var(--fs-numeral); color: var(--sage); font-weight: 500; line-height: 1; margin-bottom: 12px; }
+.step .num { font-family: var(--font-display); font-size: var(--fs-numeral); font-variant-numeric: tabular-nums; color: var(--sage); font-weight: 500; line-height: 1; margin-bottom: 12px; }
 .step h4 { font-size: var(--fs-lg); margin-bottom: 8px; }
 .step p { color: var(--ink-soft); font-size: var(--fs-sm); }
 
@@ -368,12 +378,12 @@ footer.site-footer { background: var(--sage-deep); color: var(--c-footer-text); 
 .post-card .post-cat { font-size: var(--fs-overline); letter-spacing: .1em; text-transform: uppercase; color: var(--sage-deep); font-weight: 600; margin-bottom: 12px; }
 .post-card h3 { font-size: var(--fs-xl); margin-bottom: 12px; line-height: 1.25; }
 .post-card p { color: var(--ink-soft); font-size: var(--fs-sm); margin-bottom: 16px; flex: 1; }
-.post-meta { font-size: var(--fs-caption); color: var(--ink-soft); display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+.post-meta { font-size: var(--fs-caption); font-variant-numeric: tabular-nums; color: var(--ink-soft); display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
 .post-meta .dot-sep { width: 3px; height: 3px; border-radius: var(--radius-full); background: var(--ink-soft); opacity: .5; }
 
 /* ARTICLE LAYOUT */
 .article-head { padding: 48px 0 8px; }
-.article-head .meta-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: var(--fs-sm); color: var(--ink-soft); margin-top: 16px; }
+.article-head .meta-row { font-variant-numeric: tabular-nums; display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: var(--fs-sm); color: var(--ink-soft); margin-top: 16px; }
 .article-head h1 { font-size: var(--fs-h1); margin: 16px 0 8px; }
 .article-author { display: flex; align-items: center; gap: 12px; }
 .article-author .av { width: 38px; height: 38px; border-radius: var(--radius-full); background: linear-gradient(155deg, var(--c-photo-from), var(--c-photo-to)); display: flex; align-items: center; justify-content: center; color: var(--sage-deep); font-weight: 600; font-size: var(--fs-sm); flex: none; }
