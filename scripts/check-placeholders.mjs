@@ -1,0 +1,172 @@
+#!/usr/bin/env node
+/**
+ * Gardă de build. Scanează `dist/` și oprește build-ul dacă găsește regresii.
+ *
+ * Rulează automat după `astro build` (vezi package.json). Fiindcă
+ * `withastro/action@v3` execută `npm run build`, garda blochează și DEPLOY-ul,
+ * nu doar build-ul local.
+ *
+ * Escape hatch:  ALLOW_PLACEHOLDERS=1 npm run build
+ * (variabila se citește din mediu; nu e pusă inline în scriptul npm, fiindcă
+ * sintaxa `VAR=1 cmd` nu funcționează în cmd.exe, iar `cross-env` ar fi o
+ * dependență nouă)
+ *
+ * ─── LIMITARE CUNOSCUTĂ ───────────────────────────────────────────────────
+ * `isLive` se citește din `src/site.config.ts` ca TEXT, prin regex, fiindcă un
+ * `.mjs` nu poate importa `.ts` fără loader. Funcționează cât timp `isLive`
+ * rămâne un literal boolean pe un singur rând. Dacă devine expresie calculată,
+ * detecția pică — scriptul semnalează explicit și tratează site-ul ca NElansat
+ * (varianta permisivă), ca să nu blocheze build-ul pe o eroare proprie.
+ *
+ * ─── CE NU VERIFICĂ ───────────────────────────────────────────────────────
+ * Ghilimelele drepte ("…") în loc de cele românești („…"). Nu se pot distinge
+ * fiabil de ghilimelele din HTML, JSON-LD și atribute. Rămâne regulă în
+ * CLAUDE.md, aplicată de om.
+ *
+ * Scanează DOAR `dist/`. O valoare sensibilă pusă în `src/site.config.ts` și
+ * nerandată NU e prinsă aici — dar ajunge oricum publică în repo. Vezi CLAUDE.md.
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, extname } from 'node:path';
+
+const DIST = 'dist';
+const CONFIG = 'src/site.config.ts';
+const SCANNED_EXT = new Set(['.html', '.txt', '.xml', '.json', '.md']);
+
+/** Tipare blocante MEREU — regresii care nu trebuie să reapară niciodată. */
+const ALWAYS = [
+  { re: /\[\[[^\]\n]*\]\]/g, why: 'placeholder necompletat' },
+
+  // Spațiu fizic. Tiparele sunt intenționat precise: un simplu /cabinet/ ar
+  // declanșa pe „Nu există cabinet fizic." din llms.txt — exact propoziția
+  // care corectează problema.
+  { re: /la cabinet/gi, why: 'afirmă un cabinet fizic (nu există)' },
+  { re: /în cabinet/gi, why: 'afirmă un cabinet fizic (nu există)' },
+  { re: /cabinetul/gi, why: 'afirmă un cabinet fizic (nu există)' },
+  { re: /față în față/gi, why: 'sugerează întâlniri fizice' },
+
+  // Locație în date structurate.
+  { re: /GeoCoordinates/g, why: 'coordonate GEO în JSON-LD' },
+  { re: /PostalAddress/g, why: 'adresă poștală în JSON-LD' },
+  { re: /streetAddress/g, why: 'adresă poștală în JSON-LD' },
+  { re: /openingHoursSpecification/g, why: 'program de cabinet în JSON-LD' },
+  { re: /hasMap/g, why: 'referință la hartă în JSON-LD' },
+  { re: /"LocalBusiness"/g, why: 'nod de business (implică sediu fizic)' },
+  { re: /"Psychologist"/g, why: 'subtip de LocalBusiness (implică sediu fizic)' },
+  { re: /google\.com\/maps/gi, why: 'hartă încorporată' },
+  { re: /<iframe/gi, why: 'iframe (a fost folosit pentru hartă)' },
+
+  // Canale de contact false.
+  { re: /407XXXXXXXX/g, why: 'număr de telefon fictiv' },
+  { re: /wa\.me\/407/g, why: 'link WhatsApp fictiv' },
+  { re: /mailto:\[\[/g, why: 'mailto cu placeholder' },
+  { re: /web3forms|access_key/gi, why: 'formular fără cheie configurată' },
+
+  // Diacritice cu sedilă în loc de virgulă dedesubt (regulă din CLAUDE.md).
+  { re: /[şţŞŢ]/g, why: 'diacritic cu sedilă (ş/ţ) în loc de virgulă dedesubt (ș/ț)' },
+];
+
+/** Tipare blocante DOAR la `isLive === true`. Normale acum, inacceptabile la lansare. */
+const WHEN_LIVE = [
+  { re: /\[ fotografie/gi, why: 'casetă placeholder în locul unei fotografii reale' },
+  { re: /de înlocuit/gi, why: 'marcaj „de înlocuit" vizibil publicului' },
+  { re: /de completat/gi, why: 'marcaj „de completat" vizibil publicului' },
+  { re: /Programările se deschid în curând/gi, why: 'blocul de contact provizoriu' },
+  { re: /Programările nu sunt încă deschise/gi, why: 'blocul de contact provizoriu' },
+];
+
+function readIsLive() {
+  try {
+    const src = readFileSync(CONFIG, 'utf8');
+    const m = src.match(/^\s*export\s+const\s+isLive\s*=\s*(true|false)\s*;/m);
+    if (!m) return { value: false, detected: false };
+    return { value: m[1] === 'true', detected: true };
+  } catch {
+    return { value: false, detected: false };
+  }
+}
+
+function walk(dir, out = []) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) walk(full, out);
+    else if (SCANNED_EXT.has(extname(full))) out.push(full);
+  }
+  return out;
+}
+
+/** Context scurt în jurul potrivirii, pe un singur rând. */
+function context(line, index, matchLen) {
+  const start = Math.max(0, index - 45);
+  const end = Math.min(line.length, index + matchLen + 45);
+  return (start > 0 ? '…' : '') + line.slice(start, end).trim() + (end < line.length ? '…' : '');
+}
+
+function scan(files, rules) {
+  const findings = [];
+  for (const file of files) {
+    const lines = readFileSync(file, 'utf8').split(/\r?\n/);
+    lines.forEach((line, i) => {
+      for (const rule of rules) {
+        rule.re.lastIndex = 0;
+        let m;
+        while ((m = rule.re.exec(line)) !== null) {
+          findings.push({
+            file: relative(process.cwd(), file).replace(/\\/g, '/'),
+            line: i + 1,
+            match: m[0],
+            why: rule.why,
+            context: context(line, m.index, m[0].length),
+          });
+          if (m[0].length === 0) rule.re.lastIndex++;
+        }
+      }
+    });
+  }
+  return findings;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
+if (process.env.ALLOW_PLACEHOLDERS === '1') {
+  console.log('check-placeholders: SĂRIT (ALLOW_PLACEHOLDERS=1)');
+  process.exit(0);
+}
+
+let files;
+try {
+  files = walk(DIST);
+} catch {
+  console.error(`check-placeholders: nu găsesc "${DIST}/". Rulează întâi "astro build".`);
+  process.exit(1);
+}
+
+const { value: isLive, detected } = readIsLive();
+if (!detected) {
+  console.warn(
+    `check-placeholders: nu am putut citi "isLive" din ${CONFIG}. ` +
+      'Tratez site-ul ca NElansat și sar peste verificările de lansare.'
+  );
+}
+
+const rules = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
+const findings = scan(files, rules);
+
+const mode = isLive ? 'LANSAT (verificări complete)' : 'nelansat (doar verificări de regresie)';
+console.log(`check-placeholders: ${files.length} fișiere scanate în ${DIST}/ · mod: ${mode}`);
+
+if (findings.length === 0) {
+  console.log('check-placeholders: curat.');
+  process.exit(0);
+}
+
+console.error(`\ncheck-placeholders: ${findings.length} problem(e) găsite în ${DIST}/\n`);
+for (const f of findings) {
+  console.error(`  ${f.file}:${f.line}`);
+  console.error(`    găsit : ${f.match}`);
+  console.error(`    motiv : ${f.why}`);
+  console.error(`    context: ${f.context}\n`);
+}
+console.error('Build oprit. Corectează sursa, nu dist/.');
+console.error('Ca să treci peste intenționat: ALLOW_PLACEHOLDERS=1\n');
+process.exit(1);
