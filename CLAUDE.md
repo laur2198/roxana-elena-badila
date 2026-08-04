@@ -1,0 +1,103 @@
+# Reguli permanente — site Roxana Elena Bădilă
+
+Site Astro static, în română, pentru o practică de psihoterapie **exclusiv online**.
+Datele variabile stau în `src/site.config.ts`. `scripts/check-placeholders.mjs` rulează
+după fiecare build și oprește build-ul (și deploy-ul) dacă regulile de mai jos sunt încălcate.
+
+Regulile astea nu sunt preferințe de stil. Fiecare există pentru că problema pe care o
+previne s-a întâmplat deja o dată, în producție.
+
+---
+
+## 1. Nu există cabinet fizic
+
+Practica e 100% online. **Nu adăuga niciodată** adresă, cod poștal, coordonate GEO, hartă,
+iframe de hartă, program de cabinet, sau formulări de tipul „la cabinet", „la cabinetul din
+Brașov", „în cabinet", „față în față".
+
+În JSON-LD: **fără** `address`, `geo`, `PostalAddress`, `GeoCoordinates`,
+`openingHoursSpecification`, `hasMap`, `LocalBusiness`, `Psychologist`. `Psychologist` e
+subtip de `MedicalBusiness` → `LocalBusiness` și implică prin definiție un sediu. Entitatea
+principală e `Person`; serviciile sunt `Service` cu `availableChannel` de tip `ServiceChannel`.
+
+Brașov se păstrează ca **marcaj geografic**, nu ca locație: „pentru adulți din Brașov — online",
+niciodată „psihoterapie în Brașov".
+
+## 2. Toate datele variabile vin din `src/site.config.ts`
+
+Nimic hardcodat în pagini, componente sau config. Adresa site-ului are un singur loc de
+definire: `urls.origin` + `urls.basePath`. `astro.config.mjs` importă de acolo, nu invers.
+`robots.txt` și `llms.txt` sunt rute generate, nu fișiere statice.
+
+Fișierul trebuie să rămână **date pure**: fără `astro:*`, fără `import.meta.env`, fără import
+din `lib/url.ts`. Altfel încărcarea configului Astro crapă.
+
+## 3. Coordonatele de plată nu intră niciodată în repo
+
+**Fără IBAN, sort code, număr de cont — nici măcar ca placeholder sau câmp gol.**
+
+Repo-ul e public: orice valoare pusă în cod devine publică la push, indiferent dacă e randată.
+Garda de build scanează doar `dist/`, deci nu prinde o scurgere din surse. Un câmp gol cu nume
+clar invită completarea peste șase luni, de către cineva care nu va reciti avertismentul. Sort
+code plus număr de cont sunt împreună suficiente pentru debite directe frauduloase. Git
+păstrează istoricul chiar și după ștergere — singura remediere reală ar fi schimbarea
+coordonatelor bancare.
+
+Coordonatele de plată se transmit **privat, în e-mailul de confirmare a programării**, generat
+de un worker care le citește din **variabile de mediu**.
+
+Prețurile sunt informație publică și rămân în `commercial` din `site.config.ts`.
+
+## 4. Publicul e format din persoane anxioase
+
+Fără animații bruște. Fără scroll-jacking. Fără popup-uri, interstițiale sau exit-intent.
+Fără numărătoare inversă, fără „mai sunt 2 locuri". Mișcarea respectă
+`prefers-reduced-motion`. Tonul e calm și fără presiune.
+
+## 5. Română cu diacritice corecte
+
+Virgulă dedesubt: **ș ț Ș Ț** (U+0219, U+021B, U+0218, U+021A).
+Niciodată sedilă: ş ţ Ş Ţ. Garda de build respinge sedilele.
+
+Ghilimele românești: **„…"**, nu `"…"`. Asta **nu** e verificată automat — ghilimelele drepte
+nu se pot distinge fiabil de cele din HTML, JSON-LD și atribute. Rămâne în sarcina omului.
+
+## 6. Formularele pot colecta date de sănătate (GDPR art. 9)
+
+Orice mesaj către un psihoterapeut poate conține date despre sănătate mintală — categorie
+specială, cu protecție sporită. **Nimic nu se stochează.** Fără bază de date, fără log-uri
+cu conținutul mesajelor, fără analytics pe câmpurile formularului, fără servicii terțe care
+rețin submisiile. Transport direct spre căsuța de e-mail, atât.
+
+## 7. Fără imagini de stock. Niciodată.
+
+Nici fotografii de stock, nici ilustrații generice de terapie, nici portrete generate. Pe
+conținut YMYL, o fotografie falsă distruge exact încrederea pe care site-ul o construiește.
+Până există fotografii reale, rămân casetele placeholder.
+
+## 8. Credențialele profesionale nu se afirmă până nu sunt verificate
+
+Cod COPSI, număr de atestat, apartenență profesională, supervizor — niciuna nu se publică
+fără confirmare. Regula se aplică **și** datelor structurate: `Person.memberOf` din JSON-LD
+e o declarație formală despre entitate, nu o frază de marketing, și e mai gravă decât același
+text în footer.
+
+`isLive` rămâne `false` cât timp există credențiale afirmate și neverificate.
+
+---
+
+## Comenzi
+
+| Comandă | Ce face |
+| --- | --- |
+| `npm run dev` | server de dezvoltare |
+| `npm run build` | build + gardă (eșuează la regresii) |
+| `npm run check` | doar garda, pe `dist/` existent |
+| `ALLOW_PLACEHOLDERS=1 npm run build` | build fără gardă (escape hatch) |
+
+## Ce se schimbă la lansare
+
+`isLive = true` în `src/site.config.ts`. Elimină automat `noindex`, comută `CTA_LABEL` pe
+textul de programare și activează verificările stricte din gardă. Nu-l comuta înainte ca
+placeholderele să fie completate, contactul să fie real și testat, credențialele verificate
+și fotografiile reale la locul lor.
