@@ -1,16 +1,16 @@
 # Roxana Elena Bădilă — Psiholog & Psihoterapeut CBT, Brașov
 
-> Cabinet individual de psihologie în Brașov. Psihoterapie individuală pentru
-> adulți în terapie cognitiv-comportamentală (CBT), la cabinet și online.
+> Psihoterapie individuală online pentru adulți din Brașov și din toată țara,
+> în terapie cognitiv-comportamentală (CBT).
 
 ## Despre
 - Specialist: Roxana Elena Bădilă
 - Profesie: psiholog clinician (sub supervizare) și psihoterapeut format în terapie cognitiv-comportamentală (CBT)
 - Formare: master în psihologie, Universitatea Babeș-Bolyai, Cluj-Napoca
 - Apartenență: Colegiul Psihologilor din România (COPSI)
-- Locație: Brașov, România
+- Bază geografică: Brașov, România
 - Public: adulți
-- Modalități: ședințe la cabinet (Brașov) și online
+- Modalități: exclusiv ședințe online (video). Nu există cabinet fizic.
 
 ## Servicii
 - Psihoterapie individuală pentru adulți (CBT): https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala

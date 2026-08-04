@@ -25,9 +25,9 @@ export const SITE = {
   name: 'Roxana Elena Bădilă',
   shortName: 'Roxana Elena Bădilă',
   subtitle: 'Psiholog · Psihoterapeut CBT',
-  defaultTitle: 'Roxana Elena Bădilă · Psiholog & Psihoterapeut CBT Brașov',
+  defaultTitle: 'Roxana Elena Bădilă · Psiholog & Psihoterapeut CBT online',
   defaultDescription:
-    'Cabinet individual de psihologie în Brașov. Psihoterapie individuală pentru adulți în terapie cognitiv-comportamentală (CBT). Ședințe la cabinet și online.',
+    'Psihoterapie individuală online pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).',
   locale: 'ro_RO',
   lang: 'ro',
   /** Imagine OG implicită (în /public). Placeholder SVG — înlocuiește cu un .jpg/.png real 1200×630. */
@@ -94,7 +94,7 @@ export const SERVICES = [
     title: 'Psihoterapie individuală adulți',
     navLabel: 'Psihoterapie individuală adulți',
     short:
-      'Ședințe individuale de psihoterapie cognitiv-comportamentală (CBT) pentru adulți, la cabinet sau online.',
+      'Ședințe individuale de psihoterapie cognitiv-comportamentală (CBT) pentru adulți, online.',
     serviceType: 'Psihoterapie individuală (CBT)',
   },
   {
@@ -118,7 +118,7 @@ export const SERVICES = [
     title: 'Ședințe online',
     navLabel: 'Ședințe online',
     short:
-      'Aceeași calitate a lucrului ca la cabinet, de oriunde te-ai afla — comod și confidențial.',
+      'Ședințe online, de oriunde te-ai afla — comod și confidențial.',
     serviceType: 'Psihoterapie online',
   },
 ] as const;

@@ -22,11 +22,11 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
   'psihoterapie-individuala': {
     slug: 'psihoterapie-individuala',
     icon: 'user',
-    h1: 'Psihoterapie individuală pentru adulți în Brașov',
-    metaTitle: 'Psihoterapie individuală adulți Brașov (CBT)',
+    h1: 'Psihoterapie individuală online pentru adulți din Brașov',
+    metaTitle: 'Psihoterapie individuală online adulți Brașov (CBT)',
     metaDescription:
-      'Psihoterapie individuală pentru adulți în Brașov, în terapie cognitiv-comportamentală (CBT). Ședințe la cabinet sau online. Anxietate, depresie, stres.',
-    lead: 'Ședințe individuale de psihoterapie cognitiv-comportamentală pentru adulți — la cabinet în Brașov sau online, în ritmul tău.',
+      'Psihoterapie individuală online pentru adulți din Brașov, în terapie cognitiv-comportamentală (CBT). Anxietate, depresie, stres.',
+    lead: 'Ședințe individuale de psihoterapie cognitiv-comportamentală pentru adulți din Brașov — online, în ritmul tău.',
     serviceType: 'Psihoterapie individuală (CBT)',
     intro: [
       'Psihoterapia individuală este un spațiu confidențial, doar al tău, în care lucrăm împreună asupra dificultăților care îți afectează viața de zi cu zi. Folosesc terapia cognitiv-comportamentală (CBT), o abordare structurată și validată științific.',
@@ -41,11 +41,11 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     how: [
       { t: 'Evaluare inițială', d: 'În primele ședințe înțeleg ce te aduce în terapie și stabilim împreună obiectivele.' },
       { t: 'Plan personalizat', d: 'Construim un plan de lucru adaptat nevoilor tale, cu pași concreți.' },
-      { t: 'Ședințe regulate', d: 'De regulă săptămânale, a câte 50 de minute, la cabinet sau online.' },
+      { t: 'Ședințe regulate', d: 'De regulă săptămânale, a câte 50 de minute, online.' },
       { t: 'Consolidare', d: 'Pe măsură ce apar schimbările, rărim întâlnirile și încheiem când te simți pregătit.' },
     ],
     onlineVsOffice:
-      'Poți alege ședințe la cabinetul din Brașov sau online — pentru psihoterapia adulților, ambele oferă în general aceeași calitate a lucrului.',
+      'Ședințele au loc online, video. Pentru psihoterapia adulților, lucrul online este o formă de sine stătătoare, cu eficacitate susținută de cercetare.',
     faq: [
       { q: 'Cât durează o ședință de psihoterapie?', a: 'O ședință durează în mod obișnuit 50 de minute.' },
       { q: 'Cât de des au loc ședințele?', a: 'La început sunt de regulă săptămânale, iar pe parcurs frecvența se adaptează în funcție de evoluția ta.' },
@@ -55,10 +55,10 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
   'evaluare-psihologica': {
     slug: 'evaluare-psihologica',
     icon: 'clipboard',
-    h1: 'Evaluare psihologică clinică pentru adulți în Brașov',
-    metaTitle: 'Evaluare psihologică clinică Brașov',
+    h1: 'Evaluare psihologică clinică online pentru adulți din Brașov',
+    metaTitle: 'Evaluare psihologică clinică online — Brașov',
     metaDescription:
-      'Evaluare și psihodiagnostic clinic pentru adulți în Brașov, în context terapeutic sau la solicitare. La cabinet sau online.',
+      'Evaluare și psihodiagnostic clinic online pentru adulți din Brașov, în context terapeutic sau la solicitare.',
     lead: 'Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare.',
     serviceType: 'Evaluare psihologică clinică',
     intro: [
@@ -77,7 +77,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { t: 'Recomandări', d: 'Stabilim împreună pașii următori cei mai potriviți pentru tine.' },
     ],
     onlineVsOffice:
-      'Evaluarea poate fi realizată la cabinet în Brașov sau online, în funcție de tipul de evaluare necesar.',
+      'Evaluarea se realizează online. Dacă un instrument anume nu poate fi aplicat astfel, îți spun de la început.',
     faq: [
       { q: 'Cât durează o evaluare psihologică?', a: 'Depinde de tipul evaluării; de regulă presupune una sau mai multe întâlniri. Stabilim împreună la primul contact.' },
       { q: 'Primesc un raport scris?', a: 'În funcție de scopul evaluării, putem stabili dacă este necesar un raport scris. Discutăm acest aspect de la început.' },
@@ -86,10 +86,10 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
   'consiliere-psihologica': {
     slug: 'consiliere-psihologica',
     icon: 'message',
-    h1: 'Consiliere psihologică pentru adulți în Brașov',
-    metaTitle: 'Consiliere psihologică Brașov',
+    h1: 'Consiliere psihologică online pentru adulți din Brașov',
+    metaTitle: 'Consiliere psihologică online — Brașov',
     metaDescription:
-      'Consiliere psihologică pentru adulți în Brașov — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă. La cabinet sau online.',
+      'Consiliere psihologică online pentru adulți din Brașov — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.',
     lead: 'Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.',
     serviceType: 'Consiliere psihologică',
     intro: [
@@ -107,7 +107,7 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { t: 'Strategii practice', d: 'Lucrăm la pași concreți, adaptați situației tale.' },
     ],
     onlineVsOffice:
-      'Consilierea este disponibilă la cabinet în Brașov sau online, în funcție de preferința ta.',
+      'Consilierea se desfășoară online, video.',
     faq: [
       { q: 'Care e diferența dintre consiliere și psihoterapie?', a: 'Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește.' },
     ],
@@ -118,27 +118,27 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
     h1: 'Ședințe de psihoterapie online pentru adulți',
     metaTitle: 'Psiholog online — ședințe psihoterapie online',
     metaDescription:
-      'Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT). Aceeași calitate ca la cabinet, de oriunde te-ai afla.',
-    lead: 'Aceeași calitate a lucrului ca la cabinet, de oriunde te-ai afla — comod și confidențial.',
+      'Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT), de oriunde te-ai afla.',
+    lead: 'Ședințe online, de oriunde te-ai afla — comod și confidențial.',
     serviceType: 'Psihoterapie online',
     intro: [
       'Ședințele online îți oferă acces la psihoterapie indiferent de locul în care te afli — util dacă ai un program încărcat, locuiești departe de Brașov sau preferi pur și simplu confortul propriei case.',
-      'Pentru psihoterapia adulților, lucrul online este, în general, la fel de eficient ca cel la cabinet.',
+      'Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare.',
     ],
     forWho: [
       'Locuiești în altă localitate sau călătorești des.',
-      'Ai un program care îți face greu deplasarea la cabinet.',
+      'Ai un program încărcat și ai nevoie de flexibilitate.',
       'Preferi confortul și intimitatea propriei case.',
     ],
     how: [
-      { t: 'Programare', d: 'Stabilim ziua și ora, exact ca pentru o ședință la cabinet.' },
+      { t: 'Programare', d: 'Stabilim împreună ziua și ora.' },
       { t: 'Conexiune', d: 'Primești un link de întâlnire; ai nevoie doar de un loc liniștit și internet stabil.' },
       { t: 'Ședința', d: 'Lucrăm 50 de minute, cu aceeași structură și confidențialitate.' },
     ],
     onlineVsOffice:
-      'Dacă preferi întâlnirile față în față, te aștept oricând la cabinetul din Brașov — alegerea îți aparține.',
+      'Lucrul se desfășoară integral online, indiferent de orașul în care te afli.',
     faq: [
-      { q: 'Ședințele online sunt la fel de eficiente ca cele la cabinet?', a: 'Pentru psihoterapia adulților, ședințele online oferă în general aceeași calitate a lucrului. Ai nevoie doar de un loc liniștit și o conexiune bună la internet.' },
+      { q: 'Cât de eficiente sunt ședințele online?', a: 'Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet.' },
       { q: 'De ce am nevoie pentru o ședință online?', a: 'Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt.' },
     ],
   },
