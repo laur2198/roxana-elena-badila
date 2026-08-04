@@ -4,8 +4,14 @@
    ================================================================= */
 
 :root {
-  --sage: #7C9885;        /* accent */
-  --sage-deep: #5B7468;   /* accent închis, butoane, branding */
+  /* Paleta — cele 3 valori sage au fost ajustate pentru WCAG AA.
+     Nuanța și saturația sunt păstrate; se mișcă doar luminozitatea (ΔL ≤ 5%).
+     Vezi docs/audit-vizual.md §3 pentru rapoartele calculate. */
+  --sage: #708E79;        /* accent — era #7C9885 (.step .num cădea la 2.86:1) */
+  --sage-deep: #4F655A;   /* accent închis, butoane, branding — era #5B7468 */
+  --sage-hover: #627D6B;  /* fundal buton primar la hover — alb pe el = 4.50:1 */
+  /* Derivat din sage-ul VECHI, intenționat nemodificat: dă contrast mai bun
+     pe chip (5.05:1 vs 4.98:1) și rămâne în afara celor 4 valori schimbate. */
   --sage-soft: rgba(124, 152, 133, .14); /* fundal pill/eyebrow */
   --cream: #F7F4EF;       /* fundal principal */
   --cream-2: #EFEAE1;     /* fundal secțiuni alternante */
@@ -43,9 +49,35 @@ h1, h2, h3, h4 {
   line-height: 1.18;
   letter-spacing: -.01em;
   color: var(--ink);
+  /* echilibrează rândurile în loc să lase un singur cuvânt pe ultimul rând */
+  text-wrap: balance;
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
+/* evită orfanii la finalul paragrafelor */
+p, .lead { text-wrap: pretty; }
+
+/* =================================================================
+   FOCUS VIZIBIL (WCAG 2.4.7)
+   Înainte exista doar pe .skip-link și pe inputurile formularului;
+   linkurile, butoanele, itemii de meniu și summary-urile FAQ nu aveau
+   niciun indicator, deci navigarea cu tastatura era oarbă.
+   ================================================================= */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+}
+/* În footer fundalul ESTE --sage-deep, deci inelul ar fi invizibil (1.00:1). */
+.site-footer a:focus-visible { outline-color: var(--cream); }
+/* Butonul primar are fundal --sage-deep; inelul stă pe fundalul paginii,
+   dar îl întărim ca să nu se piardă pe marginea butonului. */
+.btn:focus-visible { outline-offset: 4px; }
 
 .eyebrow {
   display: inline-flex; align-items: center; gap: 9px;
@@ -72,7 +104,7 @@ img { max-width: 100%; display: block; }
   transition: transform .2s, background .2s, box-shadow .2s;
   border: none; cursor: pointer; line-height: 1;
 }
-.btn:hover { background: var(--sage); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.btn:hover { background: var(--sage-hover); transform: translateY(-2px); box-shadow: var(--shadow-soft); }
 .btn svg { width: 17px; height: 17px; }
 .btn-ghost { background: transparent; color: var(--sage-deep); border: 1.5px solid rgba(91, 116, 104, .4); }
 .btn-ghost:hover { background: var(--sage-soft); transform: translateY(-2px); box-shadow: none; }
@@ -282,7 +314,10 @@ nav.site-nav {
   font-family: inherit; font-size: .97rem; color: var(--ink); background: var(--cream);
   transition: border-color .2s, box-shadow .2s;
 }
-.form input:focus, .form textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-soft); }
+/* `outline: none` a fost eliminat: inelul de box-shadow la 14% alfa are ~1.1:1
+   contrast, deci nu era un indicator de focus vizibil. Rămâne ca accent, dar
+   outline-ul din regula globală :focus-visible este cel care se vede. */
+.form input:focus, .form textarea:focus { border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-soft); }
 .form textarea { resize: vertical; min-height: 120px; }
 .form .btn { width: 100%; justify-content: center; margin-top: 4px; }
 .form .privacy { font-size: .8rem; color: var(--ink-soft); margin-top: 14px; text-align: center; }
@@ -298,13 +333,13 @@ nav.site-nav {
 footer.site-footer { background: var(--sage-deep); color: #e9efe9; padding: 54px 0 30px; }
 .foot-grid { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 36px; }
 .foot-brand { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500; color: #fff; margin-bottom: 8px; }
-.foot-brand span { display: block; font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #c2d2c5; margin-top: 4px; }
+.foot-brand span { display: block; font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: #d4dfd6; margin-top: 4px; }
 .foot-brand-block p { max-width: 24em; opacity: .9; font-size: .92rem; }
-.foot-col h5 { font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #c2d2c5; margin-bottom: 14px; font-weight: 600; }
+.foot-col h5 { font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: #d4dfd6; margin-bottom: 14px; font-weight: 600; }
 .foot-col a { display: block; color: #e9efe9; text-decoration: none; font-size: .95rem; margin-bottom: 9px; opacity: .9; transition: opacity .2s; }
 .foot-col a:hover { opacity: 1; }
-.foot-col .foot-note { display: block; color: #c2d2c5; font-size: .92rem; }
-.foot-bottom { border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 22px; font-size: .85rem; color: #c2d2c5; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.foot-col .foot-note { display: block; color: #d4dfd6; font-size: .92rem; }
+.foot-bottom { border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 22px; font-size: .85rem; color: #d4dfd6; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 .placeholder { color: var(--sage-deep); background: var(--sage-soft); padding: 1px 7px; border-radius: 5px; font-size: .93em; font-weight: 500; }
 
@@ -416,4 +451,29 @@ footer.site-footer { background: var(--sage-deep); color: #e9efe9; padding: 54px
   .badge-float { padding: 14px 16px; }
   .badge-float small { font-size: .74rem; }
 }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+/* =================================================================
+   MIȘCARE REDUSĂ
+   Acoperea înainte doar `.reveal` și scroll-behavior — 2 din 8 mișcări.
+   Rămâneau active: ridicarea butoanelor și a cardurilor, rotația
+   chevroanelor, tranziția dropdownului, glisarea meniului mobil și
+   deplasarea săgeții din carduri.
+
+   Principiu: schimbările de STARE rămân (altfel meniul mobil și dropdownul
+   nu se mai pot deschide), dar devin instantanee. Deplasările pur
+   decorative, declanșate de pointer, se elimină complet.
+   ================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  /* deplasări decorative la hover — eliminate, nu doar accelerate */
+  .btn:hover,
+  .btn-ghost:hover,
+  .card:hover,
+  .post-card:hover { transform: none; }
+  .card:hover .card-link svg { transform: none; }
+}
