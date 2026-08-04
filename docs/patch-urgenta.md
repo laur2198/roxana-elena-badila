@@ -504,6 +504,8 @@ Verificat pe live, după deploy-ul hotfix-ului: `https://laur2198.github.io/roxa
 Ordonat după gravitate. **Niciunul nu se rezolvă din cod.**
 
 1. **Credențiala COPSI este o afirmație neverificată.** [Footer.astro:32](../src/components/Footer.astro#L32) și [despre.astro:87](../src/pages/despre.astro#L87) afirmă „Membră a Colegiul Psihologilor din România (COPSI)". Nu a fost ștearsă — poate fi adevărată și e o credențială importantă. Dar pe conținut YMYL de sănătate, o credențială **afirmată și neconfirmată** nu trebuie să ajungă în producție. Necesită numărul de atestat din Registrul unic al psihologilor, verificat.
+
+   **Dimensiunea de date structurate**, adăugată după verificarea JSON-LD: aceeași afirmație este publicată și ca `Person.memberOf` → `{ "@type": "Organization", "name": "Colegiul Psihologilor din România (COPSI)" }`, **pe toate cele 13 pagini**. Diferența față de textul din footer este că JSON-LD e consumat de motoare și de LLM-uri ca **fapt declarat despre entitate**, nu ca frază de marketing. Un text nefondat e o exagerare; același lucru în date structurate e o declarație formală. Se elimină din `personSchema()` sau se completează cu numărul de atestat verificat — nu se lasă așa la `isLive = true`.
 2. **Niciun canal de contact.** Site-ul nu poate primi programări. Necesită cel puțin un canal real și testat.
 3. **Fotografii inexistente.** Trei casete text vizibile: [index.astro:61](../src/pages/index.astro#L61), [index.astro:76](../src/pages/index.astro#L76), [despre.astro:35](../src/pages/despre.astro#L35) — „[ fotografie portret — de înlocuit ]".
 4. ~~Incoerență CTA↔destinație.~~ **Rezolvat în commit 9** — vezi mai jos.
@@ -545,10 +547,35 @@ Identificată pe parcurs, **neremediată intenționat** — în afara scopului d
 | 8 | **Fără tooling de calitate** | Zero linter, formatter, `astro check` în CI, teste, `devDependencies`. Versiunea Node nu e pinnată: fără `.nvmrc`, fără `engines`, iar `deploy.yml` nu setează `node-version`. | Secțiunea 11 din auditul inițial. |
 | 9 | **Anul din footer e înghețat la build** | `new Date().getFullYear()` rulează la build time ([Footer.astro:4](../src/components/Footer.astro#L4)). Pe un site static fără rebuild periodic, va afișa 2026 și în 2027. | Rebuild anual sau calcul pe client. |
 | 10 | **`public/images/README.md` e servit public** | Ajunge în `dist/` și e accesibil la `/images/README.md`. Inofensiv, dar nedorit. | Mutare în afara `public/`. |
+| 11 | **Nodurile `Service` nu au `@id`** | Cele 4 noduri `Service` din JSON-LD nu sunt adresabile: nu pot fi referite din alt graf și se re-declară integral la fiecare pagină, fără identitate stabilă. | `@id` de forma `<SITE_ROOT>#service-<slug>`, ca la `#roxana` și `#website`. |
+| 12 | **Organizația COPSI nu e dezambiguizată** | `Person.memberOf` e un `Organization` doar cu `name`. Fără `url` (`copsi.ro`) sau `sameAs`, entitatea nu poate fi legată de organizația reală — motorul primește un șir de caractere, nu o referință. | Adăugat `url` la nodul `Organization`, împreună cu verificarea credențialei (blocant 7.1). |
+| 13 | **`FAQPage` nu mai produce rezultate îmbogățite** | Google a restrâns rich results pentru `FAQPage` în august 2023 la site-uri guvernamentale și medicale autorizate. Schema rămâne validă și utilă pentru extragere în LLM-uri și pentru `llms.txt`, dar **nu trebuie contabilizată ca beneficiu SERP**. Se păstrează cu această așteptare, decizie explicită. | Niciuna. Notat ca să nu fie reevaluat greșit. |
+| 14 | **Versiunea Node e definită în două locuri** | `.nvmrc` și `node-version` din `deploy.yml`. `withastro/action@v3` nu citește `.nvmrc`, acceptă doar inputul `node-version`. | Unificare doar dacă se înlocuiește acțiunea cu `setup-node` + pași expliciți de build (`node-version-file: .nvmrc`). Schimbare mai mare, task separat. |
 
 ---
 
-## 10. Stare curentă a branch-urilor
+## 10. Decizie de arhitectură — coordonatele de plată
+
+**Datele bancare nu intră în repo, nici măcar ca placeholdere.**
+
+Contextul deciziei: la proiectarea lui `src/site.config.ts` s-a propus inițial o secțiune `banking` (IBAN RON, IBAN EUR, sort code + account number GBP), cu valori placeholder până la lansare. Secțiunea a fost **eliminată complet** înainte de a fi scrisă.
+
+Motivele, în ordinea greutății:
+
+1. **Repo-ul este public.** Orice valoare reală pusă în `site.config.ts` devine publică la push, **indiferent dacă e randată vreodată pe site**. Garda de build din `scripts/check-placeholders.mjs` scanează `dist/`, deci nu ar prinde niciodată o scurgere din config.
+2. **Structura invită completarea.** Un câmp gol cu nume clar și comentariu de avertizare este, peste șase luni, doar un câmp gol care cere completat. Cine îl completează nu va reciti comentariul.
+3. **Sort code + account number sunt, împreună, suficiente** pentru inițierea de debite directe frauduloase în sistemul bancar britanic.
+4. **Git păstrează istoricul.** Un secret comis și șters ulterior rămâne recuperabil din obiectele repo-ului. Ștergerea nu e remediere; singura remediere reală e schimbarea coordonatelor bancare.
+
+**Arhitectura adoptată:** coordonatele de plată se transmit **privat, în e-mailul de confirmare a programării**, generat de un worker care citește valorile din **variabile de mediu**. Nu se randează niciodată pe site și nu intră niciodată în repo.
+
+`commercial` (prețuri RON/EUR/GBP, durata ședinței, politica de anulare) **rămâne în config** — prețurile sunt informație publică prin natura lor și vor fi afișate pe `/preturi`.
+
+Regula e consemnată permanent în [CLAUDE.md](../CLAUDE.md).
+
+---
+
+## 11. Stare curentă a branch-urilor
 
 | Branch | Stare |
 | --- | --- |
