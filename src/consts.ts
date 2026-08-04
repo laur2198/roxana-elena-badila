@@ -5,6 +5,19 @@
  * de către proprietară/dev înainte de lansare. Vezi secțiunea 14 din brief.
  */
 
+/**
+ * Comutator de lansare. Cât timp este `false`, site-ul este tratat ca NEPUBLICAT:
+ *   1. `SEO.astro` emite `<meta name="robots" content="noindex, nofollow">` pe TOATE paginile;
+ *   2. `src/pages/robots.txt.ts` permite explicit crawling-ul, ca meta-ul de mai sus
+ *      să poată fi citit și procesat (vezi comentariul din acel fișier).
+ *
+ * Trecerea pe `true` elimină automat ambele. NU o face înainte ca:
+ *   - toate placeholderele `[[...]]` să fie completate;
+ *   - datele de contact să fie reale și funcționale;
+ *   - credențialele afirmate (COPSI) să fie verificate.
+ */
+export const isLive = false;
+
 export const SITE = {
   /** Originul site-ului (fără cale). Pentru project site = https://USER.github.io.
    *  Calea de bază (/roxana-elena-badila) se adaugă prin withBase()/BASE_URL. */

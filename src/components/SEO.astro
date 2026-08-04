@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../consts';
+import { SITE, isLive } from '../consts';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -32,11 +32,14 @@ const fullTitle = title ? `${title} · ${SITE.shortName}` : SITE.defaultTitle;
 // Fallback: Astro.url.pathname include deja base la build.
 const canonicalURL = new URL(canonicalPath ? withBase(canonicalPath) : Astro.url.pathname, SITE.url);
 const ogImageURL = new URL(withBase(image), SITE.url);
+
+// Cât timp `isLive` este false, TOATE paginile primesc noindex, indiferent de prop.
+const isNoindex = noindex || !isLive;
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL.href} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{isNoindex && <meta name="robots" content="noindex, nofollow" />}
 <meta name="author" content={SITE.name} />
 
 <!-- Open Graph -->
