@@ -37,14 +37,6 @@ const crumbs = [
             <span class="ci-ic"><Icon name="mail" width={22} height={22} /></span>
             <div><div class="lbl">E-mail</div><a href={CONTACT.emailHref} class="placeholder">{CONTACT.email}</a></div>
           </li>
-          <li>
-            <span class="ci-ic"><Icon name="pin" width={22} height={22} /></span>
-            <div><div class="lbl">Cabinet</div><span class="val placeholder">{CONTACT.addressStreet}, {CONTACT.addressLocality}</span></div>
-          </li>
-          <li>
-            <span class="ci-ic"><Icon name="clock" width={22} height={22} /></span>
-            <div><div class="lbl">Program</div><span class="val">{CONTACT.openingHours}</span></div>
-          </li>
         </ul>
       </div>
 
@@ -79,26 +71,6 @@ const crumbs = [
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         <p class="privacy">Datele tale sunt folosite doar pentru a-ți răspunde la mesaj.</p>
       </form>
-    </div>
-  </section>
-
-  <!-- HARTĂ (lazy-load) -->
-  <section class="sec sec-alt" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head left reveal">
-        <span class="eyebrow">Cabinet</span>
-        <h2>Unde mă găsești</h2>
-        <p class="placeholder">Adresă exactă cabinet — de completat.</p>
-      </div>
-      <div class="map-embed reveal">
-        <iframe
-          src={CONTACT.mapsEmbedUrl}
-          title="Locația cabinetului pe hartă"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
-      </div>
     </div>
   </section>
 

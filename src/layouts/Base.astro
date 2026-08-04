@@ -5,7 +5,7 @@ import SEO from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { graph, websiteSchema, organizationSchema, psychologistSchema } from '../lib/schema';
+import { graph, websiteSchema, personSchema } from '../lib/schema';
 import { withBase } from '../lib/url';
 
 interface Props {
@@ -34,7 +34,9 @@ const {
 } = Astro.props;
 
 // Schema globală (toate paginile) + cea specifică paginii, într-un singur graf.
-const globalSchema = graph(websiteSchema(), organizationSchema(), psychologistSchema(), ...extraSchema);
+// `personSchema()` este entitatea principală și e emisă global — de aceea paginile
+// individuale NU trebuie să o mai adauge prin `extraSchema` (ar duplica același @id).
+const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
 ---
 <!DOCTYPE html>
 <html lang={SITE.lang}>

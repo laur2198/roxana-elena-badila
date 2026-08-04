@@ -1,8 +1,18 @@
 /**
  * Generatoare JSON-LD (schema.org) — implementare pe tip de pagină (brief sec. 8).
- * Validează cu Rich Results Test după deploy.
+ * Validează cu Rich Results Test / Schema Markup Validator după deploy.
+ *
+ * PRACTICĂ EXCLUSIV ONLINE — fără nod de business.
+ * Nu există `LocalBusiness` / `Psychologist` în acest graf, și asta e intenționat:
+ * `Psychologist` este subtip de `MedicalBusiness` → `LocalBusiness`, care implică
+ * prin definiție un sediu fizic. Fără `address` real, nodul ar fi o declarație
+ * incoerentă, nu una incompletă. Entitatea principală este deci `Person`, iar
+ * serviciile sunt `Service` livrate printr-un `ServiceChannel` online.
+ *
+ * Nu se emit: address, geo, openingHoursSpecification, hasMap, alternateName,
+ * telephone, email — cât timp nu există valori reale.
  */
-import { SITE, CONTACT, CREDENTIALS, SAME_AS } from '../consts';
+import { SITE, CREDENTIALS, SAME_AS } from '../consts';
 import { withBase } from './url';
 
 /** URL absolut, ținând cont de `base` (ex. https://laur2198.github.io/roxana-elena-badila/despre). */
@@ -11,20 +21,11 @@ const abs = (path: string) => new URL(withBase(path), SITE.url).href;
 /** Rădăcina site-ului cu base (ex. https://laur2198.github.io/roxana-elena-badila/). */
 const SITE_ROOT = abs('/');
 
-const ORG_ID = `${SITE_ROOT}#organization`;
 const WEBSITE_ID = `${SITE_ROOT}#website`;
 const PERSON_ID = `${SITE_ROOT}#roxana`;
-const BUSINESS_ID = `${SITE_ROOT}#psychologist`;
 
-/** PostalAddress reutilizat. */
-const postalAddress = () => ({
-  '@type': 'PostalAddress',
-  streetAddress: CONTACT.addressStreet,
-  addressLocality: CONTACT.addressLocality,
-  addressRegion: CONTACT.addressRegion,
-  postalCode: CONTACT.postalCode,
-  addressCountry: CONTACT.addressCountry,
-});
+/** Țările deservite — practică online, fără localizare fizică. */
+const AREA_SERVED = [{ '@type': 'Country', name: 'România' }];
 
 /** WebSite — global, toate paginile. */
 export function websiteSchema() {
@@ -34,57 +35,11 @@ export function websiteSchema() {
     url: SITE_ROOT,
     name: SITE.name,
     inLanguage: 'ro-RO',
-    publisher: { '@id': ORG_ID },
+    publisher: { '@id': PERSON_ID },
   };
 }
 
-/** Organization / LocalBusiness (Psychologist) — global + Acasă + Contact. */
-export function psychologistSchema() {
-  return {
-    '@type': ['LocalBusiness', 'Psychologist'],
-    '@id': BUSINESS_ID,
-    name: SITE.name,
-    alternateName: 'Cabinet psihologic Roxana Elena Bădilă',
-    description: SITE.defaultDescription,
-    url: SITE_ROOT,
-    image: abs(SITE.defaultOgImage),
-    telephone: CONTACT.phone,
-    email: CONTACT.email,
-    address: postalAddress(),
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: CONTACT.geo.latitude,
-      longitude: CONTACT.geo.longitude,
-    },
-    areaServed: [
-      { '@type': 'City', name: 'Brașov' },
-      { '@type': 'Country', name: 'România' },
-    ],
-    openingHoursSpecification: CONTACT.openingHoursSpec.map((s) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: s.days,
-      opens: s.opens,
-      closes: s.closes,
-    })),
-    knowsAbout: ['Terapie cognitiv-comportamentală', 'Anxietate', 'Depresie', 'Stres', 'Burnout'],
-    sameAs: SAME_AS,
-    founder: { '@id': PERSON_ID },
-  };
-}
-
-/** Alias minimal de Organization pentru a fi referit ca publisher. */
-export function organizationSchema() {
-  return {
-    '@type': 'Organization',
-    '@id': ORG_ID,
-    name: SITE.name,
-    url: SITE_ROOT,
-    logo: abs('/favicon.svg'),
-    sameAs: SAME_AS,
-  };
-}
-
-/** Person (Roxana) — /despre + autor articole. */
+/** Person (Roxana) — entitatea principală, prezentă în graful global al fiecărei pagini. */
 export function personSchema() {
   return {
     '@type': 'Person',
@@ -96,7 +51,11 @@ export function personSchema() {
     alumniOf: { '@type': 'CollegeOrUniversity', name: CREDENTIALS.alumniOf },
     knowsAbout: ['Terapie cognitiv-comportamentală (CBT)', 'Psihologie clinică', 'Anxietate', 'Depresie'],
     memberOf: { '@type': 'Organization', name: CREDENTIALS.copsiMembership },
-    worksFor: { '@id': BUSINESS_ID },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: CREDENTIALS.jobTitle,
+      occupationalCategory: 'Psiholog / Psihoterapeut',
+    },
     sameAs: SAME_AS,
   };
 }
@@ -114,11 +73,13 @@ export function serviceSchema(opts: {
     description: opts.description,
     serviceType: opts.serviceType,
     url: abs(opts.url),
-    provider: { '@id': BUSINESS_ID },
-    areaServed: [
-      { '@type': 'City', name: 'Brașov' },
-      { '@type': 'Country', name: 'România' },
-    ],
+    provider: { '@id': PERSON_ID },
+    areaServed: AREA_SERVED,
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      name: 'Ședințe online',
+      serviceUrl: abs(opts.url),
+    },
     audience: { '@type': 'PeopleAudience', suggestedMinAge: 18 },
   };
 }
@@ -165,7 +126,7 @@ export function articleSchema(opts: {
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
     author: { '@id': PERSON_ID },
-    publisher: { '@id': ORG_ID },
+    publisher: { '@id': PERSON_ID },
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(opts.url) },
     inLanguage: 'ro-RO',
   };

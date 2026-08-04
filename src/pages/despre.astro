@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import ContactCta from '../components/ContactCta.astro';
 import { CREDENTIALS } from '../consts';
-import { personSchema, breadcrumbSchema } from '../lib/schema';
+import { breadcrumbSchema } from '../lib/schema';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
@@ -18,8 +18,8 @@ const creds = [
   { icon: 'shield', title: 'Cod Registrul psihologilor', sub: CREDENTIALS.copsiCode, placeholder: true },
 ];
 
+// `personSchema()` e emisă global din Base.astro — nu o adăugăm aici, ar duplica @id-ul.
 const extraSchema = [
-  personSchema(),
   breadcrumbSchema(crumbs),
 ];
 ---

@@ -35,8 +35,12 @@ export const SITE = {
 } as const;
 
 /**
- * NAP (Name-Address-Phone) — trebuie să fie IDENTIC peste tot:
- * site, Google Business Profile, directoare. Vezi secțiunea 10 din brief.
+ * Date de contact.
+ *
+ * NU există cabinet fizic. Câmpurile de adresă (stradă, cod poștal, județ),
+ * coordonatele GEO, programul și URL-urile de hartă au fost ELIMINATE, nu golite:
+ * erau placeholdere sau valori demonstrative publicate ca fapte, inclusiv în JSON-LD.
+ * Nu se readaugă decât dacă apare o locație reală.
  */
 export const CONTACT = {
   phone: '[[TELEFON]]', // ex. +40 7XX XXX XXX
@@ -45,22 +49,8 @@ export const CONTACT = {
   emailHref: 'mailto:[[EMAIL]]',
   whatsapp: '[[TELEFON]]',
   whatsappHref: 'https://wa.me/407XXXXXXXX', // [[TELEFON]] — format internațional fără +
-  addressStreet: '[[ADRESĂ CABINET]]', // ex. Str. Exemplu nr. 10
   addressLocality: 'Brașov',
-  addressRegion: 'Brașov',
-  postalCode: '[[COD POȘTAL]]',
   addressCountry: 'RO',
-  /** [[GEO lat/lng]] — coordonate cabinet pentru schema + hartă. */
-  geo: { latitude: '45.6580', longitude: '25.6012' }, // [[DE COMPLETAT]] — valori demonstrative Brașov
-  /** [[PROGRAM]] */
-  openingHours: 'Luni–Vineri, pe bază de programare',
-  openingHoursSpec: [
-    { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '19:00' },
-  ],
-  /** [[GOOGLE MAPS EMBED]] — înlocuiește cu URL-ul de embed al locației reale. */
-  mapsEmbedUrl:
-    'https://www.google.com/maps?q=Bra%C8%99ov%2C+Rom%C3%A2nia&output=embed',
-  mapsLink: 'https://www.google.com/maps?q=Bra%C8%99ov%2C+Rom%C3%A2nia',
 } as const;
 
 /** Credențiale profesionale — afișate pentru E-E-A-T / YMYL. */
