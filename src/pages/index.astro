@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Faq from '../components/Faq.astro';
-import { SITE, SERVICES } from '../consts';
+import { SITE, SERVICES, CTA_LABEL } from '../consts';
 import { formatDate, readingTime } from '../lib/reading-time';
 import { withBase } from '../lib/url';
 
@@ -47,7 +47,7 @@ const faqItems = [
         <div class="hero-cta">
           <a href={withBase('/contact')} class="btn">
             <Icon name="calendar" width={17} height={17} />
-            Programează o ședință
+            {CTA_LABEL}
           </a>
           <a href={withBase('/servicii')} class="btn btn-ghost">Vezi serviciile</a>
         </div>
@@ -172,7 +172,7 @@ const faqItems = [
       <div class="sec-cta reveal">
         <a href={withBase('/contact')} class="btn">
           <Icon name="calendar" width={17} height={17} />
-          Programează o ședință
+          {CTA_LABEL}
         </a>
       </div>
     </div>

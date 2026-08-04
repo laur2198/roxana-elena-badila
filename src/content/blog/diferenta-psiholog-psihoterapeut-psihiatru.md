@@ -38,4 +38,4 @@ Psihiatrul este **medic** specializat în psihiatrie. Poate pune diagnostice med
 
 De multe ori, cele trei roluri lucrează împreună. De exemplu, o persoană poate urma psihoterapie cu un psihoterapeut și, în paralel, un tratament prescris de psihiatru. Important este ca specialistul la care apelezi să fie acreditat și să te simți în siguranță în relația cu el.
 
-Dacă nu ești sigur ce ți se potrivește, putem clarifica împreună la o primă întâlnire.
+Dacă nu ești sigur ce ți se potrivește, un specialist acreditat te poate ajuta să clarifici de ce tip de sprijin ai nevoie.

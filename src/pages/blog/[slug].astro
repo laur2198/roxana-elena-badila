@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
-import { SITE } from '../../consts';
+import { SITE, CTA_LABEL } from '../../consts';
 import { formatDate, readingTime } from '../../lib/reading-time';
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
@@ -122,7 +122,7 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
           <p>Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online.</p>
           <a href={withBase('/contact')} class="btn">
             <Icon name="calendar" width={17} height={17} />
-            Programează o ședință
+            {CTA_LABEL}
           </a>
         </div>
       </div>

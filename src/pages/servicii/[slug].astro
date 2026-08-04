@@ -4,6 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import { CTA_LABEL } from '../../consts';
 import { SERVICES_CONTENT } from '../../lib/services-content';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
@@ -51,7 +52,7 @@ const extraSchema = [
       <div class="reveal" style="margin-top:24px">
         <a href={withBase('/contact')} class="btn">
           <Icon name="calendar" width={17} height={17} />
-          Programează o ședință
+          {CTA_LABEL}
         </a>
       </div>
     </div>

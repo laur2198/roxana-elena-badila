@@ -430,6 +430,34 @@ PNG generat cu `sharp` (dependență existentă), printr-un script rulat din scr
 
 `public/images/README.md` ajunge în `dist/` și e servit la `/images/README.md`. Conținea „portret/fotografii cabinet".
 
+### Commit 9 — `CTA_LABEL` · coerența butoanelor
+
+Cele șase butoane spre `/contact` promiteau „Programează o ședință", acțiune imposibilă cât timp programările nu sunt deschise. **Structura CTA-urilor a rămas intactă** — doar eticheta vine acum dintr-o sursă unică, derivată din `isLive`.
+
+```diff
++/**
++ * Eticheta butoanelor care duc spre /contact — sursă unică pentru toate cele 6 CTA-uri.
++ * Când `isLive` devine `true`, eticheta revine singură la textul de lansare.
++ */
++export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legătura';
+```
+
+Aplicat în: [Header.astro:38](../src/components/Header.astro#L38), [ContactCta.astro:27](../src/components/ContactCta.astro#L27), [index.astro:50](../src/pages/index.astro#L50), [index.astro:175](../src/pages/index.astro#L175), [servicii/[slug].astro:55](../src/pages/servicii/[slug].astro#L55), [blog/[slug].astro:125](../src/pages/blog/[slug].astro#L125).
+
+Din cele două variante propuse am ales **„Cum luăm legătura"**, nu „Scrie-mi": a doua implică un canal de scris care nu există încă. Prima descrie destinația, nu o acțiune.
+
+Fraza din articol, reformulată neutru:
+
+```diff
+-Dacă nu ești sigur ce ți se potrivește, putem clarifica împreună la o primă întâlnire.
++Dacă nu ești sigur ce ți se potrivește, un specialist acreditat te poate ajuta să
++clarifici de ce tip de sprijin ai nevoie.
+```
+
+Verificat: **zero apariții „Programează" în `dist/`** cât timp `isLive === false`.
+
+**Rămas neatins, intenționat:** butoanele păstrează iconița `calendar`, care semnalează tot booking. Nu am derivat-o din `isLive` — instrucțiunea a fost explicit despre text. De decis dacă merită o a doua constantă (`CTA_ICON`) sau dacă rămâne așa. Tot neatinse, fiind descrieri de proces și nu CTA-uri: [index.astro:23](../src/pages/index.astro#L23) („Stabilim împreună o primă întâlnire online") și [despre.astro:91](../src/pages/despre.astro#L91) („Cel mai bun mod de a afla este o primă întâlnire").
+
 ### Cumulat, `main..develop`
 
 ```
@@ -478,7 +506,7 @@ Ordonat după gravitate. **Niciunul nu se rezolvă din cod.**
 1. **Credențiala COPSI este o afirmație neverificată.** [Footer.astro:32](../src/components/Footer.astro#L32) și [despre.astro:87](../src/pages/despre.astro#L87) afirmă „Membră a Colegiul Psihologilor din România (COPSI)". Nu a fost ștearsă — poate fi adevărată și e o credențială importantă. Dar pe conținut YMYL de sănătate, o credențială **afirmată și neconfirmată** nu trebuie să ajungă în producție. Necesită numărul de atestat din Registrul unic al psihologilor, verificat.
 2. **Niciun canal de contact.** Site-ul nu poate primi programări. Necesită cel puțin un canal real și testat.
 3. **Fotografii inexistente.** Trei casete text vizibile: [index.astro:61](../src/pages/index.astro#L61), [index.astro:76](../src/pages/index.astro#L76), [despre.astro:35](../src/pages/despre.astro#L35) — „[ fotografie portret — de înlocuit ]".
-4. **Incoerență CTA↔destinație.** Șase butoane „Programează o ședință" duc spre `/contact`, unde scrie că programările nu sunt încă deschise: [Header.astro:38](../src/components/Header.astro#L38), [ContactCta.astro:26](../src/components/ContactCta.astro#L26), [index.astro:50](../src/pages/index.astro#L50), [index.astro:175](../src/pages/index.astro#L175), [servicii/[slug].astro:54](../src/pages/servicii/[slug].astro#L54), [blog/[slug].astro:125](../src/pages/blog/[slug].astro#L125). Plus [diferenta-psiholog-psihoterapeut-psihiatru.md:41](../src/content/blog/diferenta-psiholog-psihoterapeut-psihiatru.md#L41): „putem clarifica împreună la o primă întâlnire". **Nu am modificat aceste CTA-uri** — ar fi însemnat rescrierea a șapte blocuri de copy, decizie de conținut dincolo de scopul aprobat. Se rezolvă de la sine când programările se deschid; altfel, e de decis dacă textul butoanelor devine neutru.
+4. ~~Incoerență CTA↔destinație.~~ **Rezolvat în commit 9** — vezi mai jos.
 
 ---
 

@@ -18,6 +18,19 @@
  */
 export const isLive = false;
 
+/**
+ * Eticheta butoanelor care duc spre /contact — sursă unică pentru toate cele 6 CTA-uri
+ * (Header, ContactCta, Acasă ×2, pagină de serviciu, articol de blog).
+ *
+ * Cât timp `isLive` este `false`, programările nu sunt deschise și nu există niciun
+ * canal de contact, deci butonul nu poate promite o programare. Textul e neutru și
+ * descrie destinația, nu o acțiune imposibilă.
+ *
+ * Când `isLive` devine `true`, eticheta revine singură la textul de lansare —
+ * fără să mai caute nimeni prin fișiere. Structura CTA-urilor rămâne intactă.
+ */
+export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legătura';
+
 export const SITE = {
   /** Originul site-ului (fără cale). Pentru project site = https://USER.github.io.
    *  Calea de bază (/roxana-elena-badila) se adaugă prin withBase()/BASE_URL. */
