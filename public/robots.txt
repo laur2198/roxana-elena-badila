@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Sitemap (generat automat de @astrojs/sitemap)
-Sitemap: https://laur2198.github.io/roxana-elena-badila/sitemap-index.xml
