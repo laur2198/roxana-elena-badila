@@ -23,7 +23,8 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      // /dev/* sunt pagini de dezvoltare (ex. /dev/tokens) — au și noindex explicit.
+      filter: (page) => !page.includes('/404') && !page.includes('/dev/'),
     }),
   ],
   build: {

@@ -1,0 +1,215 @@
+---
+import Base from '../../layouts/Base.astro';
+
+/**
+ * Pagină de dezvoltare — randează vizual sistemul de tokenuri.
+ *
+ * `noindex` este PERMANENT și explicit, nu derivat din `isLive`: pagina
+ * trebuie să rămână neindexabilă și după lansare.
+ * Exclusă din sitemap prin filtrul din astro.config.mjs.
+ * Nu apare în llms.txt, care listează paginile nominal.
+ */
+
+const CULORI = [
+  { t: '--sage', v: '#708E79', n: 'accent' },
+  { t: '--sage-deep', v: '#4F655A', n: 'butoane, branding, text accent' },
+  { t: '--sage-hover', v: '#627D6B', n: 'buton primar la hover' },
+  { t: '--sage-soft', v: 'rgba(124,152,133,.14)', n: 'fundal pilulă/chip' },
+  { t: '--cream', v: '#F7F4EF', n: 'fundal principal' },
+  { t: '--cream-2', v: '#EFEAE1', n: 'secțiuni alternante' },
+  { t: '--ink', v: '#2E2E2E', n: 'text principal' },
+  { t: '--ink-soft', v: '#5A5A55', n: 'text secundar' },
+  { t: '--white', v: '#FFFFFF', n: 'carduri, panouri' },
+  { t: '--line', v: 'rgba(91,116,104,.14)', n: 'borduri fine' },
+];
+
+const CULORI_EX = [
+  { t: '--c-nav-bg', v: 'rgba(247,244,239,.85)' },
+  { t: '--c-badge-bg', v: 'rgba(255,255,255,.95)' },
+  { t: '--c-ghost-border', v: 'rgba(91,116,104,.4)' },
+  { t: '--c-footer-text', v: '#E9EFE9' },
+  { t: '--c-footer-muted', v: '#D4DFD6' },
+  { t: '--c-footer-line', v: 'rgba(255,255,255,.18)' },
+  { t: '--c-error', v: '#9A3B3B' },
+  { t: '--c-error-bg', v: 'rgba(180,80,80,.12)' },
+  { t: '--c-photo-from', v: '#D3DDD5' },
+  { t: '--c-photo-to', v: '#9FB3A4' },
+  { t: '--c-photo-alt-from', v: '#E3E9E2' },
+  { t: '--c-photo-alt-to', v: '#B7C6BB' },
+];
+
+const SCARA = [
+  { t: '--fs-overline', v: '.75rem', px: '12.0px', u: 'uppercase mic' },
+  { t: '--fs-caption', v: '.85rem', px: '13.6px', u: 'legende, breadcrumbs' },
+  { t: '--fs-sm', v: '.92rem', px: '14.7px', u: 'meta, auxiliar' },
+  { t: '--fs-base', v: '.97rem', px: '15.5px', u: 'UI, butoane' },
+  { t: '--fs-md', v: '1.05rem', px: '16.8px', u: 'corp de text' },
+  { t: '--fs-lg', v: '1.18rem', px: '18.9px', u: 'lead' },
+  { t: '--fs-xl', v: '1.3rem', px: '20.8px', u: 'titlu de card' },
+  { t: '--fs-2xl', v: '1.5rem', px: '24.0px', u: 'h3' },
+  { t: '--fs-h2', v: 'clamp(…)', px: '29.6 → 36.8px', u: 'h2' },
+  { t: '--fs-h1', v: 'clamp(…)', px: '29.6 → 52.0px', u: 'h1' },
+  { t: '--fs-numeral', v: '2.4rem', px: '38.4px', u: 'numeral .step' },
+];
+
+const SPATIERE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160];
+
+const RAZE = [
+  { t: '--radius-pill', v: '999px' },
+  { t: '--radius-full', v: '50%' },
+  { t: '--radius-lg', v: '24px' },
+  { t: '--radius', v: '18px' },
+  { t: '--radius-sm', v: '14px' },
+  { t: '--radius-xs', v: '11px' },
+  { t: '--radius-chip', v: '6px' },
+];
+
+const BREAKPOINTS = [
+  { px: '380px', u: 'ajustări hero pe ecrane înguste' },
+  { px: '560px', u: 'hero-cta, steps, foot-bottom pe o coloană' },
+  { px: '680px', u: 'gutieră 32px; cred-grid pe o coloană' },
+  { px: '820px', u: 'about, cards, contact, blog pe o coloană' },
+  { px: '860px', u: 'meniu mobil; hero pe o coloană' },
+  { px: '980px', u: 'gutieră 44px; blog-grid pe 2 coloane' },
+];
+---
+<Base
+  title="Tokenuri de design"
+  description="Pagină de dezvoltare. Randează vizual sistemul de tokenuri."
+  canonicalPath="/dev/tokens"
+  noindex={true}
+>
+  <section class="sec" style="padding-top:40px">
+    <div class="wrap">
+      <span class="eyebrow">Dezvoltare</span>
+      <h1>Tokenuri de design</h1>
+      <p class="lead">
+        Pagină internă. Nu e indexabilă și nu apare în sitemap sau în llms.txt.
+        Sursa: <code>src/styles/tokens.css</code>.
+      </p>
+
+      <h2 class="tk-h">Paletă</h2>
+      <div class="tk-sw">
+        {CULORI.map((c) => (
+          <div class="tk-swatch">
+            <div class="tk-chip" style={`background:var(${c.t})`}></div>
+            <code>{c.t}</code>
+            <small>{c.v}</small>
+            <small class="tk-note">{c.n}</small>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="tk-h">Culori care scăpau din <code>:root</code></h2>
+      <div class="tk-sw">
+        {CULORI_EX.map((c) => (
+          <div class="tk-swatch">
+            <div class="tk-chip" style={`background:var(${c.t})`}></div>
+            <code>{c.t}</code>
+            <small>{c.v}</small>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="tk-h">Scală tipografică</h2>
+      <table class="tk-tab">
+        <thead><tr><th>Token</th><th>Valoare</th><th>px</th><th>Folosire</th><th>Exemplu</th></tr></thead>
+        <tbody>
+          {SCARA.map((s) => (
+            <tr>
+              <td><code>{s.t}</code></td>
+              <td>{s.v}</td>
+              <td>{s.px}</td>
+              <td>{s.u}</td>
+              <td style={`font-size:var(${s.t})`}>Ședințe și îngrijire</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <h2 class="tk-h">Scală de spațiere — grilă de 8px</h2>
+      <p>Set închis. 4 și 12 sunt permise doar sub 16px.</p>
+      <div class="tk-space">
+        {SPATIERE.map((s) => (
+          <div class="tk-space-row">
+            <code>{s}px</code>
+            <div class="tk-bar" style={`width:${s}px`}></div>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="tk-h">Raze</h2>
+      <div class="tk-sw">
+        {RAZE.map((r) => (
+          <div class="tk-swatch">
+            <div class="tk-chip tk-radius" style={`border-radius:var(${r.t})`}></div>
+            <code>{r.t}</code>
+            <small>{r.v}</small>
+          </div>
+        ))}
+      </div>
+
+      <h2 class="tk-h">Mișcare</h2>
+      <p>Treci cu mouse-ul peste casete. Curba: <code>cubic-bezier(.2, 0, .2, 1)</code>.</p>
+      <div class="tk-motion">
+        <div class="tk-move tk-fast"><code>--dur-fast</code><small>.15s</small></div>
+        <div class="tk-move tk-basev"><code>--dur-base</code><small>.2s</small></div>
+        <div class="tk-move tk-slow"><code>--dur-slow</code><small>.7s</small></div>
+      </div>
+      <p><small>Cu <code>prefers-reduced-motion: reduce</code> active, toate tranzițiile devin instantanee.</small></p>
+
+      <h2 class="tk-h">Umbre</h2>
+      <div class="tk-sw">
+        <div class="tk-swatch"><div class="tk-chip tk-sh1"></div><code>--shadow</code></div>
+        <div class="tk-swatch"><div class="tk-chip tk-sh2"></div><code>--shadow-soft</code></div>
+      </div>
+
+      <h2 class="tk-h">Diacritice</h2>
+      <p>Virgulă dedesubt, nu sedilă. Toate formele de mai jos sunt cele corecte.</p>
+      <div class="tk-dia">
+        <p style="font-family:var(--font-display);font-size:var(--fs-h2)">Șș Țț Ăă Ââ Îî</p>
+        <p style="font-family:var(--font-body);font-size:var(--fs-h2)">Șș Țț Ăă Ââ Îî</p>
+        <p>Ședințe, îngrijire, țesut, început, mâine, București, Brașov, știință, făgăduință.</p>
+        <p><small>Codepoints corecte: ș U+0219 · ț U+021B · Ș U+0218 · Ț U+021A</small></p>
+      </div>
+
+      <h2 class="tk-h">Breakpointuri</h2>
+      <p>Literale în <code>global.css</code>. <code>var()</code> nu funcționează în <code>@media</code> prin specificație, iar <code>@custom-media</code> ar cere o dependență nouă.</p>
+      <table class="tk-tab">
+        <thead><tr><th>Prag</th><th>Ce se schimbă</th></tr></thead>
+        <tbody>{BREAKPOINTS.map((b) => <tr><td><code>{b.px}</code></td><td>{b.u}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tk-h { margin: 48px 0 16px; font-size: var(--fs-2xl); }
+  .tk-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .tk-swatch { display: flex; flex-direction: column; gap: 4px; }
+  .tk-swatch code { font-size: var(--fs-sm); }
+  .tk-swatch small { color: var(--ink-soft); font-size: var(--fs-overline); }
+  .tk-note { font-style: italic; }
+  .tk-chip { height: 64px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
+  .tk-radius { background: var(--sage-soft); }
+  .tk-sh1 { background: var(--white); box-shadow: var(--shadow); }
+  .tk-sh2 { background: var(--white); box-shadow: var(--shadow-soft); }
+  .tk-tab { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .tk-tab th, .tk-tab td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tk-tab th { font-family: var(--font-body); text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-overline); color: var(--ink-soft); }
+  .tk-space-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  .tk-space-row code { min-width: 64px; font-size: var(--fs-sm); }
+  .tk-bar { height: 16px; background: var(--sage); border-radius: var(--radius-chip); }
+  .tk-motion { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tk-move {
+    display: flex; flex-direction: column; gap: 4px; padding: 16px 24px;
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  }
+  .tk-move code { font-size: var(--fs-sm); }
+  .tk-move small { color: var(--ink-soft); font-size: var(--fs-overline); }
+  .tk-fast { transition: transform var(--dur-fast) var(--ease); }
+  .tk-basev { transition: transform var(--dur-base) var(--ease); }
+  .tk-slow { transition: transform var(--dur-slow) var(--ease); }
+  .tk-motion > div:hover { transform: translateY(-12px); }
+  .tk-dia p { margin-bottom: 8px; }
+</style>
