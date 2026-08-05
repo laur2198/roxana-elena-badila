@@ -119,7 +119,7 @@
      680px   gutieră 32px; cred-grid pe o coloană
      820px   about-grid, cards, contact-grid, blog-grid pe o coloană
      860px   meniul mobil; hero pe o coloană
-     980px   gutieră 44px; blog-grid pe 2 coloane
+     980px   gutieră 48px; blog-grid pe 2 coloane
 
    Auditul inițial menționa 3 breakpointuri (980/860/680) fiindcă doar
    acelea se repetau. Sunt 6.
@@ -131,8 +131,26 @@
    site.config.ts, ceea ce înseamnă atins markup-ul. Amânat intenționat —
    se rezolvă odată cu prima schimbare care atinge <head>.
 
-   GUTIERA (--layout-gutter: 56px)
-   Excepție conștientă de la grila de 8. E lățimea de gardă a fiecărei
-   pagini; mutarea la 64px ar reduce lățimea de conținut de la 988px la
-   972px, deci ar redimensiona toate coloanele. Decizie separată.
+   CELE DOUĂ EXCEPȚII DE LA GRILA DE 8px
+   Toată spațierea e pe 4/8/12/16/24/32/48/64/96/128. Două familii de valori
+   rămân în afara ei, fiecare cu motivul ei:
+
+   1. FAMILIA GUTIEREI — 56px, 4 apariții
+      `--layout-gutter` plus gap-urile din `.hero-grid`, `.about-grid` și
+      `.contact-grid`.
+      Gutiera e lățimea de gardă a fiecărei pagini: mutarea la 64px ar reduce
+      lățimea de conținut de la 988px la 972px, deci ar redimensiona TOATE
+      coloanele din site. Cele trei gap-uri oglindesc vizual gutiera — ochiul
+      le citește ca același interval. Despărțite (gutiera la 56, gap-urile la
+      48) ritmul orizontal s-ar rupe. Se mută împreună sau deloc.
+
+      Notă: paddingurile VERTICALE care erau tot 56px NU fac parte din această
+      familie și au trecut la 48px (`.page-head`, `.sec` sub 560px). Nu aveau
+      nicio legătură cu gutiera — doar aceeași valoare, din întâmplare.
+
+   2. ÎNĂLȚIMEA NAVULUI — 76px și 88px
+      `--layout-nav-h` (76px) e înălțimea navului sticky; `scroll-margin-top`
+      (88px) e ea plus o marjă de respiro. Ambele derivă din conținutul
+      navului, nu din grilă. Aliniate la 64/96 ar deplasa ancorele de scroll
+      și titlurile de secțiune ar ajunge sub bara sticky.
    ================================================================= */
