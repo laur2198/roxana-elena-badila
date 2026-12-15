@@ -1,0 +1,98 @@
+{
+ "develop-home": {
+  "LCP": [
+   3532,
+   3607,
+   3532
+  ],
+  "LCPmed": 3532,
+  "FCP": [
+   2855,
+   2706,
+   2706
+  ],
+  "FCPmed": 2706,
+  "faze": {
+   "TTFB": 452,
+   "Load Delay": 762,
+   "Load Time": 197,
+   "Render Delay": 2178
+  },
+  "fonturi": {
+   "n": 7,
+   "bytes": 360462
+  }
+ },
+ "corectie1-home": {
+  "LCP": [
+   2703,
+   2778,
+   2702
+  ],
+  "LCPmed": 2703,
+  "FCP": [
+   1803,
+   1803,
+   1802
+  ],
+  "FCPmed": 1803,
+  "faze": {
+   "TTFB": 451,
+   "Load Delay": 373,
+   "Load Time": 113,
+   "Render Delay": 1784
+  },
+  "fonturi": {
+   "n": 7,
+   "bytes": 191951
+  }
+ },
+ "develop-articol": {
+  "LCP": [
+   2703,
+   2703,
+   2703
+  ],
+  "LCPmed": 2703,
+  "FCP": [
+   1953,
+   1953,
+   1953
+  ],
+  "FCPmed": 1953,
+  "faze": {
+   "TTFB": 451,
+   "Load Delay": 0,
+   "Load Time": 0,
+   "Render Delay": 2252
+  },
+  "fonturi": {
+   "n": 4,
+   "bytes": 261181
+  }
+ },
+ "corectie1-articol": {
+  "LCP": [
+   2105,
+   2102,
+   2102
+  ],
+  "LCPmed": 2102,
+  "FCP": [
+   1208,
+   1203,
+   1203
+  ],
+  "FCPmed": 1203,
+  "faze": {
+   "TTFB": 451,
+   "Load Delay": 0,
+   "Load Time": 0,
+   "Render Delay": 1651
+  },
+  "fonturi": {
+   "n": 4,
+   "bytes": 126745
+  }
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "fonts": {
+  "/": {
+   "bytes": 191951,
+   "files": [
+    "fraunces-latin-normal.CKNOLCeG.woff2 67583",
+    "inter-latin-normal.B-_oQOMI.woff2 48563",
+    "fraunces-latin-italic-500.olcYwXu3.woff2 42459",
+    "signature-latin.DistX2Vi.woff2 19007",
+    "e4kaFPCm9bvxYA 3432",
+    "rO0KKHVXbFvaqqmov9MuoW83JL1kH8y0Lg3kHqUyrDqjfFLbto1wE= 3740",
+    "fraunces-latin-ext-normal.AsHP2QOw.woff2 7167"
+   ]
+  },
+  "/blog/ce-este-terapia-cognitiv-comportamentala/": {
+   "bytes": 126745,
+   "files": [
+    "inter-latin-normal.B-_oQOMI.woff2 48563",
+    "fraunces-latin-normal.CKNOLCeG.woff2 67583",
+    "e4kaFPCm9bvxYA 3432",
+    "fraunces-latin-ext-normal.AsHP2QOw.woff2 7167"
+   ]
+  },
+  "/blog/atac-de-panica-ce-sa-faci/": {
+   "bytes": 126745,
+   "files": [
+    "inter-latin-normal.B-_oQOMI.woff2 48563",
+    "fraunces-latin-normal.CKNOLCeG.woff2 67583",
+    "e4kaFPCm9bvxYA 3432",
+    "fraunces-latin-ext-normal.AsHP2QOw.woff2 7167"
+   ]
+  },
+  "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+   "bytes": 126745,
+   "files": [
+    "inter-latin-normal.B-_oQOMI.woff2 48563",
+    "fraunces-latin-normal.CKNOLCeG.woff2 67583",
+    "e4kaFPCm9bvxYA 3432",
+    "fraunces-latin-ext-normal.AsHP2QOw.woff2 7167"
+   ]
+  }
+ },
+ "glyphs": {
+  "/": {
+   "elements": 86,
+   "perFont": {
+    "Inter (web)": 2927,
+    "Fraunces (web)": 790,
+    "Mrs Saint Delafield (web)": 6,
+    "Inter SemiBold (SISTEM)": 6
+   },
+   "system": [
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<a class=\"carton-link\" href=\"[[LINK cartonaș: dor de casă]]\" data-gx=\"25\">Citește mai mult →</a>"
+    },
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<a class=\"link-alb\" href=\"/roxana-elena-badila/servicii\" data-gx=\"45\">Vezi serviciile →</a>"
+    },
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<p class=\"interviu-p\" data-gx=\"48\">Lucrez online cu oameni din România și din diaspora. Practic psihoterapia în supervizare, adică munca mea"
+    },
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<a href=\"/roxana-elena-badila/despre\" data-gx=\"49\">Povestea mea →</a>"
+    },
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<a class=\"link-sageata\" href=\"/roxana-elena-badila/contact#intrebari\" data-gx=\"59\">Toate întrebările →</a>"
+    },
+    {
+     "font": "Inter SemiBold",
+     "glyphs": 1,
+     "el": "<a class=\"link-sageata\" href=\"/roxana-elena-badila/blog\" data-gx=\"67\">Toate articolele →</a>"
+    }
+   ]
+  },
+  "/blog/ce-este-terapia-cognitiv-comportamentala/": {
+   "elements": 80,
+   "perFont": {
+    "Inter (web)": 3800,
+    "Fraunces (web)": 406
+   },
+   "system": []
+  },
+  "/blog/atac-de-panica-ce-sa-faci/": {
+   "elements": 74,
+   "perFont": {
+    "Inter (web)": 4026,
+    "Fraunces (web)": 322
+   },
+   "system": []
+  },
+  "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+   "elements": 80,
+   "perFont": {
+    "Inter (web)": 4034,
+    "Fraunces (web)": 385
+   },
+   "system": []
+  }
+ },
+ "zoom": {
+  "z0": [
+   "Fraunces (web): 33"
+  ],
+  "z1": [
+   "Fraunces (web): 33"
+  ],
+  "z2": [
+   "Inter (web): 33"
+  ]
+ }
+}
