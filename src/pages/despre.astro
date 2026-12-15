@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import ContactCta from '../components/ContactCta.astro';
+import Provizoriu from '../components/Provizoriu.astro';
 import { siteConfig } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 
@@ -11,10 +12,15 @@ const crumbs = [
   { name: 'Despre mine', path: '/despre' },
 ];
 
+const { credentialShort } = siteConfig.identity;
+// „Psiholog clinician și psihoterapeut CBT, în supervizare” → în mijlocul frazei.
+const credentialInText = credentialShort.charAt(0).toLowerCase() + credentialShort.slice(1);
+
+// Registrul Unic COPSI (09.12.2026): ambele calități „practicant, în supervizare”.
 const creds = [
   { icon: 'cap', title: 'Master în psihologie', sub: siteConfig.professional.university },
-  { icon: 'award', title: 'Psiholog clinician', sub: 'sub supervizare' },
-  { icon: 'star', title: 'Psihoterapeut CBT', sub: 'formare în terapie cognitiv-comportamentală' },
+  { icon: 'award', title: 'Psiholog clinician', sub: 'practicant, în supervizare' },
+  { icon: 'star', title: 'Psihoterapeut CBT', sub: 'practicant, în supervizare' },
 ];
 
 // `personSchema()` e emisă global din Base.astro — nu o adăugăm aici, ar duplica @id-ul.
@@ -23,8 +29,8 @@ const extraSchema = [
 ];
 ---
 <Base
-  title="Despre mine — psiholog & psihoterapeut CBT"
-  description="Roxana Elena Bădilă — psiholog clinician (sub supervizare) și psihoterapeut CBT, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori."
+  fullTitle={`Despre ${siteConfig.identity.cardName} · ${siteConfig.identity.subtitle}`}
+  description={`${siteConfig.identity.name} — ${credentialInText}, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori.`}
   canonicalPath="/despre"
   extraSchema={extraSchema}
 >
@@ -36,7 +42,8 @@ const extraSchema = [
       <div class="reveal">
         <span class="eyebrow">Despre mine</span>
         <h1>Bună, sunt Roxana.</h1>
-        <p>Sunt psiholog clinician (sub supervizare) și psihoterapeut format în terapie cognitiv-comportamentală (CBT), cu master absolvit la Universitatea Babeș-Bolyai din Cluj-Napoca. Lucrez online cu adulți din Brașov și din toată țara.</p>
+        <Provizoriu id="despre.paragraf-1 (titulatura: identity.credentialShort)" />
+        <p>Sunt {credentialInText}, cu master absolvit la Universitatea Babeș-Bolyai din Cluj-Napoca. Lucrez online cu adulți din Brașov și din toată țara.</p>
         <p>CBT este o abordare riguroasă și validată științific: împreună înțelegem legătura dintre gânduri, emoții și comportamente și construim, pas cu pas, instrumente concrete pe care le poți folosi și în afara ședințelor.</p>
         <p class="quote">Nu ofer rețete rapide. Îți ofer un spațiu în care să fii ascultat și ajutat să mergi acolo unde e nevoie — în ritmul tău.</p>
         <p>Cred că schimbarea apare dintr-o relație de încredere și dintr-un demers personalizat, în care fiecare pas contează.</p>
@@ -84,7 +91,9 @@ const extraSchema = [
           </div>
         ))}
       </div>
+      <Provizoriu id="despre.carduri-formare (titulatura: practicant, în supervizare)" />
       <p class="cred-note">Membră a {siteConfig.professional.copsiMembership}.</p>
+      <p class="cred-note">Atestat de liberă practică nr. {siteConfig.professional.attestationNumber} · verificabil în <a href={siteConfig.professional.registryUrl} rel="noopener">Registrul Unic COPSI</a></p>
     </div>
   </section>
 

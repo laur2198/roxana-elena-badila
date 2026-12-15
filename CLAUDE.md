@@ -25,6 +25,10 @@ principală e `Person`; serviciile sunt `Service` cu `availableChannel` de tip `
 Brașov se păstrează ca **marcaj geografic**, nu ca locație: „pentru adulți din Brașov — online",
 niciodată „psihoterapie în Brașov".
 
+Singura excepție: denumirea legală a cabinetului și sediul înregistrat apar DOAR în secțiunea
+«Date de identificare» din `/confidentialitate`, din obligație legală. Nicăieri altundeva, nici în
+JSON-LD.
+
 ## 2. Toate datele variabile vin din `src/site.config.ts`
 
 Nimic hardcodat în pagini, componente sau config. Adresa site-ului e definită implicit în

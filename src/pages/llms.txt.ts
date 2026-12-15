@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { siteConfig, isLive } from '../site.config';
+import { siteConfig, isLive, PROVISIONAL } from '../site.config';
 import { SERVICES } from '../consts';
 import { absoluteUrl } from '../lib/url';
 
@@ -28,26 +28,26 @@ export const GET: APIRoute = () => {
       ].join('\n')
     : '- Programările nu sunt încă deschise. Datele de contact vor fi publicate pe pagina de contact.';
 
-  const body = `# ${identity.name} — Psiholog & Psihoterapeut CBT, ${identity.city}
+  const body = `# ${identity.name} — ${identity.credentialShort}
 
 > ${identity.defaultDescription}
 
 ## Despre
 - Specialist: ${identity.name}
-- Profesie: ${identity.jobTitle}
+- Profesie: ${identity.credentialShort}
 - Formare: master în psihologie, ${professional.university}
 - Apartenență: ${professional.copsiMembership}
-- Bază geografică: ${identity.city}, ${identity.country}
+- Bază geografică: din ${identity.city}, online (${identity.country})
 - Public: adulți
-- Modalități: exclusiv ședințe online (video). Nu există cabinet fizic.
+- Modalități: exclusiv ședințe online (video), fără întâlniri fizice.
 - Durata unei ședințe: ${siteConfig.commercial.sessionDurationMin} de minute
 
 ## Servicii
 ${services}
 
 ## Arii de lucru
-Anxietate și atacuri de panică, depresie, stres și burnout, stimă de sine și relații,
-momente dificile de viață, reglare emoțională.
+Anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații
+(aceeași listă ca pe pagina „Psihoterapie individuală adulți”).
 
 ## Pagini cheie
 - Acasă: ${abs('/')}
@@ -61,7 +61,8 @@ ${contact}
 
 ## Note
 - Conținutul de blog are caracter informativ și nu înlocuiește consultația de specialitate.
-- Nu se oferă diagnostice sau tratamente online.
+- Nu se oferă intervenție în situații de criză. În caz de urgență: 112.
+${PROVISIONAL.map((id) => `<!-- [[PROVIZORIU: config ${id}]] -->`).join('\n')}
 `;
 
   return new Response(body, {

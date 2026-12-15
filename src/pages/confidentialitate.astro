@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Provizoriu from '../components/Provizoriu.astro';
+import { siteConfig } from '../site.config';
+import { breadcrumbSchema } from '../lib/schema';
+
+/**
+ * Pagina legală: date de identificare a furnizorului (Legea 365/2002, art. 5,
+ * inclusiv mențiunile pentru o profesie reglementată) și a operatorului de date
+ * (GDPR, art. 13). SINGURUL loc din site unde apar `legal.entityName`
+ * („Cabinet individual de psihologie …”) și sediul înregistrat (CLAUDE.md,
+ * regula 1, excepția). Garda (scripts/check-placeholders.mjs) permite „cabinet”
+ * doar ca acest șir exact, doar pe această pagină.
+ *
+ * Fără JSON-LD pentru entitate: nu există `LocalBusiness` și nu există `address`
+ * în datele structurate.
+ *
+ * Politica de confidențialitate NU e redactată aici: o scrie titularul. Până
+ * atunci, secțiunea conține placeholder-ul [[politica-confidentialitate]], care
+ * oprește build-ul de producție. Inventarul datelor colectate de site, de la care
+ * pornește politica: docs/prelansare.md, „Inventarul datelor colectate”.
+ */
+const crumbs = [
+  { name: 'Acasă', path: '/' },
+  { name: 'Confidențialitate', path: '/confidentialitate' },
+];
+const { legal, professional, identity } = siteConfig;
+---
+<Base
+  title="Confidențialitate și date de identificare"
+  description="Datele de identificare ale furnizorului serviciilor de psihologie și psihoterapie online și ale operatorului de date personale."
+  canonicalPath="/confidentialitate"
+  extraSchema={[breadcrumbSchema(crumbs)]}
+>
+  <Breadcrumbs items={crumbs} />
+
+  <section class="sec sec-follow">
+    <div class="wrap prose flush">
+      <span class="eyebrow">Confidențialitate</span>
+      <h1>Confidențialitate și date de identificare</h1>
+
+      <h2 id="date-de-identificare">Date de identificare</h2>
+      <p>Furnizorul serviciilor descrise pe acest site și operatorul datelor personale transmise prin el:</p>
+      <dl class="legal-id">
+        <dt>Denumire</dt>
+        <dd><Provizoriu id="legal.entityName (denumirea exactă o confirmă Roxana)" />{legal.entityName}</dd>
+        <dt>Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică</dt>
+        <dd>{legal.rupNumber}</dd>
+        <dt>Cod de identificare fiscală</dt>
+        <dd>{legal.fiscalCode}</dd>
+        <dt>Sediu înregistrat</dt>
+        <dd>{legal.registeredAddress}</dd>
+        <dt>Titular</dt>
+        <dd>{identity.name}</dd>
+        <dt>Titlu profesional</dt>
+        <dd>{identity.credentialLine}</dd>
+        <dt>Statul în care a fost acordat</dt>
+        <dd>România</dd>
+        <dt>Atestat de liberă practică</dt>
+        <dd>nr. {professional.attestationNumber} · <a href={professional.registryUrl} rel="noopener">Registrul Unic COPSI</a></dd>
+        <dt>Organism profesional</dt>
+        <dd><a href={professional.copsiUrl} rel="noopener">{professional.copsiMembership}</a></dd>
+        <dt>Reguli profesionale aplicabile</dt>
+        <dd>Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea Colegiului Psihologilor din România · <a href={professional.deontologyCodeUrl} rel="noopener">Codul deontologic al profesiei de psiholog</a></dd>
+      </dl>
+      <p>Ședințele au loc exclusiv online. Sediul înregistrat este o mențiune legală, nu un loc în care se primesc clienți.</p>
+
+      <h2 id="politica">Politica de confidențialitate</h2>
+      <Provizoriu id="confidentialitate.politica (o redactează titularul; inventar: docs/prelansare.md, „Inventarul datelor colectate”)" />
+      <p>[[politica-confidentialitate]]</p>
+    </div>
+  </section>
+</Base>

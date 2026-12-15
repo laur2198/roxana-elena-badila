@@ -1,7 +1,7 @@
 # Roxana Elena Bădilă — site (Astro, static)
 
-Site profesional pentru **Roxana Elena Bădilă** — psiholog clinician (sub supervizare) și
-psihoterapeut CBT, Brașov. Construit cu [Astro](https://astro.build) (output static), optimizat
+Site profesional pentru **Roxana Elena Bădilă** — psiholog clinician și psihoterapeut CBT, în
+supervizare (Registrul Unic COPSI, atestat 34335); ședințe exclusiv online, din Brașov. Construit cu [Astro](https://astro.build) (output static), optimizat
 pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.txt`, `llms.txt`.
 
 ## Cuprins
@@ -14,7 +14,7 @@ pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.tx
 - [Deploy](#deploy)
 - [Adresa site-ului (`SITE_URL`)](#adresa-site-ului-site_url)
 - [Mutarea pe domeniul propriu](#mutarea-pe-domeniul-propriu)
-- [Checklist Local SEO & taskuri în afara codului](#checklist-local-seo--taskuri-în-afara-codului)
+- [Checklist SEO & taskuri în afara codului](#checklist-seo--taskuri-în-afara-codului)
 
 ## Cerințe
 - Node.js **24** (`.nvmrc`, `engines` din `package.json`). Pe Cloudflare Pages se setează
@@ -209,18 +209,30 @@ se schimbă nimic: nici `site.config.ts`, nici fișiere noi. Adresa vine din `SI
 > GitHub Pages nu poate trimite redirect 301 de pe `github.io` spre domeniul nou. Cât timp
 > rulează în paralel, ambele adrese au `noindex` (`isLive === false`).
 
-## Checklist Local SEO & taskuri în afara codului
-Acestea **nu** se rezolvă din cod, dar aduc cei mai mulți clienți:
+## Checklist SEO & taskuri în afara codului
+Practica e **exclusiv online** ([CLAUDE.md](CLAUDE.md), regula 1). Ce urmează nu se rezolvă din
+cod, dar contează pentru vizibilitate:
 
-- [ ] **Google Business Profile** — creează/revendică, categorie „Psiholog", adresă/program/telefon,
-      poze, link site. (Cel mai mare impact pentru „psiholog Brașov".)
-- [ ] **Google Search Console** — verifică domeniul, trimite `sitemap-index.xml`.
-- [ ] **Bing Webmaster Tools** — contează tot mai mult pentru AI/Copilot.
-- [ ] **NAP consistent** (Nume-Adresă-Telefon identic) pe site, GBP și toate directoarele.
-- [ ] Profil COPSI + directoare psihologi (ex. la-psiholog.ro) pentru backlink-uri și consistență.
+- [ ] **Google Search Console** — verifică domeniul `roxanabadila.ro` (după mutarea pe Cloudflare
+      Pages) și trimite `sitemap-index.xml`.
+- [ ] **Bing Webmaster Tools** — contează tot mai mult pentru căutarea AI (Copilot).
+- [ ] **Registrul Unic COPSI** — profilul public e sursa externă verificabilă a titulaturii și a
+      atestatului (34335); `/despre` trimite la el.
+- [ ] **Directoare de psihologi** care listează explicit ședințele online, cu aceeași titulatură
+      ca pe site (`identity.credentialShort`) și link spre site.
+- [ ] **Brașovul ca loc de unde lucrează Roxana**, nu ca loc unde primește clienți: în pagini și
+      articole, formulări de tipul „din Brașov, online” sau „pentru adulți din Brașov și din toată
+      țara”; niciodată „psihoterapie în Brașov”, „la cabinet”, adresă sau hartă.
+
+> **GBP doar dacă se primesc clienți fizic la sediul înregistrat; decizie a Roxanei.**
+> Cât timp practica e exclusiv online, un profil Google Business Profile ar contrazice site-ul,
+> iar regulile Google nu acceptă afaceri care funcționează exclusiv online.
 
 ### Realism (de comunicat clientului)
 - Domeniu nou ⇒ 3–6 luni până la organic relevant.
-- Pentru „psiholog Brașov", Google Business Profile (harta/local pack) bate blogul.
-- Conținut de sănătate = YMYL ⇒ E-E-A-T strict: autor cu credențiale, ton prudent, fără promisiuni
-  de „vindecare", fără testimoniale false, disclaimer informativ pe articole.
+- Fără Google Business Profile, căutările locale de tipul „psiholog Brașov” sunt dominate de
+  profilurile cu adresă (local pack). Site-ul concurează pe „psihoterapie online”, pe întrebări
+  și pe articole, unde contează conținutul, nu harta.
+- Conținut de sănătate = YMYL ⇒ E-E-A-T strict: autor cu credențiale verificabile (registrul
+  COPSI), ton prudent, fără promisiuni de „vindecare”, fără testimoniale false, disclaimer
+  informativ pe articole.

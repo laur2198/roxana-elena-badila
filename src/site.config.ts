@@ -33,14 +33,17 @@ export interface SiteConfig {
   readonly identity: {
     readonly name: string;
     readonly shortName: string;
+    /** Sub nume, în header și footer. Descrie serviciul, nu titulatura. */
     readonly subtitle: string;
-    /** Titulatura din JSON-LD (`Person.jobTitle`, `hasOccupation`) și din llms.txt. */
-    readonly jobTitle: string;
     /**
-     * Titulatura completă afișată pe coperta homepage-ului, sub buton.
-     * Separată de `jobTitle` ca să poată fi formulată pentru cititor.
+     * Titulatura, varianta scurtă: JSON-LD (`Person.jobTitle`, `hasOccupation.name`),
+     * llms.txt, /despre (title, description, primul paragraf) și imaginea OG.
      */
+    readonly credentialShort: string;
+    /** Titulatura completă afișată pe coperta homepage-ului, sub buton. */
     readonly credentialLine: string;
+    /** Numele scurt: imaginea OG (scripts/build-og.mjs) și <title>-ul de pe /despre. */
+    readonly cardName: string;
     readonly defaultTitle: string;
     readonly defaultDescription: string;
     readonly lang: string;
@@ -72,8 +75,30 @@ export interface SiteConfig {
     readonly attestationNumber: string;
     readonly copsiMembership: string;
     readonly copsiUrl: string;
+    /** Registrul Unic COPSI, public: de aici se verifică atestatul. */
+    readonly registryUrl: string;
+    /**
+     * Codul deontologic al profesiei de psiholog (COPSI), pagina sau documentul oficial.
+     * Placeholder până când URL-ul e verificat (blochează producția).
+     */
+    readonly deontologyCodeUrl: string;
     readonly university: string;
     readonly supervisor: string;
+  };
+  /**
+   * Date de identificare a furnizorului (Legea 365/2002, art. 5) și a operatorului
+   * de date (GDPR). Se afișează DOAR pe /confidentialitate, în „Date de identificare”.
+   * Interzis în header, footer, copertă, texte de marketing și JSON-LD (fără
+   * `LocalBusiness`, fără `address`): denumirea conține „Cabinet”, formă juridică
+   * de exercitare, nu un spațiu fizic. Garda permite „cabinet” doar ca `entityName`
+   * exact, doar pe acea pagină.
+   */
+  readonly legal: {
+    readonly entityName: string;
+    readonly rupNumber: string;
+    readonly fiscalCode: string;
+    /** Sediul înregistrat. Poate fi domiciliul: îl decide Roxana, nu se preia din registru. */
+    readonly registeredAddress: string;
   };
   /** Condiții comerciale. Informație publică — se afișează pe /preturi. */
   readonly commercial: {
@@ -88,11 +113,13 @@ export interface SiteConfig {
     readonly calendarUrl: string;
     readonly baseTimezone: string;
   };
-  /** URL-uri. `origin` + `basePath` sunt SINGURA definiție a adresei site-ului. */
+  /** URL-uri. `origin` + `basePath` = adresa implicită; o suprascrie doar SITE_URL la build. */
   readonly urls: {
     readonly origin: string;
     readonly basePath: string;
     readonly ogImage: string;
+    /** Fotografia pentru `Person.image`, generată la build (src/pages/images/roxana-badila.jpg.ts). */
+    readonly personImage: string;
     readonly social: Readonly<Record<string, string>>;
   };
 }
@@ -101,14 +128,17 @@ export const siteConfig = {
   identity: {
     name: 'Roxana Elena Bădilă',
     shortName: 'Roxana Elena Bădilă',
-    subtitle: 'Psiholog · Psihoterapeut CBT',
-    // PROVIZORIU (vezi PROVISIONAL mai jos). Formulare prudentă până confirmă
-    // Roxana: ambele calități „în supervizare”, fără „CBT”. Varianta veche,
-    // „Psiholog clinician (sub supervizare) & Psihoterapeut CBT”, prezenta
-    // psihoterapia ca fiind fără supervizare — neconfirmat.
-    jobTitle: 'Psiholog clinician în supervizare și psihoterapeut în supervizare',
-    credentialLine: 'Psiholog clinician în supervizare și psihoterapeut în supervizare',
-    defaultTitle: 'Roxana Elena Bădilă · Psiholog & Psihoterapeut CBT online',
+    subtitle: 'Psihoterapie CBT online',
+    // Titulatura verificată în Registrul Unic COPSI (versiunea 09.12.2026): atestat
+    // 34335; Psihologie clinică — practicant, în supervizare; Psihoterapie
+    // cognitiv-comportamentală — practicant, în supervizare. „CBT” e confirmat, dar
+    // DOAR împreună cu „în supervizare”. Formularea exactă o alege Roxana: ambele
+    // câmpuri sunt PROVIZORII (vezi PROVISIONAL mai jos).
+    credentialShort: 'Psiholog clinician și psihoterapeut CBT, în supervizare',
+    credentialLine:
+      'Psiholog clinician practicant în supervizare · Psihoterapeut cognitiv-comportamental practicant în supervizare',
+    cardName: 'Roxana Bădilă',
+    defaultTitle: 'Roxana Elena Bădilă · Psihoterapie CBT online',
     defaultDescription:
       'Psihoterapie individuală online pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).',
     lang: 'ro',
@@ -127,11 +157,24 @@ export const siteConfig = {
 
   professional: {
     copsiCode: '[[COD COPSI]]',
-    attestationNumber: '[[NUMĂR ATESTAT]]',
+    // Verificat în Registrul Unic COPSI, versiunea 09.12.2026.
+    attestationNumber: '34335',
     copsiMembership: 'Colegiul Psihologilor din România (COPSI)',
     copsiUrl: 'https://www.copsi.ro/',
+    registryUrl: 'https://www.copsi.ro/registre',
+    // Neverificat: copsi.ro nu e accesibil din mediul de lucru. Candidat găsit prin căutare
+    // (de confirmat în browser): docs/prelansare.md, „Codul deontologic”.
+    deontologyCodeUrl: '[[link-cod-deontologic]]',
     university: 'Universitatea Babeș-Bolyai, Cluj-Napoca',
     supervisor: '[[SUPERVIZOR]]',
+  },
+
+  legal: {
+    // PROVIZORIU: denumirea exactă o confirmă Roxana (<Provizoriu> pe /confidentialitate).
+    entityName: 'Cabinet individual de psihologie Bădilă Roxana-Elena',
+    rupNumber: '1BV18269',
+    fiscalCode: '[[CIF]]',
+    registeredAddress: '[[sediu]]',
   },
 
   commercial: {
@@ -163,8 +206,9 @@ export const siteConfig = {
      */
     origin: 'https://laur2198.github.io',
     basePath: '/roxana-elena-badila',
-    /** PNG 1200×630. Card temporar: nume + titlu, fonturi fallback de sistem. */
+    /** PNG 1200×630 generat de scripts/build-og.mjs (`npm run og`); verificat de scripts/check-og.mjs. */
     ogImage: '/images/og-default.png',
+    personImage: '/images/roxana-badila.jpg',
     /** Profiluri reale și verificabile. Alimentează `sameAs` din JSON-LD. */
     social: {
       linkedin: 'https://www.linkedin.com/in/roxana-elena-badila-542b5632b/',
@@ -198,7 +242,8 @@ export const isLive = false;
 export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legătura';
 
 /**
- * Câmpuri din config cu valoare PROVIZORIE, neconfirmată de Roxana.
+ * Câmpuri din config cu valoare PROVIZORIE: faptul e verificat (ex. titulatura, în
+ * Registrul Unic COPSI), dar formularea exactă n-a ales-o încă Roxana.
  * `layouts/Base.astro` emite pentru fiecare un comentariu `<!-- [[PROVIZORIU: …]] -->`
  * pe toate paginile, deci build-ul de PRODUCȚIE pică până când lista e goală
  * (garda: scripts/check-placeholders.mjs). Valorile rămân lizibile, fără paranteze,
@@ -207,7 +252,7 @@ export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legă
  * Scoate un câmp din listă doar după confirmarea formulării exacte.
  */
 export const PROVISIONAL: readonly string[] = [
-  'identity.jobTitle — titulatura din JSON-LD',
+  'identity.credentialShort — titulatura scurtă: JSON-LD, llms.txt, /despre, imaginea OG',
   'identity.credentialLine — titulatura de pe copertă',
 ];
 

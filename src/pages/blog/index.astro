@@ -41,7 +41,7 @@ const crumbs = [
             <a class="post-card reveal" href={withBase(`/blog/${post.id}`)}>
               <div class="post-body">
                 <span class="post-cat">{post.data.category}</span>
-                <h3>{post.data.title}</h3>
+                <h2 class="card-title">{post.data.title}</h2>
                 <p>{post.data.description}</p>
                 <div class="post-meta">
                   <span>{formatDate(post.data.publishDate)}</span>

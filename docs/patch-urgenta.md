@@ -503,7 +503,9 @@ Verificat pe live, după deploy-ul hotfix-ului: `https://laur2198.github.io/roxa
 
 Ordonat după gravitate. **Niciunul nu se rezolvă din cod.**
 
-1. **Credențiala COPSI este o afirmație neverificată.** [Footer.astro:32](../src/components/Footer.astro#L32) și [despre.astro:87](../src/pages/despre.astro#L87) afirmă „Membră a Colegiul Psihologilor din România (COPSI)". Nu a fost ștearsă — poate fi adevărată și e o credențială importantă. Dar pe conținut YMYL de sănătate, o credențială **afirmată și neconfirmată** nu trebuie să ajungă în producție. Necesită numărul de atestat din Registrul unic al psihologilor, verificat.
+1. ~~**Credențiala COPSI este o afirmație neverificată.**~~ **Actualizare 15.12.2026: verificată** în Registrul Unic COPSI (versiunea 09.12.2026, atestat 34335). `Person.memberOf` și „Membră a COPSI” au acum sursă; vezi [docs/prelansare.md](prelansare.md). Textul de mai jos e istoric.
+
+   **Credențiala COPSI era o afirmație neverificată.** [Footer.astro:32](../src/components/Footer.astro#L32) și [despre.astro:87](../src/pages/despre.astro#L87) afirmă „Membră a Colegiul Psihologilor din România (COPSI)". Nu a fost ștearsă — poate fi adevărată și e o credențială importantă. Dar pe conținut YMYL de sănătate, o credențială **afirmată și neconfirmată** nu trebuie să ajungă în producție. Necesită numărul de atestat din Registrul unic al psihologilor, verificat.
 
    **Dimensiunea de date structurate**, adăugată după verificarea JSON-LD: aceeași afirmație este publicată și ca `Person.memberOf` → `{ "@type": "Organization", "name": "Colegiul Psihologilor din România (COPSI)" }`, **pe toate cele 13 pagini**. Diferența față de textul din footer este că JSON-LD e consumat de motoare și de LLM-uri ca **fapt declarat despre entitate**, nu ca frază de marketing. Un text nefondat e o exagerare; același lucru în date structurate e o declarație formală. Se elimină din `personSchema()` sau se completează cu numărul de atestat verificat — nu se lasă așa la `isLive = true`.
 2. **Niciun canal de contact.** Site-ul nu poate primi programări. Necesită cel puțin un canal real și testat.

@@ -4,6 +4,8 @@ import { absoluteUrl } from '../lib/url';
 
 interface Props {
   title?: string;
+  /** Titlul exact; are prioritate față de `title` + sufix. */
+  fullTitle?: string;
   description?: string;
   /** Cale relativă sau absolută a paginii pentru canonical. Implicit: URL-ul curent. */
   canonicalPath?: string;
@@ -16,6 +18,7 @@ interface Props {
 
 const {
   title,
+  fullTitle: exactTitle,
   description = siteConfig.identity.defaultDescription,
   canonicalPath,
   image = siteConfig.urls.ogImage,
@@ -26,7 +29,7 @@ const {
 } = Astro.props;
 
 // Title: pagina + brand; ≤ 60 caractere recomandat (truncăm doar logic, nu forțat)
-const fullTitle = title ? `${title} · ${siteConfig.identity.shortName}` : siteConfig.identity.defaultTitle;
+const fullTitle = exactTitle ?? (title ? `${title} · ${siteConfig.identity.shortName}` : siteConfig.identity.defaultTitle);
 
 // canonicalPath e o cale „logică" (ex. /despre) — îi adăugăm base.
 // Fallback: Astro.url.pathname include deja base la build.
