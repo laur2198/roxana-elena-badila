@@ -144,6 +144,13 @@ E exact comportamentul cerut, dar are consecința de mai sus.
 
 **Recomandare:** marker invizibil, într-un comentariu HTML lângă fiecare text: `<!-- [[PROVIZORIU: hero.h1]] -->`, generat de o componentă mică `<Provizoriu id="…">`. Garda îl prinde, iar vizitatorul nu vede paranteze. Varianta vizibilă, `[[Nu trebuie…]]` direct în text, ar strica și capturile, și comparația cu macheta.
 
+> **Actualizare 15.12.2026 — titulatura e verificată.** Registrul Unic COPSI (versiunea
+> 09.12.2026): atestat 34335; Psihologie clinică — practicant, în supervizare; Psihoterapie
+> cognitiv-comportamentală — practicant, în supervizare. **„CBT” e confirmat, dar doar împreună
+> cu „în supervizare”.** Formularea „fără CBT până confirmă Roxana” de mai jos nu mai e valabilă.
+> `jobTitle` a fost înlocuit de `identity.credentialShort`; textele din tabel au fost aliniate.
+> Starea curentă: [docs/prelansare.md](prelansare.md).
+
 **D2 — Titulatura.** Promptul cere ca titulatura din config să conțină **„psiholog clinician și psihoterapeut în supervizare”**. Config-ul are **„Psiholog clinician (sub supervizare) & Psihoterapeut CBT”**. **Nu sunt aceeași afirmație:**
 - config-ul spune că **psihologul clinician** e sub supervizare, iar formarea de psihoterapeut CBT e încheiată;
 - promptul spune că **psihoterapeutul** e în supervizare.
@@ -411,6 +418,13 @@ Fonturile pe homepage-ul nou: 7 fișiere, 360 462 B. Pe `develop` erau 341 455 B
 ---
 
 ## 15. Unde apare titulatura în site (pentru confirmarea Roxanei)
+
+> **Actualizare 15.12.2026 — titulatura e verificată.** Registrul Unic COPSI (versiunea
+> 09.12.2026): atestat 34335; Psihologie clinică — practicant, în supervizare; Psihoterapie
+> cognitiv-comportamentală — practicant, în supervizare. **„CBT” e confirmat, dar doar împreună
+> cu „în supervizare”.** Formularea „fără CBT până confirmă Roxana” de mai jos nu mai e valabilă.
+> `jobTitle` a fost înlocuit de `identity.credentialShort`; textele din tabel au fost aliniate.
+> Starea curentă: [docs/prelansare.md](prelansare.md).
 
 | Loc | Text actual | Schimbat aici? |
 | --- | --- | --- |
