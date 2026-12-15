@@ -88,8 +88,9 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
       )}
     </header>
 
-    <div class="sec" style="padding-top:48px">
+    <div class="sec sec-follow">
       <div class="wrap">
+        <div class="article-col">
         {toc.length > 1 && (
           <nav class="toc reveal" aria-label="Cuprins">
             <h2>Cuprins</h2>
@@ -108,10 +109,10 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
         </div>
 
         {post.data.faq && post.data.faq.length > 0 && (
-          <div style="margin-top:48px">
-            <div class="sec-head left reveal" style="margin-bottom:24px">
+          <div class="article-faq">
+            <div class="sec-head left reveal">
               <span class="eyebrow">Întrebări frecvente</span>
-              <h2 style="font-size:1.9rem">Pe scurt</h2>
+              <h2>Pe scurt</h2>
             </div>
             <Faq items={post.data.faq} />
           </div>
@@ -124,6 +125,7 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
             <Icon name="calendar" width={17} height={17} />
             {CTA_LABEL}
           </a>
+        </div>
         </div>
       </div>
     </div>

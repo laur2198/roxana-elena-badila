@@ -1,97 +1,116 @@
 /* =================================================================
    TOKENURI DE DESIGN — sursa unică pentru valorile vizuale.
 
-   Importat în layouts/Base.astro ÎNAINTEA lui global.css.
+   Importat în layouts/Base.astro după fonts.css și ÎNAINTEA lui global.css.
 
    Ordinea de cascadă e declarată explicit mai jos. `global.css` rămâne
-   NELAYERED, deci are prioritate peste orice strat — comportament identic
-   cu cel dinainte de introducerea straturilor. Mutarea componentelor în
-   `@layer components` e un pas separat, care ar schimba specificitatea.
+   NELAYERED, deci are prioritate peste orice strat.
 
-   Identitatea vizuală NU se schimbă aici: sage + crem, Fraunces + Inter.
+   Valorile tipografice, de spațiere și paleta vin din studiul de design din
+   14 dec. 2026 (docs/typography-tokens.md). Fraunces (titluri) + Inter (text).
    ================================================================= */
 
 @layer tokens, base, components, utilities;
 
 @layer tokens {
   :root {
-    /* ── CULORI: PALETA ────────────────────────────────────────────────
-       Cele 3 valori sage au fost ajustate pentru WCAG AA. Nuanța și
-       saturația sunt păstrate; se mișcă doar luminozitatea (ΔL ≤ 5%).
-       Rapoartele calculate: docs/audit-vizual.md §3.4 — 39 perechi, 0 eșecuri. */
-    --sage: #708E79;        /* accent — era #7C9885 */
-    --sage-deep: #4F655A;   /* accent închis, butoane, branding — era #5B7468 */
-    --sage-hover: #627D6B;  /* fundal buton primar la hover */
-    /* Derivat din sage-ul VECHI, intenționat nemodificat: dă contrast mai bun
-       pe chip (5.05:1 față de 4.98:1 dacă ar fi rederivat). */
-    --sage-soft: rgba(124, 152, 133, .14);
-    --cream: #F7F4EF;       /* fundal principal */
-    --cream-2: #EFEAE1;     /* fundal secțiuni alternante */
-    --ink: #2E2E2E;         /* text principal */
+    /* ── FAMILII ───────────────────────────────────────────────────────
+       Fișierele sunt self-hosted: src/styles/fonts.css. */
+    --font-head: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+
+    /* ── SCALĂ TIPOGRAFICĂ ─────────────────────────────────────────────
+       Cele 5 trepte din studiu + 4 trepte de interfață păstrate.
+       Valorile în px: la 390px → la ≥1440px (clamp pe vw). */
+    --fs-body: clamp(1.125rem, 1.06rem + 0.25vw, 1.1875rem);  /* 18 → 19px */
+    --fs-small: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);     /* 16 → 17px — meta, UI, butoane */
+    --fs-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);      /* 22 → 26px */
+    --fs-h2: clamp(1.75rem, 1.45rem + 1.25vw, 2.5rem);        /* 28 → 40px */
+    --fs-h1: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);         /* 36 → 60px */
+    /* Lead-ul era 18.9px; cu corpul la 18-19px și-ar fi pierdut ierarhia.
+       Abatere aprobată de la studiu (docs §8.3). */
+    --fs-lead: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);     /* 20 → 22px */
+    /* Trepte de interfață, în afara studiului: etichete uppercase, legende,
+       numeralul decorativ din .step. */
+    --fs-overline: .75rem;  /* 12.0px */
+    --fs-caption: .85rem;   /* 13.6px */
+    --fs-numeral: 2.4rem;   /* 38.4px */
+
+    --lh-body: 1.65;
+    --lh-h1: 1.15;
+    --lh-h2: 1.2;
+    --lh-h3: 1.25;
+
+    /* Lățimea textului continuu. În em, deci rămâne ~70 car./rând la orice
+       mărime de font. 32em, nu 30em: măsurat pe textul real, 30em dă 65,5
+       car./rând, 32em dă 69,9 (docs §7.1). `ch` nu se folosește: 65ch ≈ 90. */
+    --measure: 32em;
+
+    /* ── SPAȚIERE — grilă de 8px ───────────────────────────────────────
+       4px și 12px rămân literale în global.css: sunt ajustări optice sub
+       pasul grilei (iconiță–text, chip-uri), nu spațiere de layout. */
+    --s-1: .5rem;    /*  8px */
+    --s-2: 1rem;     /* 16px */
+    --s-3: 1.5rem;   /* 24px */
+    --s-4: 2rem;     /* 32px */
+    --s-5: 2.5rem;   /* 40px */
+    --s-6: 3rem;     /* 48px */
+    --s-8: 4rem;     /* 64px */
+    --section-y: 4rem;                          /* 64px mobil, 96px ≥900px */
+    --gutter: clamp(1.5rem, 1rem + 2vw, 3rem);  /* 24 → 48px */
+    --card-pad: 1.5rem;                         /* 24px mobil, 32px ≥900px */
+
+    /* ── RAZE ──────────────────────────────────────────────────────────
+       O singură rază pentru panouri, containere foto și iconițe. Restul
+       sunt forme: pastilă, cerc, chip inline. */
+    --radius: 12px;
+    --radius-pill: 999px;
+    --radius-full: 50%;
+    --radius-chip: 6px;
+
+    /* ── PALETĂ ────────────────────────────────────────────────────────
+       Contrast WCAG, calculat (docs §7.2 și tabelul final):
+         --accent pe --bg 5.02 · pe alb 5.37 · alb pe --accent 5.37
+         --accent pe --sage-light 4.38 / --blush 4.17 → SUB AA, de aceea pe
+           aceste fundaluri link-urile folosesc --accent-hover (6.02 / 5.73)
+         --text pe orice fundal deschis ≥ 7.55
+         --sage pe --bg 2.48 → NICIODATĂ text, doar decor */
+    --accent: #C81E78;
+    --accent-hover: #A3175F;
+    --sage: #8FA58C;        /* doar decor: linii, puncte, forme */
+    --sage-light: #E3EAE1;  /* secțiuni alternante, chip-uri, iconițe */
+    --text: #2F4A3A;
+    --blush: #F6DCE7;       /* definit; deocamdată nefolosit (docs §8.2) */
+    --bg: #FAF7F2;
     --ink-soft: #5A5A55;    /* text secundar */
     --white: #FFFFFF;
-    --line: rgba(91, 116, 104, .14); /* borduri fine */
+    --line: rgba(47, 74, 58, .14);   /* borduri fine — derivat din --text */
 
-    /* ── CULORI: VALORI CARE SCĂPAU DIN :root ──────────────────────────
-       13 literale împrăștiate prin global.css, acum tokenizate. */
-    --c-nav-bg: rgba(247, 244, 239, .85);      /* nav sticky, sub blur */
+    /* Culoarea link-urilor pe fundalul curent. Pe --sage-light / --blush se
+       suprascrie cu --accent-hover (global.css, „FUNDALURI NUANȚATE"). */
+    --link: var(--accent);
+
+    /* ── CULORI DERIVATE ───────────────────────────────────────────────── */
+    --c-nav-bg: rgba(250, 247, 242, .85);      /* --bg 85%, nav sticky sub blur */
     --c-badge-bg: rgba(255, 255, 255, .95);    /* .badge-float */
-    --c-ghost-border: rgba(91, 116, 104, .4);  /* bordura .btn-ghost */
-    --c-footer-text: #E9EFE9;                  /* text principal footer */
-    --c-footer-muted: #D4DFD6;                 /* text secundar footer */
-    --c-footer-line: rgba(255, 255, 255, .18); /* separator .foot-bottom */
-    --c-error: #9A3B3B;                        /* text stare de eroare */
-    --c-error-bg: rgba(180, 80, 80, .12);      /* fundal stare de eroare */
+    --c-ghost-border: rgba(200, 30, 120, .45); /* bordura .btn-ghost — --accent 45% */
+    --c-footer-text: #E9EFE9;                  /* pe --text: 8.32:1 */
+    --c-footer-muted: #D4DFD6;                 /* pe --text: 7.09:1 */
+    --c-footer-line: rgba(255, 255, 255, .18);
+    --c-error: #9A3B3B;
+    --c-error-bg: rgba(180, 80, 80, .12);
     /* Gradienți de placeholder foto — se elimină când există fotografii reale */
     --c-photo-from: #D3DDD5;
     --c-photo-to: #9FB3A4;
     --c-photo-alt-from: #E3E9E2;
     --c-photo-alt-to: #B7C6BB;
 
-    /* ── TIPOGRAFIE: FAMILII ───────────────────────────────────────────
-       18 declarații literale în 4 stive, reduse la 2 tokenuri.
-       Stivele scurte ('Fraunces', serif / 'Inter', sans-serif) primesc
-       fallback-urile complete — schimbare vizibilă DOAR dacă fontul web
-       nu se încarcă, caz în care rezultatul e mai bun. */
-    --font-display: 'Fraunces', Georgia, serif;
-    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-    /* ── TIPOGRAFIE: SCALĂ ─────────────────────────────────────────────
-       39 de valori ad-hoc → 11 trepte. Scala e MULTIPLICATIVĂ (raport
-       ≈1.125–1.25), nu aliniată la grila de 8 — aceea e pentru spațiere.
-       Cele două clamp() absorb 9 declarații responsive din 4 media query-uri.
-       Maparea completă: docs/audit-vizual.md §2.2 */
-    --fs-overline: .75rem;  /* 12.0px — uppercase mic (eyebrow, etichete) */
-    --fs-caption: .85rem;   /* 13.6px — legende, breadcrumbs, note */
-    --fs-sm: .92rem;        /* 14.7px — meta, text auxiliar */
-    --fs-base: .97rem;      /* 15.5px — UI, butoane, inputuri */
-    --fs-md: 1.05rem;       /* 16.8px — corp de text */
-    --fs-lg: 1.18rem;       /* 18.9px — lead, intertitluri mici */
-    --fs-xl: 1.3rem;        /* 20.8px — titluri de card, citate */
-    --fs-2xl: 1.5rem;       /* 24.0px — h3 */
-    --fs-h2: clamp(1.85rem, 1.2rem + 2.2vw, 2.3rem);   /* 29.6 → 36.8px */
-    --fs-h1: clamp(1.85rem, 1.1rem + 3.6vw, 3.25rem);  /* 29.6 → 52.0px */
-    --fs-numeral: 2.4rem;   /* 38.4px — numeralul decorativ din .step */
-
-    /* ── RAZE ──────────────────────────────────────────────────────────
-       13 valori literale → 7 tokenuri, deviație maximă 2px.
-       Consolidarea la 4 ar fi schimbat vizibil aspectul: containerele foto
-       24→18px și chip-urile inline 6→14px. Vezi audit §4.1. */
-    --radius-pill: 999px;   /* .eyebrow, .btn */
-    --radius-full: 50%;     /* puncte, avatar */
-    --radius-lg: 24px;      /* containere foto */
-    --radius: 18px;         /* panouri mari */
-    --radius-sm: 14px;      /* panouri mici */
-    --radius-xs: 11px;      /* containere de iconiță */
-    --radius-chip: 6px;     /* chip-uri inline */
-
     /* ── UMBRE ─────────────────────────────────────────────────────────── */
-    --shadow: 0 14px 40px -22px rgba(46, 46, 46, .35);
-    --shadow-soft: 0 8px 30px -20px rgba(46, 46, 46, .4);
+    --shadow: 0 14px 40px -22px rgba(47, 74, 58, .35);
+    --shadow-soft: 0 8px 30px -20px rgba(47, 74, 58, .4);
 
     /* ── MIȘCARE ───────────────────────────────────────────────────────
-       5 durate ad-hoc → 3. Curba era implicitul browserului; acum e o
-       decelerare lină, fără supra-depășire (regula 4 din CLAUDE.md). */
+       Decelerare lină, fără supra-depășire (regula 4 din CLAUDE.md). */
     --dur-fast: .15s;
     --dur-base: .2s;
     --dur-slow: .7s;
@@ -99,9 +118,14 @@
 
     /* ── LAYOUT ────────────────────────────────────────────────────────── */
     --layout-max: 1100px;      /* .wrap */
-    --layout-narrow: 760px;    /* .wrap-narrow, .prose, .faq */
-    --layout-gutter: 56px;     /* EXCEPȚIE documentată de la grila de 8 — vezi mai jos */
-    --layout-nav-h: 76px;      /* înălțimea navului sticky */
+    --layout-nav-h: 76px;      /* înălțimea navului sticky — vezi nota de jos */
+  }
+
+  @media (min-width: 900px) {
+    :root {
+      --section-y: 6rem;  /* 96px */
+      --card-pad: 2rem;   /* 32px */
+    }
   }
 }
 
@@ -111,46 +135,26 @@
 
    BREAKPOINTURI
    `var()` nu funcționează în `@media` prin specificație, iar `@custom-media`
-   ar cere PostCSS, adică o dependență nouă. Rămân literale în global.css.
-   Lista completă, de ținut sincronizată manual:
+   ar cere PostCSS, adică o dependență nouă. Rămân literale. Lista completă:
 
-     380px   ajustări hero pe ecrane foarte înguste
-     560px   trecerea la o coloană pentru hero-cta, steps, foot-bottom
-     680px   gutieră 32px; cred-grid pe o coloană
+     380px   ajustări badge hero pe ecrane foarte înguste
+     560px   o coloană pentru hero-cta, steps, foot-bottom
+     680px   cred-grid pe o coloană
      820px   about-grid, cards, contact-grid, blog-grid pe o coloană
      860px   meniul mobil; hero pe o coloană
-     980px   gutieră 48px; blog-grid pe 2 coloane
+     900px   --section-y și --card-pad trec la valorile de desktop (aici)
+     980px   blog-grid pe 2 coloane
 
-   Auditul inițial menționa 3 breakpointuri (980/860/680) fiindcă doar
-   acelea se repetau. Sunt 6.
+   Gutiera nu mai are breakpointuri: --gutter e un clamp continuu, iar
+   gap-urile dintre coloanele din hero, about și contact îl folosesc și ele
+   (se mișcă împreună, ca înainte).
 
    theme-color
-   `<meta name="theme-color" content="#5B7468">` din layouts/Base.astro
-   duplică manual --sage-deep și A RĂMAS PE VALOAREA VECHE. Un atribut HTML
-   nu poate citi o proprietate CSS; singura soluție ar fi să vină din
-   site.config.ts, ceea ce înseamnă atins markup-ul. Amânat intenționat —
-   se rezolvă odată cu prima schimbare care atinge <head>.
+   `<meta name="theme-color">` vine din `siteConfig.identity.themeColor`,
+   duplicat manual din --bg. Se schimbă împreună.
 
-   CELE DOUĂ EXCEPȚII DE LA GRILA DE 8px
-   Toată spațierea e pe 4/8/12/16/24/32/48/64/96/128. Două familii de valori
-   rămân în afara ei, fiecare cu motivul ei:
-
-   1. FAMILIA GUTIEREI — 56px, 4 apariții
-      `--layout-gutter` plus gap-urile din `.hero-grid`, `.about-grid` și
-      `.contact-grid`.
-      Gutiera e lățimea de gardă a fiecărei pagini: mutarea la 64px ar reduce
-      lățimea de conținut de la 988px la 972px, deci ar redimensiona TOATE
-      coloanele din site. Cele trei gap-uri oglindesc vizual gutiera — ochiul
-      le citește ca același interval. Despărțite (gutiera la 56, gap-urile la
-      48) ritmul orizontal s-ar rupe. Se mută împreună sau deloc.
-
-      Notă: paddingurile VERTICALE care erau tot 56px NU fac parte din această
-      familie și au trecut la 48px (`.page-head`, `.sec` sub 560px). Nu aveau
-      nicio legătură cu gutiera — doar aceeași valoare, din întâmplare.
-
-   2. ÎNĂLȚIMEA NAVULUI — 76px și 88px
-      `--layout-nav-h` (76px) e înălțimea navului sticky; `scroll-margin-top`
-      (88px) e ea plus o marjă de respiro. Ambele derivă din conținutul
-      navului, nu din grilă. Aliniate la 64/96 ar deplasa ancorele de scroll
-      și titlurile de secțiune ar ajunge sub bara sticky.
+   ÎNĂLȚIMEA NAVULUI — 76px și 88px
+   `--layout-nav-h` (76px) e înălțimea navului sticky; `scroll-margin-top`
+   (88px) e ea plus o marjă. Ambele derivă din conținutul navului, nu din
+   grilă. Aliniate la 64/96 ar deplasa ancorele de scroll sub bara sticky.
    ================================================================= */
