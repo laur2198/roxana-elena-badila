@@ -333,7 +333,7 @@ npm run build  → exit 0
 check-font-coverage: 13 pagini HTML · Inter normal 235 · Fraunces normal 229 · Fraunces italic 229 codepoint-uri servite
 check-font-coverage: toate caracterele au glifă în fonturile web.
 check-placeholders: … build: neproducție — local / preview
-⚠ check-placeholders: 54 placeholder(e) în dist/ — AVERTISMENT …
+⚠ check-placeholders: 55 placeholder(e) în dist/ — AVERTISMENT …
 check-placeholders: fără erori blocante (doar avertismentele de mai sus).
 
 PRODUCTION_BUILD=1 npm run build  → exit 1 (corect: placeholderele)
@@ -344,7 +344,7 @@ check-placeholders: … build: PRODUCȚIE — PRODUCTION_BUILD=1 · 53 problem(e
 
 **Build-ul de producție servit**, la 390px și 1440px: header `Content-Security-Policy` **(niciunul)**. Scriptul cartonașelor a rulat (`data-gata`, 5 butoane, deschiderea lui 3 merge), meniul la fel. **Consola e curată**: 0 erori, 0 avertismente.
 
-**De ce acum 53–54 de placeholdere, față de 50:**
+**De ce acum 55 de placeholdere local (53 în producție), față de 50:**
 - +4 `[[LINK cartonaș …]]`: toate spatele au acum link;
 - +1 `home.cartonase.foto-alt`;
 - −2 (producție): fără `/dev/tokens`.
