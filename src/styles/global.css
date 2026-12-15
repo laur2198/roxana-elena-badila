@@ -25,8 +25,6 @@ body {
 section[id], header[id] { scroll-margin-top: 88px; }
 
 .wrap { max-width: var(--layout-max); margin: 0 auto; padding: 0 var(--gutter); }
-/* Coloana de lectură: aceeași lățime ca .prose, plus gutierele. */
-.wrap-narrow { max-width: calc(var(--measure) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
 /* =================================================================
    TITLURI
@@ -441,7 +439,23 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .article-col .prose, .article-col .faq { max-width: none; }
 .article-head { padding: var(--s-6) 0 var(--s-1); }
 .article-head .meta-row { font-variant-numeric: tabular-nums; display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; font-size: var(--fs-small); color: var(--ink-soft); margin-top: var(--s-2); }
-.article-head h1 { margin: var(--s-2) 0 var(--s-1); }
+/* Antetul stă în aceeași coloană ca textul (.article-head-in = --measure,
+   centrat în .wrap), deci eyebrow-ul, titlul și meta-row-ul pornesc de la
+   aceeași margine stângă ca paragrafele. */
+.article-head-in { max-width: var(--measure); margin: 0 auto; }
+/* Titlul poate fi mai lat decât coloana: până la 22em în fontul lui, dar
+   nu mai mult decât spațiul dintre marginea stângă a coloanei și marginea
+   dreaptă a .wrap. Lățimea conținutului din .wrap = min(layout-max, 100vw)
+   − 2 gutiere; coloana e centrată, deci spațiul disponibil spre dreapta e
+   (wrap + coloană) / 2. `100%` = lățimea coloanei. Pe mobil, unde coloana
+   umple .wrap, rezultatul e exact lățimea coloanei. */
+.article-head h1 {
+  font-size: var(--fs-h1-article);
+  line-height: var(--lh-h1-article);
+  max-width: 22em;
+  width: min(22em, calc((min(var(--layout-max), 100vw) - 2 * var(--gutter) + 100%) / 2));
+  margin: var(--s-2) 0 var(--s-1);
+}
 .article-author { display: flex; align-items: center; gap: 12px; }
 .article-author .av { width: 38px; height: 38px; border-radius: var(--radius-full); background: linear-gradient(155deg, var(--c-photo-from), var(--c-photo-to)); display: flex; align-items: center; justify-content: center; color: var(--text); font-weight: 600; font-size: var(--fs-small); flex: none; }
 .article-cover { width: 100%; max-width: 900px; margin: var(--s-4) auto 0; border-radius: var(--radius); aspect-ratio: 16/9; object-fit: cover; box-shadow: var(--shadow-soft); }

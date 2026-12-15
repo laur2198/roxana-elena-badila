@@ -69,7 +69,7 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
 
   <article>
     <header class="article-head">
-      <div class="wrap-narrow">
+      <div class="wrap"><div class="article-head-in">
         <span class="eyebrow reveal">{post.data.category}</span>
         <h1 class="reveal">{post.data.title}</h1>
         <div class="meta-row reveal">
@@ -82,7 +82,7 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
           <i class="dot-sep"></i>
           <span>{minutes} min citire</span>
         </div>
-      </div>
+      </div></div>
       {post.data.cover && (
         <img class="article-cover reveal" src={withBase(post.data.cover)} alt={post.data.title} width="900" height="506" loading="eager" />
       )}

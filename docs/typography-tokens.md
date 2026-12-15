@@ -1,7 +1,9 @@
 # Token-uri tipografice și de spațiere — studiu design 14 dec. 2026
 
 **Branch:** `design/typography-tokens`, creat din `origin/develop` (`d8867b1`).
-**Stare:** implementat, cu recomandările din §8 confirmate („OK cu recomandările”). Build-ul și garda trec. **Nu e făcut merge în `develop`**: aștept decizia.
+**Stare (actualizat după review):** H1 de articol separat (§17) și LCP măsurat (§18). Notă: `develop` conține deja versiunea de la `daab21d` (merge `2bd84a6`). Commit-urile de mai jos sunt doar pe `design/typography-tokens`.
+
+**Stare inițială:** implementat, cu recomandările din §8 confirmate („OK cu recomandările”). Build-ul și garda trec. **Nu e făcut merge în `develop`**: aștept decizia.
 
 **Pe scurt:** valorile calculate se potrivesc cu ținta. Contrastul nu are niciun eșec AA real; singurul „eșec” e un fals pozitiv, explicat în §11. Focusul e vizibil pe toate cele 4 fundaluri, iar reduced-motion e respectat. Diacriticele nu cad niciodată pe fontul de rezervă (verificat cu CDP). **Câștigul de greutate la fonturi e practic zero** (−0,7%), nu −12% cum estimasem în §2.4. Motivul e explicat în §12.
 
@@ -296,7 +298,7 @@ Line-height: `--lh-body` înlocuiește `1.7`, iar `--lh-h1/h2/h3` înlocuiesc `1
 - Unde se aplică: `.prose` are 760px, iar `.toc`, `.disclaimer`, `.article-cta` și `.faq` sunt aliniate la aceeași coloană. Dacă pun `max-width` doar pe `p`, titlurile și listele din articol rămân la 760px, iar paragrafele la 570-608px: coloana arată zimțată. **Recomandare:** toată coloana `.prose` (și blocurile aliniate cu ea) primește `--measure`, calculat la mărimea corpului. Separat, paragrafele din `.sec-head`, `.about-grid` și `.lead` primesc `max-width:var(--measure)`.
 
 ### 8.6 Gutiera
-`--gutter` (24→48px) înlocuiește `--layout-gutter` 56px și cele două media query-uri (48, 32). Gap-urile de 56px din `.hero-grid`, `.about-grid` și `.contact-grid` sunt documentate în `tokens.css:138-145` ca „se mută împreună cu gutiera sau deloc”. **Recomandare:** trec și ele pe `var(--gutter)`. La 1440px, conținutul crește de la 988 la 1004px.
+`--gutter` (24→48px) înlocuiește `--layout-gutter` 56px și cele două media query-uri (48, 32). Gap-urile de 56px din `.hero-grid`, `.about-grid` și `.contact-grid` sunt documentate în `tokens.css:138-145` ca „se mută împreună cu gutiera sau deloc”. **Recomandare:** trec și ele pe `var(--gutter)`. La 1440px, conținutul crește de la 988 la 1004px. *(Corectat după implementare: la 1440px clamp-ul dă 44,8px, nu 48px, pentru că 48px se atinge abia la 1600px. Conținutul are deci **1010,4px**. Vezi §17.)*
 
 ### 8.7 Spațiere
 Migrez pe `--s-*` valorile cu echivalent exact (8, 16, 24, 32, 48, 64). **4px și 12px** (sub-grilă, optice) rămân literale și le listez în raport. `128px` din 404 → `calc(var(--section-y) * 2)` sau `--s-8 * 2`; recomand varianta cu `--section-y`. `.sec` și `.hero` trec pe `--section-y` (64→96 la 900px). Pe ecrane sub 560px, secțiunile cresc de la 48 la 64px.
@@ -564,3 +566,96 @@ Pagină întreagă, `deviceScaleFactor 2`, cu `.reveal` forțat vizibil. Pagina 
 14. **`/dev/tokens`** are acum un `<h2>` cu `<em>`: un accent, deci maximul.
 15. **Rămase preexistente, în afara scope-ului:** focusul pe meniul mobil închis (§14); `og-default.png` folosește încă fonturi de sistem (`public/images/README.md` spune că se refac odată cu fotografiile); Node 22 în mediu față de `engines >=24`; CSS-ul pentru `.map-embed`, regula `<iframe>` și formular a rămas, deși nu e folosit.
 16. **Push:** `design/typography-tokens` a fost acceptat de remote. Nu e nevoie de branch-ul `claude/…`.
+
+---
+
+## 17. H1 de articol (după review)
+
+**Problema:** la `--fs-h1` (60px), într-o coloană de 608px, titlul articolului CBT (78 de caractere, cel mai lung) ocupa 5 rânduri și pe mobil, și pe desktop.
+
+**Ce s-a schimbat:**
+
+| Fișier | Schimbare |
+| --- | --- |
+| `src/styles/tokens.css` | `--fs-h1-article: clamp(2rem, 1.6rem + 1.5vw, 2.75rem)` (32 → 44px) · `--lh-h1-article: 1.12` |
+| `src/styles/global.css` | `.article-head h1` folosește noul token. `max-width: 22em`, în fontul titlului. Lățimea efectivă e `min(22em, (lățimea .wrap + coloana) / 2)`. Am eliminat `.wrap-narrow`, care nu mai era folosit nicăieri. |
+| `src/pages/blog/[slug].astro` | Antetul: `.wrap-narrow` → `.wrap > .article-head-in`. Coloana `--measure` e centrată, ca cea a textului. |
+
+**Decizie de layout, de verificat la review:** promptul spune că blocul de titlu poate fi mai lat decât coloana, dar nu spune în ce direcție. Am păstrat marginea stângă comună cu eyebrow-ul, meta-row-ul și paragrafele. Titlul se poate întinde doar spre dreapta, până la marginea conținutului din `.wrap`. La 1440px, asta înseamnă 809,2px (`416 + 809,2 = 1225,2`, exact marginea dreaptă a `.wrap`). 22em la 44px ar fi 968px, deci la 1440px limita vine din `.wrap`, nu din `22em`. Alternativa ar fi un antet centrat, mai lat pe ambele părți. Asta ar însemna titlu și meta centrate deasupra unui text aliniat la stânga; n-am ales-o fără decizia ta.
+
+`text-wrap: balance` rămâne, deci rândurile sunt echilibrate și titlul nu umple toată lățimea disponibilă (vezi captura).
+
+**H1-ul paginilor landing nu s-a schimbat.** `getComputedStyle` pe `develop` și pe branch, pe `/`, `/servicii/`, `/servicii/psihoterapie-individuala/`, `/despre/` și `/blog/`, dă identic: **36.13px / 41.55px** la 390px și **60px / 69px** la 1440px.
+
+**Numărul de rânduri ale H1**, numărate ca linii distincte din `Range.getClientRects()` și confirmate prin înălțime împărțită la line-height:
+
+| Articol (lungimea titlului) | 390px înainte → după | 1440px înainte → după |
+| --- | --- | --- |
+| **Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează** (78) | 5 → **4** | 5 → **3** ✔ |
+| Diferența dintre psiholog, psihoterapeut și psihiatru (57) | 4 → 3 | 3 → 2 |
+| Atac de panică: ce să faci în primele minute (49) | 3 → 2 | 2 → 2 |
+
+| | înainte | după |
+| --- | --- | --- |
+| mărime / line-height la 390px | 36.13px / 41.55px | **32px / 35.84px** |
+| mărime / line-height la 1440px | 60px / 69px | **44px / 49.28px** |
+| lățimea titlului la 390px | 342px (= coloana) | 342px (= coloana) |
+| lățimea titlului la 1440px | 608px (= coloana) | **809.2px** (coloana are 608px) |
+| marginea stângă a titlului / a textului, la 1440px | 416 / 416 | 416 / 416 |
+
+Ținta „maximum 3 rânduri la 1440px” e atinsă pentru toate titlurile. La 390px titlul cel mai lung are 4 rânduri; acolo n-a fost stabilită o țintă.
+
+**Verificări reluate pe build-ul final** (`verify.cjs`): rezultatele sunt identice cu §13–14.
+- 24 de perechi de contrast, cu același unic fals pozitiv pe gradient (§13);
+- 436 de opriri de focus, zero probleme, raport minim 7.92;
+- reduced-motion: 25/25 elemente;
+- diacritice: toate glifele din fonturile web.
+
+Capturile de pagină întreagă `dupa-articol-*.webp` din §15 au fost refăcute cu noul H1. `npm run build` + garda: `14 page(s) built`, `check-placeholders: curat.`
+
+**Capturi** (dsf 2, articolul CBT, de sus până sub antet):
+
+| | Înainte | După |
+| --- | --- | --- |
+| 390px | ![](typography-tokens/inainte-articol-h1-390.webp) | ![](typography-tokens/dupa-articol-h1-390.webp) |
+| 1440px | ![](typography-tokens/inainte-articol-h1-1440.webp) | ![](typography-tokens/dupa-articol-h1-1440.webp) |
+
+---
+
+## 18. LCP pe mobil (Lighthouse)
+
+**Condiții, exact cum au fost:**
+- Lighthouse 12.8.2, presetul implicit: `formFactor: mobile`, `throttlingMethod: simulate` (Lantern; Moto G Power, slow 4G, CPU 4×).
+- Chromium 1243 headless, doar categoria performance, câte 3 rulări pe URL; raportez mediana.
+- Toate cele trei versiuni au fost servite din `dist/`, pe `localhost`, de același server static (`scripts/serve.cjs`, fără compresie, `Cache-Control: no-cache`).
+- La `d8867b1`, fonturile vin de la `fonts.googleapis.com` / `fonts.gstatic.com`, prin rețeaua reală a containerului, adică prin proxy. Toate cererile au răspuns 200.
+- Cel mai lung articol e `/blog/ce-este-terapia-cognitiv-comportamentala/`.
+
+**Versiunile măsurate:**
+- **`develop` (înainte)**: `develop` de acum, `2bd84a6`, cu același conținut ca `daab21d`. Conține deja token-urile și fonturile self-hosted, dar nu și schimbarea de H1 de articol.
+- **branch (după)**: `design/typography-tokens`, cu schimbarea din §17.
+- **`d8867b1`**: `develop` dinainte de merge (Google Fonts, paleta veche), ca referință. Promptul a cerut „develop” ca stare de dinainte. Fiindcă merge-ul era deja făcut, `develop` actual nu mai e starea de dinainte de tipografie, așa că am adăugat și acest punct.
+
+| Versiune | Pagină | LCP rulările 1 / 2 / 3 (ms) | **LCP median** | FCP median | Element LCP |
+| --- | --- | --- | --- | --- | --- |
+| `d8867b1` | homepage | 3981 / 4085 / 3959 | **3981 ms** | 3959 ms | `p.lead` (hero) |
+| `d8867b1` | articol | 3655 / 3700 / 3662 | **3662 ms** | 2612 ms | `h1` |
+| `develop` | homepage | 3302 / 3303 / 3302 | **3302 ms** | 2552 ms | `p.lead` (hero) |
+| `develop` | articol | 2703 / 2702 / 2703 | **2703 ms** | 1952 ms | `h1` |
+| branch | homepage | 3303 / 3303 / 3304 | **3303 ms** | 2553 ms | `p.lead` (hero) |
+| branch | articol | 2705 / 2703 / 2703 | **2703 ms** | 1953 ms | `h1` |
+
+Fonturile descărcate în rularea 1 (auditul `network-requests`):
+- `d8867b1`: foaia CSS Google + 6 woff2 pe homepage, foaia CSS + 4 woff2 pe articol;
+- `develop` și branch: 6 woff2 pe homepage, 4 pe articol, toate self-hosted.
+
+Măsurătorile sunt locale și simulate. Nu sunt valori de teren (CrUX), iar serverul de test nu comprimă.
+
+```bash
+node docs/typography-tokens/scripts/serve.cjs <dist> <port>     # un server pentru fiecare versiune: 4400 / 4401 / 4402
+docs/typography-tokens/scripts/lh.sh                            # 3 versiuni × 2 pagini × 3 rulări
+node docs/typography-tokens/scripts/h1lines.cjs <port> <prefix> docs/typography-tokens
+```
+
+`lh.sh` și `h1lines.cjs` au căile din scratchpad-ul sesiunii. Le-am păstrat ca referință verbatim pentru ce s-a rulat.
+
