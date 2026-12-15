@@ -92,7 +92,7 @@ const extraSchema = [
         {service.how.map((s, i) => (
           <div class="step reveal">
             <div class="num">{String(i + 1).padStart(2, '0')}</div>
-            <h4>{s.t}</h4>
+            <h3 class="step-h">{s.t}</h3>
             <p>{s.d}</p>
           </div>
         ))}

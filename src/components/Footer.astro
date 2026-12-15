@@ -12,18 +12,18 @@ const year = new Date().getFullYear();
         <p>Psihoterapie online pentru adulți din Brașov și din toată țara.</p>
       </div>
       <div class="foot-col">
-        <h5>Navigare</h5>
+        <h2 class="foot-title">Navigare</h2>
         <a href={withBase('/despre')}>Despre mine</a>
         <a href={withBase('/servicii')}>Servicii</a>
         <a href={withBase('/blog')}>Blog</a>
         <a href={withBase('/contact')}>Contact</a>
       </div>
       <div class="foot-col">
-        <h5>Servicii</h5>
+        <h2 class="foot-title">Servicii</h2>
         {SERVICES.map((s) => <a href={withBase(`/servicii/${s.slug}`)}>{s.navLabel}</a>)}
       </div>
       <div class="foot-col">
-        <h5>Contact</h5>
+        <h2 class="foot-title">Contact</h2>
         <a href={withBase('/contact')}>Contact</a>
         <span class="foot-note">{siteConfig.identity.city}, {siteConfig.identity.country}</span>
       </div>
@@ -31,6 +31,7 @@ const year = new Date().getFullYear();
     <div class="foot-bottom">
       <span>© {year} {siteConfig.identity.name}. Toate drepturile rezervate.</span>
       <span>Membră {siteConfig.professional.copsiMembership}</span>
+      <a href={withBase('/confidentialitate')}>Confidențialitate și date de identificare</a>
     </div>
   </div>
 </footer>

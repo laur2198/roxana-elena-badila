@@ -75,6 +75,11 @@ p, .lead { text-wrap: pretty; }
 .contact-info > p,
 .article-cta p,
 .cred-note { max-width: var(--measure); }
+/* /confidentialitate: datele de identificare (Legea 365/2002, art. 5) */
+.legal-id { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: var(--s-1) var(--s-3); margin: var(--s-2) 0 var(--s-3); }
+.legal-id dt { font-weight: 600; }
+.legal-id dd { margin: 0; }
+@media (max-width: 640px) { .legal-id { grid-template-columns: 1fr; gap: 0; } .legal-id dd { margin-bottom: var(--s-2); } }
 
 /* Româna are cuvinte lungi („cognitiv-comportamentală", „psihoterapeut").
    În coloane înguste apăreau goluri mari între cuvinte. Despărțirea se
@@ -306,7 +311,9 @@ nav.site-nav {
   display: flex; align-items: center; justify-content: center; margin-bottom: var(--s-3); color: var(--text);
 }
 .card .ic svg { width: 26px; height: 26px; }
-.card h3 { margin-bottom: 12px; }
+.card h3, .card .card-title { margin-bottom: 12px; }
+/* h2 sub h1 pe /servicii și /blog (fără h2 intermediar), cu aspectul unui h3 */
+.card-title { font-size: var(--fs-h3); line-height: var(--lh-h3); letter-spacing: -.01em; }
 .card p { color: var(--ink-soft); font-size: var(--fs-small); }
 .card .card-link { color: var(--link); font-weight: 500; font-size: var(--fs-small); display: inline-flex; align-items: center; gap: var(--s-1); margin-top: 12px; }
 .card .card-link svg { width: 15px; height: 15px; transition: transform var(--dur-base) var(--ease); }
@@ -391,7 +398,8 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .foot-brand { font-family: var(--font-head); font-size: var(--fs-h3); font-weight: 500; color: var(--white); margin-bottom: var(--s-1); }
 .foot-brand span { display: block; font-family: var(--font-body); font-size: var(--fs-overline); letter-spacing: .12em; text-transform: uppercase; color: var(--c-footer-muted); margin-top: 4px; }
 .foot-brand-block p { max-width: 24em; opacity: .9; font-size: var(--fs-small); }
-.foot-col h5 { font-family: var(--font-body); font-size: var(--fs-overline); letter-spacing: .1em; text-transform: uppercase; color: var(--c-footer-muted); margin-bottom: 12px; font-weight: 600; }
+/* h2 (secțiunile footer-ului sunt la nivelul lui <main>), aspect de etichetă mică */
+.foot-col .foot-title { font-family: var(--font-body); font-size: var(--fs-overline); line-height: var(--lh-body); letter-spacing: .1em; text-transform: uppercase; color: var(--c-footer-muted); margin-bottom: 12px; font-weight: 600; font-variation-settings: normal; text-wrap: wrap; }
 .foot-col a { display: block; color: var(--c-footer-text); text-decoration: none; font-size: var(--fs-small); margin-bottom: var(--s-1); opacity: .9; transition: opacity var(--dur-base) var(--ease); }
 .foot-col a:hover { opacity: 1; }
 .foot-col .foot-note { display: block; color: var(--c-footer-muted); font-size: var(--fs-small); }
@@ -451,7 +459,7 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .post-card .post-cover { aspect-ratio: 16/9; width: 100%; object-fit: cover; background: linear-gradient(155deg, var(--c-photo-from), var(--c-photo-to)); }
 .post-card .post-body { padding: var(--card-pad); display: flex; flex-direction: column; flex: 1; }
 .post-card .post-cat { font-size: var(--fs-overline); letter-spacing: .1em; text-transform: uppercase; color: var(--text); font-weight: 600; margin-bottom: 12px; }
-.post-card h3 { margin-bottom: 12px; }
+.post-card h3, .post-card .card-title { margin-bottom: 12px; }
 .post-card p { color: var(--ink-soft); font-size: var(--fs-small); margin-bottom: var(--s-2); flex: 1; }
 .post-meta { font-size: var(--fs-caption); font-variant-numeric: tabular-nums; color: var(--ink-soft); display: flex; gap: var(--s-2); flex-wrap: wrap; align-items: center; }
 .post-meta .dot-sep { width: 3px; height: 3px; border-radius: var(--radius-full); background: var(--ink-soft); opacity: .5; }

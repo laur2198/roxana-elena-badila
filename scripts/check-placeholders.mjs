@@ -26,8 +26,8 @@
  * dependență nouă)
  *
  * ─── LIMITARE CUNOSCUTĂ ───────────────────────────────────────────────────
- * `isLive` se citește din `src/site.config.ts` ca TEXT, prin regex, fiindcă un
- * `.mjs` nu poate importa `.ts` fără loader. Funcționează cât timp `isLive`
+ * `isLive` se citește din `src/site.config.ts` ca TEXT, prin regex (scris când
+ * Node nu importa `.ts`; `legal.entityName` se importă direct, Node ≥ 22.18). Funcționează cât timp `isLive`
  * rămâne un literal boolean pe un singur rând. Dacă devine expresie calculată,
  * detecția pică — scriptul semnalează explicit și tratează site-ul ca NElansat
  * (varianta permisivă), ca să nu blocheze build-ul pe o eroare proprie.
@@ -43,10 +43,22 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 import { isProductionBuild, buildReason } from './build-env.mjs';
+import { siteConfig } from '../src/site.config.ts';
 
 const DIST = 'dist';
 const CONFIG = 'src/site.config.ts';
 const SCANNED_EXT = new Set(['.html', '.txt', '.xml', '.json', '.md']);
+/** Singura pagină pe care apare denumirea juridică (vezi regula „cabinet”). */
+const LEGAL_PAGE = 'dist/confidentialitate/index.html';
+const ENTITY_NAME = siteConfig.legal.entityName;
+
+/** `index` cade în interiorul unei apariții exacte a lui `needle` în `line`? */
+function occursAt(line, needle, index) {
+  for (let i = line.indexOf(needle); i !== -1; i = line.indexOf(needle, i + 1)) {
+    if (index >= i && index < i + needle.length) return true;
+  }
+  return false;
+}
 
 /** Tipare blocante MEREU — regresii care nu trebuie să reapară niciodată. */
 /** Placeholder: blocant în producție, avertisment în rest. */
@@ -57,12 +69,15 @@ const PLACEHOLDER = [
 /** Blocante MEREU, pe orice branch. */
 const ALWAYS = [
 
-  // Spațiu fizic. Tiparele sunt intenționat precise: un simplu /cabinet/ ar
-  // declanșa pe „Nu există cabinet fizic." din llms.txt — exact propoziția
-  // care corectează problema.
-  { re: /la cabinet/gi, why: 'afirmă un cabinet fizic (nu există)' },
-  { re: /în cabinet/gi, why: 'afirmă un cabinet fizic (nu există)' },
-  { re: /cabinetul/gi, why: 'afirmă un cabinet fizic (nu există)' },
+  // Spațiu fizic. ORICE „cabinet” e interzis, cu o singură excepție exactă:
+  // denumirea juridică `legal.entityName` („Cabinet individual de psihologie …”,
+  // forma de exercitare), DOAR pe pagina legală /confidentialitate/ (Legea
+  // 365/2002, art. 5). Pe orice altă pagină, inclusiv aceeași denumire, pică.
+  {
+    re: /cabinet/gi,
+    why: 'afirmă un cabinet fizic (nu există); denumirea juridică e permisă doar pe /confidentialitate/',
+    allow: (file, line, index) => file === LEGAL_PAGE && occursAt(line, ENTITY_NAME, index),
+  },
   { re: /față în față/gi, why: 'sugerează întâlniri fizice' },
 
   // Locație în date structurate.
@@ -130,9 +145,11 @@ function scan(files, rules) {
       for (const rule of rules) {
         rule.re.lastIndex = 0;
         let m;
+        const rel = relative(process.cwd(), file).replace(/\\/g, '/');
         while ((m = rule.re.exec(line)) !== null) {
+          if (rule.allow && rule.allow(rel, line, m.index)) continue;
           findings.push({
-            file: relative(process.cwd(), file).replace(/\\/g, '/'),
+            file: rel,
             line: i + 1,
             match: m[0],
             why: rule.why,

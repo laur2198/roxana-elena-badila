@@ -10,8 +10,9 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/build-headers.mjs && node scripts/check-site-url.mjs && node scripts/check-font-coverage.mjs && node scripts/check-placeholders.mjs",
-    "check": "node scripts/check-site-url.mjs && node scripts/check-font-coverage.mjs && node scripts/check-placeholders.mjs",
+    "build": "astro build && node scripts/build-headers.mjs && node scripts/check-site-url.mjs && node scripts/check-outline.mjs && node scripts/check-og.mjs && node scripts/check-font-coverage.mjs && node scripts/check-placeholders.mjs",
+    "check": "node scripts/check-site-url.mjs && node scripts/check-outline.mjs && node scripts/check-og.mjs && node scripts/check-font-coverage.mjs && node scripts/check-placeholders.mjs",
+    "og": "node scripts/build-og.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
