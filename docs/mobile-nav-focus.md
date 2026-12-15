@@ -1,0 +1,181 @@
+# Focus pe link-uri invizibile în meniul mobil închis
+
+**Branch:** `fix/mobile-nav-focus`, creat din `develop` (`eb9f090`).
+**Stare:** PAS 1 (inventar + propunere). **Nu am modificat cod.** Aștept confirmarea soluției din §3.
+
+Măsurătorile sunt făcute cu Playwright (Chromium) și axe-core 4.14.1, pe build-ul de pe `develop`, servit local. Scriptul e `docs/mobile-nav-focus/navaudit.cjs`.
+
+---
+
+## 1. Inventar
+
+### 1.1 Componenta
+
+- **Fișier:** [src/components/Header.astro](../src/components/Header.astro), inclus o singură dată în [Base.astro](../src/layouts/Base.astro).
+- **Același DOM pentru desktop și mobil:**
+  - `<nav class="site-nav">` conține brandul, butonul `#menuBtn` și panoul `div#navLinks.nav-links`;
+  - panoul conține: Despre mine · Servicii (`.drop-toggle`) + `.drop-menu` cu 5 link-uri · Blog · CTA `.btn`.
+  - În total sunt **9 link-uri** în panou.
+- `<nav>` **nu are `aria-label`**. Celelalte două `<nav>` din site au: „Breadcrumb” și „Cuprins”.
+
+### 1.2 Cum se deschide și se închide
+
+**CSS** ([global.css:190-209](../src/styles/global.css#L190), `@media (max-width: 860px)`):
+
+```css
+.nav-links      { position: fixed; inset: var(--layout-nav-h) 0 auto 0; transform: translateY(-130%); transition: transform … }
+.nav-links.open { transform: translateY(0); }
+.menu-btn       { display: block; }   /* peste 860px: display: none */
+```
+
+Starea închisă e **doar o translație**. Nu se folosește `visibility`, `display`, `hidden` sau `inert`, așa că link-urile rămân în ordinea tab-ului și în arborele de accesibilitate.
+
+**JS** ([Header.astro:45-60](../src/components/Header.astro#L45), script de tip modul, rulat după parsare):
+- un click pe buton face toggle pe `.open` și pune `aria-expanded = open`;
+- un click pe orice link din panou scoate `.open` și pune `aria-expanded = "false"`;
+- **lipsesc:** schimbarea etichetei, mutarea focusului, Escape, închiderea când focusul părăsește meniul și tratarea redimensionării ferestrei.
+
+### 1.3 Atributele ARIA de acum
+
+| Element | Atribut | Valoare | Observație |
+| --- | --- | --- | --- |
+| `#menuBtn` | `aria-expanded` | `false` → `true` la click | e sincronizat la click și la click pe link |
+| `#menuBtn` | `aria-controls` | `navLinks` | corect |
+| `#menuBtn` | `aria-label` | „Deschide meniul” | **nu se schimbă niciodată**: rămâne „Deschide meniul” și cu meniul deschis |
+| `#menuBtn` | iconiță | `menu` | aceeași în ambele stări; `Icon.astro` nu are o iconiță „închide” |
+| `#navLinks` | `hidden`, `inert`, `aria-hidden` | absente | |
+
+### 1.4 Comportament măsurat la 390px, cu JS
+
+**Secvența de Tab cu meniul închis** (homepage):
+
+| # | Element | În panou | Pe ecran |
+| --- | --- | --- | --- |
+| 1 | `a.skip-link` „Sari la conținut” | | apare la focus |
+| 2 | `a.brand` | | ✔ |
+| 3 | `button#menuBtn` „Deschide meniul” | | ✔ |
+| **4–12** | **Despre mine · Servicii · Toate serviciile · Psihoterapie individuală adulți · Evaluare psihologică clinică · Consiliere psihologică · Ședințe online · Blog · Cum luăm legătura** | **da** | **✘, panoul e la y = −666 … −95px** |
+| 13 | `a.btn` „Cum luăm legătura” (hero) | | ✔ |
+| 14–37 | conținutul paginii și footer-ul | | |
+
+**Rezultat: 9 opriri de focus invizibile**, între buton și conținut. Coordonatele panoului nu depind de scroll, pentru că e `position: fixed`.
+
+Coloana „Pe ecran” din scriptul brut apare ca „INVIZIBIL” și pentru conținutul de sub pliu. Acolo e doar un artefact de măsurare: `scroll-behavior: smooth` nu termină scroll-ul în 40ms. Pentru panou, valoarea e corectă.
+
+**Arborele de accesibilitate cu meniul închis** (`locator('#navLinks').ariaSnapshot()`): toate cele 9 link-uri sunt expuse. Un cititor de ecran le citește deși nu se văd.
+
+**Cu meniul deschis** (focus pe buton, apoi Enter):
+- `aria-expanded = "true"`, dar eticheta rămâne „Deschide meniul”;
+- **focusul rămâne pe buton**;
+- Tab parcurge cele 9 link-uri, apoi **iese din panou în conținutul de dedesubt, cu meniul încă deschis**. Primul element de după panou e CTA-ul din hero, aflat la y ≈ 600px, **sub panoul deschis** (care acoperă y = 76 … 647px). Focusul ajunge astfel pe un element acoperit (WCAG 2.4.11);
+- **Escape nu face nimic**: meniul rămâne deschis, cu `aria-expanded = "true"`.
+
+**axe-core pe `nav.site-nav`:** 0 încălcări cu meniul închis și 0 cu meniul deschis. **Atenție:** axe nu detectează elemente focusabile mutate în afara ecranului cu transform. „Zero încălcări” e condiție necesară, dar nu demonstrează că problema e rezolvată. Dovada e secvența de Tab și snapshot-ul ARIA.
+
+### 1.5 Fără JS (390px, `javaScriptEnabled: false`)
+
+**Meniul e complet inaccesibil.** Panoul stă la translație −130%, iar butonul nu face nimic. **0 din 9 link-uri** sunt vizibile sau accesibile pe mobil. E mai grav decât presupunea promptul. Captura: `docs/mobile-nav-focus/inainte-nojs-390.png`.
+
+### 1.6 Desktop (1440px)
+
+Butonul are `display: none`, iar panoul e afișat permanent pe rând (`transform: none`).
+
+**Secvența de Tab de referință** (36 de opriri), pe care trebuie să o regăsesc identic după fix:
+
+1. skip-link
+2. brand
+3. Despre mine
+4. Servicii
+5. Toate serviciile
+6. Psihoterapie individuală adulți
+7. Evaluare psihologică clinică
+8. Consiliere psihologică
+9. Ședințe online
+10. Blog
+11. Cum luăm legătura (nav)
+12. Cum luăm legătura (hero)
+13. Vezi serviciile
+14. Mai multe despre mine
+15–18. 4 carduri de servicii
+19. Toate serviciile
+20–22. 3 carduri de articole
+23. Toate articolele
+24–26. 3 × `summary` FAQ
+27. Cum luăm legătura
+28–36. 9 link-uri din footer
+
+Opririle 5–9 sunt link-urile din dropdown. Pe desktop sunt în ordinea tab-ului intenționat: dropdown-ul se deschide prin `:focus-within`.
+
+axe 1440: 0 încălcări.
+
+---
+
+## 2. Cauze
+
+1. Starea închisă e ascunsă doar vizual (`transform`), nu și semantic.
+2. Nu există o stare „fără JS”: CSS-ul presupune că există JS care să deschidă panoul.
+3. JS-ul tratează doar click-ul. Lipsesc tastatura (Escape), focusul (mutarea la deschidere, revenirea la închidere, ieșirea din panou) și eticheta.
+
+---
+
+## 3. Soluția propusă
+
+Folosesc **modelul „disclosure”** din WAI-ARIA APG: un buton cu `aria-expanded` care controlează un panou. Meniul de navigare nu e un dialog modal, așa că **nu blochez focusul în panou**. Când focusul iese din panou, meniul se închide.
+
+### 3.1 Stări
+
+| Stare | Condiție | Panou |
+| --- | --- | --- |
+| Fără JS, orice lățime | `<html>` nu are clasa `js` | Mobil: listă statică sub header, cu butonul ascuns. Desktop: neschimbat. |
+| JS, mobil, închis | `html.js`, ≤ 860px, fără `.open` | **atributul `inert`** + `visibility: hidden` (după terminarea tranziției) |
+| JS, mobil, deschis | `.open` | fără `inert`, `visibility: visible` |
+| JS, desktop | > 860px | **niciodată `inert`**; CSS-ul de desktop rămâne identic |
+
+`inert` scoate link-urile din ordinea tab-ului și din arborele de accesibilitate, cum cere promptul. `visibility: hidden` e o a doua barieră, în CSS, pentru browserele fără `inert` (Safari < 15.5). Ambele sunt legate de media query, deci desktopul nu e atins.
+
+### 3.2 Ce schimb, concret
+
+1. **`Base.astro`, în `<head>`:** un script inline de o linie, `document.documentElement.classList.add('js')`, rulat înainte de randare, ca să nu existe un flash de meniu deschis. Toate regulile CSS ale meniului pliabil trec sub `html.js`.
+2. **`global.css`, în `@media (max-width: 860px)`:**
+   - `html:not(.js)`: panoul `position: static`, `transform: none`, ca listă sub brand; `.menu-btn { display: none }`;
+   - `html.js .nav-links:not(.open)`: `visibility: hidden`, cu `transition: transform …, visibility 0s linear var(--dur-base)`, ca vizibilitatea să dispară după animația de închidere, nu înainte;
+   - reduced-motion e deja acoperit de regula globală.
+3. **`Header.astro`, script:**
+   - `setOpen(open, { focus })` sincronizează `.open`, `aria-expanded`, `aria-label` („Deschide meniul” / „Închide meniul”), iconița și `inert`;
+   - **deschidere** → focus pe primul link (Despre mine);
+   - **Escape** (focus în panou sau pe buton) → închide și mută focusul pe buton;
+   - **`focusout`**: dacă focusul pleacă în afara butonului și a panoului, meniul se închide fără să mute focusul. Așa dispare și problema de la 2.4.11, cu focusul sub panou;
+   - click pe link → închide, ca acum;
+   - **`matchMedia('(max-width: 860px)')`** → la trecerea pe desktop scoate `inert` și `.open`; la revenirea pe mobil pune `inert`.
+4. **`Icon.astro`:** adaug iconița `close` (un X din două linii, în același stil cu `menu`). Butonul își schimbă iconița după stare.
+5. **`<nav aria-label="Principal">`:** o îmbunătățire mică. Diferențiază navigația principală de „Breadcrumb” și „Cuprins” pentru cititoarele de ecran. **De confirmat**, pentru că nu e cerută explicit.
+
+### 3.3 Ce nu schimb
+
+- Desktopul: markup, CSS și ordinea de Tab. Verificarea 4 compară cu lista din §1.6.
+- Comportamentul dropdown-ului „Servicii” pe desktop (`:hover` / `:focus-within`).
+- Aspectul meniului deschis pe mobil.
+
+### 3.4 Verificări după implementare
+
+Exact cele cerute:
+1. secvența de Tab la 390px, cu meniul închis;
+2. deschidere, Tab, Escape, cu focusul înapoi pe buton;
+3. axe pe header, închis și deschis;
+4. secvența de Tab la 1440px, identică cu §1.6;
+5. build + gardă.
+
+Plus:
+- snapshot-ul ARIA cu meniul închis (0 link-uri expuse);
+- testul fără JS (9 din 9 link-uri accesibile);
+- `focusout`: Tab după ultimul link închide meniul;
+- redimensionare 390 → 1440 → 390 cu meniul deschis.
+
+---
+
+## 4. Decizii pentru tine
+
+1. **Soluția din §3**, cu `inert` + `visibility` și modelul disclosure fără blocarea focusului. Recomandarea mea.
+2. **Fără JS pe mobil:** panoul afișat ca listă statică sub header (recomandat). Alternativa e `<details>`, dar ar complica desktopul. Lista ocupă ~500px verticali deasupra conținutului, doar pentru vizitatorii fără JS.
+3. **`aria-label="Principal"`** pe `<nav>`: da sau nu.
+4. **Iconița X** pentru starea deschisă: da sau nu. Fără ea, se schimbă doar eticheta citită, iar vizual butonul rămâne același.
