@@ -1,7 +1,9 @@
 # Token-uri tipografice și de spațiere — studiu design 14 dec. 2026
 
 **Branch:** `design/typography-tokens`, creat din `origin/develop` (`d8867b1`).
-**Stare:** PAS 1 (inventar) încheiat. Implementarea așteaptă confirmarea deciziilor din §8.
+**Stare:** implementat, cu recomandările din §8 confirmate („OK cu recomandările”). Build-ul și garda trec. **Nu e făcut merge în `develop`**: aștept decizia.
+
+**Pe scurt:** valorile calculate se potrivesc cu ținta. Contrastul nu are niciun eșec AA real; singurul „eșec” e un fals pozitiv, explicat în §11. Focusul e vizibil pe toate cele 4 fundaluri, iar reduced-motion e respectat. Diacriticele nu cad niciodată pe fontul de rezervă (verificat cu CDP). **Câștigul de greutate la fonturi e practic zero** (−0,7%), nu −12% cum estimasem în §2.4. Motivul e explicat în §12.
 
 ---
 
@@ -251,7 +253,7 @@ Ce iese de aici:
 
 ---
 
-## 8. Decizii necesare înainte de implementare
+## 8. Decizii (confirmate: „OK cu recomandările”)
 
 Fiecare are o recomandare. „OK cu recomandările” ajunge ca răspuns.
 
@@ -312,6 +314,253 @@ Mediul acestei sesiuni are ca branch de push desemnat `claude/magical-cannon-9z2
 
 ---
 
-## 9-14. (de completat după implementare)
+## 9. Fișiere modificate
 
-Fișiere modificate · comenzi și output · valori măsurate după · contrast pe paginile reale · greutatea fonturilor · screenshot-uri după · abateri.
+| Fișier | Ce s-a schimbat |
+| --- | --- |
+| `package.json`, `package-lock.json` | `devDependencies`: `@fontsource-variable/fraunces@5.3.2`, `@fontsource-variable/inter@5.3.2`, fixate exact. Sunt doar sursă pentru script; build-ul nu le folosește. |
+| `scripts/build-fonts.py` *(nou)* | Copiază 4 fișiere, generează cele 2 instanțe italice (wght 500, opsz păstrat) și verifică diacriticele. Iese cu eroare dacă lipsește vreuna. |
+| `src/assets/fonts/*.woff2` *(nou, 6 fișiere, 340 268 B)* | Fraunces drept latin / latin-ext, Fraunces italic 500 latin / latin-ext, Inter latin / latin-ext. |
+| `src/styles/fonts.css` *(nou)* | 6 `@font-face`, câte unul pe subset, cu `unicode-range`-ul lui și `font-display: swap`. |
+| `src/layouts/Base.astro` | **Eliminat Google Fonts** (2× preconnect + foaia CSS). Adăugat preload pentru Inter latin și Fraunces latin drept, prin import `?url` (URL hashuit identic cu cel din CSS, verificat în `dist/`). `theme-color` vine acum din config. |
+| `src/site.config.ts` | `identity.themeColor: '#FAF7F2'`, adică `--bg`. Înlocuiește `#5B7468`, rămas pe valoarea veche. |
+| `src/styles/tokens.css` | Rescris pe token-urile din studiu (§8.1–8.7). Eliminate: `--sage-deep`, `--sage-hover`, `--sage-soft`, `--cream`, `--cream-2`, `--ink`, `--font-display`, `--fs-sm/base/md/lg/xl/2xl`, `--radius-lg/sm/xs`, `--layout-gutter`, `--layout-narrow`. Adăugate: `--fs-lead`, `--lh-*`, `--measure`, `--s-*`, `--section-y`, `--gutter`, `--card-pad`, `--link`. |
+| `src/styles/global.css` | Rescris pe token-uri. Titluri h1–h4 cu mărimi și line-height din token-uri; accentul `em`; regula `--link` pe fundalurile nuanțate; butoane pe `--accent`; `--sage` doar ca decor; `.sec`/`.hero` pe `--section-y`, carduri pe `--card-pad`, gutiera pe `--gutter`. Eliminate regulile din media query-uri care schimbau paddingul (gutieră 48/32, `.sec` 64/48, `.hero`, `.card`, `.form`): acum vin din token-uri. |
+| `src/pages/index.astro`, `despre.astro`, `contact.astro`, `404.astro`, `servicii/index.astro`, `servicii/[slug].astro`, `blog/index.astro`, `blog/[slug].astro` | **Toate stilurile inline din §3.1 au fost eliminate.** Au fost înlocuite cu clase pe token-uri: `.sec-follow`, `.prose.flush`, `.steps-3`, `.page-head-cta`, `.page-error*`, `.article-faq`, `.empty-note`. Cele 4 mărimi de h1/h2 scrise direct trec pe token-uri. În `blog/[slug]` am adăugat containerul `.article-col` (§14.12). |
+| `src/pages/dev/tokens.astro` | Actualizat la noile token-uri. Are în plus o mostră de `--measure`, una de accent în titlu și diacritice în cele 3 fețe. |
+| `.gitignore` | `.venv-fonts/`, mediul Python pentru `build-fonts.py` |
+| `docs/typography-tokens/` | Capturi înainte/după, captura cu diacritice mărite și `scripts/` (scripturile de măsurare folosite mai jos) |
+
+---
+
+## 10. Comenzi rulate și output
+
+```bash
+git fetch origin develop
+git checkout -b design/typography-tokens origin/develop
+npm ci
+npm i -D -E @fontsource-variable/fraunces@5.3.2 @fontsource-variable/inter@5.3.2
+python3 -m venv .venv-fonts && .venv-fonts/bin/pip install "fonttools[woff]==4.*" brotli   # fonttools 4.69.1
+.venv-fonts/bin/python scripts/build-fonts.py
+```
+```
+Fișiere în src/assets/fonts:
+  fraunces-latin-normal.woff2            67380 B  axe: opsz 9–144, wght 100–900 U+00C2 U+00E2 U+00CE U+00EE
+  fraunces-latin-ext-normal.woff2        59472 B  axe: opsz 9–144, wght 100–900 U+0218 U+0219 U+021A U+021B U+0102 U+0103
+  inter-latin-normal.woff2               48368 B  axe: wght 100–900           U+00C2 U+00E2 U+00CE U+00EE
+  inter-latin-ext-normal.woff2           85164 B  axe: wght 100–900           U+0218 U+0219 U+021A U+021B U+0102 U+0103
+  fraunces-latin-italic-500.woff2        42200 B  axe: opsz 9–144             U+00C2 U+00E2 U+00CE U+00EE
+  fraunces-latin-ext-italic-500.woff2    37684 B  axe: opsz 9–144             U+0218 U+0219 U+021A U+021B U+0102 U+0103
+Total: 340268 B · italic 500: 79884 B
+Diacritice românești: toate prezente.
+```
+
+Verificare fonttools separată, pe reuniunea cmap-urilor fiecărei familii (`.venv-fonts/bin/python -I docs/typography-tokens/scripts/union.py`):
+
+```
+fraunces-*-normal      U+0218:latin-ext U+0219:latin-ext U+021A:latin-ext U+021B:latin-ext U+0102:latin-ext U+0103:latin-ext U+00C2:latin U+00E2:latin U+00CE:latin U+00EE:latin
+fraunces-*-italic-500  U+0218:latin-ext U+0219:latin-ext U+021A:latin-ext U+021B:latin-ext U+0102:latin-ext U+0103:latin-ext U+00C2:latin U+00E2:latin U+00CE:latin U+00EE:latin
+inter-*-normal         U+0218:latin-ext U+0219:latin-ext U+021A:latin-ext U+021B:latin-ext U+0102:latin-ext U+0103:latin-ext U+00C2:latin U+00E2:latin U+00CE:latin U+00EE:latin
+```
+
+Toate cele 10 codepoint-uri sunt prezente în fiecare familie, fiecare în subsetul al cărui `unicode-range` îl acoperă.
+
+```bash
+npm run build
+```
+```
+> astro build && node scripts/check-placeholders.mjs
+09:13:15 [content] Syncing content
+09:13:15 [content] Synced content
+09:13:15 [build] 14 page(s) built in 1.17s
+09:13:15 [build] Complete!
+check-placeholders: 19 fișiere scanate în dist/ · mod: nelansat (doar verificări de regresie)
+check-placeholders: curat.
+```
+
+```bash
+grep -rl "googleapis\|gstatic" dist src      # → nimic: zero referințe Google Fonts
+npx astro preview --port 4321
+node docs/typography-tokens/scripts/measure.cjs docs/typography-tokens dupa   # valori, lungime de rând, rețea, capturi
+node docs/typography-tokens/scripts/verify.cjs  docs/typography-tokens        # valori, fonturi (CDP), contrast, focus, mișcare
+node docs/typography-tokens/scripts/grad.cjs                                  # contrast exact pe gradienții placeholder
+```
+
+Scripturile folosesc Playwright cu Chromium-ul preinstalat în mediu și `sharp` din proiect.
+
+---
+
+## 11. Valori măsurate (`getComputedStyle`, Chromium)
+
+| | Țintă 390px | **Măsurat 390px** | Țintă 1440px | **Măsurat 1440px** |
+| --- | --- | --- | --- | --- |
+| body | 18px / 29.7px | **18px / 29.7px** ✔ | 19px / 31.35px | **19px / 31.35px** ✔ |
+| H1 | 36px | **36.13px** / 41.55px | 60px | **60px** / 69px ✔ |
+| H2 | 28px | **28.08px** / 33.69px | 40px | **40px** / 48px ✔ |
+| H3 | 22px | **22px** / 27.5px ✔ | 26px | **26px** / 32.5px ✔ |
+| Lead | (20px) | 20.05px | (22px) | 22px |
+| Familie / greutate titluri | Fraunces 500 | Fraunces 500 ✔ | | ✔ |
+| `h1 em` | `--accent`, italic 500 | `rgb(200,30,120)` ✔ | | ✔ |
+
+H1 și H2 dau 36.13 / 28.08 la 390px, nu 36 / 28. Așa e definit clamp-ul din prompt: minimul se atinge doar sub 385px (H1: 25.6px + 2.7vw = 36px ⇒ vw = 385px) și sub 384px (H2). Valorile sunt corecte față de token-uri.
+
+**Lungimea rândului.** Lățimea elementului împărțită la lățimea medie a caracterului, măsurată cu canvas `measureText` pe „Ștefan își țese țesătura în Brașov”, în fontul și la mărimea paragrafului:
+
+| Paragraf | 390px | 1440px | Țintă |
+| --- | --- | --- | --- |
+| articol CBT, `.prose p` (cel mai lung, 383 car.) | 342px / 8.174 = **41.8** | 608px / 8.628 = **70.5** | ~44 / ~70 |
+| homepage, `.about-grid p` (cel mai lung, 228 car.) | 342px → **41.8** | 555px → **64.3** | limitat de coloana grilei, nu de `--measure` |
+
+La 1440px ținta se atinge datorită lui `32em` (§8.5). La 390px rezultatul e 41.8, nu 44, cum era prevăzut în §7.1: 44 de caractere la 18px ar cere 362px de text, adică o gutieră de 14px.
+
+---
+
+## 12. Fonturi
+
+**`document.fonts`** pe homepage, fețele cu status `loaded`: `Fraunces normal 100 900` ×2 (latin, latin-ext) · `Fraunces italic 500` ×2 · `Inter normal 100 900` ×2.
+
+**Fontul folosit efectiv pe fiecare glifă** (CDP `CSS.getPlatformFontsForNode`, care raportează fontul real din care a fost randată fiecare glifă). Pe textul injectat „Ștefan își țese țesătura în Brașov”, la 48px:
+
+| Element | Fonturi raportate |
+| --- | --- |
+| Fraunces drept 500 | `Fraunces (web): 34 glife` |
+| Fraunces italic 500 | `Fraunces (web): 34 glife` |
+| Inter 400 | `Inter (web): 34 glife` |
+| `.hero h1` | `Fraunces (web): 8 glife`, `Fraunces (web): 43 glife` (două fețe: italicul pentru „nespusul”) |
+
+Fraza are 34 de caractere: zero glife de sistem, deci **nimic nu cade pe fontul de rezervă**.
+
+![diacritice](typography-tokens/diacritice-zoom.webp)
+
+**Greutatea transferată** (CDP `Network.loadingFinished.encodedDataLength`, încărcare la rece):
+
+| Pagină | Înainte (Google Fonts) | După (self-hosted) | Diferență |
+| --- | --- | --- | --- |
+| Homepage | 6 fișiere, **344 506 B** | 6 fișiere, **342 188 B (334,2 KiB)** | −2 318 B (−0,7%) |
+| Articol CBT | 4 fișiere, 263 500 B | 4 fișiere, 261 664 B | −1 836 B |
+
+Fișierele de pe homepage după: Inter latin 48 688 · Inter latin-ext 85 484 · Fraunces latin 67 700 · Fraunces latin-ext 59 792 · italic latin 42 520 · italic latin-ext 38 004. Valorile includ headerele HTTP. Fiecare fișier se descarcă o singură dată, deci preload-ul nu dublează nimic.
+
+**De ce nu e câștig de bytes, deși instanța italică are −48% față de sursă:** Google servea deja Fraunces italic ca o singură greutate (400), subsetat, la 81 006 B (38 239 + 42 767). Instanța noastră are 80 524 B. Comparația „149 KB vs 78 KB” din prompt e față de fișierul variabil fontsource, nu față de ce se încărca efectiv. Estimarea mea din §2.4 (−12%) era greșită: am presupus că pe homepage italicul ar avea nevoie doar de subsetul latin. Citatul din „Despre” conține însă ș/ț, deci se încarcă și latin-ext italic.
+
+Câștigurile reale sunt altele:
+- dispar două origini terțe (`fonts.googleapis.com` și `fonts.gstatic.com`, adică DNS + TLS);
+- dispare foaia CSS externă care bloca randarea;
+- Inter latin și Fraunces latin sunt descoperite din `<head>`, prin preload, nu după parsarea CSS-ului.
+
+Nu am măsurat LCP sau FCP: n-am avut un mediu de rețea controlat. Afirmația e calitativă.
+
+---
+
+## 13. Contrast WCAG
+
+Am parcurs **toate cele 14 pagini**, la 390px și la 1440px. Pentru fiecare element cu text propriu și vizibil, am calculat culoarea efectivă: am înmulțit opacitățile strămoșilor și am compus straturile de fundal semitransparente până la primul fundal opac. Pe gradienți, am testat textul față de fiecare capăt al gradientului. Pragul e 4.5 pentru text normal și 3 pentru text mare (≥24px sau ≥18.66px bold). Rezultatul: 24 de perechi distincte.
+
+| Text | Fundal | Raport | Tip (prag) | AA | Apariții / pagini | Exemple |
+| --- | --- | --- | --- | --- | --- | --- |
+| `#2F4A3A` | `#9FB3A4` | 4.38 | normal (4.5) | ✘ **fals pozitiv**, vezi mai jos | 8 / 4 | div.portrait-img span.av |
+| `#C81E78` | `#FAF7F2` | 5.02 | mare (3) | ✔ | 6 / 2 | em |
+| `#C81E78` | `#FAF7F2` | 5.02 | normal (4.5) | ✔ | 16 / 12 | a.btn-ghost, a.active |
+| `#FFFFFF` | `#C81E78` | 5.37 | normal (4.5) | ✔ | 46 / 14 | a.btn |
+| `#C81E78` | `#FFFFFF` | 5.37 | normal (4.5) | ✔ | 16 / 2 | span.card-link |
+| `#2F4A3A` | `#B7C6BB` | 5.46 | normal (4.5) | ✔ | 4 / 2 | div.about-photo |
+| `#5A5A55` | `#E3EAE1` | 5.65 | normal (4.5) | ✔ | 14 / 6 | p (sec-head pe salvie) |
+| `#A3175F` | `#E3EAE1` | 6.02 | normal (4.5) | ✔ | 4 / 1 | a.btn-ghost pe salvie |
+| `#5A5A55` | `#FAF7F2` | 6.49 | normal (4.5) | ✔ | 348 / 14 | p.lead, breadcrumbs, `.sep` |
+| `#5A5A55` | `#FFFFFE` | 6.91 | normal (4.5) | ✔ | 2 / 1 | small (badge) |
+| `#5A5A55` | `#FFFFFF` | 6.93 | normal (4.5) | ✔ | 118 / 12 | p, div.ans |
+| `#2F4A3A` | `#D3DDD5` | 6.97 | normal (4.5) | ✔ | 8 / 4 | placeholder, capătul deschis |
+| `#D4DFD6` | `#2F4A3A` | 7.09 | normal (4.5) | ✔ | 196 / 14 | footer h5, foot-note |
+| `#D6DFD8` | `#2F4A3A` | 7.11 | normal (4.5) | ✔ | 280 / 14 | link-uri footer (opacity .9) |
+| `#2F4A3A` | `#E3E9E2` | 7.87 | normal (4.5) | ✔ | 4 / 2 | about-photo |
+| `#2F4A3A` | `#E3EAE1` | 7.92 | normal (4.5) | ✔ | 113 / 14 | eyebrow, disclaimer, li |
+| `#2F4A3A` | `#E3EAE1` | 7.92 | mare (3) | ✔ | 33 / 10 | h2, h3 |
+| `#2F4A3A` | `#FAF7F2` | 9.09 | normal (4.5) | ✔ | 405 / 14 | brand, quote, h4 |
+| `#2F4A3A` | `#FAF7F2` | 9.09 | mare (3) | ✔ | 167 / 14 | h1, h2, .num |
+| `#2F4A3A` | `#FFFFFE` | 9.68 | normal (4.5) | ✔ | 2 / 1 | strong (badge) |
+| `#2F4A3A` | `#FFFFFF` | 9.72 | normal (4.5) | ✔ | 138 / 12 | summary, post-cat |
+| `#FFFFFF` | `#2F4A3A` | 9.72 | normal (4.5) | ✔ | 14 / 14 | foot-brand |
+| `#2F4A3A` | `#FFFFFF` | 9.72 | mare (3) | ✔ | 16 / 5 | h3 |
+| `#FFFFFF` | `#2F4A3A` | 9.72 | mare (3) | ✔ | 14 / 14 | foot-brand |
+
+**Singurul ✘ e un fals pozitiv al metodei conservatoare.** Textul placeholder (`[ fotografie … ]`) și inițialele din `.av` sunt centrate, deci nu stau niciodată pe capătul închis al gradientului. Calculat exact, prin proiecția dreptunghiului textului pe axa gradientului de 155° (`grad.cjs`), cel mai închis punct de sub text dă:
+
+| Element | Poziția textului pe gradient | Cel mai închis fundal sub text | Raport |
+| --- | --- | --- | --- |
+| `.portrait-img` 1440 / 390 | 0.42–0.58 / 0.37–0.63 | `#B5C5B9` / `#B2C3B6` | **5.38 / 5.25** ✔ |
+| `.about-photo` 1440 | 0.42–0.58 | `#CAD5CB` | **6.41** ✔ |
+| `.av` 1440 / 390 | 0.23–0.77 | `#ABBDAF` | **4.91 / 4.93** ✔ |
+
+Deci **zero eșecuri AA reale la text normal.** Cutiile placeholder dispar oricum când apar fotografiile.
+
+Stările de hover nu le prinde parcurgerea paginii, așa că le-am calculat separat:
+
+| Stare | Raport |
+| --- | --- |
+| `.btn:hover`: alb pe `--accent-hover` | 7.38 |
+| nav / dropdown / breadcrumbs `:hover`: `--accent` pe `--bg` | 5.02 |
+| `.toc a:hover`, `.btn-ghost:hover`: `--accent` pe alb | 5.37 |
+| `.btn-ghost:hover` pe salvie: `--accent-hover` pe alb | 7.38 |
+| `.prose a:hover`: `--accent-hover` pe `--bg` | 6.91 |
+| `.prose a` pe salvie: `--accent-hover` pe `--sage-light` | 6.02 |
+
+`--sage` nu apare nicăieri ca text: nu există nicio pereche cu `#8FA58C` în tabel. Se folosește doar la `.dot`, `.eyebrow::before`, bordura citatelor, bordura inputului la focus și bara din `/dev/tokens`.
+
+---
+
+## 14. Fără regresii
+
+**Build + gardă:** trec (§10).
+
+**Focus vizibil:** am apăsat Tab pe toate cele 14 pagini la 1440px, plus homepage și articolul la 390px. Asta înseamnă 436 de opriri, toate cu `:focus-visible` activ și `outline: solid 2px`. Raportul inelului față de fundalul de lângă element (WCAG 1.4.11, prag 3:1):
+
+| Inel | Fundal | Raport | Opriri |
+| --- | --- | --- | --- |
+| `--text` | `--bg` | 9.09 | 153 |
+| `--text` | alb | 9.72 | 112 |
+| `--text` | `--sage-light` | 7.92 | 27 |
+| `--bg` (footer) | `--text` | 9.09 | 144 |
+
+**Problemă preexistentă, nerezolvată aici:** la 390px, cele 10 link-uri din meniul mobil **închis** primesc focus deși sunt în afara ecranului. Meniul e ascuns doar cu `transform: translateY(-130%)`, fără `visibility: hidden`. Exista și înainte și nu ține de acest task. Recomand un task separat: `visibility: hidden` pe starea închisă și `inert` sau tabindex gestionat din JS.
+
+**`prefers-reduced-motion: reduce`** (context Playwright `reducedMotion: 'reduce'`, fără să forțez `.in`):
+- 25 din 25 de elemente `.reveal` au `opacity: 1` și `transform: none`;
+- `.btn` are `transition-duration: 1e-05s`;
+- `.card:hover` are `transform: none`;
+- `scroll-behavior: auto`.
+
+---
+
+## 15. Capturi
+
+Pagină întreagă, `deviceScaleFactor 2`, cu `.reveal` forțat vizibil. Pagina de conținut e `/blog/ce-este-terapia-cognitiv-comportamentala/`.
+
+| | Înainte | După |
+| --- | --- | --- |
+| Homepage 390 | ![](typography-tokens/inainte-home-390.webp) | ![](typography-tokens/dupa-home-390.webp) |
+| Homepage 1440 | ![](typography-tokens/inainte-home-1440.webp) | ![](typography-tokens/dupa-home-1440.webp) |
+| Articol 390 | ![](typography-tokens/inainte-articol-390.webp) | ![](typography-tokens/dupa-articol-390.webp) |
+| Articol 1440 | ![](typography-tokens/inainte-articol-1440.webp) | ![](typography-tokens/dupa-articol-1440.webp) |
+
+`dupa-home-390.webp` e redusă proporțional la 771×16383. WebP acceptă maximum 16 383px pe latură, iar pagina, cu textul mai mare, are 8 289px CSS de înălțime (16 578px la dsf 2).
+
+---
+
+## 16. Abateri de la prompt și efecte secundare
+
+1. **`--measure: 32em`, nu 30em.** 30em dă 65,5 caractere pe rând pe textul real; 32em dă 70,5 (aprobat, §8.5).
+2. **`--fs-lead` (20→22px) adăugat.** Fără el, lead-ul ar fi ieșit ≤ corpul (aprobat, §8.3). Am păstrat `--fs-overline`, `--fs-caption`, `--fs-numeral`, `--ink-soft`, `--white`, `--line`, `--c-*`, umbrele, mișcarea și `--layout-max/nav-h`, care nu sunt în studiu.
+3. **`--font-display` redenumit `--font-head`**, cum îl numește promptul. Stiva lui `--font-body` pierde `-apple-system`, tot ca în prompt.
+4. **Instanța italică are 79 884 B**, nu 79 768 B. Scriptul salvează prin API (`instantiateVariableFont` + `flavor='woff2'`), iar testul din §2.3 a folosit CLI-ul. Diferența e de 116 B, din tabelele de metadate.
+5. **Greutatea fonturilor: −0,7%, nu −12%** (§12). Estimarea din inventar era greșită.
+6. **Chip-ul `.eyebrow` e alb pe secțiunile salvie.** Altfel `--sage-light` pe `--sage-light` dispare. Nu era în §8, e o consecință vizuală a lui §8.2.
+7. **Separatorul din breadcrumbs: `--line` → `--ink-soft`.** Era 1.26:1 și înainte. E `aria-hidden`, deci tehnic decor, dar e un glif de text.
+8. **Mobil:** `.sec` sub 560px trece de la 48 la 64px, iar hero-ul de la 48/64 la 64/64 (`--section-y`). Gutiera la 390px scade de la 32 la 24px, deci textul are 342px în loc de 326px.
+9. **`.steps-3`:** stilul inline vechi (`grid-template-columns: repeat(3,1fr)`) bătea media query-urile, așa că pașii cu 3 itemi **nu se strângeau pe mobil**. Era un bug preexistent. Clasa nouă respectă breakpointurile, deci acum se strâng.
+10. **`.prose.flush`** pe intro-ul serviciilor pierde marginea de jos de 8px (`margin: 0 0 8px` → `0`). Diferența e de 8px, absorbită de paddingul secțiunii.
+11. **Citatele italice trec la 500** (§8.8). `.tk-note` din `/dev/tokens` nu mai e italic: Inter italic nu se încarcă, deci ar fi fost sintetizat.
+12. **`blog/[slug]`: am adăugat containerul `.article-col`.** `--measure` e în em, deci nota (`--fs-small`) ieșea mai îngustă decât textul. Containerul aliniază cuprinsul, textul, nota, FAQ-ul și CTA-ul la aceeași coloană de 608px. Ca efect secundar, titlul „Pe scurt” se aliniază acum cu FAQ-ul de sub el; înainte stătea la marginea `.wrap`, adică nealiniat.
+13. **H1 pe articole:** la 60px, într-o coloană de 608px, titlul articolului CBT ocupă 5 rânduri la 1440px. E consecința directă a lui `--fs-h1` + `--measure`. Dacă te deranjează, se poate limita doar h1-ul de articol, de exemplu la `--fs-h2`. Nu am schimbat nimic fără decizia ta.
+14. **`/dev/tokens`** are acum un `<h2>` cu `<em>`: un accent, deci maximul.
+15. **Rămase preexistente, în afara scope-ului:** focusul pe meniul mobil închis (§14); `og-default.png` folosește încă fonturi de sistem (`public/images/README.md` spune că se refac odată cu fotografiile); Node 22 în mediu față de `engines >=24`; CSS-ul pentru `.map-embed`, regula `<iframe>` și formular a rămas, deși nu e folosit.
+16. **Push:** `design/typography-tokens` a fost acceptat de remote. Nu e nevoie de branch-ul `claude/…`.

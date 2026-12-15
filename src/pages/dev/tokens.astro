@@ -11,22 +11,22 @@ import Base from '../../layouts/Base.astro';
  */
 
 const CULORI = [
-  { t: '--sage', v: '#708E79', n: 'accent' },
-  { t: '--sage-deep', v: '#4F655A', n: 'butoane, branding, text accent' },
-  { t: '--sage-hover', v: '#627D6B', n: 'buton primar la hover' },
-  { t: '--sage-soft', v: 'rgba(124,152,133,.14)', n: 'fundal pilulă/chip' },
-  { t: '--cream', v: '#F7F4EF', n: 'fundal principal' },
-  { t: '--cream-2', v: '#EFEAE1', n: 'secțiuni alternante' },
-  { t: '--ink', v: '#2E2E2E', n: 'text principal' },
+  { t: '--accent', v: '#C81E78', n: 'butoane, link-uri, accent în titlu' },
+  { t: '--accent-hover', v: '#A3175F', n: 'hover; link-uri pe salvie/roz' },
+  { t: '--text', v: '#2F4A3A', n: 'text principal, titluri, footer' },
   { t: '--ink-soft', v: '#5A5A55', n: 'text secundar' },
+  { t: '--bg', v: '#FAF7F2', n: 'fundal principal, hero' },
+  { t: '--sage-light', v: '#E3EAE1', n: 'secțiuni alternante, chip-uri' },
+  { t: '--blush', v: '#F6DCE7', n: 'definit, nefolosit încă' },
+  { t: '--sage', v: '#8FA58C', n: 'DOAR decor — niciodată text' },
   { t: '--white', v: '#FFFFFF', n: 'carduri, panouri' },
-  { t: '--line', v: 'rgba(91,116,104,.14)', n: 'borduri fine' },
+  { t: '--line', v: 'rgba(47,74,58,.14)', n: 'borduri fine' },
 ];
 
 const CULORI_EX = [
-  { t: '--c-nav-bg', v: 'rgba(247,244,239,.85)' },
+  { t: '--c-nav-bg', v: 'rgba(250,247,242,.85)' },
   { t: '--c-badge-bg', v: 'rgba(255,255,255,.95)' },
-  { t: '--c-ghost-border', v: 'rgba(91,116,104,.4)' },
+  { t: '--c-ghost-border', v: 'rgba(200,30,120,.45)' },
   { t: '--c-footer-text', v: '#E9EFE9' },
   { t: '--c-footer-muted', v: '#D4DFD6' },
   { t: '--c-footer-line', v: 'rgba(255,255,255,.18)' },
@@ -39,38 +39,38 @@ const CULORI_EX = [
 ];
 
 const SCARA = [
-  { t: '--fs-overline', v: '.75rem', px: '12.0px', u: 'uppercase mic' },
+  { t: '--fs-overline', v: '.75rem', px: '12px', u: 'uppercase mic' },
   { t: '--fs-caption', v: '.85rem', px: '13.6px', u: 'legende, breadcrumbs' },
-  { t: '--fs-sm', v: '.92rem', px: '14.7px', u: 'meta, auxiliar' },
-  { t: '--fs-base', v: '.97rem', px: '15.5px', u: 'UI, butoane' },
-  { t: '--fs-md', v: '1.05rem', px: '16.8px', u: 'corp de text' },
-  { t: '--fs-lg', v: '1.18rem', px: '18.9px', u: 'lead' },
-  { t: '--fs-xl', v: '1.3rem', px: '20.8px', u: 'titlu de card' },
-  { t: '--fs-2xl', v: '1.5rem', px: '24.0px', u: 'h3' },
-  { t: '--fs-h2', v: 'clamp(…)', px: '29.6 → 36.8px', u: 'h2' },
-  { t: '--fs-h1', v: 'clamp(…)', px: '29.6 → 52.0px', u: 'h1' },
+  { t: '--fs-small', v: 'clamp(…)', px: '16 → 17px', u: 'meta, UI, butoane' },
+  { t: '--fs-body', v: 'clamp(…)', px: '18 → 19px', u: 'corp de text · lh 1.65' },
+  { t: '--fs-lead', v: 'clamp(…)', px: '20 → 22px', u: 'lead, h4, FAQ' },
+  { t: '--fs-h3', v: 'clamp(…)', px: '22 → 26px', u: 'h3 · lh 1.25' },
+  { t: '--fs-h2', v: 'clamp(…)', px: '28 → 40px', u: 'h2 · lh 1.2' },
+  { t: '--fs-h1', v: 'clamp(…)', px: '36 → 60px', u: 'h1 · lh 1.15' },
   { t: '--fs-numeral', v: '2.4rem', px: '38.4px', u: 'numeral .step' },
 ];
 
-const SPATIERE = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160];
+const SPATIERE = [
+  { t: '--s-1', px: 8 }, { t: '--s-2', px: 16 }, { t: '--s-3', px: 24 }, { t: '--s-4', px: 32 },
+  { t: '--s-5', px: 40 }, { t: '--s-6', px: 48 }, { t: '--s-8', px: 64 },
+  { t: '--section-y', px: '64 / 96' }, { t: '--gutter', px: '24 → 48' }, { t: '--card-pad', px: '24 / 32' },
+];
 
 const RAZE = [
+  { t: '--radius', v: '12px' },
   { t: '--radius-pill', v: '999px' },
   { t: '--radius-full', v: '50%' },
-  { t: '--radius-lg', v: '24px' },
-  { t: '--radius', v: '18px' },
-  { t: '--radius-sm', v: '14px' },
-  { t: '--radius-xs', v: '11px' },
   { t: '--radius-chip', v: '6px' },
 ];
 
 const BREAKPOINTS = [
-  { px: '380px', u: 'ajustări hero pe ecrane înguste' },
+  { px: '380px', u: 'badge hero pe ecrane înguste' },
   { px: '560px', u: 'hero-cta, steps, foot-bottom pe o coloană' },
-  { px: '680px', u: 'gutieră 32px; cred-grid pe o coloană' },
+  { px: '680px', u: 'cred-grid pe o coloană' },
   { px: '820px', u: 'about, cards, contact, blog pe o coloană' },
   { px: '860px', u: 'meniu mobil; hero pe o coloană' },
-  { px: '980px', u: 'gutieră 48px; blog-grid pe 2 coloane' },
+  { px: '900px', u: '--section-y 64→96px, --card-pad 24→32px' },
+  { px: '980px', u: 'blog-grid pe 2 coloane' },
 ];
 ---
 <Base
@@ -79,7 +79,7 @@ const BREAKPOINTS = [
   canonicalPath="/dev/tokens"
   noindex={true}
 >
-  <section class="sec" style="padding-top:48px">
+  <section class="sec sec-follow">
     <div class="wrap">
       <span class="eyebrow">Dezvoltare</span>
       <h1>Tokenuri de design</h1>
@@ -100,7 +100,7 @@ const BREAKPOINTS = [
         ))}
       </div>
 
-      <h2 class="tk-h">Culori care scăpau din <code>:root</code></h2>
+      <h2 class="tk-h">Culori derivate</h2>
       <div class="tk-sw">
         {CULORI_EX.map((c) => (
           <div class="tk-swatch">
@@ -127,16 +127,23 @@ const BREAKPOINTS = [
         </tbody>
       </table>
 
-      <h2 class="tk-h">Scală de spațiere — grilă de 8px</h2>
-      <p>Set închis. 4 și 12 sunt permise doar sub 16px.</p>
+      <h2 class="tk-h">Spațiere — grilă de 8px</h2>
+      <p>4px și 12px rămân literale: ajustări optice sub pasul grilei.</p>
       <div class="tk-space">
         {SPATIERE.map((s) => (
           <div class="tk-space-row">
-            <code>{s}px</code>
-            <div class="tk-bar" style={`width:${s}px`}></div>
+            <code>{s.t}</code>
+            <small>{s.px}px</small>
+            <div class="tk-bar" style={`width:var(${s.t})`}></div>
           </div>
         ))}
       </div>
+
+      <h2 class="tk-h">Lățimea textului — <code>--measure: 32em</code></h2>
+      <p class="tk-measure">Paragraful acesta are lățimea maximă a textului continuu. Pe ecrane late, un rând are în jur de șaptezeci de caractere, adică lungimea la care ochiul trece ușor de la finalul unui rând la începutul următorului, fără să piardă locul. Pe telefon, rândul se oprește la marginea ecranului.</p>
+
+      <h2 class="tk-h">Titlu cu <em>accent</em></h2>
+      <p>Accentul din titluri: Fraunces italic 500, <code>--accent</code>. Maximum unul pe pagină.</p>
 
       <h2 class="tk-h">Raze</h2>
       <div class="tk-sw">
@@ -167,8 +174,9 @@ const BREAKPOINTS = [
       <h2 class="tk-h">Diacritice</h2>
       <p>Virgulă dedesubt, nu sedilă. Toate formele de mai jos sunt cele corecte.</p>
       <div class="tk-dia">
-        <p style="font-family:var(--font-display);font-size:var(--fs-h2)">Șș Țț Ăă Ââ Îî</p>
-        <p style="font-family:var(--font-body);font-size:var(--fs-h2)">Șș Țț Ăă Ââ Îî</p>
+        <p class="tk-dia-head">Șș Țț Ăă Ââ Îî</p>
+        <p class="tk-dia-head tk-dia-it">Șș Țț Ăă Ââ Îî</p>
+        <p class="tk-dia-body">Șș Țț Ăă Ââ Îî</p>
         <p>Ședințe, îngrijire, țesut, început, mâine, București, Brașov, știință, făgăduință.</p>
         <p><small>Codepoints corecte: ș U+0219 · ț U+021B · Ș U+0218 · Ț U+021A</small></p>
       </div>
@@ -184,32 +192,36 @@ const BREAKPOINTS = [
 </Base>
 
 <style>
-  .tk-h { margin: 48px 0 16px; font-size: var(--fs-2xl); }
-  .tk-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .tk-h { margin: var(--s-6) 0 var(--s-2); }
+  .tk-sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--s-2); }
   .tk-swatch { display: flex; flex-direction: column; gap: 4px; }
-  .tk-swatch code { font-size: var(--fs-sm); }
+  .tk-swatch code { font-size: var(--fs-small); }
   .tk-swatch small { color: var(--ink-soft); font-size: var(--fs-overline); }
-  .tk-note { font-style: italic; }
-  .tk-chip { height: 64px; border-radius: var(--radius-sm); border: 1px solid var(--line); }
-  .tk-radius { background: var(--sage-soft); }
+  .tk-chip { height: var(--s-8); border-radius: var(--radius); border: 1px solid var(--line); }
+  .tk-radius { background: var(--sage-light); }
   .tk-sh1 { background: var(--white); box-shadow: var(--shadow); }
   .tk-sh2 { background: var(--white); box-shadow: var(--shadow-soft); }
-  .tk-tab { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-  .tk-tab th, .tk-tab td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .tk-tab { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+  .tk-tab th, .tk-tab td { text-align: left; padding: var(--s-1) 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .tk-tab th { font-family: var(--font-body); text-transform: uppercase; letter-spacing: .08em; font-size: var(--fs-overline); color: var(--ink-soft); }
-  .tk-space-row { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
-  .tk-space-row code { min-width: 64px; font-size: var(--fs-sm); }
-  .tk-bar { height: 16px; background: var(--sage); border-radius: var(--radius-chip); }
-  .tk-motion { display: flex; gap: 16px; flex-wrap: wrap; }
+  .tk-space-row { display: flex; align-items: center; gap: var(--s-2); margin-bottom: var(--s-1); }
+  .tk-space-row code { min-width: 112px; font-size: var(--fs-small); }
+  .tk-space-row small { min-width: 80px; color: var(--ink-soft); }
+  .tk-bar { height: var(--s-2); background: var(--sage); border-radius: var(--radius-chip); }
+  .tk-measure { max-width: var(--measure); border-left: 3px solid var(--sage); padding-left: var(--s-2); }
+  .tk-motion { display: flex; gap: var(--s-2); flex-wrap: wrap; }
   .tk-move {
-    display: flex; flex-direction: column; gap: 4px; padding: 16px 24px;
-    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm);
+    display: flex; flex-direction: column; gap: 4px; padding: var(--s-2) var(--s-3);
+    background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
   }
-  .tk-move code { font-size: var(--fs-sm); }
+  .tk-move code { font-size: var(--fs-small); }
   .tk-move small { color: var(--ink-soft); font-size: var(--fs-overline); }
   .tk-fast { transition: transform var(--dur-fast) var(--ease); }
   .tk-basev { transition: transform var(--dur-base) var(--ease); }
   .tk-slow { transition: transform var(--dur-slow) var(--ease); }
   .tk-motion > div:hover { transform: translateY(-12px); }
-  .tk-dia p { margin-bottom: 8px; }
+  .tk-dia p { margin-bottom: var(--s-1); }
+  .tk-dia-head { font-family: var(--font-head); font-size: var(--fs-h2); font-weight: 500; }
+  .tk-dia-it { font-style: italic; color: var(--accent); }
+  .tk-dia-body { font-family: var(--font-body); font-size: var(--fs-h2); }
 </style>

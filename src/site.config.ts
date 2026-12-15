@@ -46,6 +46,12 @@ export interface SiteConfig {
      */
     readonly city: string;
     readonly country: string;
+    /**
+     * `<meta name="theme-color">` — bara browserului pe mobil. Un atribut HTML
+     * nu poate citi o proprietate CSS, deci valoarea e duplicată manual din
+     * `--bg` (src/styles/tokens.css). Se schimbă împreună.
+     */
+    readonly themeColor: string;
   };
   /** Canale de contact. Placeholdere cât timp nu sunt reale și testate. */
   readonly contact: {
@@ -98,6 +104,7 @@ export const siteConfig = {
     locale: 'ro_RO',
     city: 'Brașov',
     country: 'România',
+    themeColor: '#FAF7F2', // = --bg
   },
 
   contact: {
