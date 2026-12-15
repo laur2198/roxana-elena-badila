@@ -1,7 +1,9 @@
 # Token-uri tipografice și de spațiere — studiu design 14 dec. 2026
 
 **Branch:** `design/typography-tokens`, creat din `origin/develop` (`d8867b1`).
-**Stare (actualizat după review):** H1 de articol separat (§17) și LCP măsurat (§18). Notă: `develop` conține deja versiunea de la `daab21d` (merge `2bd84a6`). Commit-urile de mai jos sunt doar pe `design/typography-tokens`.
+**Stare (final):** review aprobat. `a748ee1` e în `develop` prin merge-ul `01ee381`; build-ul și garda trec pe `develop`.
+
+**Stare (după review):** H1 de articol separat (§17) și LCP măsurat (§18). Notă: `develop` conține deja versiunea de la `daab21d` (merge `2bd84a6`). Commit-urile de mai jos sunt doar pe `design/typography-tokens`.
 
 **Stare inițială:** implementat, cu recomandările din §8 confirmate („OK cu recomandările”). Build-ul și garda trec. **Nu e făcut merge în `develop`**: aștept decizia.
 
@@ -581,7 +583,7 @@ Pagină întreagă, `deviceScaleFactor 2`, cu `.reveal` forțat vizibil. Pagina 
 | `src/styles/global.css` | `.article-head h1` folosește noul token. `max-width: 22em`, în fontul titlului. Lățimea efectivă e `min(22em, (lățimea .wrap + coloana) / 2)`. Am eliminat `.wrap-narrow`, care nu mai era folosit nicăieri. |
 | `src/pages/blog/[slug].astro` | Antetul: `.wrap-narrow` → `.wrap > .article-head-in`. Coloana `--measure` e centrată, ca cea a textului. |
 
-**Decizie de layout, de verificat la review:** promptul spune că blocul de titlu poate fi mai lat decât coloana, dar nu spune în ce direcție. Am păstrat marginea stângă comună cu eyebrow-ul, meta-row-ul și paragrafele. Titlul se poate întinde doar spre dreapta, până la marginea conținutului din `.wrap`. La 1440px, asta înseamnă 809,2px (`416 + 809,2 = 1225,2`, exact marginea dreaptă a `.wrap`). 22em la 44px ar fi 968px, deci la 1440px limita vine din `.wrap`, nu din `22em`. Alternativa ar fi un antet centrat, mai lat pe ambele părți. Asta ar însemna titlu și meta centrate deasupra unui text aliniat la stânga; n-am ales-o fără decizia ta.
+**Decizie de layout: aprobată la review.** Varianta lărgită doar spre dreapta, cu marginea stângă comună cu textul. Fără antet centrat. Textul inițial al propunerii: promptul spune că blocul de titlu poate fi mai lat decât coloana, dar nu spune în ce direcție. Am păstrat marginea stângă comună cu eyebrow-ul, meta-row-ul și paragrafele. Titlul se poate întinde doar spre dreapta, până la marginea conținutului din `.wrap`. La 1440px, asta înseamnă 809,2px (`416 + 809,2 = 1225,2`, exact marginea dreaptă a `.wrap`). 22em la 44px ar fi 968px, deci la 1440px limita vine din `.wrap`, nu din `22em`. Alternativa ar fi un antet centrat, mai lat pe ambele părți. Asta ar însemna titlu și meta centrate deasupra unui text aliniat la stânga; n-am ales-o fără decizia ta.
 
 `text-wrap: balance` rămâne, deci rândurile sunt echilibrate și titlul nu umple toată lățimea disponibilă (vezi captura).
 
@@ -649,7 +651,7 @@ Fonturile descărcate în rularea 1 (auditul `network-requests`):
 - `d8867b1`: foaia CSS Google + 6 woff2 pe homepage, foaia CSS + 4 woff2 pe articol;
 - `develop` și branch: 6 woff2 pe homepage, 4 pe articol, toate self-hosted.
 
-Măsurătorile sunt locale și simulate. Nu sunt valori de teren (CrUX), iar serverul de test nu comprimă.
+> **Notă (după review):** valorile LCP de mai sus sunt **locale și simulate**. Lighthouse cu throttling Lantern, pe `localhost`, cu un server fără compresie. Sunt utile doar pentru a compara versiunile între ele, în aceleași condiții. **Referința reală vine din datele de teren**, raportul Core Web Vitals din Search Console (CrUX), după lansare. Acum nu există date de teren: site-ul are `noindex` cât timp `isLive === false`, iar traficul e zero.
 
 ```bash
 node docs/typography-tokens/scripts/serve.cjs <dist> <port>     # un server pentru fiecare versiune: 4400 / 4401 / 4402
