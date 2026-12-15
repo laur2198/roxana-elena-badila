@@ -1,7 +1,9 @@
 # Focus pe link-uri invizibile în meniul mobil închis
 
 **Branch:** `fix/mobile-nav-focus`, creat din `develop` (`eb9f090`).
-**Stare:** implementat (§5), cu soluția din §3 și recomandările din §4, aprobate. Toate verificările trec (§6). **Nu e făcut merge în `develop`**: aștept review-ul.
+**Stare (final):** review aprobat, plus închiderea la tap în afara meniului (§8). După commit, merge în `develop`; hash-ul e în mesajul final.
+
+**Stare (după primul review):** implementat (§5), cu soluția din §3 și recomandările din §4, aprobate. Toate verificările trec (§6). **Nu e făcut merge în `develop`**: aștept review-ul.
 
 **Pe scurt:**
 - la 390px, cu meniul închis, sunt **0 opriri** de Tab în meniu (erau 9) și **0 din 9** link-uri în arborele de accesibilitate (erau 9);
@@ -349,9 +351,67 @@ check-placeholders: curat.
 
 ## 7. Abateri și note
 
-1. **`relatedTarget = null` nu închide meniul.** E necesar pentru condiția 1 pe Safari (§5). Efect: un tap pe o zonă nefocusabilă a paginii nu închide meniul, la fel ca înainte de fix. Nu am adăugat închidere la click în afara meniului, pentru că nu a fost cerută.
+1. **`relatedTarget = null` nu închide meniul prin `focusout`.** E necesar pentru condiția 1 pe Safari (§5). *Actualizare: tap-ul sau click-ul în afara meniului îl închide acum prin `pointerdown` (§8).*
 2. **Dublă barieră pentru starea închisă:** `inert` (JS) și `visibility: hidden` (CSS). `visibility` acoperă și intervalul dintre parsarea HTML și rularea scriptului (care e de tip modul, deci amânat), plus browserele fără `inert`.
 3. **Fără JS, bara de navigație nu e sticky pe mobil.** Altfel lista de ~530px ar rămâne fixă peste conținut la scroll.
 4. **Iconița urmează `aria-expanded`, prin CSS.** Nu există o a doua sursă de stare care să iasă din sincron.
 5. **Scripturile de verificare** (`navaudit.cjs`, `navverify.cjs`) au nevoie de axe-core. Nu l-am adăugat ca dependență a proiectului: l-am instalat în scratchpad și l-am pus în `NODE_PATH`.
+
+---
+
+## 8. Adăugare după review: tap sau click în afara meniului
+
+### 8.1 Cerința
+- Un tap sau click în afara panoului și a butonului închide meniul.
+- Se folosește `pointerdown` pe `document`, activ doar cât meniul e deschis și doar pe mobil.
+- **Focusul nu se mută pe buton**, pentru că utilizatorul a ales alt loc. Escape rămâne cum era.
+- Tap-ul care închide meniul nu trebuie să activeze și elementul de dedesubt.
+
+### 8.2 Implementare (`Header.astro`)
+
+| Piesă | Ce face |
+| --- | --- |
+| `onOutsidePointer` | `pointerdown` în faza de captură pe `document`. Dacă ținta nu e în buton și nici în panou, închide meniul cu `setOpen(false)`, fără să mute focusul, și memorează ținta. |
+| Activarea listener-ului | `setOpen` adaugă listener-ul doar când `open && matchMedia('(max-width: 860px)').matches` și îl scoate la orice închidere. Pe desktop nu există niciodată. |
+| `onClickCapture` | `click` în captură pe `document`, înregistrat permanent. Face ceva doar dacă există o țintă memorată. Când click-ul vine pe **aceeași țintă** (sau pe un părinte ori copil al ei) în cel mult **1000ms**, cheamă `preventDefault()` + `stopImmediatePropagation()`. Link-ul nu navighează, iar butoanele și `<summary>` nu se activează. Ținta memorată se consumă la primul click, oricare ar fi el. |
+| `pointercancel` | Dacă gestul devine scroll, browserul nu mai trimite click. Ținta memorată se șterge, deci următorul click legitim nu e blocat. |
+| Click pe buton cu focusul în panou | **Adăugat în timpul verificărilor.** În varianta Safari, unde butonul nu primește focus, panoul devenea `inert` cu focusul în el, iar focusul cădea pe `<body>`. Acum, la închiderea din buton, focusul trece pe buton dacă era în panou. În Chromium focusul era deja pe buton, deci comportamentul e același. |
+
+### 8.3 Verificări (touch real: context Playwright cu `hasTouch` și `isMobile`, `page.tap` / `touchscreen.tap`)
+
+| # | Scenariu | Rezultat |
+| --- | --- | --- |
+| **(a)** | deschis → tap pe conținut, pe textul `.hero-meta` de la (195, 765), sub panoul care se termină la y = 647 | **închis** după 600ms (`aria-expanded="false"`, `inert`, `visibility: hidden`); **focusul nu e pe buton** (`activeElement = body`); URL-ul e neschimbat ✔ |
+| **(2)** | deschis → tap pe un **link** de sub meniu („Vezi serviciile”, la (195, 670)) | **închis; link-ul NU navighează** (URL-ul rămâne `/` după 800ms) ✔. Browserul dă totuși focus link-ului la tap (comportament implicit la `pointerdown`), dar nu îl activează. |
+| (2) urmare | al doilea tap pe același link, cu meniul închis | **navighează** la `/servicii` ✔: blocarea nu „rămâne agățată” |
+| (2') | deschis → tap pe **brand** (`a.brand`, în `<nav>`, dar în afara panoului și a butonului), pe `/despre/` | închis, **fără navigare** (rămâne `/despre/`). Brandul se comportă ca orice alt element din afara meniului: e consecința directă a regulii. Dacă vrei ca brandul să navigheze din primul tap, e o excepție de o linie. |
+| **(b)** | deschis → tap pe buton | închis și **rămâne închis** după 600ms; focusul e pe buton, ca înainte ✔ |
+| **(c)** | deschis → tap pe „Blog” din meniu | **navighează** la `/blog` ✔ |
+| **(d)** | Safari: `pointerdown` + `pointerup` + `click()` pe buton, cu focusul rămas pe „Despre mine” | închis, rămâne închis după 600ms; **focusul trece pe buton** ✔ (înainte de corecția din §8.2 ajungea pe `body`) |
+| (e') | gest anulat: `pointerdown` în afară + `pointercancel` (scroll) → tap pe un link | meniul s-a închis la `pointerdown`; următorul tap **navighează** la `/servicii` ✔ |
+| desktop | 1440px, click pe „Blog” | navighează ✔: pe desktop nu există niciun listener de tap exterior |
+
+### 8.4 (e): verificările existente, rulate din nou
+
+| Verificare | Rezultat |
+| --- | --- |
+| Tab la 390px, închis | 28 de opriri, **0 în meniu** ✔ |
+| Arborele AX (CDP), închis / deschis | **0 / 9** · 9 / 9 ✔ |
+| Deschidere → focus | „Despre mine” ✔ |
+| Escape | închis, focusul pe `button#menuBtn` ✔ |
+| focusout după ultimul link | închis, focusul pe „Cum luăm legătura” (hero) ✔ |
+| Condiția 1 (click real / Safari) | rămâne închis / rămâne închis ✔ |
+| `relatedTarget = null` (blur pe body) | rămâne deschis, cum era proiectat (închiderea la tap vine acum din §8) |
+| Condiția 2: `visibility: hidden` la închidere | **192ms** cu mișcare normală (11 cadre vizibile în timpul animației); **21ms** cu reduced-motion, cu `delay: 0s` ✔. În rularea dinainte era 205 / 18ms. Diferența de câteva ms față de 200ms vine din granularitatea cadrului: momentul de start al tranziției e timpul cadrului (~16ms), nu `performance.now()` de la click. |
+| Fără JS, 390px | 9 / 9 link-uri vizibile, butonul ascuns, nav static ✔ |
+| Tab la 1440px | **36 / 36, identic** (`diff: []`) ✔ |
+| Redimensionare 390 → 1440 → 390 | deschis → închis cu `inert = false` → închis cu `inert = true` ✔ |
+| axe (390 închis, 390 deschis, 1440) | 0 / 0 / 0 ✔ |
+| Build + gardă | `14 page(s) built`, `check-placeholders: curat.` ✔ |
+
+Rezultatele brute sunt în `docs/mobile-nav-focus/dupa.json`, cheia `tap` pentru §8.
+
+### 8.5 Note
+- **Un gest de scroll care începe în afara meniului îl închide la `pointerdown`.** E comportamentul obișnuit pentru meniurile pliabile; dacă gestul devine scroll, nu se blochează niciun click.
+- **Fereastra de 1000ms** pentru anularea click-ului acoperă întârzierea dintre `pointerup` și `click` pe touch. Ținta memorată se consumă oricum la primul click, deci nu poate bloca un click ulterior pe alt element.
 

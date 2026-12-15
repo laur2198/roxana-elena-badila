@@ -313,12 +313,12 @@
   "navLabel": "Principal"
  },
  "c2_motion": {
-  "firstHiddenAtMs": 205,
-  "visibleWhileAnimating": 12,
+  "firstHiddenAtMs": 192,
+  "visibleWhileAnimating": 11,
   "samples": 26
  },
  "c2_reduced": {
-  "firstHiddenAtMs": 18,
+  "firstHiddenAtMs": 21,
   "delay": "0s"
  },
  "nojs": {
@@ -629,5 +629,107 @@
   "inert": true,
   "visibility": "hidden",
   "navLabel": "Principal"
+ },
+ "tap": {
+  "a_target": {
+   "x": 195,
+   "y": 765,
+   "panelBottom": 647,
+   "sub_panou": true
+  },
+  "a_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "a_focus": null,
+  "a_url": "/",
+  "link_target": {
+   "x": 195,
+   "y": 670,
+   "panelBottom": 647,
+   "text": "Vezi serviciile"
+  },
+  "link_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "link_url": "/",
+  "link_focus": {
+   "el": "a.btn",
+   "text": "Vezi serviciile",
+   "inNav": false
+  },
+  "link_second_tap_url": "/servicii",
+  "brand_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "brand_url": "/despre/",
+  "b_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "b_focus": {
+   "el": "button#menuBtn.menu-btn",
+   "text": "Deschide meniul",
+   "inNav": false
+  },
+  "c_url": "/blog",
+  "d_focus_before": {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": true
+  },
+  "d_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "d_focus_after": {
+   "el": "button#menuBtn.menu-btn",
+   "text": "Deschide meniul",
+   "inNav": false
+  },
+  "cancel_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "cancel_next_tap_url": "/servicii",
+  "desktop_click_url": "/blog"
  }
 }

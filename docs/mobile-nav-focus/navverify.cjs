@@ -133,6 +133,58 @@ async function axLinks(p) {
     await p.focus('#menuBtn'); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
     await p.screenshot({ path: `${OUT}/dupa-deschis-390.png` }); await ctx.close(); }
 
+  // ── J. tap în afara meniului (touch real: hasTouch + page.tap) ──────
+  {
+    const mk = async () => { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); const p = await ctx.newPage();
+      await p.goto(URL(), { waitUntil: 'networkidle' }); await p.evaluate(() => document.querySelectorAll('.reveal').forEach(e => e.classList.add('in'))); return { ctx, p }; };
+    const at = async (p, sel) => p.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; }, sel);
+    const panelBottom = async (p) => p.evaluate(() => Math.round(document.getElementById('navLinks').getBoundingClientRect().bottom));
+    const J = {};
+    // (a) deschis → tap pe conținut (text, nu link) → închis, rămâne închis după 600ms; focusul NU e pe buton
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      const pb = await panelBottom(p); const pt = await at(p, '.hero-meta');
+      J.a_target = { ...pt, panelBottom: pb, sub_panou: pt.y > pb };
+      await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(600);
+      J.a_state = await p.evaluate(state); J.a_focus = await p.evaluate(desc); J.a_url = p.url().replace(/^.*badila/, ''); await ctx.close(); }
+    // (2) deschis → tap pe un LINK de sub meniu → închis, link-ul NU navighează
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      const pt = await at(p, '.hero-cta .btn-ghost'); J.link_target = { ...pt, panelBottom: await panelBottom(p), text: 'Vezi serviciile' };
+      await p.touchscreen.tap(pt.x, pt.y); await p.waitForTimeout(800);
+      J.link_state = await p.evaluate(state); J.link_url = p.url().replace(/^.*badila/, ''); J.link_focus = await p.evaluate(desc);
+      // același link, al doilea tap (meniul e închis) → navighează normal
+      await Promise.all([p.waitForURL(/servicii/, { timeout: 3000 }).catch(() => {}), p.touchscreen.tap(pt.x, pt.y)]);
+      J.link_second_tap_url = p.url().replace(/^.*badila/, ''); await ctx.close(); }
+    // (2') deschis → tap pe brand (în <nav>, dar în afara panoului și a butonului) → închis, fără navigare
+    { const { ctx, p } = await mk(); await p.goto(URL('/despre/'), { waitUntil: 'networkidle' }); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      await p.tap('a.brand'); await p.waitForTimeout(800); J.brand_state = await p.evaluate(state); J.brand_url = p.url().replace(/^.*badila/, ''); await ctx.close(); }
+    // (b) deschis → tap pe buton → închis, rămâne închis după 600ms
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350); await p.tap('#menuBtn'); await p.waitForTimeout(600);
+      J.b_state = await p.evaluate(state); J.b_focus = await p.evaluate(desc); await ctx.close(); }
+    // (c) deschis → tap pe un link din meniu → navighează normal
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      await Promise.all([p.waitForURL(/\/blog\/?$/, { timeout: 3000 }).catch(() => {}), p.tap('#navLinks a[href$="/blog"]')]);
+      J.c_url = p.url().replace(/^.*badila/, ''); await ctx.close(); }
+    // (d) Safari: pointerdown + click pe buton FĂRĂ ca butonul să primească focus (focusul rămâne pe primul link)
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      J.d_focus_before = await p.evaluate(desc);
+      await p.evaluate(() => { const btn = document.getElementById('menuBtn');
+        btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }));
+        btn.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerType: 'touch' })); btn.click(); });
+      await p.waitForTimeout(600); J.d_state = await p.evaluate(state); J.d_focus_after = await p.evaluate(desc); await ctx.close(); }
+    // (e') gest anulat (scroll): pointerdown în afară + pointercancel → următorul tap pe un link navighează
+    { const { ctx, p } = await mk(); await p.tap('#menuBtn'); await p.waitForTimeout(350);
+      await p.evaluate(() => { const t = document.querySelector('.hero-meta'); t.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' })); t.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true, pointerType: 'touch' })); });
+      await p.waitForTimeout(300); J.cancel_state = await p.evaluate(state);
+      const pt = await at(p, '.hero-cta .btn-ghost');
+      await Promise.all([p.waitForURL(/servicii/, { timeout: 3000 }).catch(() => {}), p.touchscreen.tap(pt.x, pt.y)]);
+      J.cancel_next_tap_url = p.url().replace(/^.*badila/, ''); await ctx.close(); }
+    // desktop: niciun listener de tap exterior; click pe link navighează
+    { const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); await p.goto(URL(), { waitUntil: 'networkidle' });
+      await Promise.all([p.waitForURL(/\/blog\/?$/, { timeout: 3000 }).catch(() => {}), p.click('#navLinks a[href$="/blog"]')]);
+      J.desktop_click_url = p.url().replace(/^.*badila/, ''); await p.close(); }
+    R.tap = J;
+  }
+
   fs.writeFileSync(`${OUT}/dupa.json`, JSON.stringify(R, null, 1));
   await b.close();
 })();

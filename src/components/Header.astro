@@ -49,6 +49,9 @@ const isActive = (href: string) => {
    * aria-expanded care controlează un panou. NU e dialog modal, deci focusul
    * nu e blocat în panou; când focusul pleacă din meniu, meniul se închide.
    *
+   * Închidere: butonul, Escape (focus înapoi pe buton), focusul care pleacă din
+   * meniu, tap/click în afara panoului și a butonului (focusul nu se mută).
+   *
    * Starea închisă pe mobil: atributul `inert` (scoate link-urile din ordinea
    * tab-ului și din arborele de accesibilitate) + `visibility: hidden` în CSS,
    * aplicat după tranziția de închidere. Pe desktop (> 860px) `inert` nu se
@@ -62,16 +65,49 @@ const isActive = (href: string) => {
     const LABEL = { open: 'Închide meniul', closed: 'Deschide meniul' };
     const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
 
+    // ── Tap / click în afara meniului (doar pe mobil, doar cât e deschis) ──
+    // Închide meniul FĂRĂ să mute focusul: utilizatorul a ales alt loc.
+    // Tap-ul care închide nu activează și elementul de dedesubt: click-ul care
+    // urmează aceluiași pointerdown e anulat (link-urile nu navighează, butoanele
+    // și <summary> nu se activează). Dacă gestul devine scroll (pointercancel)
+    // sau nu urmează niciun click, anularea expiră și nu afectează click-ul următor.
+    let swallow: { target: EventTarget | null; until: number } | null = null;
+    const onOutsidePointer = (e: PointerEvent) => {
+      const t = e.target as Node | null;
+      if (!t || btn.contains(t) || panel.contains(t)) return;
+      swallow = { target: e.target, until: performance.now() + 1000 };
+      setOpen(false);
+    };
+    const onClickCapture = (e: MouseEvent) => {
+      if (!swallow) return;
+      const s = swallow; swallow = null;
+      const t = e.target as Node | null;
+      const same = t && s.target instanceof Node && (t === s.target || s.target.contains(t) || t.contains(s.target));
+      if (same && performance.now() <= s.until) { e.preventDefault(); e.stopImmediatePropagation(); }
+    };
+    const clearSwallow = () => { swallow = null; };
+    document.addEventListener('click', onClickCapture, true);
+    document.addEventListener('pointercancel', clearSwallow, true);
+
     const setOpen = (open: boolean, focus: 'first' | 'button' | null = null) => {
       panel.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? LABEL.open : LABEL.closed);
       panel.inert = mobile.matches && !open;
+      // listener-ul de tap exterior există doar cât meniul e deschis, pe mobil
+      if (open && mobile.matches) document.addEventListener('pointerdown', onOutsidePointer, true);
+      else document.removeEventListener('pointerdown', onOutsidePointer, true);
       if (focus === 'first' && open) panel.querySelector<HTMLElement>('a')?.focus();
       if (focus === 'button') btn.focus();
     };
 
-    btn.addEventListener('click', () => setOpen(!isOpen(), 'first'));
+    // La închiderea din buton, dacă focusul era în panou (Safari: click-ul pe
+    // <button> nu îi dă focus), focusul trece pe buton; altfel panoul devine
+    // inert cu focusul în el și focusul cade pe <body>.
+    btn.addEventListener('click', () => {
+      const open = !isOpen();
+      setOpen(open, open ? 'first' : panel.contains(document.activeElement) ? 'button' : null);
+    });
 
     // Escape, cu focusul în panou sau pe buton: închide și întoarce focusul pe buton.
     nav.addEventListener('keydown', (e) => {
