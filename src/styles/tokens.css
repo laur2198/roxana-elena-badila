@@ -26,7 +26,10 @@
     --fs-small: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);     /* 16 → 17px — meta, UI, butoane */
     --fs-h3: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);      /* 22 → 26px */
     --fs-h2: clamp(1.75rem, 1.45rem + 1.25vw, 2.5rem);        /* 28 → 40px */
-    --fs-h1: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);         /* 36 → 60px */
+    --fs-h1: clamp(2.25rem, 1.6rem + 2.7vw, 3.75rem);         /* 36 → 60px — pagini landing */
+    /* H1-ul paginilor de articol. Titlurile de articol sunt fraze lungi
+       (până la 78 car.); la --fs-h1 ocupau 5 rânduri. */
+    --fs-h1-article: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);    /* 32 → 44px */
     /* Lead-ul era 18.9px; cu corpul la 18-19px și-ar fi pierdut ierarhia.
        Abatere aprobată de la studiu (docs §8.3). */
     --fs-lead: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);     /* 20 → 22px */
@@ -38,6 +41,7 @@
 
     --lh-body: 1.65;
     --lh-h1: 1.15;
+    --lh-h1-article: 1.12;
     --lh-h2: 1.2;
     --lh-h3: 1.25;
 
