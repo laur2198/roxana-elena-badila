@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Faq from '../components/Faq.astro';
 import { breadcrumbSchema } from '../lib/schema';
+import { STEPS, FAQ_GENERAL } from '../lib/proces';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
@@ -26,4 +28,34 @@ const crumbs = [
     </div>
   </section>
 
+  <!-- Pașii procesului — mutați de pe homepage (docs/homepage-editorial.md, D6).
+       Stau deasupra locului în care va apărea formularul / link-ul de programare. -->
+  <section class="sec sec-alt" id="cum-decurge">
+    <div class="wrap">
+      <div class="sec-head left reveal">
+        <span class="eyebrow">Cum decurge</span>
+        <h2>Cum decurge un proces de terapie</h2>
+        <p>Fără mister și fără presiune. Iată la ce să te aștepți, de la primul contact până la finalul colaborării.</p>
+      </div>
+      <div class="steps">
+        {STEPS.map((s) => (
+          <div class="step reveal">
+            <div class="num">{s.n}</div>
+            <h3 class="step-h">{s.t}</h3>
+            <p>{s.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="intrebari">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Întrebări frecvente</span>
+        <h2>Bine de știut înainte de prima ședință</h2>
+      </div>
+      <Faq items={FAQ_GENERAL} />
+    </div>
+  </section>
 </Base>

@@ -58,6 +58,11 @@ h1 em, h2 em, h3 em {
 }
 
 a { color: inherit; }
+/* Vizibil doar pentru cititoarele de ecran (titluri de secțiune, nume). */
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
 img { max-width: 100%; display: block; }
 /* evită orfanii la finalul paragrafelor */
 p, .lead { text-wrap: pretty; }
@@ -313,7 +318,9 @@ nav.site-nav {
 .step { position: relative; padding-top: 12px; }
 /* Numeralul e text, deci --text, nu --sage (2.48:1). */
 .step .num { font-family: var(--font-head); font-size: var(--fs-numeral); font-variant-numeric: tabular-nums; color: var(--text); font-weight: 500; line-height: 1; margin-bottom: 12px; }
-.step h4 { margin-bottom: var(--s-1); }
+.step h4, .step .step-h { margin-bottom: var(--s-1); }
+/* h3 în pași (pe /contact, sub un h2): aceeași mărime ca h4-ul vechi */
+.step .step-h { font-size: var(--fs-lead); line-height: var(--lh-h3); }
 .step p { color: var(--ink-soft); font-size: var(--fs-small); }
 
 /* CREDENTIALS */

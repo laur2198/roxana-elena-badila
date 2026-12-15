@@ -3,6 +3,8 @@
 Site Astro static, în română, pentru o practică de psihoterapie **exclusiv online**.
 Datele variabile stau în `src/site.config.ts`. `scripts/check-placeholders.mjs` rulează
 după fiecare build și oprește build-ul (și deploy-ul) dacă regulile de mai jos sunt încălcate.
+Excepție: placeholderele `[[…]]` (texte provizorii, date necompletate) opresc doar build-ul
+de **producție**. Pe celelalte branch-uri și local apar ca avertisment, iar build-ul trece.
 
 Regulile astea nu sunt preferințe de stil. Fiecare există pentru că problema pe care o
 previne s-a întâmplat deja o dată, în producție.
@@ -91,9 +93,17 @@ text în footer.
 | Comandă | Ce face |
 | --- | --- |
 | `npm run dev` | server de dezvoltare |
-| `npm run build` | build + gardă (eșuează la regresii) |
+| `npm run build` | build + gardă (eșuează la regresii; `[[…]]` = avertisment în afara producției) |
+| `PRODUCTION_BUILD=1 npm run build` | build cu garda de producție: eșuează și la orice `[[…]]` |
 | `npm run check` | doar garda, pe `dist/` existent |
 | `ALLOW_PLACEHOLDERS=1 npm run build` | build fără gardă (escape hatch) |
+
+Producție, pentru gardă: `CF_PAGES_BRANCH=main`, workflow-ul de deploy din GitHub Actions
+(`.github/workflows/deploy.yml`) sau `PRODUCTION_BUILD=1`.
+
+Textele provizorii din pagini se marchează cu `<Provizoriu id="…" />` (comentariu invizibil
+`<!-- [[PROVIZORIU: …]] -->`). Câmpurile de config provizorii stau în `PROVISIONAL`
+(`src/site.config.ts`).
 
 ## Ce se schimbă la lansare
 

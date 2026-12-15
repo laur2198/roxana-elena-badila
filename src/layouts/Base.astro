@@ -6,7 +6,8 @@ import '../styles/global.css';
 // deci preload-ul nu produce o a doua descărcare.
 import interLatin from '../assets/fonts/inter-latin-normal.woff2?url';
 import frauncesLatin from '../assets/fonts/fraunces-latin-normal.woff2?url';
-import { siteConfig } from '../site.config';
+import { siteConfig, PROVISIONAL } from '../site.config';
+import Provizoriu from '../components/Provizoriu.astro';
 import SEO from '../components/SEO.astro';
 import JsonLd from '../components/JsonLd.astro';
 import Header from '../components/Header.astro';
@@ -71,6 +72,9 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
     modifiedTime={modifiedTime}
   />
   <JsonLd schema={globalSchema} />
+  {/* Câmpuri de config provizorii (site.config.ts → PROVISIONAL): pe fiecare pagină,
+      pentru că alimentează JSON-LD-ul global. */}
+  {PROVISIONAL.map((id) => <Provizoriu id={`config ${id}`} />)}
   <slot name="head" />
 </head>
 <body>

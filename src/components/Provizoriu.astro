@@ -1,0 +1,16 @@
+---
+/**
+ * Marker invizibil pentru un text PROVIZORIU, pus imediat înaintea textului.
+ *
+ * Emite `<!-- [[PROVIZORIU: id]] -->`. Garda (scripts/check-placeholders.mjs)
+ * îl găsește în dist/: build-ul de PRODUCȚIE pică, iar în rest apare ca
+ * avertisment. Vizitatorul nu vede nimic.
+ *
+ * Folosire: <Provizoriu id="home.hero.h1" />  — `id` e cheia din lista de
+ * texte pentru Roxana (docs/homepage-editorial.md). Fără `]` și fără newline.
+ */
+interface Props { id: string }
+const { id } = Astro.props;
+const safe = id.replace(/[\]\n]/g, ' ');
+---
+<Fragment set:html={`<!-- [[PROVIZORIU: ${safe}]] -->`} />

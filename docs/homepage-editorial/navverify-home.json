@@ -1,0 +1,841 @@
+{
+ "closed_state": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "closed_tab": [
+  {
+   "el": "a.skip-link",
+   "text": "Sari la conținut",
+   "inNav": false
+  },
+  {
+   "el": "a.brand",
+   "text": "Roxana Elena BădilăPsiholog · ",
+   "inNav": false
+  },
+  {
+   "el": "button#menuBtn.menu-btn",
+   "text": "Deschide meniul",
+   "inNav": false
+  },
+  {
+   "el": "a.btn",
+   "text": "Programează o primă discuție",
+   "inNav": false
+  },
+  {
+   "el": "a.carton-link",
+   "text": "Citește mai mult →",
+   "inNav": false
+  },
+  {
+   "el": "a.btn",
+   "text": "Vezi tarife și programări",
+   "inNav": false
+  },
+  {
+   "el": "a.link-alb",
+   "text": "Vezi serviciile →",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Povestea mea →",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Cât durează o ședință și cât d",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Ce se discută rămâne confidenț",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Cât de eficiente sunt ședințel",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "De ce am nevoie pentru o ședin",
+   "inNav": false
+  },
+  {
+   "el": "a.link-sageata",
+   "text": "Toate întrebările →",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Atac de panică: ce să faci în ",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Ce este terapia cognitiv-compo",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Diferența dintre psiholog, psi",
+   "inNav": false
+  },
+  {
+   "el": "a.link-sageata",
+   "text": "Toate articolele →",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Servicii",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Blog",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Contact",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Psihoterapie individuală adulț",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Evaluare psihologică clinică",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Consiliere psihologică",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Ședințe online",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Contact",
+   "inNav": false
+  }
+ ],
+ "closed_ax": {
+  "total": 9,
+  "exposed": 0,
+  "exposedList": [],
+  "ignoredReasons": []
+ },
+ "closed_axe": [],
+ "open_state": {
+  "expanded": "true",
+  "label": "Închide meniul",
+  "iconMenu": false,
+  "iconX": true,
+  "open": true,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "open_focus": {
+  "el": "a",
+  "text": "Despre mine",
+  "inNav": true
+ },
+ "open_ax": {
+  "total": 9,
+  "exposed": 9,
+  "exposedList": [
+   "link \"Despre mine\"",
+   "link \"Blog\"",
+   "link \"Cum luăm legătura\"",
+   "link \"Servicii\"",
+   "link \"Toate serviciile\"",
+   "link \"Psihoterapie individuală adulți\"",
+   "link \"Evaluare psihologică clinică\"",
+   "link \"Consiliere psihologică\"",
+   "link \"Ședințe online\""
+  ],
+  "ignoredReasons": []
+ },
+ "open_axe": [],
+ "open_tab": [
+  {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": true
+  },
+  {
+   "el": "a.drop-toggle",
+   "text": "Servicii",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Toate serviciile",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Psihoterapie individuală adulț",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Evaluare psihologică clinică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Consiliere psihologică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Ședințe online",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Blog",
+   "inNav": true
+  },
+  {
+   "el": "a.btn",
+   "text": "Cum luăm legătura",
+   "inNav": true
+  }
+ ],
+ "esc_state": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "esc_focus": {
+  "el": "button#menuBtn.menu-btn",
+  "text": "Deschide meniul",
+  "inNav": false
+ },
+ "focusout_state": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "focusout_focus": {
+  "el": "a.btn",
+  "text": "Programează o primă discuție",
+  "inNav": false
+ },
+ "c1_after_open": {
+  "expanded": "true",
+  "label": "Închide meniul",
+  "iconMenu": false,
+  "iconX": true,
+  "open": true,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "c1_focus_after_open": {
+  "el": "a",
+  "text": "Despre mine",
+  "inNav": true
+ },
+ "c1_after_click": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "c1_safari": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "blur_null": {
+  "expanded": "true",
+  "label": "Închide meniul",
+  "iconMenu": false,
+  "iconX": true,
+  "open": true,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "c2_motion": {
+  "firstHiddenAtMs": 192,
+  "visibleWhileAnimating": 11,
+  "samples": 26
+ },
+ "c2_reduced": {
+  "firstHiddenAtMs": 20,
+  "delay": "0s"
+ },
+ "nojs": {
+  "htmlJs": false,
+  "btnDisplay": "none",
+  "navPosition": "static",
+  "visible": 9,
+  "total": 9,
+  "panelBottom": 605
+ },
+ "nojs_tab": [
+  {
+   "el": "a.skip-link",
+   "text": "Sari la conținut",
+   "inNav": false
+  },
+  {
+   "el": "a.brand",
+   "text": "Roxana Elena BădilăPsiholog · ",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": true
+  },
+  {
+   "el": "a.drop-toggle",
+   "text": "Servicii",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Toate serviciile",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Psihoterapie individuală adulț",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Evaluare psihologică clinică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Consiliere psihologică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Ședințe online",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Blog",
+   "inNav": true
+  },
+  {
+   "el": "a.btn",
+   "text": "Cum luăm legătura",
+   "inNav": true
+  },
+  {
+   "el": "a.btn",
+   "text": "Programează o primă discuție",
+   "inNav": false
+  },
+  {
+   "el": "a.carton-link",
+   "text": "Citește mai mult →",
+   "inNav": false
+  },
+  {
+   "el": "a.btn",
+   "text": "Vezi tarife și programări",
+   "inNav": false
+  }
+ ],
+ "d_state": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "d_tab": [
+  {
+   "el": "a.skip-link",
+   "text": "Sari la conținut",
+   "inNav": false
+  },
+  {
+   "el": "a.brand",
+   "text": "Roxana Elena BădilăPsiholog · ",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": true
+  },
+  {
+   "el": "a.drop-toggle",
+   "text": "Servicii",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Toate serviciile",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Psihoterapie individuală adulț",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Evaluare psihologică clinică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Consiliere psihologică",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Ședințe online",
+   "inNav": true
+  },
+  {
+   "el": "a",
+   "text": "Blog",
+   "inNav": true
+  },
+  {
+   "el": "a.btn",
+   "text": "Cum luăm legătura",
+   "inNav": true
+  },
+  {
+   "el": "a.btn",
+   "text": "Programează o primă discuție",
+   "inNav": false
+  },
+  {
+   "el": "a.carton-link",
+   "text": "Citește mai mult →",
+   "inNav": false
+  },
+  {
+   "el": "a.btn",
+   "text": "Vezi tarife și programări",
+   "inNav": false
+  },
+  {
+   "el": "a.link-alb",
+   "text": "Vezi serviciile →",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Povestea mea →",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Cât durează o ședință și cât d",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Ce se discută rămâne confidenț",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "Cât de eficiente sunt ședințel",
+   "inNav": false
+  },
+  {
+   "el": "summary",
+   "text": "De ce am nevoie pentru o ședin",
+   "inNav": false
+  },
+  {
+   "el": "a.link-sageata",
+   "text": "Toate întrebările →",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Atac de panică: ce să faci în ",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Ce este terapia cognitiv-compo",
+   "inNav": false
+  },
+  {
+   "el": "a.articol-card",
+   "text": "Diferența dintre psiholog, psi",
+   "inNav": false
+  },
+  {
+   "el": "a.link-sageata",
+   "text": "Toate articolele →",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Servicii",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Blog",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Contact",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Psihoterapie individuală adulț",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Evaluare psihologică clinică",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Consiliere psihologică",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Ședințe online",
+   "inNav": false
+  },
+  {
+   "el": "a",
+   "text": "Contact",
+   "inNav": false
+  }
+ ],
+ "d_compare": {
+  "before": 36,
+  "after": 34,
+  "identical": false,
+  "diff": [
+   {
+    "i": 12,
+    "before": "a.btn|Cum luăm legătura",
+    "after": "a.btn|Programează o primă discuție"
+   },
+   {
+    "i": 13,
+    "before": "a.btn|Vezi serviciile",
+    "after": "a.carton-link|Citește mai mult →"
+   },
+   {
+    "i": 14,
+    "before": "a.btn|Mai multe despre mine",
+    "after": "a.btn|Vezi tarife și programări"
+   },
+   {
+    "i": 15,
+    "before": "a.card|Psihoterapie individuală adulț",
+    "after": "a.link-alb|Vezi serviciile →"
+   },
+   {
+    "i": 16,
+    "before": "a.card|Evaluare psihologică clinică E",
+    "after": "a|Povestea mea →"
+   },
+   {
+    "i": 17,
+    "before": "a.card|Consiliere psihologică Sprijin",
+    "after": "summary|Cât durează o ședință și cât d"
+   },
+   {
+    "i": 18,
+    "before": "a.card|Ședințe online Ședințe online,",
+    "after": "summary|Ce se discută rămâne confidenț"
+   },
+   {
+    "i": 19,
+    "before": "a.btn|Toate serviciile",
+    "after": "summary|Cât de eficiente sunt ședințel"
+   },
+   {
+    "i": 20,
+    "before": "a.post-card|Anxietate Atac de panică: ce s",
+    "after": "summary|De ce am nevoie pentru o ședin"
+   },
+   {
+    "i": 21,
+    "before": "a.post-card|Despre terapie Ce este terapia",
+    "after": "a.link-sageata|Toate întrebările →"
+   },
+   {
+    "i": 22,
+    "before": "a.post-card|Despre terapie Diferența dintr",
+    "after": "a.articol-card|Atac de panică: ce să faci în "
+   },
+   {
+    "i": 23,
+    "before": "a.btn|Toate articolele",
+    "after": "a.articol-card|Ce este terapia cognitiv-compo"
+   },
+   {
+    "i": 24,
+    "before": "summary|Cât durează o ședință și cât d",
+    "after": "a.articol-card|Diferența dintre psiholog, psi"
+   },
+   {
+    "i": 25,
+    "before": "summary|Ce se discută rămâne confidenț",
+    "after": "a.link-sageata|Toate articolele →"
+   },
+   {
+    "i": 26,
+    "before": "summary|Cât de eficiente sunt ședințel",
+    "after": "a|Despre mine"
+   },
+   {
+    "i": 27,
+    "before": "a.btn|Cum luăm legătura",
+    "after": "a|Servicii"
+   },
+   {
+    "i": 28,
+    "before": "a|Despre mine",
+    "after": "a|Blog"
+   },
+   {
+    "i": 29,
+    "before": "a|Servicii",
+    "after": "a|Contact"
+   },
+   {
+    "i": 30,
+    "before": "a|Blog",
+    "after": "a|Psihoterapie individuală adulț"
+   },
+   {
+    "i": 31,
+    "before": "a|Contact",
+    "after": "a|Evaluare psihologică clinică"
+   },
+   {
+    "i": 32,
+    "before": "a|Psihoterapie individuală adulț",
+    "after": "a|Consiliere psihologică"
+   },
+   {
+    "i": 33,
+    "before": "a|Evaluare psihologică clinică",
+    "after": "a|Ședințe online"
+   },
+   {
+    "i": 34,
+    "before": "a|Consiliere psihologică",
+    "after": "a|Contact"
+   },
+   {
+    "i": 35,
+    "before": "a|Ședințe online"
+   },
+   {
+    "i": 36,
+    "before": "a|Contact"
+   }
+  ]
+ },
+ "d_axe": [],
+ "rs_390_open": {
+  "expanded": "true",
+  "label": "Închide meniul",
+  "iconMenu": false,
+  "iconX": true,
+  "open": true,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "rs_1440": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": false,
+  "visibility": "visible",
+  "navLabel": "Principal"
+ },
+ "rs_390_back": {
+  "expanded": "false",
+  "label": "Deschide meniul",
+  "iconMenu": true,
+  "iconX": false,
+  "open": false,
+  "inert": true,
+  "visibility": "hidden",
+  "navLabel": "Principal"
+ },
+ "tap": {
+  "a_target": {
+   "x": 195,
+   "y": 967,
+   "panelBottom": 647,
+   "sub_panou": true,
+   "pe_ecran": true
+  },
+  "a_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "a_focus": null,
+  "a_url": "/",
+  "link_target": {
+   "x": 162,
+   "y": 1090,
+   "panelBottom": 647,
+   "pe_ecran": true,
+   "text": "Programează o primă discuție"
+  },
+  "link_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "link_url": "/",
+  "link_focus": {
+   "el": "a.btn",
+   "text": "Programează o primă discuție",
+   "inNav": false
+  },
+  "link_second_tap_url": "/[[URL%20CALENDAR]]",
+  "brand_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "brand_url": "/despre/",
+  "b_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "b_focus": {
+   "el": "button#menuBtn.menu-btn",
+   "text": "Deschide meniul",
+   "inNav": false
+  },
+  "c_url": "/blog",
+  "d_focus_before": {
+   "el": "a",
+   "text": "Despre mine",
+   "inNav": true
+  },
+  "d_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "d_focus_after": {
+   "el": "button#menuBtn.menu-btn",
+   "text": "Deschide meniul",
+   "inNav": false
+  },
+  "cancel_state": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "iconMenu": true,
+   "iconX": false,
+   "open": false,
+   "inert": true,
+   "visibility": "hidden",
+   "navLabel": "Principal"
+  },
+  "cancel_next_tap_url": "/[[URL%20CALENDAR]]",
+  "desktop_click_url": "/blog"
+ }
+}

@@ -34,7 +34,13 @@ export interface SiteConfig {
     readonly name: string;
     readonly shortName: string;
     readonly subtitle: string;
+    /** Titulatura din JSON-LD (`Person.jobTitle`, `hasOccupation`) și din llms.txt. */
     readonly jobTitle: string;
+    /**
+     * Titulatura completă afișată pe coperta homepage-ului, sub buton.
+     * Separată de `jobTitle` ca să poată fi formulată pentru cititor.
+     */
+    readonly credentialLine: string;
     readonly defaultTitle: string;
     readonly defaultDescription: string;
     readonly lang: string;
@@ -96,7 +102,12 @@ export const siteConfig = {
     name: 'Roxana Elena Bădilă',
     shortName: 'Roxana Elena Bădilă',
     subtitle: 'Psiholog · Psihoterapeut CBT',
-    jobTitle: 'Psiholog clinician (sub supervizare) & Psihoterapeut CBT',
+    // PROVIZORIU (vezi PROVISIONAL mai jos). Formulare prudentă până confirmă
+    // Roxana: ambele calități „în supervizare”, fără „CBT”. Varianta veche,
+    // „Psiholog clinician (sub supervizare) & Psihoterapeut CBT”, prezenta
+    // psihoterapia ca fiind fără supervizare — neconfirmat.
+    jobTitle: 'Psiholog clinician în supervizare și psihoterapeut în supervizare',
+    credentialLine: 'Psiholog clinician în supervizare și psihoterapeut în supervizare',
     defaultTitle: 'Roxana Elena Bădilă · Psiholog & Psihoterapeut CBT online',
     defaultDescription:
       'Psihoterapie individuală online pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).',
@@ -184,6 +195,20 @@ export const isLive = false;
  * promite o programare: textul descrie destinația. La `true` revine singur.
  */
 export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legătura';
+
+/**
+ * Câmpuri din config cu valoare PROVIZORIE, neconfirmată de Roxana.
+ * `layouts/Base.astro` emite pentru fiecare un comentariu `<!-- [[PROVIZORIU: …]] -->`
+ * pe toate paginile, deci build-ul de PRODUCȚIE pică până când lista e goală
+ * (garda: scripts/check-placeholders.mjs). Valorile rămân lizibile, fără paranteze,
+ * pentru că alimentează JSON-LD.
+ *
+ * Scoate un câmp din listă doar după confirmarea formulării exacte.
+ */
+export const PROVISIONAL: readonly string[] = [
+  'identity.jobTitle — titulatura din JSON-LD',
+  'identity.credentialLine — titulatura de pe copertă',
+];
 
 /** `sameAs` pentru JSON-LD — toate profilurile reale din `urls.social`. */
 export const SAME_AS: string[] = Object.values(siteConfig.urls.social).filter(Boolean);

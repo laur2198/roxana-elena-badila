@@ -6,6 +6,20 @@
  * `withastro/action@v3` execută `npm run build`, garda blochează și DEPLOY-ul,
  * nu doar build-ul local.
  *
+ * ─── PRODUCȚIE vs. RESTUL ─────────────────────────────────────────────────
+ * Placeholderele `[[…]]` (texte provizorii, date necompletate) opresc build-ul
+ * DOAR în producție. Pe celelalte branch-uri și local, aceeași listă apare ca
+ * AVERTISMENT, iar build-ul trece, ca să se poată lucra cu texte provizorii.
+ * Toate celelalte reguli (cabinet, GEO, sedile, contacte false) opresc build-ul
+ * peste tot, mereu.
+ *
+ * Producție = oricare dintre:
+ *   CF_PAGES_BRANCH=main                    Cloudflare Pages, branch-ul de producție
+ *   GITHUB_ACTIONS=true + workflow de deploy deploy-ul activ (.github/workflows/
+ *                                           deploy.yml: push pe main + rulare
+ *                                           manuală, care publică orice branch)
+ *   PRODUCTION_BUILD=1                      forțat manual (ex. verificare locală)
+ *
  * Escape hatch:  ALLOW_PLACEHOLDERS=1 npm run build
  * (variabila se citește din mediu; nu e pusă inline în scriptul npm, fiindcă
  * sintaxa `VAR=1 cmd` nu funcționează în cmd.exe, iar `cross-env` ar fi o
@@ -34,8 +48,13 @@ const CONFIG = 'src/site.config.ts';
 const SCANNED_EXT = new Set(['.html', '.txt', '.xml', '.json', '.md']);
 
 /** Tipare blocante MEREU — regresii care nu trebuie să reapară niciodată. */
-const ALWAYS = [
+/** Placeholder: blocant în producție, avertisment în rest. */
+const PLACEHOLDER = [
   { re: /\[\[[^\]\n]*\]\]/g, why: 'placeholder necompletat' },
+];
+
+/** Blocante MEREU, pe orice branch. */
+const ALWAYS = [
 
   // Spațiu fizic. Tiparele sunt intenționat precise: un simplu /cabinet/ ar
   // declanșa pe „Nu există cabinet fizic." din llms.txt — exact propoziția
@@ -149,14 +168,36 @@ if (!detected) {
   );
 }
 
-const rules = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
-const findings = scan(files, rules);
+const env = process.env;
+const production =
+  env.CF_PAGES_BRANCH === 'main' ||
+  (env.GITHUB_ACTIONS === 'true' && /deploy/i.test(env.GITHUB_WORKFLOW || '')) ||
+  env.PRODUCTION_BUILD === '1';
+const why = env.CF_PAGES_BRANCH === 'main' ? 'CF_PAGES_BRANCH=main'
+  : env.GITHUB_ACTIONS === 'true' && /deploy/i.test(env.GITHUB_WORKFLOW || '') ? `GitHub Actions: ${env.GITHUB_WORKFLOW} (${env.GITHUB_REF_NAME || '?'})`
+  : env.PRODUCTION_BUILD === '1' ? 'PRODUCTION_BUILD=1'
+  : `local / preview${env.CF_PAGES_BRANCH ? ` (CF_PAGES_BRANCH=${env.CF_PAGES_BRANCH})` : env.GITHUB_REF_NAME ? ` (${env.GITHUB_REF_NAME})` : ''}`;
+
+const blocking = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
+const hard = scan(files, production ? [...PLACEHOLDER, ...blocking] : blocking);
+const soft = production ? [] : scan(files, PLACEHOLDER);
+const findings = hard;
 
 const mode = isLive ? 'LANSAT (verificări complete)' : 'nelansat (doar verificări de regresie)';
-console.log(`check-placeholders: ${files.length} fișiere scanate în ${DIST}/ · mod: ${mode}`);
+console.log(`check-placeholders: ${files.length} fișiere scanate în ${DIST}/ · mod: ${mode} · build: ${production ? 'PRODUCȚIE' : 'neproducție'} — ${why}`);
+
+if (soft.length > 0) {
+  // Aceeași listă pe care producția o tratează ca eroare — vizibilă, dar nu blocantă.
+  console.warn(`\n⚠ check-placeholders: ${soft.length} placeholder(e) în ${DIST}/ — AVERTISMENT (build neproducție). În producție, build-ul pică.\n`);
+  for (const f of soft) {
+    console.warn(`  ${f.file}:${f.line}`);
+    console.warn(`    găsit : ${f.match}`);
+    console.warn(`    context: ${f.context}\n`);
+  }
+}
 
 if (findings.length === 0) {
-  console.log('check-placeholders: curat.');
+  console.log(soft.length ? 'check-placeholders: fără erori blocante (doar avertismentele de mai sus).' : 'check-placeholders: curat.');
   process.exit(0);
 }
 

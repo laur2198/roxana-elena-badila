@@ -1,0 +1,15 @@
+---
+/** Primele 4 întrebări generale, ca <details>/<summary> (fără JS). Fără FAQPage în JSON-LD. */
+import Faq from '../Faq.astro';
+import { FAQ_GENERAL } from '../../lib/proces';
+import { withBase } from '../../lib/url';
+---
+<section class="intrebari" id="intrebari" aria-labelledby="intrebari-titlu">
+  <div class="wrap">
+    <div class="intrebari-in">
+      <h2 id="intrebari-titlu">Întrebări frecvente</h2>
+      <Faq items={FAQ_GENERAL.slice(0, 4)} openFirst={false} />
+      <a class="link-sageata" href={withBase('/contact#intrebari')}>Toate întrebările →</a>
+    </div>
+  </div>
+</section>

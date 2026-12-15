@@ -22,6 +22,9 @@ Ce produce (6 fișiere, câte unul pe subset, fiecare cu propriul @font-face
 De ce ambele subseturi: ș ț Ș Ț și ă Ă sunt în latin-ext; â î Â Î sunt în
 latin. Fără unul dintre ele, o parte din diacritice cad pe fontul de rezervă.
 
+Plus semnătura provizorie (Mrs Saint Delafield, latin), verificată pentru
+glifele din „Roxana”.
+
 Scriptul se oprește cu eroare dacă un fișier final nu conține diacriticele
 românești pe care subsetul lui le declară.
 """
@@ -36,6 +39,7 @@ from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 NM = ROOT / "node_modules" / "@fontsource-variable"
+NM_STATIC = ROOT / "node_modules" / "@fontsource"
 OUT = ROOT / "src" / "assets" / "fonts"
 
 ITALIC_WGHT = 500
@@ -52,6 +56,10 @@ COPY = [
     *[("fraunces", f"fraunces-{s}-standard-normal.woff2", f"fraunces-{s}-normal.woff2", s) for s in SUBSETS],
     *[("inter", f"inter-{s}-wght-normal.woff2", f"inter-{s}-normal.woff2", s) for s in SUBSETS],
 ]
+# Semnătura provizorie de pe homepage (components/home/Semnatura.astro).
+# Doar subsetul latin: textul e „Roxana”. Se înlocuiește cu SVG-ul semnăturii reale.
+SIGNATURE = ("mrs-saint-delafield", "mrs-saint-delafield-latin-400-normal.woff2", "signature-latin.woff2", "Roxana")
+
 INSTANCE = [
     ("fraunces", f"fraunces-{s}-standard-italic.woff2", f"fraunces-{s}-italic-{ITALIC_WGHT}.woff2", s)
     for s in SUBSETS
@@ -86,8 +94,15 @@ def main() -> int:
         font = TTFont(NM / pkg / "files" / src)
         # wght fixat, opsz lăsat liber (None = axa rămâne variabilă)
         inst = instantiateVariableFont(font, {"wght": ITALIC_WGHT}, inplace=False)
+        # Determinism: aceeași dată de modificare ca sursa, altfel fiecare
+        # rulare produce un fișier diferit (head.modified = momentul rulării).
+        inst["head"].modified = font["head"].modified
+        inst.recalcTimestamp = False  # altfel save() rescrie head.modified
         inst.flavor = "woff2"
         inst.save(OUT / dst)
+
+    sig_pkg, sig_src, sig_dst, sig_text = SIGNATURE
+    shutil.copyfile(NM_STATIC / sig_pkg / "files" / sig_src, OUT / sig_dst)
 
     print(f"Fișiere în {OUT.relative_to(ROOT)}:")
     errors = []
@@ -95,6 +110,13 @@ def main() -> int:
         missing = check(OUT / dst, subset)
         if missing:
             errors.append(f"{dst}: lipsesc {' '.join(missing)}")
+
+    sig = TTFont(OUT / sig_dst)
+    sig_missing = [c for c in sig_text if ord(c) not in sig.getBestCmap()]
+    status = 'toate' if not sig_missing else 'LIPSESC ' + ''.join(sig_missing)
+    print(f"  {sig_dst:<36} {(OUT / sig_dst).stat().st_size:>7} B  static  glife pentru „{sig_text}”: {status}")
+    if sig_missing:
+        errors.append(f"{sig_dst}: lipsesc glifele {''.join(sig_missing)}")
 
     total = sum((OUT / dst).stat().st_size for _, _, dst, _ in COPY + INSTANCE)
     italic = sum((OUT / dst).stat().st_size for _, _, dst, _ in INSTANCE)

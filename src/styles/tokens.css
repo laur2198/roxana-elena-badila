@@ -39,6 +39,16 @@
     --fs-caption: .85rem;   /* 13.6px */
     --fs-numeral: 2.4rem;   /* 38.4px */
 
+    /* ── HOMEPAGE (docs/homepage-editorial.md) ──────────────────────────
+       --fs-display: DOAR H1-ul de pe coperta homepage-ului. */
+    --fs-display: clamp(2.875rem, 2rem + 5.2vw, 6.5rem);       /* 46 → 104px */
+    --lh-display: .98;
+    --ls-display: -.02em;
+    --fs-letter: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);       /* 28 → 40px — „Dragă tu…” */
+    --fs-band-h2: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);        /* 36 → 64px — blocul „Cum lucrăm” */
+    --fs-quote: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);        /* 30 → 52px — citatul din „Despre” */
+    --fs-signature: 4rem;                                      /* 64px */
+
     --lh-body: 1.65;
     --lh-h1: 1.15;
     --lh-h1-article: 1.12;
@@ -71,6 +81,7 @@
     --radius-pill: 999px;
     --radius-full: 50%;
     --radius-chip: 6px;
+    --radius-photo: 4px;    /* fotografiile de pe homepage (referința editorială) */
 
     /* ── PALETĂ ────────────────────────────────────────────────────────
        Contrast WCAG, calculat (docs §7.2 și tabelul final):
@@ -86,6 +97,7 @@
     --text: #2F4A3A;
     --blush: #F6DCE7;       /* definit; deocamdată nefolosit (docs §8.2) */
     --bg: #FAF7F2;
+    --sand: #EFEBE3;        /* fundal de cartonaș (homepage) */
     --ink-soft: #5A5A55;    /* text secundar */
     --white: #FFFFFF;
     --line: rgba(47, 74, 58, .14);   /* borduri fine — derivat din --text */
@@ -104,6 +116,8 @@
     --c-error: #9A3B3B;
     --c-error-bg: rgba(180, 80, 80, .12);
     /* Gradienți de placeholder foto — se elimină când există fotografii reale */
+    --c-card-border: #E4E0D8;                  /* cartonaș alb pe --bg */
+    --c-band-line: rgba(255, 255, 255, .45);   /* liniile din blocul „Cum lucrăm” */
     --c-photo-from: #D3DDD5;
     --c-photo-to: #9FB3A4;
     --c-photo-alt-from: #E3E9E2;

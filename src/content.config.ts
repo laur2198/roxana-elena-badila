@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, file } from 'astro/loaders';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
@@ -25,4 +25,23 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { blog };
+/**
+ * Cartonașele de pe homepage („Trage un cartonaș.”). Nume intern: cutia cu
+ * emoții — NU apare în textul public. Ordinea vine din `ordine`; primul e
+ * cartonașul „deschis”. Toate textele sunt provizorii (`placeholder: true`):
+ * componenta emite marker-ul de placeholder pentru fiecare.
+ */
+const emotii = defineCollection({
+  loader: file('src/content/emotii.json'),
+  schema: z.object({
+    id: z.string(),
+    ordine: z.number().int(),
+    numar: z.string(),
+    titlu: z.string(),
+    gand: z.string(),
+    link: z.string(),
+    placeholder: z.boolean(),
+  }),
+});
+
+export const collections = { blog, emotii };
