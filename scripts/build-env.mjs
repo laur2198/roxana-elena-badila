@@ -6,7 +6,8 @@
  * Producție = oricare dintre:
  *   CF_PAGES_BRANCH=main                     Cloudflare Pages, branch-ul de producție
  *   GITHUB_ACTIONS=true + workflow de deploy  .github/workflows/deploy.yml (push pe main
- *                                            și rulare manuală, care publică orice branch)
+ *                                            și rulare manuală; joburile rulează doar
+ *                                            pentru refs/heads/main)
  *   PRODUCTION_BUILD=1                       forțat manual
  *
  * Fișier .mjs fără dependențe: se poate importa și din Node, și din Astro.

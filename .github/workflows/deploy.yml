@@ -18,8 +18,16 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+# Publică DOAR din main, inclusiv la rularea manuală (workflow_dispatch).
+# La workflow_dispatch, GitHub folosește deploy.yml din branch-ul ALES; fără `if`,
+# o rulare manuală de pe alt branch ar publica acel branch în producție.
+# Limită: protejează doar branch-urile care conțin această versiune a fișierului.
+# Bariera de pe server este politica environment-ului `github-pages`
+# (Settings → Environments → github-pages → Deployment branches: doar main).
+# Vezi docs/cloudflare-pages.md → „GitHub Pages: protecția environment-ului”.
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -36,6 +44,7 @@ jobs:
         # scripts/check-placeholders.mjs — deci o regresie oprește deploy-ul.
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
