@@ -46,8 +46,8 @@ export const GET: APIRoute = () => {
 ${services}
 
 ## Arii de lucru
-Anxietate și atacuri de panică, depresie, stres și burnout, stimă de sine și relații,
-momente dificile de viață, reglare emoțională.
+Anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații
+(aceeași listă ca pe pagina „Psihoterapie individuală adulți”).
 
 ## Pagini cheie
 - Acasă: ${abs('/')}
@@ -61,7 +61,7 @@ ${contact}
 
 ## Note
 - Conținutul de blog are caracter informativ și nu înlocuiește consultația de specialitate.
-- Nu se oferă diagnostice sau tratamente online.
+- Nu se oferă intervenție în situații de criză. În caz de urgență: 112.
 ${PROVISIONAL.map((id) => `<!-- [[PROVIZORIU: config ${id}]] -->`).join('\n')}
 `;
 

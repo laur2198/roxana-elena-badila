@@ -17,6 +17,8 @@ import { withBase } from '../lib/url';
 
 interface Props {
   title?: string;
+  /** Titlul <title> exact, fără sufixul „· nume” adăugat automat lui `title`. */
+  fullTitle?: string;
   description?: string;
   canonicalPath?: string;
   image?: string;
@@ -30,6 +32,7 @@ interface Props {
 
 const {
   title,
+  fullTitle,
   description,
   canonicalPath,
   image,
@@ -63,6 +66,7 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
 
   <SEO
     title={title}
+    fullTitle={fullTitle}
     description={description}
     canonicalPath={canonicalPath}
     image={image}

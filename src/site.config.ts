@@ -42,7 +42,7 @@ export interface SiteConfig {
     readonly credentialShort: string;
     /** Titulatura completă afișată pe coperta homepage-ului, sub buton. */
     readonly credentialLine: string;
-    /** Numele de pe imaginea OG (scripts/build-og.mjs). */
+    /** Numele scurt: imaginea OG (scripts/build-og.mjs) și <title>-ul de pe /despre. */
     readonly cardName: string;
     readonly defaultTitle: string;
     readonly defaultDescription: string;
@@ -77,6 +77,11 @@ export interface SiteConfig {
     readonly copsiUrl: string;
     /** Registrul Unic COPSI, public: de aici se verifică atestatul. */
     readonly registryUrl: string;
+    /**
+     * Codul deontologic al profesiei de psiholog (COPSI), pagina sau documentul oficial.
+     * Placeholder până când URL-ul e verificat (blochează producția).
+     */
+    readonly deontologyCodeUrl: string;
     readonly university: string;
     readonly supervisor: string;
   };
@@ -157,6 +162,9 @@ export const siteConfig = {
     copsiMembership: 'Colegiul Psihologilor din România (COPSI)',
     copsiUrl: 'https://www.copsi.ro/',
     registryUrl: 'https://www.copsi.ro/registre',
+    // Neverificat: copsi.ro nu e accesibil din mediul de lucru. Candidat găsit prin căutare
+    // (de confirmat în browser): docs/prelansare.md, „Codul deontologic”.
+    deontologyCodeUrl: '[[link-cod-deontologic]]',
     university: 'Universitatea Babeș-Bolyai, Cluj-Napoca',
     supervisor: '[[SUPERVIZOR]]',
   },

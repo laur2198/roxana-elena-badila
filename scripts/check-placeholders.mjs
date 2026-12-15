@@ -101,6 +101,17 @@ const ALWAYS = [
   { re: /[şţŞŢ]/g, why: 'diacritic cu sedilă (ş/ţ) în loc de virgulă dedesubt (ș/ț)' },
 ];
 
+// Sediul înregistrat (CLAUDE.md, regula 1, excepția): odată completat, șirul exact
+// apare DOAR pe /confidentialitate/. Cât timp e placeholder, îl prinde PLACEHOLDER.
+const ADDRESS = siteConfig.legal.registeredAddress;
+if (ADDRESS && !ADDRESS.startsWith('[[')) {
+  ALWAYS.push({
+    re: new RegExp(ADDRESS.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'),
+    why: 'sediul înregistrat apare doar în „Date de identificare” din /confidentialitate/',
+    allow: (file) => file === LEGAL_PAGE,
+  });
+}
+
 /** Tipare blocante DOAR la `isLive === true`. Normale acum, inacceptabile la lansare. */
 const WHEN_LIVE = [
   { re: /\[ fotografie/gi, why: 'casetă placeholder în locul unei fotografii reale' },
