@@ -1,11 +1,21 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { isProductionBuild } from '../../../scripts/build-env.mjs';
+
+/**
+ * Paginile /dev/ NU se generează în build-ul de producție (scripts/build-env.mjs):
+ * rămân disponibile local (`npm run dev`, `npm run build`) și pe preview.
+ * Ruta e dinamică doar ca să poată întoarce zero pagini în producție.
+ */
+export function getStaticPaths() {
+  return isProductionBuild() ? [] : [{ params: { pagina: 'tokens' } }];
+}
 
 /**
  * Pagină de dezvoltare — randează vizual sistemul de tokenuri.
  *
  * `noindex` este PERMANENT și explicit, nu derivat din `isLive`: pagina
- * trebuie să rămână neindexabilă și după lansare.
+ * trebuie să rămână neindexabilă și după lansare (inclusiv pe preview).
  * Exclusă din sitemap prin filtrul din astro.config.mjs.
  * Nu apare în llms.txt, care listează paginile nominal.
  */

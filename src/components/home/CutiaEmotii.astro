@@ -1,38 +1,133 @@
 ---
 /**
  * „Trage un cartonaș.” — nume intern: cutia cu emoții (NU apare în textul public).
- * Doar structura statică: întoarcerea cartonașelor se face într-un task separat.
- * Date: src/content/emotii.json (colecția `emotii`). Primul cartonaș e cel deschis.
+ * Date: src/content/emotii.json (colecția `emotii`), ordonate după `ordine`;
+ * primul e deschis la încărcare.
+ *
+ * Progressive enhancement (docs/emotion-cards.md):
+ *   fără JS  → fiecare cartonaș arată fața (număr + titlu h3) și spatele (gândul +
+ *              link-ul), unul sub altul. Nimic ascuns.
+ *   cu JS    → `html.js` (pus în <head> înainte de randare) activează aspectul de
+ *              cartonaș, fără salt de layout la încărcare. Scriptul de mai jos
+ *              adaugă butoanele (disclosure: aria-expanded + aria-controls) și
+ *              pune `inert` pe spatele cartonașelor închise.
  */
 import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import foto from '../../assets/photos/IMG_9825.JPG';
 import Provizoriu from '../Provizoriu.astro';
+import Icon from '../Icon.astro';
+import { siteConfig } from '../../site.config';
 const cartonase = (await getCollection('emotii')).sort((a, b) => a.data.ordine - b.data.ordine);
 // Cuvintele cu cratimă („nu-l”) nu se rup la cratimă: fiecare stă într-un span nowrap.
 const cuvinte = (t: string) => t.split(' ').map((w) => ({ w, lipit: w.includes('-') }));
 ---
-<section class="cartonase" aria-labelledby="cartonase-titlu">
-  <div class="wrap">
-    <h2 id="cartonase-titlu">Trage un cartonaș.</h2>
-    <Provizoriu id="home.cartonase.intro" />
-    <p class="cartonase-intro">Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas.</p>
+<section class="cartonase" aria-labelledby="cartonase-titlu" data-cartonase>
+  <div class="wrap cartonase-grid">
+    <div class="cartonase-text">
+      <h2 id="cartonase-titlu">Trage un cartonaș.</h2>
+      <Provizoriu id="home.cartonase.intro" />
+      <p class="cartonase-intro">Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas.</p>
+    </div>
+    <div class="cartonase-foto">
+      <Provizoriu id="home.cartonase.foto-alt" />
+      <Picture
+        src={foto}
+        formats={['avif', 'webp']}
+        quality={70}
+        widths={[480, 768, 1080, 1440]}
+        sizes="(min-width: 1100px) 290px, (min-width: 900px) 27vw, calc((100vw - 48px) * 0.6)"
+        alt={`${siteConfig.identity.name}, așezată pe un scăunel de lemn, cu un caiet roz în mâini`}
+        loading="lazy"
+        decoding="async"
+        class="foto-2x3"
+      />
+    </div>
     <ul class="deck" role="list">
       {cartonase.map(({ data: c }, i) => (
         <li class={`carton${i === 0 ? ' carton--deschis' : ''}`} data-id={c.id}>
           {c.placeholder && <Provizoriu id={`emotii.json ${c.id}`} />}
-          {i === 0 ? (
-            <>
-              <div class="carton-n"><span>{c.numar}</span> · <h3 class="carton-kicker">{c.titlu}</h3></div>
-              <p class="carton-gand">{c.gand}</p>
-              <a class="carton-link" href={c.link}>Citește mai mult →</a>
-            </>
-          ) : (
-            <>
+          <div class="carton-rotire">
+            <div class="carton-fata">
               <p class="carton-n">{c.numar}</p>
-              <h3 class="carton-titlu">{cuvinte(c.titlu).map(({ w, lipit }, j) => <>{j > 0 && ' '}{lipit ? <span class="nowrap">{w}</span> : w}</>)}</h3>
-            </>
-          )}
+              <h3 class="carton-titlu" id={`carton-t-${c.id}`}>{cuvinte(c.titlu).map(({ w, lipit }, j) => <>{j > 0 && ' '}{lipit ? <span class="nowrap">{w}</span> : w}</>)}</h3>
+            </div>
+            <div class="carton-spate" id={`carton-s-${c.id}`}>
+              <p class="carton-n carton-kicker" aria-hidden="true">{c.numar} · {c.titlu}</p>
+              <span class="carton-x" aria-hidden="true"></span>
+              <p class="carton-gand">{c.gand}</p>
+              <a class="carton-link" href={c.link}>Citește mai mult<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a>
+            </div>
+          </div>
         </li>
       ))}
     </ul>
+    <p class="sr-only" aria-live="polite" data-anunt></p>
   </div>
 </section>
+
+<script>
+  /*
+   * Cartonașe — disclosure cu un singur panou deschis. Vanilla, fără dependențe.
+   * Butonul nu se rotește: e un strat transparent peste cartonaș (închis: tot
+   * cartonașul; deschis: banda de sus), ca să rămână operabil în ambele stări.
+   * Numele accesibil = titlul cartonașului; starea vine din aria-expanded.
+   */
+  const s = document.querySelector<HTMLElement>('[data-cartonase]');
+  if (s) {
+    const anunt = s.querySelector<HTMLElement>('[data-anunt]')!;
+    const items = [...s.querySelectorAll<HTMLLIElement>('.carton')];
+    const parts = items.map((li) => {
+      const fata = li.querySelector<HTMLElement>('.carton-fata')!;
+      const spate = li.querySelector<HTMLElement>('.carton-spate')!;
+      const titlu = fata.querySelector('h3')!.textContent!.trim();
+      const h = document.createElement('h3');
+      h.className = 'carton-h';
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'carton-btn';
+      b.textContent = titlu;
+      b.setAttribute('aria-controls', spate.id);
+      h.append(b);
+      li.prepend(h);
+      // fața devine doar vizuală: titlul e citit din buton (h3 > button), iar
+      // titlul de pe față trece din h3 în <p>, ca outline-ul să aibă un singur h3
+      fata.setAttribute('aria-hidden', 'true');
+      const t = fata.querySelector('h3')!;
+      const p = document.createElement('p');
+      p.className = t.className;
+      p.append(...t.childNodes);
+      t.replaceWith(p);
+      return { li, b, spate, titlu, gand: spate.querySelector('.carton-gand')!.textContent!.trim() };
+    });
+    let deschis = items.findIndex((li) => li.classList.contains('carton--deschis'));
+
+    const set = (i: number, open: boolean) => {
+      const p = parts[i];
+      p.li.classList.toggle('carton--deschis', open);
+      p.b.setAttribute('aria-expanded', String(open));
+      p.spate.inert = !open;
+    };
+    parts.forEach((_, i) => set(i, i === deschis));
+
+    const comuta = (i: number) => {
+      if (deschis === i) { set(i, false); deschis = -1; anunt.textContent = ''; return; }
+      if (deschis > -1) set(deschis, false);
+      set(i, true); deschis = i;
+      anunt.textContent = `${parts[i].titlu}: ${parts[i].gand}`;
+    };
+
+    s.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest('.carton-btn');
+      if (b) comuta(parts.findIndex((p) => p.b === b));
+    });
+    s.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && deschis > -1) {
+        const b = parts[deschis].b;
+        comuta(deschis);
+        b.focus();
+      }
+    });
+    s.dataset.gata = '';
+  }
+</script>

@@ -1,0 +1,450 @@
+{
+ "mouse@390": {
+  "initial": [
+   1
+  ],
+  "dupaClick3": [
+   3
+  ],
+  "dupaClick3Iar": [],
+  "stari": [
+   {
+    "i": 1,
+    "id": "dor-de-casa",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 2,
+    "id": "coplesire",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 3,
+    "id": "nopti-fara-somn",
+    "open": true,
+    "expanded": "true",
+    "inert": false,
+    "vis": "visible"
+   },
+   {
+    "i": 4,
+    "id": "un-gol",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 5,
+    "id": "nu-sunt-destul",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   }
+  ],
+  "erori": []
+ },
+ "mouse@1440": {
+  "initial": [
+   1
+  ],
+  "dupaClick3": [
+   3
+  ],
+  "dupaClick3Iar": [],
+  "stari": [
+   {
+    "i": 1,
+    "id": "dor-de-casa",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 2,
+    "id": "coplesire",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 3,
+    "id": "nopti-fara-somn",
+    "open": true,
+    "expanded": "true",
+    "inert": false,
+    "vis": "visible"
+   },
+   {
+    "i": 4,
+    "id": "un-gol",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   },
+   {
+    "i": 5,
+    "id": "nu-sunt-destul",
+    "open": false,
+    "expanded": "false",
+    "inert": true,
+    "vis": "hidden"
+   }
+  ],
+  "erori": []
+ },
+ "tap@390": {
+  "initial": [
+   1
+  ],
+  "dupaTap3": [
+   3
+  ],
+  "dupaTap3Iar": []
+ },
+ "tastatura@390": {
+  "secventa": [
+   {
+    "el": "button.carton-btn",
+    "text": "Dor de casă",
+    "card": "dor-de-casa",
+    "inBack": false
+   },
+   {
+    "el": "a.carton-link",
+    "text": "Citește mai mult",
+    "card": "dor-de-casa",
+    "inBack": true
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Copleșire",
+    "card": "coplesire",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Un gol pe care nu-l pot numi",
+    "card": "un-gol",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Nu sunt destul",
+    "card": "nu-sunt-destul",
+    "inBack": false
+   },
+   {
+    "el": "a.btn",
+    "text": "Vezi tarife și programări",
+    "card": null,
+    "inBack": false
+   }
+  ],
+  "dupaEnter": {
+   "open": [
+    3
+   ],
+   "focus": {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   }
+  },
+  "dupaTab": {
+   "el": "a.carton-link",
+   "text": "Citește mai mult",
+   "card": "nopti-fara-somn",
+   "inBack": true
+  },
+  "dupaEsc": {
+   "open": [],
+   "focus": {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   }
+  },
+  "dupaSpace": [
+   3
+  ],
+  "dupaSpace2": [],
+  "linkuriAscunseFocusate": 0
+ },
+ "tastatura@1440": {
+  "secventa": [
+   {
+    "el": "button.carton-btn",
+    "text": "Dor de casă",
+    "card": "dor-de-casa",
+    "inBack": false
+   },
+   {
+    "el": "a.carton-link",
+    "text": "Citește mai mult",
+    "card": "dor-de-casa",
+    "inBack": true
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Copleșire",
+    "card": "coplesire",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Un gol pe care nu-l pot numi",
+    "card": "un-gol",
+    "inBack": false
+   },
+   {
+    "el": "button.carton-btn",
+    "text": "Nu sunt destul",
+    "card": "nu-sunt-destul",
+    "inBack": false
+   },
+   {
+    "el": "a.btn",
+    "text": "Vezi tarife și programări",
+    "card": null,
+    "inBack": false
+   }
+  ],
+  "dupaEnter": {
+   "open": [
+    3
+   ],
+   "focus": {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   }
+  },
+  "dupaTab": {
+   "el": "a.carton-link",
+   "text": "Citește mai mult",
+   "card": "nopti-fara-somn",
+   "inBack": true
+  },
+  "dupaEsc": {
+   "open": [],
+   "focus": {
+    "el": "button.carton-btn",
+    "text": "Nopți fără somn",
+    "card": "nopti-fara-somn",
+    "inBack": false
+   }
+  },
+  "dupaSpace": [
+   3
+  ],
+  "dupaSpace2": [],
+  "linkuriAscunseFocusate": 0
+ },
+ "axe_initial": [],
+ "ax_initial": {
+  "butoane": [
+   {
+    "role": "button",
+    "name": "Dor de casă",
+    "expanded": true
+   },
+   {
+    "role": "button",
+    "name": "Copleșire",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Nopți fără somn",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Un gol pe care nu-l pot numi",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Nu sunt destul",
+    "expanded": false
+   }
+  ],
+  "expusSpate": [
+   "link \"Citește mai mult\""
+  ],
+  "expusFata": []
+ },
+ "axe_deschis3": [],
+ "ax_deschis3": {
+  "butoane": [
+   {
+    "role": "button",
+    "name": "Dor de casă",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Copleșire",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Nopți fără somn",
+    "expanded": true
+   },
+   {
+    "role": "button",
+    "name": "Un gol pe care nu-l pot numi",
+    "expanded": false
+   },
+   {
+    "role": "button",
+    "name": "Nu sunt destul",
+    "expanded": false
+   }
+  ],
+  "expusSpate": [
+   "link \"Citește mai mult\""
+  ],
+  "expusFata": []
+ },
+ "anunt": {
+  "text": "Nopți fără somn: Text provizoriu: gândul îl scrie Roxana.",
+  "live": "polite",
+  "regiuni": 1
+ },
+ "reducedMotion": {
+  "transformariNenule": [],
+  "deschise": [
+   3
+  ],
+  "opacitate": [
+   "0",
+   "1"
+  ]
+ },
+ "nojs@390": {
+  "ganduri": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "butoane": 0,
+  "scrollWidth": 390,
+  "innerWidth": 390,
+  "depasiri": 0
+ },
+ "nojs@1440": {
+  "ganduri": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "butoane": 0,
+  "scrollWidth": 1440,
+  "innerWidth": 1440,
+  "depasiri": 0
+ },
+ "cls@390": {
+  "laIncarcare": 0.0005,
+  "deschidere_CLS": 0,
+  "deschidere_brut": 0.0754,
+  "intrari": 1
+ },
+ "cls@1440": {
+  "laIncarcare": 0,
+  "deschidere_CLS": 0,
+  "deschidere_brut": 0.0699,
+  "intrari": 1
+ },
+ "poza@390dsf3": {
+  "frame": "205x308",
+  "ratio": 0.6667,
+  "objectFit": "cover",
+  "filter": "none",
+  "loading": "lazy",
+  "sizes": "(min-width: 1100px) 290px, (min-width: 900px) 27vw, calc((100vw - 48px) * 0.6)",
+  "alt": "Roxana Elena Bădilă, așezată pe un scăunel de lemn, cu un caiet roz în mâini",
+  "current": "IMG_9825.CZ8ozpJC_KksUG.avif",
+  "cereriLaIncarcare": 1,
+  "distantaSubViewportPx": 1236,
+  "descarcat": [
+   {
+    "url": "IMG_9825.CZ8ozpJC_KksUG.avif",
+    "type": "image/avif",
+    "bytes": 29779,
+    "t": 1797337646458
+   }
+  ]
+ },
+ "poza@1440dsf1": {
+  "frame": "290x435",
+  "ratio": 0.6667,
+  "objectFit": "cover",
+  "filter": "none",
+  "loading": "lazy",
+  "sizes": "(min-width: 1100px) 290px, (min-width: 900px) 27vw, calc((100vw - 48px) * 0.6)",
+  "alt": "Roxana Elena Bădilă, așezată pe un scăunel de lemn, cu un caiet roz în mâini",
+  "current": "IMG_9825.CZ8ozpJC_pXxnr.avif",
+  "cereriLaIncarcare": 1,
+  "distantaSubViewportPx": 757,
+  "descarcat": [
+   {
+    "url": "IMG_9825.CZ8ozpJC_pXxnr.avif",
+    "type": "image/avif",
+    "bytes": 17357,
+    "t": 1797337649319
+   }
+  ]
+ },
+ "poza@1440dsf2": {
+  "frame": "290x435",
+  "ratio": 0.6667,
+  "objectFit": "cover",
+  "filter": "none",
+  "loading": "lazy",
+  "sizes": "(min-width: 1100px) 290px, (min-width: 900px) 27vw, calc((100vw - 48px) * 0.6)",
+  "alt": "Roxana Elena Bădilă, așezată pe un scăunel de lemn, cu un caiet roz în mâini",
+  "current": "IMG_9825.CZ8ozpJC_KksUG.avif",
+  "cereriLaIncarcare": 1,
+  "distantaSubViewportPx": 757,
+  "descarcat": [
+   {
+    "url": "IMG_9825.CZ8ozpJC_KksUG.avif",
+    "type": "image/avif",
+    "bytes": 29779,
+    "t": 1797337652156
+   }
+  ]
+ }
+}

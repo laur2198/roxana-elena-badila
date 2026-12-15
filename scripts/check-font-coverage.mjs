@@ -13,7 +13,8 @@
  * scripts/build-fonts.py). latin-ext e redus la Ă ă Ș ș Ț ț + Ş ş Ţ ţ, deci
  * orice alt caracter latin-ext (ł, ő, č…) apare aici.
  *
- * Semnătura (font separat, doar „Roxana”) nu e verificată.
+ * Semnătura (font separat, doar „Roxana”) nu e verificată. Paginile interne din
+ * dist/dev/ (generate doar în afara producției) sunt excluse.
  */
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -32,7 +33,8 @@ const sets = Object.fromEntries(Object.entries(families).map(([k, v]) => [k, new
 function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
     const p = join(dir, e);
-    if (statSync(p).isDirectory()) walk(p, out); else if (p.endsWith('.html')) out.push(p);
+    if (statSync(p).isDirectory()) { if (relative(DIST, p).replace(/\\/g, '/') !== 'dev') walk(p, out); }  // /dev/: pagini interne, excluse
+    else if (p.endsWith('.html')) out.push(p);
   }
   return out;
 }
