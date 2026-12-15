@@ -49,6 +49,9 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Marcaj „JS disponibil”, setat înainte de randare. Meniul mobil se pliază
+       doar sub html.js; fără JS rămâne o listă simplă (global.css, NAV). -->
+  <script is:inline>document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   <meta name="theme-color" content={siteConfig.identity.themeColor} />
 

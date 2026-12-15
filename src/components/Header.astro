@@ -11,13 +11,14 @@ const isActive = (href: string) => {
   return path === target || (href !== '/' && path.startsWith(target));
 };
 ---
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Principal">
   <div class="wrap nav-in">
     <a href={withBase('/')} class="brand">
       {siteConfig.identity.name}<span>{siteConfig.identity.subtitle}</span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Deschide meniul" aria-expanded="false" aria-controls="navLinks">
-      <Icon name="menu" width={26} height={26} />
+      <Icon name="menu" class="menu-ic-open" width={26} height={26} />
+      <Icon name="close" class="menu-ic-close" width={26} height={26} />
     </button>
     <div class="nav-links" id="navLinks">
       <a href={withBase('/despre')} class={isActive('/despre') ? 'active' : ''}>Despre mine</a>
@@ -43,18 +44,60 @@ const isActive = (href: string) => {
 </nav>
 
 <script>
-  const menuBtn = document.getElementById('menuBtn');
-  const navLinks = document.getElementById('navLinks');
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      menuBtn.setAttribute('aria-expanded', String(open));
+  /*
+   * Meniul mobil — model „disclosure" (WAI-ARIA APG): un buton cu
+   * aria-expanded care controlează un panou. NU e dialog modal, deci focusul
+   * nu e blocat în panou; când focusul pleacă din meniu, meniul se închide.
+   *
+   * Starea închisă pe mobil: atributul `inert` (scoate link-urile din ordinea
+   * tab-ului și din arborele de accesibilitate) + `visibility: hidden` în CSS,
+   * aplicat după tranziția de închidere. Pe desktop (> 860px) `inert` nu se
+   * pune niciodată.
+   */
+  const btn = document.getElementById('menuBtn');
+  const panel = document.getElementById('navLinks');
+  const nav = btn?.closest('nav');
+  if (btn && panel && nav) {
+    const mobile = window.matchMedia('(max-width: 860px)');
+    const LABEL = { open: 'Închide meniul', closed: 'Deschide meniul' };
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+
+    const setOpen = (open: boolean, focus: 'first' | 'button' | null = null) => {
+      panel.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? LABEL.open : LABEL.closed);
+      panel.inert = mobile.matches && !open;
+      if (focus === 'first' && open) panel.querySelector<HTMLElement>('a')?.focus();
+      if (focus === 'button') btn.focus();
+    };
+
+    btn.addEventListener('click', () => setOpen(!isOpen(), 'first'));
+
+    // Escape, cu focusul în panou sau pe buton: închide și întoarce focusul pe buton.
+    nav.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        e.preventDefault();
+        setOpen(false, 'button');
+      }
     });
-    navLinks.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
-        navLinks.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
+
+    // Focusul pleacă din meniu → se închide (altfel Tab ar ajunge pe conținut
+    // acoperit de panoul deschis). NU se închide când:
+    //  - focusul merge pe butonul de meniu: click-ul pe buton ar închide aici
+    //    și ar redeschide în handler-ul de click;
+    //  - relatedTarget lipsește (click pe o zonă nefocusabilă, schimbare de
+    //    fereastră, sau Safari, unde click-ul pe <button> nu îi dă focus).
+    nav.addEventListener('focusout', (e) => {
+      if (!isOpen()) return;
+      const to = e.relatedTarget as Node | null;
+      if (!to || to === btn || btn.contains(to) || panel.contains(to)) return;
+      setOpen(false);
     });
+
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+
+    // Trecerea mobil ↔ desktop: închide și resincronizează `inert`.
+    mobile.addEventListener('change', () => setOpen(false));
+    setOpen(false);
   }
 </script>

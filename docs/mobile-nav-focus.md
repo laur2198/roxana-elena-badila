@@ -1,7 +1,14 @@
 # Focus pe link-uri invizibile în meniul mobil închis
 
 **Branch:** `fix/mobile-nav-focus`, creat din `develop` (`eb9f090`).
-**Stare:** PAS 1 (inventar + propunere). **Nu am modificat cod.** Aștept confirmarea soluției din §3.
+**Stare:** implementat (§5), cu soluția din §3 și recomandările din §4, aprobate. Toate verificările trec (§6). **Nu e făcut merge în `develop`**: aștept review-ul.
+
+**Pe scurt:**
+- la 390px, cu meniul închis, sunt **0 opriri** de Tab în meniu (erau 9) și **0 din 9** link-uri în arborele de accesibilitate (erau 9);
+- fără JS, **9 din 9** link-uri sunt vizibile și se pot atinge cu Tab (erau 0);
+- la 1440px, secvența de Tab e **identică** cu cea de dinainte (36 de opriri);
+- axe: 0 încălcări în toate stările;
+- cele două condiții suplimentare sunt îndeplinite (§6.4, §6.5).
 
 Măsurătorile sunt făcute cu Playwright (Chromium) și axe-core 4.14.1, pe build-ul de pe `develop`, servit local. Scriptul e `docs/mobile-nav-focus/navaudit.cjs`.
 
@@ -173,9 +180,178 @@ Plus:
 
 ---
 
-## 4. Decizii pentru tine
+## 4. Decizii (aprobate)
 
-1. **Soluția din §3**, cu `inert` + `visibility` și modelul disclosure fără blocarea focusului. Recomandarea mea.
+1. **Soluția din §3**: aprobată.
 2. **Fără JS pe mobil:** panoul afișat ca listă statică sub header (recomandat). Alternativa e `<details>`, dar ar complica desktopul. Lista ocupă ~500px verticali deasupra conținutului, doar pentru vizitatorii fără JS.
 3. **`aria-label="Principal"`** pe `<nav>`: da sau nu.
 4. **Iconița X** pentru starea deschisă: da sau nu. Fără ea, se schimbă doar eticheta citită, iar vizual butonul rămâne același.
+
+Aprobat: listă simplă fără JS · `aria-label="Principal"` · iconița X și eticheta „Închide meniul” când meniul e deschis. Două condiții suplimentare: (1) focusout nu închide meniul când focusul merge pe buton; (2) `visibility: hidden` se aplică după tranziție, iar cu reduced-motion se aplică instant.
+
+---
+
+## 5. Implementare
+
+| Fișier | Schimbare |
+| --- | --- |
+| `src/layouts/Base.astro` | În `<head>`, imediat după `viewport`: `<script is:inline>document.documentElement.classList.add('js');</script>`. Rulează înainte de CSS și de randare, deci meniul nu apare deschis pentru o clipă. |
+| `src/components/Icon.astro` | Iconița nouă `close` (X din două linii, în stilul lui `menu`). |
+| `src/components/Header.astro` | `<nav aria-label="Principal">`. Butonul conține ambele iconițe (`.menu-ic-open`, `.menu-ic-close`). Scriptul e rescris (detalii mai jos). |
+| `src/styles/global.css` | Iconița se afișează după `[aria-expanded]`. Sub 860px: panoul pliabil doar sub `html.js`, cu `visibility: hidden` întârziat cât durează tranziția. `html:not(.js)` primește lista statică și bara nesticky. În blocul de reduced-motion: `transition-delay: 0s` pe panou. |
+
+**Scriptul** (`Header.astro`):
+- `setOpen(open, focus)` e singurul loc care schimbă starea: `.open`, `aria-expanded`, `aria-label`, `inert` (doar când `matchMedia('(max-width: 860px)')` e adevărat), iar opțional mută focusul pe primul link sau pe buton.
+- **Click pe buton:** toggle. La deschidere, focusul trece pe primul link.
+- **Escape**, ascultat pe `<nav>` (deci cu focusul în panou sau pe buton): închide meniul și duce focusul pe buton.
+- **`focusout` pe `<nav>`:** închide meniul doar dacă `relatedTarget` e un element din afara butonului și a panoului. Nu închide în două cazuri:
+  - **focusul merge pe buton** (condiția 1);
+  - **`relatedTarget` lipsește:** click pe o zonă nefocusabilă, schimbare de fereastră, sau Safari, unde click-ul pe `<button>` nu îi dă focus. Fără excepția asta, pe Safari click-ul pe buton ar declanșa întâi `focusout` (închidere) și apoi `click` (redeschidere).
+- **Click pe un link din panou:** închide meniul, ca înainte.
+- **Trecerea mobil ↔ desktop** (`change` pe `matchMedia`): închide meniul și resincronizează `inert`.
+- **La încărcare:** `setOpen(false)`. Pe mobil, panoul primește `inert`.
+
+**CSS-ul pentru tranziție** (condiția 2):
+
+```css
+html.js .nav-links      { transform: translateY(-130%); visibility: hidden;
+                          transition: transform var(--dur-base) var(--ease), visibility 0s linear var(--dur-base); }
+html.js .nav-links.open { transform: translateY(0); visibility: visible;
+                          transition: transform var(--dur-base) var(--ease), visibility 0s linear 0s; }
+@media (prefers-reduced-motion: reduce) { html.js .nav-links { transition-delay: 0s !important; } }
+```
+
+La deschidere, `visibility` devine `visible` instant. La închidere, devine `hidden` după `--dur-base` (200ms), când s-a terminat translația. Regula globală de reduced-motion scurta doar durata, nu și întârzierea; regula nouă o anulează.
+
+---
+
+## 6. Verificări (Playwright Chromium, axe-core 4.14.1, CDP)
+
+```bash
+npm run build
+node docs/typography-tokens/scripts/serve.cjs <dist> 4411
+NODE_PATH="$(npm root -g):<dir-cu-axe-core>/node_modules" node docs/mobile-nav-focus/navverify.cjs 4411 docs/mobile-nav-focus
+```
+
+Rezultatele brute sunt în `docs/mobile-nav-focus/dupa.json`. Referința „înainte” e `inainte.json`.
+
+### 6.1 Secvența de Tab la 390px, cu meniul închis
+
+**28 de opriri, 0 în meniu.** Înainte erau 37 de opriri, dintre care 9 în meniu.
+
+1. skip-link
+2. brand
+3. `button#menuBtn` „Deschide meniul”
+4. Cum luăm legătura (hero)
+5. Vezi serviciile
+6. Mai multe despre mine
+7–10. 4 carduri de servicii
+11. Toate serviciile
+12–14. 3 carduri de articole
+15. Toate articolele
+16–18. 3 × `summary` FAQ
+19. Cum luăm legătura
+20–28. 9 link-uri din footer
+
+Starea închisă: `aria-expanded="false"`, eticheta „Deschide meniul”, iconița ☰, `panel.inert = true`, `visibility: hidden`.
+
+### 6.2 Arborele de accesibilitate (CDP `Accessibility.getFullAXTree`), cu meniul închis
+
+Am căutat cele 9 `<a>` din `#navLinks` după `backendDOMNodeId`.
+
+| Stare | Link-uri în arbore (neignorate) |
+| --- | --- |
+| închis, înainte | 9 / 9 (la §1.4: `ariaSnapshot`) |
+| **închis, după** | **0 / 9**: nici nu apar în arbore, nici ca noduri ignorate |
+| deschis, după | 9 / 9 |
+
+### 6.3 Deschidere, Tab, Escape (390px, tastatură)
+
+| Pas | Rezultat |
+| --- | --- |
+| focus pe buton + Enter | `aria-expanded="true"`, eticheta **„Închide meniul”**, iconița **X**, `inert = false`, `visibility: visible` |
+| focusul după deschidere | **„Despre mine”**, primul link |
+| Tab ×8 | Servicii → Toate serviciile → Psihoterapie individuală adulți → Evaluare psihologică clinică → Consiliere psihologică → Ședințe online → Blog → Cum luăm legătura |
+| **Escape** | `aria-expanded="false"`, „Deschide meniul”, ☰, `inert = true`, `visibility: hidden`; **focusul e pe `button#menuBtn`** ✔ |
+| Tab după ultimul link (focusout) | meniul se închide; focusul trece pe „Cum luăm legătura” din hero, care nu mai e acoperit |
+
+### 6.4 Condiția 1: click pe buton cu meniul deschis
+
+| Scenariu | Stare după 600ms |
+| --- | --- |
+| deschis (click) → **click real pe buton** | `aria-expanded="false"`, `open = false`, `inert = true`: **rămâne închis** ✔ |
+| deschis, focus pe un link → `btn.click()` fără ca butonul să primească focus (comportamentul din Safari) | **rămâne închis** ✔ |
+| deschis → focusul pleacă pe `body` (`relatedTarget = null`) | rămâne deschis, intenționat (§5) |
+
+### 6.5 Condiția 2: momentul lui `visibility: hidden` la închidere
+
+Eșantionat cu `requestAnimationFrame` de la click, timp de 400ms:
+
+| Context | `visibility` devine `hidden` la | Observație |
+| --- | --- | --- |
+| mișcare normală | **205 ms** | durata tranziției e 200ms; în 12 cadre panoul era `visible` în timp ce se translata ✔ |
+| `prefers-reduced-motion: reduce` | **18 ms** (primul cadru) | `transition-delay: 0s` ✔ |
+
+### 6.6 axe-core pe `nav.site-nav`
+
+| Stare | Încălcări (orice nivel) |
+| --- | --- |
+| 390px, închis | **0** |
+| 390px, deschis | **0** |
+| 1440px | **0** |
+
+Cum am notat în §1.4, axe dădea 0 și înainte de fix. Dovada reală e în §6.1 și §6.2.
+
+### 6.7 Fără JS, la 390px
+
+| | Înainte | După |
+| --- | --- | --- |
+| link-uri vizibile în viewport | 0 / 9 | **9 / 9** |
+| butonul de meniu | vizibil, nu face nimic | `display: none` |
+| bara de navigație | sticky | `position: static`, ca lista să nu acopere conținutul la scroll |
+| `<html>` are clasa `js` | — | nu |
+
+Secvența de Tab fără JS: skip-link → brand → **Despre mine → Servicii → Toate serviciile → Psihoterapie individuală adulți → Evaluare psihologică clinică → Consiliere psihologică → Ședințe online → Blog → Cum luăm legătura** → hero…
+
+![fără JS](mobile-nav-focus/dupa-nojs-390.png)
+
+### 6.8 Desktop, 1440px
+
+- **Secvența de Tab: 36 de opriri, identică element cu element** cu referința din §1.6 (`identical: true`, `diff: []`).
+- Butonul are `display: none`, iar panoul are `inert = false` și `visibility: visible`.
+- Singura diferență pe desktop e `aria-label="Principal"` pe `<nav>`, aprobată. Nu schimbă ordinea de Tab și nici aspectul.
+
+### 6.9 Redimensionare cu meniul deschis
+
+| Pas | Stare |
+| --- | --- |
+| 390px, deschis | `open`, `inert = false` |
+| → 1440px | `open = false`, `aria-expanded = false`, **`inert = false`**, link-uri vizibile pe rând |
+| → 390px | închis, `inert = true`, `visibility: hidden` |
+
+### 6.10 Build și gardă
+
+```
+> astro build && node scripts/check-placeholders.mjs
+10:09:36 [build] 14 page(s) built in 1.17s
+10:09:36 [build] Complete!
+check-placeholders: 19 fișiere scanate în dist/ · mod: nelansat (doar verificări de regresie)
+check-placeholders: curat.
+```
+
+### 6.11 Capturi (390px, dsf 2)
+
+| Închis | Deschis (cu tastatura; focusul pe primul link) |
+| --- | --- |
+| ![](mobile-nav-focus/dupa-inchis-390.png) | ![](mobile-nav-focus/dupa-deschis-390.png) |
+
+---
+
+## 7. Abateri și note
+
+1. **`relatedTarget = null` nu închide meniul.** E necesar pentru condiția 1 pe Safari (§5). Efect: un tap pe o zonă nefocusabilă a paginii nu închide meniul, la fel ca înainte de fix. Nu am adăugat închidere la click în afara meniului, pentru că nu a fost cerută.
+2. **Dublă barieră pentru starea închisă:** `inert` (JS) și `visibility: hidden` (CSS). `visibility` acoperă și intervalul dintre parsarea HTML și rularea scriptului (care e de tip modul, deci amânat), plus browserele fără `inert`.
+3. **Fără JS, bara de navigație nu e sticky pe mobil.** Altfel lista de ~530px ar rămâne fixă peste conținut la scroll.
+4. **Iconița urmează `aria-expanded`, prin CSS.** Nu există o a doua sursă de stare care să iasă din sincron.
+5. **Scripturile de verificare** (`navaudit.cjs`, `navverify.cjs`) au nevoie de axe-core. Nu l-am adăugat ca dependență a proiectului: l-am instalat în scratchpad și l-am pus în `NODE_PATH`.
+
