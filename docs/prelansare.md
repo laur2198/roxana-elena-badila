@@ -118,7 +118,7 @@ Nu exista nicio pagină legală. Secțiunea **„Date de identificare”**, dup�
 | Statul în care a fost acordat | România | — |
 | Atestat de liberă practică | nr. 34335 · link [Registrul Unic COPSI](https://www.copsi.ro/registre) | `professional` |
 | Organism profesional | Colegiul Psihologilor din România (COPSI), link spre `https://www.copsi.ro/` | `professional.copsiUrl` |
-| Reguli profesionale aplicabile | Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea Colegiului Psihologilor din România · link „Codul deontologic al profesiei de psiholog” → **`[[link-cod-deontologic]]`** | `professional.deontologyCodeUrl` |
+| Reguli profesionale aplicabile | Legea nr. 213/2004 (link pe Portalul Legislativ) și Codul deontologic, cu hotărârea de aprobare și Monitorul Oficial → **`[[link-cod-deontologic]]`** (vezi „Link-urile legale”) | `professional.lawUrl`, `professional.deontologyCodeUrl` |
 
 Sub tabel: „Ședințele au loc exclusiv online. Sediul înregistrat este o mențiune legală, nu un loc
 în care se primesc clienți.”
@@ -133,23 +133,52 @@ de identificare”, pentru că Legea 365/2002 cere acces direct și permanent. T
 conține „cabinet”. Pe pagină, JSON-LD conține doar `WebSite`, `Person` și breadcrumb: fără
 `Cabinet`, fără `1BV…`, fără `address`.
 
-### Codul deontologic: URL neverificat → placeholder
+### Link-urile legale (runda 3, branch `docs/link-uri-legale`)
 
-Nu am putut verifica niciun URL de pe `copsi.ro`. Host-ul nu e accesibil din mediul de lucru:
-proxy-ul îl refuză, iar `WebFetch` dă `ENOTFOUND www.copsi.ro`. Așa cum ai cerut, am pus
-`[[link-cod-deontologic]]`.
+**Textul de pe `/confidentialitate`, rândul „Reguli profesionale aplicabile”:**
 
-Candidatul găsit prin căutare pe domeniul oficial, **de deschis și confirmat în browser** înainte
-să-l pui în `professional.deontologyCodeUrl`:
+> [Legea nr. 213/2004](https://legislatie.just.ro/Public/DetaliiDocument/52375) privind exercitarea
+> profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea
+> Colegiului Psihologilor din România
+>
+> [Codul deontologic al profesiei de psiholog cu drept de liberă practică](#) (`[[link-cod-deontologic]]`),
+> aprobat prin Hotărârea Convenției Naționale a Colegiului Psihologilor din România nr. 1/2018
+> (Monitorul Oficial nr. 143 din 22 februarie 2019), cu modificările și completările ulterioare.
 
-- PDF: <https://www.copsi.ro/images/Codul_Deontologic_HOT%C3%84--R%C3%83--RE_CN_nr._1_din_24_noiembrie_2018.pdf>.
-  Titlul indexat: „HOTĂRÂRE nr. 1 din 24 noiembrie 2018 pentru aprobarea…”, adică hotărârea
-  Comitetului Național COPSI care aprobă Codul deontologic al profesiei de psiholog cu drept de
-  liberă practică.
-- **Atenție:** pe același domeniu există și **proiecte** de cod (din consultarea publică din 2018).
-  Nu sunt textul în vigoare.
-- Dacă COPSI are o pagină HTML dedicată (de exemplu în secțiunea de legislație), e preferabilă
-  unui PDF cu nume de fișier stricat de codificare.
+**Accesul la portal.** `legislatie.just.ro` nu e în lista de host-uri permise ale sesiunii.
+Nu am deschis nicio pagină a portalului. Am verificat prin căutare restrânsă la
+`legislatie.just.ro`, din titlurile pe care portalul însuși le dă paginilor indexate.
+
+**Legea 213/2004 → `DetaliiDocument/52375`: confirmat.** Titlul indexat al paginii e
+„LEGE 213 27/05/2004 - Portal Legislativ”: numărul și data (27 mai 2004) corespund. Link-ul e
+pus, în `professional.lawUrl`.
+
+Nu am putut verifica dacă pagina afișează direct forma consolidată actuală. Pe portal, pagina
+actului de bază are de obicei selectorul cu formele consolidate.
+
+**Codul deontologic: placeholder păstrat.** Am identificat actul, dar nu și care pagină arată
+forma în vigoare:
+
+| ID | Titlul indexat | Ce pare să fie |
+| --- | --- | --- |
+| [`211125`](https://legislatie.just.ro/Public/DetaliiDocument/211125) | „HOTARARE 1 24/11/2018” | hotărârea de aprobare (M.Of. 143/22.02.2019) |
+| [`211126`](https://legislatie.just.ro/Public/DetaliiDocument/211126) | „COD DEONT 24/11/2018” | **codul, actul de bază**: candidatul principal |
+| [`267043`](https://legislatie.just.ro/Public/DetaliiDocument/267043) | „COD DEONTOLOGIC din 24 noiembrie 2018” | altă formă a codului (probabil consolidată sau republicată); nu știu de la ce dată |
+| [`270099`](https://legislatie.just.ro/Public/DetaliiDocumentAfis/270099) | „HOTARARE 4 08/04/2023” | modificarea din 2023 a Hotărârii 1/2018 |
+
+**De făcut în browser:**
+1. Deschide `211126`.
+2. În lista „Forme” sau „Consolidări”, alege cea mai recentă formă consolidată. Verifică dacă e
+   cea de la `267043` sau una mai nouă (după Hotărârea 4/2023).
+3. Pune în `professional.deontologyCodeUrl` ID-ul paginii care afișează forma în vigoare.
+   Placeholder-ul dispare, iar build-ul de producție nu mai pică pe el.
+
+Dacă preferi un link stabil, care nu trebuie actualizat la următoarea consolidare, actul de bază
+(`211126`) e alegerea sigură: portalul afișează pe el formele consolidate.
+
+**PDF-ul de pe copsi.ro nu se folosește.** E o formă consolidată declarată „valabilă până la
+31-08-2022”, deci depășită (corecția ta). Comentariul din `site.config.ts` notează asta, ca să nu
+fie readus.
 
 ### CLAUDE.md, regula 1 (runda 2)
 
