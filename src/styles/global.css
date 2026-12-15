@@ -187,14 +187,32 @@ nav.site-nav {
 .drop-menu a:hover { background: var(--bg); color: var(--accent); }
 .menu-btn { display: none; background: none; border: none; cursor: pointer; color: var(--text); padding: var(--s-1); }
 .menu-btn svg { width: 26px; height: 26px; }
+/* Iconița urmează aria-expanded, deci nu poate ieși din sincron cu starea. */
+.menu-btn .menu-ic-close,
+.menu-btn[aria-expanded="true"] .menu-ic-open { display: none; }
+.menu-btn[aria-expanded="true"] .menu-ic-close { display: block; }
 
 @media (max-width: 860px) {
-  .nav-links {
+  .nav-links { flex-direction: column; gap: 0; }
+  /* Cu JS: panou pliabil, sub bara sticky.
+     Închis = translat în afara ecranului + `visibility: hidden` + `inert` (JS).
+     `visibility` se schimbă cu întârziere egală cu durata tranziției, deci la
+     închidere dispare DUPĂ animație, iar la deschidere apare instant. */
+  html.js .nav-links {
     position: fixed; inset: var(--layout-nav-h) 0 auto 0; background: var(--bg);
-    flex-direction: column; gap: 0; padding: 12px var(--s-3) var(--s-3); border-bottom: 1px solid var(--line);
-    transform: translateY(-130%); transition: transform var(--dur-base) var(--ease); box-shadow: var(--shadow-soft);
+    padding: 12px var(--s-3) var(--s-3); border-bottom: 1px solid var(--line);
+    transform: translateY(-130%); visibility: hidden; box-shadow: var(--shadow-soft);
+    transition: transform var(--dur-base) var(--ease), visibility 0s linear var(--dur-base);
   }
-  .nav-links.open { transform: translateY(0); }
+  html.js .nav-links.open {
+    transform: translateY(0); visibility: visible;
+    transition: transform var(--dur-base) var(--ease), visibility 0s linear 0s;
+  }
+  /* Fără JS: listă simplă sub brand, bara nu mai e sticky (lista ar acoperi
+     jumătate de ecran la scroll), butonul de meniu nu apare. */
+  html:not(.js) nav.site-nav { position: static; }
+  html:not(.js) .nav-in { height: auto; flex-wrap: wrap; padding-top: var(--s-2); padding-bottom: var(--s-2); }
+  html:not(.js) .nav-links { width: 100%; padding-top: var(--s-2); }
   .nav-links a:not(.btn) { width: 100%; padding: var(--s-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-body); }
   .nav-links .btn { margin-top: var(--s-2); width: 100%; justify-content: center; }
   .nav-drop { width: 100%; }
@@ -205,7 +223,7 @@ nav.site-nav {
   }
   .drop-menu::before { display: none; }
   .nav-links .drop-menu a { font-size: var(--fs-small); padding: 12px 0; color: var(--ink-soft); }
-  .menu-btn { display: block; }
+  html.js .menu-btn { display: block; }
 }
 
 /* HERO — fundal --bg, nu --blush: poza din hero va avea fucsia în ea. */
@@ -521,6 +539,9 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
   }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; }
+  /* Fără animație, `visibility: hidden` se aplică instant la închidere
+     (regula de mai sus scurtează durata, nu și întârzierea). */
+  html.js .nav-links { transition-delay: 0s !important; }
   /* deplasări decorative la hover — eliminate, nu doar accelerate */
   .btn:hover,
   .btn-ghost:hover,
