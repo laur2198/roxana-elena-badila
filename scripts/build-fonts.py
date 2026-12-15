@@ -22,6 +22,16 @@ Ce produce (6 fișiere, câte unul pe subset, fiecare cu propriul @font-face
 De ce ambele subseturi: ș ț Ș Ț și ă Ă sunt în latin-ext; â î Â Î sunt în
 latin. Fără unul dintre ele, o parte din diacritice cad pe fontul de rezervă.
 
+latin-ext REDUS (docs/perf-hero-lcp.md, corecția 1): după copiere/instanțiere,
+cele 3 fișiere latin-ext se reduc la EXACT 10 codepoint-uri — Ă ă Ș ș Ț ț și
+variantele cu sedilă Ş ş Ţ ţ (texte copiate din Word / tastaturi vechi). Site-ul
+nu folosește alte caractere latin-ext. `unicode-range` din src/styles/fonts.css
+trebuie să fie identic cu EXT_RANGE de mai jos — scriptul verifică.
+
+Scriptul scrie și src/assets/fonts/coverage.json: codepoint-urile servite efectiv
+de fiecare familie (cmap ∩ unicode-range). Îl citește scripts/check-font-coverage.mjs
+după build, ca să listeze caracterele din dist/ fără glifă în fonturile web.
+
 Plus semnătura provizorie (Mrs Saint Delafield, latin), verificată pentru
 glifele din „Roxana”.
 
@@ -34,6 +44,9 @@ import shutil
 import sys
 from pathlib import Path
 
+import json
+
+from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -51,6 +64,15 @@ RO = {
 }
 SUBSETS = ("latin", "latin-ext")
 
+# Codepoint-urile păstrate în latin-ext redus: Ă ă Ş ş Ţ ţ Ș ș Ț ț
+EXT_KEEP = [0x0102, 0x0103, 0x015E, 0x015F, 0x0162, 0x0163, 0x0218, 0x0219, 0x021A, 0x021B]
+# unicode-range-urile din src/styles/fonts.css (sincron cu fișierul — verificat mai jos)
+EXT_RANGE = "U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B"
+LATIN_RANGE = ("U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, "
+               "U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD")
+FONTS_CSS = ROOT / "src" / "styles" / "fonts.css"
+COVERAGE = OUT / "coverage.json"
+
 COPY = [
     # (pachet, fișier sursă, fișier țintă, subset)
     *[("fraunces", f"fraunces-{s}-standard-normal.woff2", f"fraunces-{s}-normal.woff2", s) for s in SUBSETS],
@@ -64,6 +86,30 @@ INSTANCE = [
     ("fraunces", f"fraunces-{s}-standard-italic.woff2", f"fraunces-{s}-italic-{ITALIC_WGHT}.woff2", s)
     for s in SUBSETS
 ]
+
+
+def parse_range(r: str) -> set[int]:
+    out: set[int] = set()
+    for part in r.replace(" ", "").split(","):
+        a, _, b = part[2:].partition("-")
+        out.update(range(int(a, 16), int(b or a, 16) + 1))
+    return out
+
+
+def reduce_ext(path: Path) -> None:
+    """Reduce un fișier latin-ext la EXT_KEEP, păstrând axele, layout-ul și hinting-ul."""
+    opts = ftsubset.Options()
+    opts.layout_features = ["*"]
+    opts.name_IDs = ["*"]
+    opts.name_languages = ["*"]
+    opts.notdef_outline = True
+    opts.flavor = "woff2"
+    font = ftsubset.load_font(str(path), opts, dontLoadGlyphNames=True)
+    font.recalcTimestamp = False  # determinism, ca la instanța italică
+    sub = ftsubset.Subsetter(options=opts)
+    sub.populate(unicodes=EXT_KEEP)
+    sub.subset(font)
+    ftsubset.save_font(font, str(path), opts)
 
 
 def axes(font: TTFont) -> str:
@@ -101,6 +147,11 @@ def main() -> int:
         inst.flavor = "woff2"
         inst.save(OUT / dst)
 
+    # latin-ext redus: doar diacriticele românești (+ variantele cu sedilă)
+    for _, _, dst, subset_name in COPY + INSTANCE:
+        if subset_name == "latin-ext":
+            reduce_ext(OUT / dst)
+
     sig_pkg, sig_src, sig_dst, sig_text = SIGNATURE
     shutil.copyfile(NM_STATIC / sig_pkg / "files" / sig_src, OUT / sig_dst)
 
@@ -110,6 +161,43 @@ def main() -> int:
         missing = check(OUT / dst, subset)
         if missing:
             errors.append(f"{dst}: lipsesc {' '.join(missing)}")
+
+    # latin-ext redus: cmap EXACT = cele 10 codepoint-uri
+    for _, _, dst, subset_name in COPY + INSTANCE:
+        if subset_name != "latin-ext":
+            continue
+        cmap = set(TTFont(OUT / dst).getBestCmap())
+        if cmap != set(EXT_KEEP):
+            extra = sorted(cmap - set(EXT_KEEP)); lipsa = sorted(set(EXT_KEEP) - cmap)
+            errors.append(f"{dst}: cmap ≠ cele 10 codepoint-uri (în plus: {[hex(c) for c in extra]}, lipsă: {[hex(c) for c in lipsa]})")
+        else:
+            print(f"  {dst:<36} cmap = exact cele {len(EXT_KEEP)} codepoint-uri: {' '.join(chr(c) for c in EXT_KEEP)}")
+
+    # unicode-range din fonts.css trebuie să corespundă glifelor
+    css = FONTS_CSS.read_text(encoding="utf-8")
+    n_ext = css.count(f"unicode-range: {EXT_RANGE};")
+    if n_ext != 3:
+        errors.append(f"fonts.css: unicode-range latin-ext redus apare de {n_ext} ori (trebuie 3): „{EXT_RANGE}”")
+
+    # manifestul de acoperire: ce servește efectiv fiecare familie (cmap ∩ unicode-range)
+    fams = {
+        "Inter normal": ["inter-latin-normal.woff2", "inter-latin-ext-normal.woff2"],
+        "Fraunces normal": ["fraunces-latin-normal.woff2", "fraunces-latin-ext-normal.woff2"],
+        "Fraunces italic": [f"fraunces-latin-italic-{ITALIC_WGHT}.woff2", f"fraunces-latin-ext-italic-{ITALIC_WGHT}.woff2"],
+    }
+    rng = {"latin": parse_range(LATIN_RANGE), "latin-ext": parse_range(EXT_RANGE)}
+    coverage = {}
+    for fam, files in fams.items():
+        cps: set[int] = set()
+        for f in files:
+            sub_name = "latin-ext" if "latin-ext" in f else "latin"
+            cps |= set(TTFont(OUT / f).getBestCmap()) & rng[sub_name]
+        coverage[fam] = sorted(cps)
+    COVERAGE.write_text(json.dumps({
+        "_": "Generat de scripts/build-fonts.py. Codepoint-uri servite efectiv (cmap ∩ unicode-range). Citit de scripts/check-font-coverage.mjs.",
+        "families": coverage,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  coverage.json: " + " · ".join(f"{k} {len(v)}" for k, v in coverage.items()) + " codepoint-uri")
 
     sig = TTFont(OUT / sig_dst)
     sig_missing = [c for c in sig_text if ord(c) not in sig.getBestCmap()]

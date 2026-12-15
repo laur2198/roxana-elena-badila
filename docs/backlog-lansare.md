@@ -16,6 +16,9 @@ Lista punctelor care trebuie rezolvate înainte de comutarea la `isLive = true`.
 
 - [ ] **Saltul H3 → H5 din footer**, la verificarea finală de accesibilitate. Footer-ul folosește `<h5>` pentru „Navigare / Servicii / Contact”. Pe homepage, de exemplu, ultimul titlu dinaintea footer-ului e un H3 (cardurile de articole), deci ierarhia sare un nivel. Problema exista dinainte; footer-ul n-a fost atins în taskurile de până acum. Sursa: `docs/homepage-editorial.md` §11.1.
 
+- [ ] **Semnătura ca SVG** (corecția 2 din `docs/perf-hero-lcp.md` §4): când avem semnătura reală, `<Semnatura svg={…} />` și scoatem fontul Mrs Saint Delafield (`signature.css`, `signature-latin.woff2`). Câștig estimat: −78 ms LCP, −19 KB.
+- [ ] **Săgeata „→” (U+2192) nu e în niciun font web.** Pe homepage, 6 link-uri o desenează cu fontul de sistem. Remediere: `<Icon name="arrow" />` cu `aria-hidden`, în locul caracterului. Detectată de `scripts/check-font-coverage.mjs`; sursa: `docs/perf-hero-lcp.md` §6.4.
+
 ## Notate deja în alte rapoarte (pentru o singură listă)
 
 - [ ] Textele provizorii (22) și cele 2 câmpuri de config din `PROVISIONAL`. Build-ul de producție pică până sunt înlocuite. Sursa: `docs/homepage-editorial.md` §10.

@@ -1,7 +1,16 @@
 # Diagnostic LCP — coperta homepage-ului (mobil)
 
 **Branch:** `perf/hero-lcp`, creat din `develop` (`9c635c4`, merge-ul homepage-ului editorial).
-**Stare:** doar diagnostic. **Nu e aplicată nicio optimizare în repo.** Experimentele din §3 au rulat pe copii ale `dist/` din scratchpad. Aștept confirmarea pentru §4.
+**Stare:** **corecția 1 e aplicată** (§6), cu sedilele incluse și cu verificarea nouă de acoperire în build. Corecția 2 (semnătura SVG) rămâne în backlog până primim semnătura reală. **Nu e făcut merge**: aștept review-ul.
+
+**Rezultat (Lighthouse mobil, mediana din 3 rulări, față de `develop`):**
+
+| Pagină | LCP | FCP | Fonturi |
+| --- | --- | --- | --- |
+| homepage | **3532 → 2703 ms (−829)** | 2706 → 1803 ms (−903) | 360 462 → 191 951 B |
+| articol | **2703 → 2102 ms (−601)** | 1953 → 1203 ms (−750) | 261 181 → 126 745 B |
+
+Starea inițială a acestui raport (diagnosticul): §1–§5.
 
 **Condiții de măsurare:**
 - Lighthouse 12.8.2, presetul mobil implicit (`formFactor: mobile`, `throttlingMethod: simulate`, adică Lantern: Moto G Power, slow 4G, CPU 4×), doar categoria performance;
@@ -127,3 +136,130 @@ CHROME_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome \
 node docs/perf-hero-lcp/lcpimg.cjs <port>                            # srcset, sizes, fetchpriority, initiator (CDP)
 pyftsubset <latin-ext>.woff2 --unicodes="U+0102-0103,U+0218-021B" --flavor=woff2 --layout-features='*' --output-file=<…>   # experimentul C, doar în scratchpad
 ```
+
+---
+
+## 6. Corecția 1, aplicată
+
+### 6.1 Ce s-a schimbat
+
+| Fișier | Schimbare |
+| --- | --- |
+| `scripts/build-fonts.py` | După copiere și instanțiere, cele 3 fișiere latin-ext se reduc (`fontTools.subset`) la **exact 10 codepoint-uri**: Ă ă Ș ș Ț ț **+ Ş ş Ţ ţ** (U+015E, U+015F, U+0162, U+0163). Axele, layout-ul și hinting-ul rămân; rezultatul e determinist. Scriptul verifică: (1) cmap-ul fiecărui fișier redus are exact cele 10 codepoint-uri; (2) `fonts.css` conține de 3 ori `unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B`; (3) scrie `src/assets/fonts/coverage.json`, cu codepoint-urile servite efectiv de fiecare familie (cmap ∩ unicode-range). |
+| `src/styles/fonts.css` | `unicode-range` la cele 3 fețe latin-ext = `U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B`, adică exact glifele din fișier |
+| `src/assets/fonts/*latin-ext*.woff2` | Fraunces drept 59 472 → **6 972 B** · Fraunces italic 37 624 → **3 740 B** · Inter 85 164 → **3 432 B** |
+| `src/assets/fonts/fraunces-latin-italic-500.woff2` | regenerat (42 200 → 42 264 B, glife identice). Instanța e acum deterministă, deci fișierul din repo e exact ce produce scriptul. Hash-ul URL-ului se schimbă o dată. |
+| `src/assets/fonts/coverage.json` | nou, generat |
+| `scripts/check-font-coverage.mjs` | nou: verificarea de acoperire (§6.3) |
+| `package.json` | `build` = `astro build && check-font-coverage && check-placeholders`; `check` la fel. Acoperirea rulează **înaintea** gărzii, ca lista să apară și când garda pică. Iese mereu cu 0, deci exit code-ul îl dă tot garda. |
+
+### 6.2 fonttools: fișierele latin-ext reduse
+
+```
+.venv-fonts/bin/python scripts/build-fonts.py
+  fraunces-latin-ext-normal.woff2      cmap = exact cele 10 codepoint-uri: Ă ă Ş ş Ţ ţ Ș ș Ț ț
+  inter-latin-ext-normal.woff2         cmap = exact cele 10 codepoint-uri: Ă ă Ş ş Ţ ţ Ș ș Ț ț
+  fraunces-latin-ext-italic-500.woff2  cmap = exact cele 10 codepoint-uri: Ă ă Ş ş Ţ ţ Ș ș Ț ț
+  coverage.json: Inter normal 235 · Fraunces normal 229 · Fraunces italic 229 codepoint-uri
+Total: 172156 B · italic 500: 46004 B
+Diacritice românești: toate prezente.
+```
+
+Verificare independentă (cmap citit direct): fiecare dintre cele 3 fișiere are `cmap: 10`, cu Ă ă Ş ş Ţ ţ Ș ș Ț ț toate ✔.
+
+### 6.3 Verificarea nouă de acoperire (`scripts/check-font-coverage.mjs`)
+
+**Ce face:**
+- scanează textul vizibil din `dist/**/*.html`: fără `<script>`, `<style>`, comentarii și atribute, cu entitățile decodate;
+- listează fiecare caracter fără glifă în fonturile servite, conform `coverage.json`, cu familia care îl lipsește, pagina, fișierul, numărul de apariții și contextul;
+- **nu pică niciodată build-ul**, nici în producție, nici pe preview, nici local: doar avertizează.
+
+**Test cu o pagină temporară** `src/pages/test-acoperire.astro`, care conține „Ştefan îşi ţese ţesătura … Ştefan, ţară, Şcoala. Un nume polonez: Łukasz Wałęsa, łódź.” Output-ul complet e în `docs/perf-hero-lcp/test-acoperire-build.txt`.
+
+```
+check-font-coverage: 15 pagini HTML · Inter normal 235 · Fraunces normal 229 · Fraunces italic 229 codepoint-uri servite
+⚠ check-font-coverage: 5 caracter(e) fără glifă în fonturile web — se desenează cu fontul de rezervă (AVERTISMENT, build-ul nu pică)
+  „ę” U+0119 — lipsește din: Inter normal, Fraunces normal, Fraunces italic · 1 pagină
+      /test-acoperire/  (dist/test-acoperire/index.html, ×1)  …ră, Şcoala. Un nume polonez: Łukasz Wałęsa, łódź. Roxa…
+  „Ł” U+0141 — lipsește din: … · 1 pagină
+  „ł” U+0142 — lipsește din: … · 1 pagină   (×2)
+  „ź” U+017A — lipsește din: … · 1 pagină
+  „→” U+2192 — lipsește din: Inter normal, Fraunces normal, Fraunces italic · 2 pagini
+      /dev/tokens/ (×9) · / (×5)
+```
+
+- **„Ş”, „ş” și „ţ” nu apar în listă**, pentru că acum sunt acoperite ✔.
+- **„ł”, „Ł”, „ę” și „ź” sunt prinse**, cu pagina și contextul ✔.
+- **Build-ul de test a ieșit cu exit 1, dar nu din cauza verificării noi.** L-a oprit **regula existentă din gardă care respinge sedilele** (CLAUDE.md, regula 5): `7 problem(e) … diacritic cu sedilă (ş/ţ) în loc de virgulă dedesubt (ș/ț)`. Glifele cu sedilă din font sunt deci o plasă de siguranță pentru dezvoltare și preview. **Un text cu sedilă nu poate ajunge în producție, pentru că garda îl oprește înainte.**
+- **Pagina a fost ștearsă**, iar build-ul a fost refăcut: exit 0, `dist/test-acoperire` nu mai există, iar lista de acoperire a revenit la un singur caracter („→”).
+
+### 6.4 „→” (U+2192) nu e în niciun font, și nu era nici înainte
+
+Verificarea a găsit o problemă care exista dinainte: săgeata din „Citește mai mult →”, „Vezi serviciile →”, „Povestea mea →”, „Toate întrebările →”, „Toate articolele →” și „Lucrez online … →”. Subsetul fontsource `latin` acoperă U+2191 și U+2193, dar **nu U+2192**. Pe homepage, cele 6 săgeți se desenează cu un font de sistem. Pe `develop` erau tot 6, deci nu e o regresie (§6.6).
+
+Remedierea: săgețile devin componenta `<Icon name="arrow" />`, care există deja, cu `aria-hidden`. Am adăugat-o în backlog. **Nu am aplicat-o aici**, pentru că nu face parte din corecția 1.
+
+### 6.5 Greutatea fonturilor (CDP, încărcare la rece, 390px, cu toate `<details>` deschise)
+
+| Pagină | `develop` | Corecția 1 | Diferență |
+| --- | --- | --- | --- |
+| homepage | 7 fișiere / **360 462 B** | 7 / **191 951 B** | −168 511 B (−47%) |
+| `/blog/ce-este-terapia-cognitiv-comportamentala/` (cel mai lung) | 4 / **261 181 B** | 4 / **126 745 B** | −134 436 B (−51%) |
+| `/blog/atac-de-panica-ce-sa-faci/` | 4 / 261 181 B | 4 / 126 745 B | idem |
+| `/blog/diferenta-psiholog-psihoterapeut-psihiatru/` | 4 / 261 181 B | 4 / 126 745 B | idem |
+
+Toate articolele cer aceleași 4 fișiere, deci „cel mai greu articol” e la egalitate cu celelalte.
+
+**Efect secundar:** Inter latin-ext (3 432 B) și Fraunces italic latin-ext (3 740 B) au scăzut sub pragul de 4 KB al Vite (`assetsInlineLimit`). Vite le include acum direct în CSS, ca `data:font/woff2;base64`, nu ca fișiere separate. CSS-ul global crește de la 28 276 la **37 356 B** (+9 080 B) pe fiecare pagină. Măsurătorile de mai sus includ acest efect. Dacă vrei fișiere separate (cache independent), se poate exclude `.woff2` de la inline; nu am făcut asta fără decizia ta.
+
+### 6.6 CDP: fontul real al fiecărei glife
+
+Am folosit `CSS.getPlatformFontsForNode` pe **fiecare** element vizibil cu text, la 390px, cu `<details>` deschise:
+
+| Pagină | Elemente | Glife din fonturile web | Glife din fontul de sistem |
+| --- | --- | --- | --- |
+| homepage | 86 | Inter 2 927 · Fraunces 790 (inclusiv italicul din H1) · **Mrs Saint Delafield 6** (semnătura) | **6**: câte un „→” în 6 link-uri (raportat ca „Inter SemiBold” instalat local în container) |
+| `/blog/ce-este-terapia-cognitiv-comportamentala/` | 80 | Inter 3 800 · Fraunces 406 | **0** ✔ |
+| `/blog/atac-de-panica-ce-sa-faci/` | 74 | Inter 4 026 · Fraunces 322 | **0** ✔ |
+| `/blog/diferenta-psiholog-psihoterapeut-psihiatru/` | 80 | Inter 4 034 · Fraunces 385 | **0** ✔ |
+
+Pe `develop`, în aceeași măsurătoare, erau tot 6 glife de sistem pe homepage și 0 pe articole.
+
+**Concluzie:** reducerea latin-ext **nu a trimis niciun caracter** pe fontul de sistem. Singura excepție e „→”, care exista dinainte (§6.4). Cerința „nicio glifă din fontul de sistem” e deci îndeplinită pe articole, dar **nu și pe homepage**, din cauza celor 6 săgeți.
+
+### 6.7 Zoom: „Ștefan își țese țesătura · Ştefan”
+
+`docs/perf-hero-lcp/diacritice-sedila-zoom.webp` (dsf 2, 46px). CDP pe fiecare rând:
+
+| Rând | Fonturi |
+| --- | --- |
+| Fraunces 500 | `Fraunces (web): 33` |
+| Fraunces italic 500 | `Fraunces (web): 33` |
+| Inter 400 | `Inter (web): 33` |
+
+Zero glife de sistem, inclusiv pentru „Ş” cu sedilă. **Observație vizuală:** în Inter, „Ş” (U+015E) arată ca „Ș” cu virgulă. Cauza probabilă e substituția tipografică pentru română din Inter, aplicată pentru că pagina are `lang="ro"`. Fraunces păstrează sedila vizibilă. Glifa vine oricum din fontul web.
+
+### 6.8 Lighthouse mobil (12.8.2, simulat, 3 rulări, mediana)
+
+| Pagină | Versiune | LCP (3 rulări) | **LCP** | FCP | TTFB | Întârzierea de încărcare | Durata încărcării | Întârzierea de randare |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| homepage | `develop` | 3532 / 3607 / 3532 | **3532** | 2706 | 452 | 762 | 197 | 2178 |
+| homepage | corecția 1 | 2703 / 2778 / 2702 | **2703** | 1803 | 451 | 373 | 113 | 1784 |
+| articol CBT | `develop` | 2703 / 2703 / 2703 | **2703** | 1953 | 451 | 0 | 0 | 2252 |
+| articol CBT | corecția 1 | 2105 / 2102 / 2102 | **2102** | 1203 | 451 | 0 | 0 | 1651 |
+
+Rezultatele brute: `docs/perf-hero-lcp/lighthouse-corectie1.json`. Pe homepage, elementul LCP rămâne portretul; pe articol, rămâne H1-ul. Valorile sunt locale și simulate; referința reală vine din datele de teren (Search Console), după lansare.
+
+### 6.9 Build și gardă
+
+```
+npm run build   → exit 0
+check-font-coverage: 14 pagini HTML · Inter normal 235 · Fraunces normal 229 · Fraunces italic 229 codepoint-uri servite
+⚠ check-font-coverage: 1 caracter(e) fără glifă …  „→” U+2192 · 2 pagini
+check-placeholders: … build: neproducție — local / preview
+⚠ check-placeholders: 50 placeholder(e) … AVERTISMENT
+check-placeholders: fără erori blocante (doar avertismentele de mai sus).
+```
+
+Scripturile folosite: `docs/perf-hero-lcp/perfverify.cjs` (greutate, CDP pe fiecare glifă, zoom) și `lcpimg.cjs`.
+
