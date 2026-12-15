@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
-import { siteConfig, isLive } from '../site.config';
-import { withBase } from '../lib/url';
+import { isLive } from '../site.config';
+import { absoluteUrl } from '../lib/url';
 
 /**
  * robots.txt generat, controlat de `isLive` din src/site.config.ts.
@@ -21,7 +21,7 @@ import { withBase } from '../lib/url';
  * domeniu propriu; până atunci, <meta name="robots"> face toată munca.
  */
 export const GET: APIRoute = () => {
-  const sitemapUrl = new URL(withBase('/sitemap-index.xml'), siteConfig.urls.origin).href;
+  const sitemapUrl = absoluteUrl('/sitemap-index.xml');
 
   const body = isLive
     ? [

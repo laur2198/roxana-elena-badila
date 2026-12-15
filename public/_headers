@@ -1,0 +1,31 @@
+# Header-e HTTP pentru Cloudflare Pages. GitHub Pages nu le aplică (servește
+# fișierul ca static, inofensiv).
+#
+# Partea statică stă aici. La build, scripts/build-headers.mjs completează
+# dist/_headers cu:
+#   - Content-Security-Policy, cu hash-uri sha256 calculate din HTML-ul generat
+#     (scripturile inline se schimbă la fiecare modificare; nu le scrie de mână);
+#   - X-Robots-Tag: noindex pe tot site-ul cât timp isLive === false;
+#   - CSP detașat pe /dev/* (paginile de dezvoltare există doar pe preview);
+#   - prefixul basePath pe regulile de cale, dacă SITE_URL are o cale.
+# Setările proiectului: docs/cloudflare-pages.md.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+
+# Fișiere cu hash în nume: conținutul nu se schimbă niciodată la același URL.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Domeniul pages.dev de producție dublează roxanabadila.ro: nu se indexează.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# Preview-uri (hash și alias de branch). Cloudflare adaugă oricum noindex aici;
+# regula rămâne explicită.
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

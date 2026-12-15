@@ -149,16 +149,17 @@ export const siteConfig = {
 
   urls: {
     /**
-     * ─── ADRESA SITE-ULUI — SINGURUL LOC DE DEFINIRE ───────────────────────
-     * `astro.config.mjs` importă aceste două valori. Nu le duplica nicăieri.
+     * ─── ADRESA SITE-ULUI — VALOAREA IMPLICITĂ ─────────────────────────────
+     * Implicit aici, suprascrisă doar de variabila de mediu SITE_URL la build
+     * (scripts/site-url.mjs). Nu le duplica nicăieri; în cod folosește
+     * `absoluteUrl()` din lib/url.ts, nu aceste câmpuri direct.
      *
-     * ACUM — GitHub Pages project site:
+     * IMPLICIT — GitHub Pages project site (build-ul din GitHub Actions):
      *   origin: 'https://laur2198.github.io'   basePath: '/roxana-elena-badila'
      *
-     * LA DOMENIU PROPRIU — schimbi doar cele două linii:
-     *   origin: 'https://domeniu.ro'           basePath: ''
-     * `withBase()` devine no-op automat, iar `robots.txt` și `llms.txt`
-     * se regenerează cu adresa nouă. Mai trebuie doar `public/CNAME`.
+     * CLOUDFLARE PAGES — nu se schimbă nimic aici: proiectul Pages setează
+     *   SITE_URL=https://roxanabadila.ro (producție). Vezi docs/cloudflare-pages.md.
+     * `withBase()` devine no-op automat când basePath e gol.
      */
     origin: 'https://laur2198.github.io',
     basePath: '/roxana-elena-badila',

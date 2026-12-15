@@ -27,8 +27,9 @@ niciodată „psihoterapie în Brașov".
 
 ## 2. Toate datele variabile vin din `src/site.config.ts`
 
-Nimic hardcodat în pagini, componente sau config. Adresa site-ului are un singur loc de
-definire: `urls.origin` + `urls.basePath`. `astro.config.mjs` importă de acolo, nu invers.
+Nimic hardcodat în pagini, componente sau config. Adresa site-ului e definită implicit în
+`site.config.ts` (`urls.origin` + `urls.basePath`), suprascrisă doar de `SITE_URL` la build.
+`astro.config.mjs` importă de acolo, nu invers.
 `robots.txt` și `llms.txt` sunt rute generate, nu fișiere statice.
 
 Fișierul trebuie să rămână **date pure**: fără `astro:*`, fără `import.meta.env`, fără import

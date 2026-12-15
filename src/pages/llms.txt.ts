@@ -1,21 +1,21 @@
 import type { APIRoute } from 'astro';
 import { siteConfig, isLive } from '../site.config';
 import { SERVICES } from '../consts';
-import { withBase } from '../lib/url';
+import { absoluteUrl } from '../lib/url';
 
 /**
  * llms.txt generat — rezumat structurat pentru modelele de limbaj (GEO/AEO).
  *
  * Era fișier static în `public/`, cu 9 URL-uri absolute hardcodate care ar fi
  * trebuit editate manual la mutarea pe domeniu propriu. Acum toate se compun
- * din `siteConfig.urls`, deci urmează automat orice schimbare de adresă.
+ * din adresa build-ului (`absoluteUrl`, inclusiv SITE_URL), deci urmează automat orice schimbare de adresă.
  *
  * Secțiunea de contact respectă `isLive`: cât timp e `false` nu există canale
  * funcționale, deci nu se publică niciunul.
  */
 export const GET: APIRoute = () => {
   const { identity, professional } = siteConfig;
-  const abs = (path: string) => new URL(withBase(path), siteConfig.urls.origin).href;
+  const abs = (path: string) => absoluteUrl(path);
 
   const services = SERVICES.map((s) => `- ${s.title}: ${abs(`/servicii/${s.slug}`)}`).join('\n');
 

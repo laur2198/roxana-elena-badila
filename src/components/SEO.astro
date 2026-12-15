@@ -1,6 +1,6 @@
 ---
 import { siteConfig, isLive } from '../site.config';
-import { withBase } from '../lib/url';
+import { absoluteUrl } from '../lib/url';
 
 interface Props {
   title?: string;
@@ -30,8 +30,9 @@ const fullTitle = title ? `${title} · ${siteConfig.identity.shortName}` : siteC
 
 // canonicalPath e o cale „logică" (ex. /despre) — îi adăugăm base.
 // Fallback: Astro.url.pathname include deja base la build.
-const canonicalURL = new URL(canonicalPath ? withBase(canonicalPath) : Astro.url.pathname, siteConfig.urls.origin);
-const ogImageURL = new URL(withBase(image), siteConfig.urls.origin);
+// Astro.url.pathname include deja base, deci se compune direct cu `site`.
+const canonicalURL = new URL(canonicalPath ? absoluteUrl(canonicalPath) : new URL(Astro.url.pathname, import.meta.env.SITE).href);
+const ogImageURL = new URL(absoluteUrl(image));
 
 // Cât timp `isLive` este false, TOATE paginile primesc noindex, indiferent de prop.
 const isNoindex = noindex || !isLive;
