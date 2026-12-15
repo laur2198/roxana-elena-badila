@@ -10,30 +10,45 @@ pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.tx
 - [Structura proiectului](#structura-proiectului)
 - [Cum adaugi un articol de blog](#cum-adaugi-un-articol-de-blog)
 - [Ce trebuie completat (placeholdere)](#ce-trebuie-completat-placeholdere)
-- [Conectarea formularului de contact](#conectarea-formularului-de-contact)
+- [Formularul de contact](#formularul-de-contact)
 - [Deploy](#deploy)
-- [Trecere la domeniu propriu](#trecere-la-domeniu-propriu)
+- [Adresa site-ului (`SITE_URL`)](#adresa-site-ului-site_url)
+- [Mutarea pe domeniul propriu](#mutarea-pe-domeniul-propriu)
 - [Checklist Local SEO & taskuri în afara codului](#checklist-local-seo--taskuri-în-afara-codului)
 
 ## Cerințe
-- Node.js **≥ 18** (recomandat 20+).
+- Node.js **24** (`.nvmrc`, `engines` din `package.json`). Pe Cloudflare Pages se setează
+  explicit `NODE_VERSION=24`: imaginea de build are implicit Node 22.
 
 ## Comenzi
 | Comandă             | Ce face                                            |
 | ------------------- | -------------------------------------------------- |
 | `npm install`       | Instalează dependențele                            |
 | `npm run dev`       | Pornește serverul de dezvoltare la `localhost:4321`|
-| `npm run build`     | Generează site-ul static în `dist/`                |
+| `npm run build`     | `dist/` + `_headers` (CSP) + verificările de build |
+| `npm run check`     | Doar verificările, pe un `dist/` existent          |
 | `npm run preview`   | Servește local build-ul din `dist/`                |
+
+`npm run build` rulează, în ordine: `astro build` → `build-headers` → `check-site-url` →
+`check-font-coverage` → `check-placeholders`. Oricare pică, build-ul (și deploy-ul) se oprește.
+Variante și variabile: tabelul „Comenzi” din [CLAUDE.md](CLAUDE.md).
 
 ## Structura proiectului
 ```
 ├─ CLAUDE.md               # regulile permanente ale proiectului
-├─ astro.config.mjs        # integrări (sitemap, mdx); adresa vine din site.config.ts
+├─ astro.config.mjs        # integrări (sitemap, mdx); adresa: site.config.ts sau SITE_URL
 ├─ .nvmrc                  # versiunea Node (24)
+├─ .github/workflows/deploy.yml  # GitHub Pages (temporar), doar din main
+├─ docs/cloudflare-pages.md      # setările exacte ale proiectului Cloudflare Pages
 ├─ scripts/
+│  ├─ build-env.mjs           # „e build de producție?” (CF_PAGES_BRANCH=main, deploy.yml, PRODUCTION_BUILD)
+│  ├─ site-url.mjs            # adresa build-ului: SITE_URL > CF_PAGES_URL (preview) > site.config.ts
+│  ├─ build-headers.mjs       # completează dist/_headers cu CSP-ul (hash-uri sha256) și noindex
+│  ├─ check-site-url.mjs      # toate URL-urile absolute indică adresa build-ului
+│  ├─ check-font-coverage.mjs # fiecare caracter din pagini are glifă în fonturile web
 │  └─ check-placeholders.mjs  # gardă de build: oprește build-ul dacă dist/ conține regresii
 ├─ public/
+│  ├─ _headers             # header-e Cloudflare Pages (partea statică)
 │  ├─ favicon.svg
 │  └─ images/              # imagini (portret, blog, OG) — de adăugat
 ├─ src/
@@ -54,6 +69,8 @@ pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.tx
 > **Sursa unică de adevăr:** tot ce ține de date variabile — identitate, contact, credențiale,
 > prețuri, programare, adresa site-ului, `isLive` — se editează într-un singur loc:
 > **`src/site.config.ts`**. `astro.config.mjs` importă de acolo, nu invers.
+> Singura excepție: adresa site-ului e acolo doar **implicit** și o suprascrie `SITE_URL`
+> la build (vezi [Adresa site-ului](#adresa-site-ului-site_url)).
 > `robots.txt` și `llms.txt` sunt rute generate, deci nu conțin URL-uri hardcodate.
 >
 > **Datele bancare nu intră în acest fișier și nici în repo.** Vezi `CLAUDE.md`.
@@ -82,7 +99,8 @@ pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.tx
    > ⚠️ În interiorul valorilor între ghilimele duble `"..."` **nu** folosi ghilimele drepte `"`.
    > Pentru citate în text folosește `„...”` (ghilimele românești).
 3. Scrie conținutul în Markdown sub frontmatter. Folosește titluri `##` (apar automat în cuprins).
-4. `git add`, `git commit`, `git push`. Build-ul (Cloudflare/Netlify) publică automat.
+4. `git add`, `git commit`, `git push` pe un branch de lucru. Preview-ul Cloudflare apare automat
+   (vezi [Deploy](#deploy)); în producție ajunge abia după merge în `main`.
 
 Articolele cu `draft: false` apar pe `/blog`, în „articole recente" de pe homepage și
 generează automat: meta tags, schema `Article`, breadcrumb, timp de citire și (dacă există `faq`)
@@ -99,8 +117,9 @@ variabile de mediu. Vezi [CLAUDE.md](CLAUDE.md), regula 3.
 De adăugat separat, în **`public/images/`**: portret pentru hero și `/despre` (înlocuiesc
 casetele placeholder), imagine OG reală, covere de blog. Fără imagini de stock — regula 7.
 
-Garda de build (`npm run build`) oprește build-ul dacă vreun placeholder ajunge în `dist/`,
-deci nu poți publica din greșeală unul necompletat. Verificările stricte de lansare se
+Garda de build (`npm run build`) oprește build-ul de **producție** dacă vreun placeholder
+ajunge în `dist/`, deci nu poți publica din greșeală unul necompletat. Local și pe preview-uri,
+placeholderele apar doar ca avertisment. Verificările stricte de lansare se
 activează când treci `isLive` pe `true`.
 
 ## Formularul de contact
@@ -114,47 +133,81 @@ bază de date, fără log-uri cu conținutul mesajelor, fără analytics pe câm
 rețin submisiile.
 
 ## Deploy
-Site static (`output: 'static'`), output în `dist/`. Deploy curent: **GitHub Pages**
-(project site) prin GitHub Actions.
+Site static (`output: 'static'`), output în `dist/`.
 
-**GitHub Pages (activ):**
-1. Workflow-ul `.github/workflows/deploy.yml` rulează la fiecare push în `main`
-   (build cu `withastro/action@v3`, publicare cu `actions/deploy-pages@v4`).
-2. **Pas manual unic:** în GitHub → **Settings → Pages → Build and deployment →
-   Source: „GitHub Actions"** (NU „Deploy from a branch"). Altfel rulează Jekyll.
-3. Site-ul apare la `https://laur2198.github.io/roxana-elena-badila/`.
+| Mediu | Unde | Se publică la | Stare |
+| --- | --- | --- | --- |
+| **Producție** | Cloudflare Pages → `https://roxanabadila.ro` | push pe `main` | pregătit; activ după mutarea serverelor de nume |
+| **Preview** | Cloudflare Pages → `https://<hash>.<proiect>.pages.dev`, plus alias `https://<branch>.<proiect>.pages.dev` | push pe `develop`, `feat/*`, `fix/*`, `chore/*`, `perf/*`, `design/*`, `docs/*` | idem |
+| **Temporar** | GitHub Pages → `https://laur2198.github.io/roxana-elena-badila/` | push pe `main` (`.github/workflows/deploy.yml`) | activ până la mutarea domeniului |
 
-> `public/.nojekyll` dezactivează Jekyll, iar `base: '/roxana-elena-badila'` din
-> `astro.config.mjs` face ca toate căile (assets + linkuri) să funcționeze pe subcale.
+`main` rămâne neschimbat până la lansare. Munca curentă se integrează în `develop`, care are
+preview, dar nu ajunge în producție. Build-ul de producție (de pe oricare platformă) pică cât
+timp există placeholdere `[[…]]`.
 
-**Alternativ (Cloudflare Pages / Netlify):** Build command `npm run build`, output `dist`,
-Node 18+. Pe aceste platforme site-ul stă în rădăcină ⇒ vezi „Trecere la domeniu propriu"
-(fără `base`).
+### Cloudflare Pages (producție și preview-uri)
+Setările exacte (build command, output, Node, variabile, branch control, header-e):
+**[docs/cloudflare-pages.md](docs/cloudflare-pages.md)**. Pe scurt:
 
-## Trecere la domeniu propriu
-Când cabinetul are un domeniu (ex. `roxanabadila.ro`), treci de la project site (cu subcale)
-la rădăcina domeniului (fără subcale). Pașii **exacți**:
+- Build command `npm run build`, output `dist`, build system v3, production branch `main`.
+- Variabile: `NODE_VERSION=24` pe ambele medii; `SITE_URL=https://roxanabadila.ro` **doar pe
+  Production**. Producția fără `SITE_URL` oprește build-ul, intenționat.
+- Branch control: preview doar pentru branch-urile din tabelul de mai sus; `claude/*` exclus.
+  Cloudflare filtrează după nume, nu după existența unui PR.
+- `public/_headers` + `scripts/build-headers.mjs`: CSP strict cu hash-uri generate la build,
+  HSTS, cache `immutable` pe `/_astro/*`, `noindex` pe `*.pages.dev` și pe tot site-ul cât timp
+  `isLive === false`.
+- Preview-urile sunt publice (oricine are URL-ul), dar neindexabile.
 
-1. **`src/site.config.ts`** — două linii, în `urls`:
-   ```ts
-   origin: 'https://roxanabadila.ro',
-   basePath: '',
-   ```
-2. **`public/CNAME`** — creează fișierul cu o singură linie: domeniul, fără `https://` și fără slash:
-   ```
-   roxanabadila.ro
-   ```
-   (Astro îl copiază automat în `dist/`, iar GitHub Pages îl folosește ca domeniu propriu.)
-3. **GitHub → Settings → Pages → Custom domain** — introdu domeniul și bifează „Enforce HTTPS”.
-   Configurează la registrar DNS-ul cerut de GitHub (CNAME spre `laur2198.github.io` sau înregistrările A).
-4. `npm run build` local pentru verificare, apoi `git commit` + `git push`. Workflow-ul redeployează.
+### GitHub Pages (temporar)
+1. `.github/workflows/deploy.yml` rulează la push în `main` și la rulare manuală. Joburile
+   rulează **doar** pentru `refs/heads/main`: pornit manual de pe alt branch, nu publică nimic.
+2. Settings → Pages → Build and deployment → Source: **„GitHub Actions”** (nu „Deploy from a
+   branch”; altfel rulează Jekyll).
+3. Settings → Environments → `github-pages` → Deployment branches: **doar `main`**. E bariera
+   de pe server: protejează și față de branch-urile cu o versiune veche a workflow-ului.
+4. Fără domeniu propriu pe GitHub Pages: domeniul se leagă de Cloudflare Pages. GitHub Pages
+   rămâne pe adresa `github.io` până se oprește.
 
-**Nimic altceva de modificat.** `astro.config.mjs` citește adresa din `site.config.ts`;
-`withBase()` devine no-op automat (`import.meta.env.BASE_URL` ajunge `/`); `robots.txt` și
-`llms.txt` sunt rute generate și își recompun singure URL-urile.
+> `public/.nojekyll` dezactivează Jekyll. Subcalea `/roxana-elena-badila` vine din valoarea
+> implicită din `site.config.ts` (`basePath`); `withBase()` o aplică pe toate linkurile.
 
-> Verificare rapidă după build: în `dist/index.html`, căile de assets încep cu `/_astro/...`
-> (fără `/roxana-elena-badila`), iar `canonical`/sitemap arată domeniul propriu.
+## Adresa site-ului (`SITE_URL`)
+Implicit în `src/site.config.ts` (`urls.origin` + `urls.basePath`), suprascrisă doar de
+variabila de mediu `SITE_URL` la build ([CLAUDE.md](CLAUDE.md), regula 2).
+Regulile stau în `scripts/site-url.mjs`:
+
+| Build | `SITE_URL` | Adresa rezultată |
+| --- | --- | --- |
+| Cloudflare, producție (`main`) | `https://roxanabadila.ro` | `https://roxanabadila.ro/` |
+| Cloudflare, producție, fără `SITE_URL` | — | **build oprit** |
+| Cloudflare, preview | nesetat | URL-ul deployment-ului (`CF_PAGES_URL`) |
+| GitHub Pages / local | nesetat | `https://laur2198.github.io/roxana-elena-badila/` |
+
+Canonical, `og:*`, JSON-LD, sitemap, `robots.txt` și `llms.txt` se compun cu `absoluteUrl()`
+din `src/lib/url.ts`; nu folosi `siteConfig.urls.origin` direct. `check-site-url` oprește
+build-ul dacă vreun URL absolut al site-ului iese de sub adresa build-ului.
+
+Verificare locală a unui mod:
+```bash
+CF_PAGES=1 CF_PAGES_BRANCH=develop CF_PAGES_URL=https://test.exemplu.pages.dev npm run build
+```
+
+## Mutarea pe domeniul propriu
+Domeniul `roxanabadila.ro` se leagă de **Cloudflare Pages**, nu de GitHub Pages. În repo nu
+se schimbă nimic: nici `site.config.ts`, nici fișiere noi. Adresa vine din `SITE_URL`.
+
+1. Serverele de nume ale `roxanabadila.ro` mutate pe Cloudflare (zona există în cont).
+2. Proiectul Pages creat cu setările din [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
+3. Pages → Custom domains → `roxanabadila.ro` (și `www.`, cu redirect spre domeniul principal).
+4. Verificare pe domeniu: `curl -I https://roxanabadila.ro/` arată CSP, HSTS și `x-robots-tag`;
+   canonical-ul și sitemap-ul indică `roxanabadila.ro`.
+5. GitHub Pages se oprește (Settings → Pages) și se dezactivează `deploy.yml`, ca să nu existe
+   două surse publice divergente.
+6. După verificarea Google Workspace: `includeSubDomains` în HSTS (`public/_headers`).
+
+> GitHub Pages nu poate trimite redirect 301 de pe `github.io` spre domeniul nou. Cât timp
+> rulează în paralel, ambele adrese au `noindex` (`isLive === false`).
 
 ## Checklist Local SEO & taskuri în afara codului
 Acestea **nu** se rezolvă din cod, dar aduc cei mai mulți clienți:
