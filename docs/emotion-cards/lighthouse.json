@@ -1,0 +1,50 @@
+{
+ "develop": {
+  "LCP": [
+   2705,
+   2782,
+   2782
+  ],
+  "LCPmed": 2782,
+  "FCP": [
+   1805,
+   1807,
+   1807
+  ],
+  "FCPmed": 1807,
+  "CLS": 0.0001151320129709377,
+  "faze": {
+   "TTFB": 452,
+   "Load Delay": 455,
+   "Load Time": 166,
+   "Render Delay": 1676
+  },
+  "total": 312579,
+  "IMG_9825": []
+ },
+ "cartonase": {
+  "LCP": [
+   2703,
+   2626,
+   2777
+  ],
+  "LCPmed": 2703,
+  "FCP": [
+   1803,
+   1801,
+   1802
+  ],
+  "FCPmed": 1802,
+  "CLS": 0.0001151320129709377,
+  "faze": {
+   "TTFB": 451,
+   "Load Delay": 381,
+   "Load Time": 149,
+   "Render Delay": 1781
+  },
+  "total": 313843,
+  "IMG_9825": [
+   "IMG_9825.CZ8ozpJC_pXxnr.avif 17552B prio=Low"
+  ]
+ }
+}

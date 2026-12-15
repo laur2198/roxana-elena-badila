@@ -42,6 +42,7 @@
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
+import { isProductionBuild, buildReason } from './build-env.mjs';
 
 const DIST = 'dist';
 const CONFIG = 'src/site.config.ts';
@@ -168,15 +169,8 @@ if (!detected) {
   );
 }
 
-const env = process.env;
-const production =
-  env.CF_PAGES_BRANCH === 'main' ||
-  (env.GITHUB_ACTIONS === 'true' && /deploy/i.test(env.GITHUB_WORKFLOW || '')) ||
-  env.PRODUCTION_BUILD === '1';
-const why = env.CF_PAGES_BRANCH === 'main' ? 'CF_PAGES_BRANCH=main'
-  : env.GITHUB_ACTIONS === 'true' && /deploy/i.test(env.GITHUB_WORKFLOW || '') ? `GitHub Actions: ${env.GITHUB_WORKFLOW} (${env.GITHUB_REF_NAME || '?'})`
-  : env.PRODUCTION_BUILD === '1' ? 'PRODUCTION_BUILD=1'
-  : `local / preview${env.CF_PAGES_BRANCH ? ` (CF_PAGES_BRANCH=${env.CF_PAGES_BRANCH})` : env.GITHUB_REF_NAME ? ` (${env.GITHUB_REF_NAME})` : ''}`;
+const production = isProductionBuild();
+const why = buildReason();
 
 const blocking = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
 const hard = scan(files, production ? [...PLACEHOLDER, ...blocking] : blocking);

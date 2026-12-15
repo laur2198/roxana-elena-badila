@@ -8,6 +8,7 @@ import foto from '../../assets/photos/IMG_9807.JPG';
 import Provizoriu from '../Provizoriu.astro';
 import { siteConfig } from '../../site.config';
 import { withBase } from '../../lib/url';
+import Icon from '../Icon.astro';
 ---
 <section class="interviu" aria-labelledby="interviu-titlu">
   <div class="wrap interviu-grid">
@@ -32,7 +33,7 @@ import { withBase } from '../../lib/url';
         <figcaption>Roxana Bădilă, despre de ce face meseria asta</figcaption>
       </figure>
       <Provizoriu id="home.interviu.paragraf (explicația „în supervizare”)" />
-      <p class="interviu-p">Lucrez online cu oameni din România și din diaspora. Practic psihoterapia în supervizare, adică munca mea e discutată periodic cu un psiholog cu experiență. <a href={withBase('/despre')}>Povestea mea →</a></p>
+      <p class="interviu-p">Lucrez online cu oameni din România și din diaspora. Practic psihoterapia în supervizare, adică munca mea e discutată periodic cu un psiholog cu experiență. <a href={withBase('/despre')}>Povestea mea<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a></p>
     </div>
   </div>
 </section>

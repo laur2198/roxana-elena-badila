@@ -1,11 +1,12 @@
 ---
 /**
  * Blocul „Cum lucrăm”. Fundal --text, text alb. Fucsia doar pe buton.
- * Link-ul „Vezi serviciile →” e alb: --accent pe --text are 1.17:1.
+ * Link-ul „Vezi serviciile” e alb: --accent pe --text are 1.17:1.
  */
 import Provizoriu from '../Provizoriu.astro';
 import { siteConfig } from '../../site.config';
 import { withBase } from '../../lib/url';
+import Icon from '../Icon.astro';
 const durata = siteConfig.commercial.sessionDurationMin;
 ---
 <section class="cum-lucram" aria-labelledby="cum-lucram-titlu">
@@ -36,7 +37,7 @@ const durata = siteConfig.commercial.sessionDurationMin;
     <div class="cum-lucram-cta">
       <Provizoriu id="home.cum-lucram.buton (eticheta; ținta provizorie /contact până există pagina de tarife)" />
       <a class="btn" href={withBase('/contact')}>Vezi tarife și programări</a>
-      <a class="link-alb" href={withBase('/servicii')}>Vezi serviciile →</a>
+      <a class="link-alb" href={withBase('/servicii')}>Vezi serviciile<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a>
     </div>
   </div>
 </section>
