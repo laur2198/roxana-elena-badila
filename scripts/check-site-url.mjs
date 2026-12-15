@@ -1,0 +1,82 @@
+/**
+ * Verifică după build că TOATE URL-urile absolute către site indică adresa
+ * build-ului curent (scripts/site-url.mjs), nu altă adresă a aceluiași site.
+ *
+ * Previne: build pentru roxanabadila.ro cu un canonical, og:url, <loc> din sitemap,
+ * Sitemap: din robots.txt sau @id din JSON-LD rămas pe laur2198.github.io (sau
+ * invers), ori pe un preview *.pages.dev.
+ *
+ * Host-uri considerate „ale site-ului”: host-ul implicit din site.config.ts,
+ * host-ul build-ului curent și orice *.pages.dev.
+ *
+ * Rulează cu ACELEAȘI variabile de mediu ca build-ul (SITE_URL, CF_PAGES_*).
+ */
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative, sep, extname } from 'node:path';
+import { resolveSiteUrl } from './site-url.mjs';
+import { siteConfig } from '../src/site.config.ts';
+
+const DIST = 'dist';
+const EXT = new Set(['.html', '.xml', '.txt', '.json']);
+
+let SITE;
+try {
+  SITE = resolveSiteUrl(process.env, siteConfig.urls);
+} catch (e) {
+  console.error(`\n✗ check-site-url: ${e.message}`);
+  process.exit(1);
+}
+
+const hosts = new Set([new URL(siteConfig.urls.origin).host, new URL(SITE.origin).host]);
+const isSiteHost = (h) => hosts.has(h) || h.endsWith('.pages.dev');
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (EXT.has(extname(p))) out.push(p);
+  }
+  return out;
+}
+
+const files = walk(DIST);
+const wrong = [];
+let checked = 0;
+const missingCanonical = [];
+
+for (const file of files) {
+  const rel = relative(DIST, file).split(sep).join('/');
+  const text = readFileSync(file, 'utf8');
+  for (const m of text.matchAll(/https?:\/\/[a-z0-9.-]+(?::\d+)?[^\s"'<>)\\]*/gi)) {
+    let u;
+    try {
+      u = new URL(m[0]);
+    } catch {
+      continue;
+    }
+    if (!isSiteHost(u.host)) continue;
+    checked++;
+    const full = `${u.origin}${u.pathname}`;
+    if (!(full === SITE.root.slice(0, -1) || full.startsWith(SITE.root))) {
+      wrong.push(`${rel}: ${m[0]}`);
+    }
+  }
+  if (rel.endsWith('.html') && !rel.startsWith('404') && !/<link rel="canonical"/.test(text)) {
+    missingCanonical.push(rel);
+  }
+}
+
+if (wrong.length || missingCanonical.length) {
+  if (wrong.length) {
+    console.error(`\n✗ check-site-url: ${wrong.length} URL(-uri) absolute în afara ${SITE.root} (${SITE.source}):\n`);
+    for (const w of wrong.slice(0, 30)) console.error(`  ${w}`);
+    if (wrong.length > 30) console.error(`  … încă ${wrong.length - 30}`);
+  }
+  if (missingCanonical.length) {
+    console.error(`\n✗ check-site-url: pagini fără <link rel="canonical">:\n  ${missingCanonical.join('\n  ')}`);
+  }
+  console.error('\nFolosește absoluteUrl() din src/lib/url.ts, nu siteConfig.urls.origin.\n');
+  process.exit(1);
+}
+
+console.log(`✓ check-site-url: ${checked} URL-uri absolute, toate sub ${SITE.root} (${SITE.source})`);

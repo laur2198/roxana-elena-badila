@@ -28,3 +28,14 @@ export function withBase(path = '/'): string {
 /** Calea de bază brută (cu slash final), utilă pentru construirea URL-urilor absolute. */
 export const BASE_URL = BASE;
 
+
+/**
+ * URL absolut pe adresa build-ului curent (canonical, og:*, JSON-LD, robots, llms).
+ * `import.meta.env.SITE` = `site` din astro.config.mjs, deci respectă SITE_URL
+ * (scripts/site-url.mjs). Nu folosi `siteConfig.urls.origin` direct: aceea e doar
+ * valoarea implicită și ar rămâne pe GitHub Pages într-un build pentru alt domeniu.
+ *   absoluteUrl('/despre') -> 'https://roxanabadila.ro/despre'
+ */
+export function absoluteUrl(path = '/'): string {
+  return new URL(withBase(path), import.meta.env.SITE).href;
+}

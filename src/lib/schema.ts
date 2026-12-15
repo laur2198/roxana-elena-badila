@@ -13,10 +13,10 @@
  * telephone, email — cât timp nu există valori reale.
  */
 import { siteConfig, SAME_AS } from '../site.config';
-import { withBase } from './url';
+import { absoluteUrl } from './url';
 
 /** URL absolut, ținând cont de `base` (ex. https://laur2198.github.io/roxana-elena-badila/despre). */
-const abs = (path: string) => new URL(withBase(path), siteConfig.urls.origin).href;
+const abs = (path: string) => absoluteUrl(path);
 
 /** Rădăcina site-ului cu base (ex. https://laur2198.github.io/roxana-elena-badila/). */
 const SITE_ROOT = abs('/');
