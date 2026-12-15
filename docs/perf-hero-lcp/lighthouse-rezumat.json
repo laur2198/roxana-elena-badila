@@ -1,0 +1,320 @@
+{
+ "inainte": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3306,
+   "FCP": 2556,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 2854
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 341455
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3304,
+   "FCP": 2554,
+   "faze": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 2853
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 341455
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3303,
+   "FCP": 2553,
+   "faze": {
+    "TTFB": 451,
+    "Load Delay": 0,
+    "Load Time": 0,
+    "Render Delay": 2852
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 341455
+   }
+  }
+ ],
+ "dupa": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3531,
+   "FCP": 2705,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 467,
+    "Load Time": 178,
+    "Render Delay": 2434
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3606,
+   "FCP": 2706,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 859,
+    "Load Time": 140,
+    "Render Delay": 2156
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3530,
+   "FCP": 2704,
+   "faze": {
+    "TTFB": 451,
+    "Load Delay": 458,
+    "Load Time": 124,
+    "Render Delay": 2496
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  }
+ ],
+ "expA": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3615,
+   "FCP": 2710,
+   "faze": {
+    "TTFB": 455,
+    "Load Delay": 759,
+    "Load Time": 154,
+    "Render Delay": 2247
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3609,
+   "FCP": 2706,
+   "faze": {
+    "TTFB": 453,
+    "Load Delay": 925,
+    "Load Time": 220,
+    "Render Delay": 2012
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3607,
+   "FCP": 2705,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 403,
+    "Load Time": 194,
+    "Render Delay": 2558
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  }
+ ],
+ "expB": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3686,
+   "FCP": 3611,
+   "faze": {
+    "TTFB": 454,
+    "Load Delay": 622,
+    "Load Time": 178,
+    "Render Delay": 2433
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3683,
+   "FCP": 3608,
+   "faze": {
+    "TTFB": 453,
+    "Load Delay": 407,
+    "Load Time": 149,
+    "Render Delay": 2675
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 3682,
+   "FCP": 3607,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 634,
+    "Load Time": 233,
+    "Render Delay": 2363
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 360462
+   }
+  }
+ ],
+ "expC": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2709,
+   "FCP": 1961,
+   "faze": {
+    "TTFB": 454,
+    "Load Delay": 225,
+    "Load Time": 203,
+    "Render Delay": 1827
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 190595
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2704,
+   "FCP": 1955,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 518,
+    "Load Time": 126,
+    "Render Delay": 1609
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 190595
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2703,
+   "FCP": 1954,
+   "faze": {
+    "TTFB": 451,
+    "Load Delay": 615,
+    "Load Time": 130,
+    "Render Delay": 1507
+   },
+   "fonturi": {
+    "n": 7,
+    "bytes": 190595
+   }
+  }
+ ],
+ "expD": [
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2633,
+   "FCP": 1661,
+   "faze": {
+    "TTFB": 454,
+    "Load Delay": 350,
+    "Load Time": 173,
+    "Render Delay": 1656
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 171588
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2556,
+   "FCP": 1656,
+   "faze": {
+    "TTFB": 452,
+    "Load Delay": 191,
+    "Load Time": 162,
+    "Render Delay": 1751
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 171588
+   }
+  },
+  {
+   "lighthouse": "12.8.2",
+   "formFactor": "mobile",
+   "throttling": "simulate",
+   "LCP": 2626,
+   "FCP": 1652,
+   "faze": {
+    "TTFB": 451,
+    "Load Delay": 556,
+    "Load Time": 94,
+    "Render Delay": 1525
+   },
+   "fonturi": {
+    "n": 6,
+    "bytes": 171588
+   }
+  }
+ ]
+}
