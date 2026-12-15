@@ -1,0 +1,488 @@
+{
+ "outline@390": [
+  {
+   "lvl": 1,
+   "text": "Nu trebuie să știi exact ce simți ca să începi.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "O scrisoare de la Roxana",
+   "srOnly": true,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Trage un cartonaș.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Dor de casă",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Copleșire",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Nopți fără somn",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Un gol pe care nu-l pot numi",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Nu sunt destul",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Terapie care se potrivește vieții tale, oriunde ai fi.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Online",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "În română",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "În fusul tău orar",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "50 de minute",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Despre Roxana",
+   "srOnly": true,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Întrebări frecvente",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Din articole",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Atac de panică: ce să faci în primele minute",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Navigare",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Servicii",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Contact",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  }
+ ],
+ "colors@390": {
+  "accentText": {
+   "em": 1,
+   "span.semnatura-vizual": 1,
+   "a.carton-link": 1,
+   "a": 1,
+   "a.link-sageata": 2
+  },
+  "accentBg": {
+   "a.btn.coperta-btn": 1,
+   "a.btn": 1
+  },
+  "sageText": [],
+  "sections": [
+   {
+    "el": "nav.site-nav",
+    "bg": "rgba(250, 247, 242, 0.85)"
+   },
+   {
+    "el": "header.coperta",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.scrisoare",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "el": "section.cartonase",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.cum-lucram",
+    "bg": "rgb(47, 74, 58)"
+   },
+   {
+    "el": "section.interviu",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.intrebari",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "el": "section.din-articole",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "footer.site-footer",
+    "bg": "rgb(47, 74, 58)"
+   }
+  ],
+  "blushSections": []
+ },
+ "photos@390": [
+  {
+   "sect": "coperta",
+   "frame": "342x513",
+   "frameRatio": 0.6667,
+   "fileRatio": 0.6667,
+   "crop": false,
+   "objectFit": "cover",
+   "filter": "none",
+   "src": "IMG_9806.CGGsrr0O_ZMJno9.avif"
+  },
+  {
+   "sect": "interviu",
+   "frame": "342x513",
+   "frameRatio": 0.6667,
+   "fileRatio": 0.6667,
+   "crop": false,
+   "objectFit": "cover",
+   "filter": "none",
+   "src": "IMG_9807.A6oqox1S_m1qCu.avif"
+  }
+ ],
+ "lcp@390": {
+  "el": "img.foto-2x3",
+  "url": "IMG_9806.CGGsrr0O_ZMJno9.avif",
+  "t": 88
+ },
+ "compare@390": {
+  "referinta": "390x4659",
+  "implementare": "390x6928"
+ },
+ "outline@1440": [
+  {
+   "lvl": 1,
+   "text": "Nu trebuie să știi exact ce simți ca să începi.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "O scrisoare de la Roxana",
+   "srOnly": true,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Trage un cartonaș.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Dor de casă",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Copleșire",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Nopți fără somn",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Un gol pe care nu-l pot numi",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Nu sunt destul",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Terapie care se potrivește vieții tale, oriunde ai fi.",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Online",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "În română",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "În fusul tău orar",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "50 de minute",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Despre Roxana",
+   "srOnly": true,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Întrebări frecvente",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 2,
+   "text": "Din articole",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Atac de panică: ce să faci în primele minute",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 3,
+   "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+   "srOnly": false,
+   "inFooter": false,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Navigare",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Servicii",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  },
+  {
+   "lvl": 5,
+   "text": "Contact",
+   "srOnly": false,
+   "inFooter": true,
+   "inNav": false
+  }
+ ],
+ "colors@1440": {
+  "accentText": {
+   "em": 1,
+   "span.semnatura-vizual": 1,
+   "a.carton-link": 1,
+   "a": 1,
+   "a.link-sageata": 2
+  },
+  "accentBg": {
+   "a.btn": 2,
+   "a.btn.coperta-btn": 1
+  },
+  "sageText": [],
+  "sections": [
+   {
+    "el": "nav.site-nav",
+    "bg": "rgba(250, 247, 242, 0.85)"
+   },
+   {
+    "el": "header.coperta",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.scrisoare",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "el": "section.cartonase",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.cum-lucram",
+    "bg": "rgb(47, 74, 58)"
+   },
+   {
+    "el": "section.interviu",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "section.intrebari",
+    "bg": "rgb(255, 255, 255)"
+   },
+   {
+    "el": "section.din-articole",
+    "bg": "rgb(250, 247, 242)"
+   },
+   {
+    "el": "footer.site-footer",
+    "bg": "rgb(47, 74, 58)"
+   }
+  ],
+  "blushSections": []
+ },
+ "photos@1440": [
+  {
+   "sect": "coperta",
+   "frame": "459x688",
+   "frameRatio": 0.6667,
+   "fileRatio": 0.6667,
+   "crop": false,
+   "objectFit": "cover",
+   "filter": "none",
+   "src": "IMG_9806.CGGsrr0O_jmO7n.avif"
+  },
+  {
+   "sect": "interviu",
+   "frame": "379x568",
+   "frameRatio": 0.6667,
+   "fileRatio": 0.6667,
+   "crop": false,
+   "objectFit": "cover",
+   "filter": "none",
+   "src": "IMG_9807.A6oqox1S_FLedE.avif"
+  }
+ ],
+ "lcp@1440": {
+  "el": "img.foto-2x3",
+  "url": "IMG_9806.CGGsrr0O_jmO7n.avif",
+  "t": 136
+ },
+ "compare@1440": {
+  "referinta": "720x1652",
+  "implementare": "720x2572"
+ },
+ "scroll360": {
+  "innerWidth": 360,
+  "docScroll": 360,
+  "bodyScroll": 360,
+  "wider": []
+ }
+}

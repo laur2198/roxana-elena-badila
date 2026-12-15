@@ -1,0 +1,38 @@
+---
+/**
+ * „Trage un cartonaș.” — nume intern: cutia cu emoții (NU apare în textul public).
+ * Doar structura statică: întoarcerea cartonașelor se face într-un task separat.
+ * Date: src/content/emotii.json (colecția `emotii`). Primul cartonaș e cel deschis.
+ */
+import { getCollection } from 'astro:content';
+import Provizoriu from '../Provizoriu.astro';
+const cartonase = (await getCollection('emotii')).sort((a, b) => a.data.ordine - b.data.ordine);
+// Cuvintele cu cratimă („nu-l”) nu se rup la cratimă: fiecare stă într-un span nowrap.
+const cuvinte = (t: string) => t.split(' ').map((w) => ({ w, lipit: w.includes('-') }));
+---
+<section class="cartonase" aria-labelledby="cartonase-titlu">
+  <div class="wrap">
+    <h2 id="cartonase-titlu">Trage un cartonaș.</h2>
+    <Provizoriu id="home.cartonase.intro" />
+    <p class="cartonase-intro">Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas.</p>
+    <ul class="deck" role="list">
+      {cartonase.map(({ data: c }, i) => (
+        <li class={`carton${i === 0 ? ' carton--deschis' : ''}`} data-id={c.id}>
+          {c.placeholder && <Provizoriu id={`emotii.json ${c.id}`} />}
+          {i === 0 ? (
+            <>
+              <div class="carton-n"><span>{c.numar}</span> · <h3 class="carton-kicker">{c.titlu}</h3></div>
+              <p class="carton-gand">{c.gand}</p>
+              <a class="carton-link" href={c.link}>Citește mai mult →</a>
+            </>
+          ) : (
+            <>
+              <p class="carton-n">{c.numar}</p>
+              <h3 class="carton-titlu">{cuvinte(c.titlu).map(({ w, lipit }, j) => <>{j > 0 && ' '}{lipit ? <span class="nowrap">{w}</span> : w}</>)}</h3>
+            </>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
