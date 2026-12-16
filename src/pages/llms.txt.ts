@@ -37,9 +37,9 @@ export const GET: APIRoute = () => {
 - Profesie: ${identity.credentialShort}
 - Formare: master în psihologie, ${professional.university}
 - Apartenență: ${professional.copsiMembership}
-- Bază geografică: din ${identity.city}, online (${identity.country})
+- Public geografic: online, de oriunde (inclusiv diaspora); față în față în ${identity.city}, ocazional, la cerere
 - Public: adulți
-- Modalități: exclusiv ședințe online (video), fără întâlniri fizice.
+- Modalități: ședințe online; față în față în ${identity.city}, ocazional, la cerere.
 - Durata unei ședințe: ${siteConfig.commercial.sessionDurationMin} de minute
 
 ## Servicii

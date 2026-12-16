@@ -78,7 +78,14 @@ const ALWAYS = [
     why: 'afirmă un cabinet fizic (nu există); denumirea juridică e permisă doar pe /confidentialitate/',
     allow: (file, line, index) => file === LEGAL_PAGE && occursAt(line, ENTITY_NAME, index),
   },
-  { re: /față în față/gi, why: 'sugerează întâlniri fizice' },
+  // Ședințele față în față în Brașov sunt reale (ocazional, la cerere, spațiu închiriat):
+  // „față în față” e permis. Interzise sunt afirmațiile de EXCLUSIVITATE online, care
+  // ar contrazice realitatea (CLAUDE.md, regula 1).
+  { re: /\b(?:doar|numai|exclusiv|integral|strict)\s+(?:prin\s+)?online\b/gi, why: 'afirmă „doar online”; există și ședințe față în față, la cerere' },
+  { re: /\bexclusiv\b[^.\n<]{0,40}\bonline\b/gi, why: 'afirmă „exclusiv … online”; există și ședințe față în față, la cerere' },
+  { re: /\b100\s?%\s*online\b/gi, why: 'afirmă „100% online”; există și ședințe față în față, la cerere' },
+  { re: /\bfără\s+(?:întâlniri|ședințe)\s+(?:fizice|față în față)/gi, why: 'neagă ședințele față în față (există, la cerere)' },
+  { re: /\bnu\s+(?:există|ofer|oferim|am|se fac|au loc|organizez)\s+(?:ședințe|întâlniri)\s+(?:fizice|față în față)/gi, why: 'neagă ședințele față în față (există, la cerere)' },
 
   // Locație în date structurate.
   { re: /GeoCoordinates/g, why: 'coordonate GEO în JSON-LD' },

@@ -39,4 +39,15 @@ Atacurile de panică sunt epuizante. După ce intensitatea scade, oferă-ți bl�
 
 Dacă atacurile se repetă, dacă începi să eviți locuri sau situații de teama unui nou atac, sau dacă frica îți afectează viața de zi cu zi, este un semn bun să ceri sprijin. Tulburarea de panică răspunde foarte bine la psihoterapie, în special la CBT, unde înveți să înțelegi și să întrerupi cercul vicios al panicii.
 
-Dacă apar pentru prima dată simptome fizice intense (durere în piept, dificultăți serioase de respirație), este recomandat un consult medical pentru a exclude cauze fizice.
+<!-- [[PROVIZORIU: blog.atac-de-panica.cand-e-urgenta (text nou, de validat de Roxana)]] -->
+
+## Când e urgență
+
+Cele mai multe atacuri de panică trec singure, în câteva minute. Sunt însă câteva situații în care e bine să nu aștepți și să suni la **112**:
+
+- simptome noi sau diferite de cele pe care le recunoști de obicei;
+- durere în piept;
+- dificultăți de respirație care nu cedează;
+- gânduri de a-ți face rău.
+
+Prima dată când apar simptome fizice intense, ele se verifică medical. Nu presupune că e un atac de panică până când un medic nu a exclus alte cauze.

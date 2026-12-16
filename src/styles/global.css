@@ -423,6 +423,8 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .page-head { padding: var(--s-6) 0 var(--s-1); }
 .page-head h1 { margin-bottom: var(--s-2); }
 .page-head .lead { font-size: var(--fs-lead); color: var(--ink-soft); }
+/* Poziționarea (identity.reach) sub lead, pe paginile de serviciu */
+.page-head .page-head-reach { font-size: var(--fs-small); color: var(--ink-soft); margin-top: var(--s-1); }
 .page-head-cta { margin-top: var(--s-3); }
 
 /* PAGINĂ DE EROARE */

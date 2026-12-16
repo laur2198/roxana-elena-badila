@@ -391,3 +391,198 @@ sunt în secțiunile indicate.
 - [ ] **După primul deploy pe `roxanabadila.ro`:** `curl -sI https://roxanabadila.ro/ | grep -i set-cookie`
       nu întoarce nimic, dacă inventarul din §5 rămâne valabil.
 
+
+## 11. Ședințe față în față și poziționarea pentru diaspora (16.12.2026)
+
+Branch `chore/sedinte-fata-in-fata`, din `develop` (`6ee51ea`).
+
+**Context nou:** Roxana face și ședințe față în față în Brașov, ocazional, într-un spațiu închiriat
+(nu cabinet propriu, adresă variabilă). Online rămâne serviciul principal, iar publicul principal
+e diaspora.
+
+**`main` → `develop`: nu a fost necesar.** `main` e la `f18ce1b` (merge-ul PR #1). Față de punctul
+de divergență `162e42c`, diferența netă e zero: `da8a16b` adaugă fișierele, `f4aced3` le scoate.
+Merge-ul de probă `develop` + `main` nu are conflicte. Ruleset-ul `protectie-main` cere PR,
+interzice ștergerea și force-push-ul, dar nu cere istoric liniar sau branch la zi.
+
+### CLAUDE.md, regula 1
+
+- **Regula e rescrisă cu textul tău, verbatim**, sub titlul „Online pe primul loc; fără cabinet
+  propriu public”.
+- **Păstrate:** paragraful tehnic despre JSON-LD (fără `address`, `geo`, `LocalBusiness`,
+  `Psychologist`…) și excepția legală, în detaliu.
+- **Scos:** vechiul paragraf despre Brașov („niciodată «psihoterapie în Brașov»”), înlocuit de
+  „PERMIS: «online sau față în față, în Brașov, la cerere»”.
+- **Adăugat:** o frază despre regulile noi ale gărzii.
+- **Actualizat și primul rând din CLAUDE.md** („practică exclusiv online” → „online pe primul
+  loc”), care contrazicea regula nouă.
+
+### Garda
+
+**Scoasă:** regula care bloca „față în față”, pentru că acum e adevărat.
+
+**Păstrate:**
+- „cabinet” (cu excepția exactă `legal.entityName` pe `/confidentialitate`);
+- sediul înregistrat (doar pe `/confidentialitate`, odată completat);
+- regulile JSON-LD.
+
+**Noi**, blocante mereu:
+
+| Tipar | Prinde |
+| --- | --- |
+| `(doar\|numai\|exclusiv\|integral\|strict) (prin )?online` | „exclusiv online”, „doar online”, „integral online” |
+| `exclusiv … online` (până la 40 de caractere, în aceeași frază) | „exclusiv ședințe online” |
+| `100% online` | |
+| `fără (întâlniri\|ședințe) (fizice\|față în față)` | „fără întâlniri fizice” |
+| `nu (există\|ofer\|am\|se fac\|au loc…) (ședințe\|întâlniri) (fizice\|față în față)` | „Nu ofer ședințe față în față” |
+
+**Teste negative** (frază pusă temporar pe `/despre` în `dist/`): toate cele 7 pică (exit 1), cu
+motivul afișat.
+- „Ședințele au loc exclusiv online.”
+- „Lucrez doar online.”
+- „Lucrul se desfășoară integral online.”
+- „Terapie 100% online.”
+- „Exclusiv ședințe online, prin video.”
+- „Lucrez fără întâlniri fizice.”
+- „Nu ofer ședințe față în față.”
+
+**Test pozitiv:** „online sau față în față, în Brașov, la cerere” trece.
+
+Nu sunt prinse, corect: „Lucrez online cu oameni din România” și „robots.txt exclusiv din rădăcina
+originului” (comentariu de cod).
+
+### Texte: inventarul și modificările
+
+**Afirmații de exclusivitate** (grep: `online`, `exclusiv`, `doar online`, `fizic`, `întâlniri`):
+
+| Unde | Înainte | După |
+| --- | --- | --- |
+| `llms.txt`, „Modalități” | „exclusiv ședințe online (video), fără întâlniri fizice.” | „ședințe online; față în față în Brașov, ocazional, la cerere.” |
+| `/confidentialitate` | „Ședințele au loc exclusiv online.” | „Ședințele au loc online; față în față în Brașov, ocazional, la cerere, într-un spațiu închiriat.” |
+| pagina „Ședințe online”, notă | „Lucrul se desfășoară integral online, indiferent de orașul în care te afli.” | „…online, indiferent de orașul sau țara în care te afli.” + fraza nouă (mai jos) |
+| `/despre`, abordarea | „Lucrez doar cu adulți, individual, în ședințe online.” | „Lucrez doar cu adulți, individual: online sau, în Brașov, față în față, la cerere.” |
+| `schema.ts`, `site.config.ts` (comentarii) | „PRACTICĂ EXCLUSIV ONLINE”, „Practica e exclusiv online” | online pe primul loc, față în față ocazional |
+| README | „ședințe exclusiv online, din Brașov”; „Practica e **exclusiv online**” | online pe primul loc; diaspora; față în față la cerere |
+
+**Fraza pentru ședințele față în față**, fără secțiune nouă: „Dacă ești în Brașov și preferi să ne
+vedem față în față, se poate, la cerere — scrie-mi și stabilim.”
+- pe pagina „Ședințe online”, sub nota despre online; „scrie-mi” e link spre `/contact`;
+- în FAQ-ul general, ca întrebare nouă, „Ne putem vedea și față în față?”: apare pe `/contact`.
+  Am pus-o la final, ca primele 4 întrebări de pe homepage să rămână neschimbate.
+
+**Programarea:**
+- calendarul (`booking.calendarUrl`) e doar pentru ședințele online;
+- pentru față în față, ținta e e-mailul / `/contact`, niciodată calendarul;
+- comentariul din config spune asta explicit.
+
+**Coperta și header-ul:** neschimbate (online, diaspora). Fără „Brașov” în niciun H1.
+
+**JSON-LD:** `Service.areaServed` = `City` Brașov (`containedInPlace` România) + text
+`"Worldwide"`. Proprietatea e valabilă pe `Service` fără `address`; un `City` nu indică un sediu.
+- Înainte era doar `Country` România, ceea ce contrazicea și publicul din diaspora.
+- Pe `Person` nu am adăugat nimic: `areaServed` nu e proprietate a lui `Person`.
+- Nu am adăugat un al doilea `ServiceChannel` pentru față în față: ar cere `serviceLocation` cu adresă.
+- Orașul și țara vin din config (`identity.city`, `identity.country`).
+
+### Poziționarea: inventarul „din Brașov” (înainte → după)
+
+`identity.reach` e un câmp nou în config: „Online, de oriunde ai fi — inclusiv din afara țării.
+Față în față în Brașov, la cerere.” Îl folosesc footer-ul și intro-ul fiecărei pagini de serviciu
+(`p.page-head-reach`, sub lead).
+
+| # | Unde | Înainte | După |
+| --- | --- | --- | --- |
+| 1 | footer (toate paginile) | „Psihoterapie online pentru adulți din Brașov și din toată țara.” | `identity.reach` |
+| 2 | `identity.defaultDescription` (meta homepage, `llms.txt`) | „…pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).” | „…pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.” |
+| 3 | H1 Psihoterapie individuală | „…online pentru adulți din Brașov” | „Psihoterapie individuală online pentru adulți” |
+| 4 | meta, Psihoterapie individuală | „…pentru adulți din Brașov, în terapie…” | „…pentru adulți, de oriunde, în terapie… Față în față în Brașov, la cerere.” |
+| 5 | lead, Psihoterapie individuală | „…pentru adulți din Brașov — online, în ritmul tău.” | „…pentru adulți — online, în ritmul tău.” |
+| 6 | H1 Evaluare | „…online pentru adulți din Brașov” | „Evaluare psihologică clinică online pentru adulți” |
+| 7 | meta, Evaluare | „…pentru adulți din Brașov, în context terapeutic…” | „…pentru adulți, de oriunde, în context terapeutic…” |
+| 8 | H1 Consiliere | „…online pentru adulți din Brașov” | „Consiliere psihologică online pentru adulți” |
+| 9 | meta, Consiliere | „…pentru adulți din Brașov — sprijin punctual…” | „…pentru adulți, de oriunde — sprijin punctual…” |
+| 10 | Ședințe online, intro | „…locuiești departe de Brașov…” | „…locuiești în alt oraș sau în altă țară…” |
+| 11 | `/servicii`, meta | „…pentru adulți din Brașov: psihoterapie…” | „…pentru adulți, de oriunde: psihoterapie… Față în față în Brașov, la cerere.” |
+| 12 | `/servicii`, lead | „…pentru adulți din Brașov și din toată țara.” | „…pentru adulți, de oriunde ai fi — inclusiv din afara țării; față în față în Brașov, la cerere.” |
+| 13 | `/despre`, paragraful 1 | „Lucrez online cu adulți din Brașov și din toată țara.” | „Lucrez online cu adulți de oriunde, inclusiv din afara țării; în Brașov, și față în față, la cerere.” |
+| 14 | `llms.txt`, „Bază geografică” | „din Brașov, online (România)” | „Public geografic: online, de oriunde (inclusiv diaspora); față în față în Brașov, ocazional, la cerere” |
+| 15 | README, checklist SEO | „formulări de tipul «din Brașov, online»…” | „Brașovul doar pentru ședințele față în față…; «Brașov» poate rămâne în `<title>`” |
+
+**Rămase, intenționat:**
+- `<title>`-urile serviciilor („…online adulți Brașov (CBT)”, „…online — Brașov”) și al paginii
+  `/servicii` („…online — Brașov”), pentru SEO;
+- footer-ul, coloana Contact: „Brașov, România” (orașul, nu o adresă).
+
+**Verificat în `dist/`:** 0 apariții ale lui „din Brașov” în HTML și în `llms.txt`.
+
+### `/contact`
+
+Am adăugat un bloc „date de contact”, cu placeholdere vizibile intenționat:
+- **E-mail:** `[[EMAIL]]`;
+- **Programare online:** link `[[URL CALENDAR]]`, „Alege o oră pentru o ședință online”. E un link
+  extern obișnuit (`rel="noopener"`, fără `target`, fără iframe), deci CSP-ul rămâne neschimbat;
+- **Față în față, în Brașov:** „La cerere: scrie-mi pe e-mail și stabilim.”
+
+Ambele placeholdere blochează build-ul de producție.
+
+### Articolele: urgență și 112 (texte noi, marcate `PROVIZORIU` pentru validarea Roxanei)
+
+- **„Atac de panică”:** secțiune nouă, „Când e urgență”, la finalul articolului, după „Când să ceri
+  ajutor de specialitate”:
+  - cele mai multe atacuri trec singure;
+  - 112 pentru: simptome noi sau diferite de cele obișnuite, durere în piept, dificultăți de
+    respirație care nu cedează, gânduri de a-ți face rău;
+  - „Prima dată când apar simptome fizice intense, ele se verifică medical. Nu presupune că e un
+    atac de panică până când un medic nu a exclus alte cauze.”
+
+  Paragraful vechi despre consultul medical a fost absorbit în secțiune, ca să nu se repete.
+- **„Diferența dintre psiholog, psihoterapeut și psihiatru”:** în „La cine apelez?”, un punct nou:
+  „Într-o situație de urgență (gânduri de a-ți face rău, un pericol imediat pentru tine sau pentru
+  altcineva): sună la 112, fără să aștepți o programare.”
+- **„Ce este terapia CBT”:** articolul vorbește despre depresie, deci e relevant. Frază la final:
+  „Psihoterapia nu e un serviciu de urgență. Dacă ai gânduri de a-ți face rău, nu aștepta o
+  programare: sună la 112.”
+
+Fiecare articol are acum un singur 112. Marcajul e un comentariu HTML în Markdown; Astro îl păstrează.
+
+### Verificări
+
+| Mod | Exit | `check-site-url` | `check-outline` | `check-og` |
+| --- | --- | --- | --- | --- |
+| GitHub Pages | **0** | 229 URL-uri OK | 15 pagini, 164 titluri | OK |
+| Preview Cloudflare | **0** | 229 URL-uri OK | 15 pagini, 164 titluri | OK |
+| Producție Cloudflare | 1 (intenționat) | 219 URL-uri OK | 14 pagini, 149 titluri | OK |
+
+**Producția pică doar pe placeholdere: 69** (înainte 64):
+- 58 de marcaje `PROVIZORIU` (+3 în articole);
+- 5 `[[LINK cartonaș]]`;
+- 2 `[[URL CALENDAR]]` (+1 pe `/contact`);
+- `[[EMAIL]]` (nou, pe `/contact`);
+- `[[CIF]]`;
+- `[[sediu]]`;
+- `[[politica-confidentialitate]]`.
+
+Nicio altă regulă nu e încălcată.
+
+**CSP:** `wrangler pages dev` + Playwright, 28 de combinații pagină × viewport: **0 încălcări,
+0 probleme**. Outline-ul după JavaScript, pe homepage: 22 de titluri, 1 `h1`, 0 salturi.
+
+### Header-ele preview-ului `develop.roxana-elena-badila.pages.dev` (`curl -sI`, înainte de acest merge)
+
+| Resursă | Header | Valoare |
+| --- | --- | --- |
+| `/` | `content-security-policy` | `default-src 'none'; script-src 'self'` + 4 hash-uri `sha256`; `style-src 'self'; img-src 'self'; font-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests` |
+| `/` | `strict-transport-security` | `max-age=31536000` |
+| `/` | `x-robots-tag` | `noindex` (de două ori: regula globală + regula pentru `*.pages.dev`) |
+| `/` | `x-frame-options` | `DENY` |
+| `/` | `referrer-policy` | `strict-origin-when-cross-origin` |
+| `/` | `permissions-policy` | `camera=(), microphone=(), geolocation=()` |
+| `/` | `x-content-type-options` | `nosniff` |
+| `/` | `set-cookie` | **absent** (pe `/`, `/despre/`, CSS, woff2, AVIF, imagini) |
+| `/` | `cache-control` | `public, max-age=0, must-revalidate` |
+| `/_astro/*.css`, `.woff2`, `.avif` | `cache-control` | `public, max-age=31536000, immutable` |
+| `/images/*.png`, `.jpg` | `cache-control` | `public, max-age=0, must-revalidate` (nu sunt sub `/_astro/`, n-au hash în nume) |
+| `/despre` | status | **308** → `location: /despre/` (vezi `fix/trailing-slash`) |
+
+Pe preview, canonical-ul de pe `/despre/` era `https://c94f55ae.roxana-elena-badila.pages.dev/despre`:
+fără bară și pe URL-ul de deployment, nu pe alias.
