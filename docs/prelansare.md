@@ -586,3 +586,46 @@ Nicio altă regulă nu e încălcată.
 
 Pe preview, canonical-ul de pe `/despre/` era `https://c94f55ae.roxana-elena-badila.pages.dev/despre`:
 fără bară și pe URL-ul de deployment, nu pe alias.
+
+## 12. Bara finală (`fix/trailing-slash`, 16.12.2026)
+
+**Problema:** Cloudflare Pages servește `/despre/` și răspunde **308** la `/despre` (am verificat pe
+preview: `location: /despre/`). Site-ul genera link-uri interne și canonical fără bară, deci
+fiecare click era un redirect, iar canonical-ul indica o adresă care redirecționează.
+
+**Corecția:**
+- **`astro.config.mjs`:** `trailingSlash: 'always'` și `build.format: 'directory'`, acum explicit
+  (era deja implicit).
+- **`withBase()`** (`src/lib/url.ts`) adaugă bara pe orice cale de pagină. Fișierele (ultimul
+  segment cu extensie: `.svg`, `.xml`, `.png`…) rămân neschimbate. Query-ul și fragmentul se
+  păstrează după bară: `/contact#intrebari` → `/contact/#intrebari`.
+- **Toate link-urile interne trec prin `withBase()`**, inclusiv cele construite din config și din
+  colecții (servicii, articole, breadcrumbs, footer, header). Grep-ul nu găsește niciun `href="/…"`
+  hardcodat și niciun link intern în Markdown. `absoluteUrl()` se bazează pe `withBase()`, deci
+  canonical, `og:url`, JSON-LD (`url`, `@id`, `item`), `llms.txt` și `robots.txt` urmează automat.
+  Sitemap-ul (`@astrojs/sitemap`) respectă `trailingSlash`.
+- **Pagina 404:** nu mai are canonical și `og:url` (prop nou `noCanonical`). Avea canonical spre
+  `/404/`, o adresă care nu există; pagina rămâne `noindex`.
+- **Header-ul:** logica de link activ compară căile fără bară în ambele părți, deci rămâne corectă.
+
+**Verificare nouă în `check-site-url`:** oprește build-ul pentru orice URL fără bară finală:
+- href intern relativ (`/…`);
+- URL absolut al site-ului (canonical, `og:url`, JSON-LD, sitemap, `llms.txt`).
+
+Excepții: fișierele cu extensie, `#…`, `mailto:`, `tel:`. Query-ul și fragmentul nu contează.
+
+| Test | Rezultat |
+| --- | --- |
+| dist-ul vechi (`develop` înainte de fix) | **pică**: 186 de URL-uri fără bară |
+| `<a href="/despre">` pe `/despre/` | **pică**: `href="/despre"` |
+| canonical `…/despre` (fără bară) | **pică** |
+| URL absolut al site-ului `…/servicii` într-un meta | **pică** |
+| `#sus`, `mailto:`, `tel:`, `/favicon.svg`, `/sitemap-index.xml`, `/contact/#intrebari` | trece |
+
+**Rezultat:**
+- **Canonical:** `https://roxanabadila.ro/despre/` (producție).
+- **Sitemap:** toate cele 13 `<loc>` au bară.
+- **Link-urile de pe homepage:** urmate în browser pe build-ul servit cu `wrangler pages dev`,
+  toate cele 14: **0 redirect-uri**.
+- **Build-uri:** GitHub Pages și preview ies cu 0; producția pică doar pe cele 69 de placeholdere.
+  CSP: 0 încălcări pe 28 de combinații pagină × viewport.

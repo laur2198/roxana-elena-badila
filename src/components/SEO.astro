@@ -9,6 +9,8 @@ interface Props {
   description?: string;
   /** Cale relativă sau absolută a paginii pentru canonical. Implicit: URL-ul curent. */
   canonicalPath?: string;
+  /** Fără canonical și og:url (pagina 404: nu are o adresă proprie). */
+  noCanonical?: boolean;
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
@@ -21,6 +23,7 @@ const {
   fullTitle: exactTitle,
   description = siteConfig.identity.defaultDescription,
   canonicalPath,
+  noCanonical = false,
   image = siteConfig.urls.ogImage,
   type = 'website',
   noindex = false,
@@ -42,7 +45,7 @@ const isNoindex = noindex || !isLive;
 ---
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalURL.href} />
+{!noCanonical && <link rel="canonical" href={canonicalURL.href} />}
 {isNoindex && <meta name="robots" content="noindex, nofollow" />}
 <meta name="author" content={siteConfig.identity.name} />
 
@@ -50,7 +53,7 @@ const isNoindex = noindex || !isLive;
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonicalURL.href} />
+{!noCanonical && <meta property="og:url" content={canonicalURL.href} />}
 <meta property="og:image" content={ogImageURL.href} />
 <meta property="og:locale" content={siteConfig.identity.locale} />
 <meta property="og:site_name" content={siteConfig.identity.name} />
