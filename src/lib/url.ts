@@ -50,7 +50,7 @@ export const BASE_URL = BASE;
  * `import.meta.env.SITE` = `site` din astro.config.mjs, deci respectă SITE_URL
  * (scripts/site-url.mjs). Nu folosi `siteConfig.urls.origin` direct: aceea e doar
  * valoarea implicită și ar rămâne pe GitHub Pages într-un build pentru alt domeniu.
- *   absoluteUrl('/despre') -> 'https://roxanabadila.ro/despre'
+ *   absoluteUrl('/despre') -> 'https://psihologroxanabadila.ro/despre'
  */
 export function absoluteUrl(path = '/'): string {
   return new URL(withBase(path), import.meta.env.SITE).href;

@@ -137,7 +137,7 @@ Site static (`output: 'static'`), output în `dist/`.
 
 | Mediu | Unde | Se publică la | Stare |
 | --- | --- | --- | --- |
-| **Producție** | Cloudflare Pages → `https://roxanabadila.ro` | push pe `main` | pregătit; activ după mutarea serverelor de nume |
+| **Producție** | Cloudflare Pages → `https://psihologroxanabadila.ro` | push pe `main` | pregătit; activ după mutarea serverelor de nume |
 | **Preview** | Cloudflare Pages → `https://<hash>.<proiect>.pages.dev`, plus alias `https://<branch>.<proiect>.pages.dev` | push pe `develop`, `feat/*`, `fix/*`, `chore/*`, `perf/*`, `design/*`, `docs/*` | idem |
 | **Temporar** | GitHub Pages → `https://laur2198.github.io/roxana-elena-badila/` | push pe `main` (`.github/workflows/deploy.yml`) | activ până la mutarea domeniului |
 
@@ -150,7 +150,7 @@ Setările exacte (build command, output, Node, variabile, branch control, header
 **[docs/cloudflare-pages.md](docs/cloudflare-pages.md)**. Pe scurt:
 
 - Build command `npm run build`, output `dist`, build system v3, production branch `main`.
-- Variabile: `NODE_VERSION=24` pe ambele medii; `SITE_URL=https://roxanabadila.ro` **doar pe
+- Variabile: `NODE_VERSION=24` pe ambele medii; `SITE_URL=https://psihologroxanabadila.ro` **doar pe
   Production**. Producția fără `SITE_URL` oprește build-ul, intenționat.
 - Branch control: preview doar pentru branch-urile din tabelul de mai sus; `claude/*` exclus.
   Cloudflare filtrează după nume, nu după existența unui PR.
@@ -179,7 +179,7 @@ Regulile stau în `scripts/site-url.mjs`:
 
 | Build | `SITE_URL` | Adresa rezultată |
 | --- | --- | --- |
-| Cloudflare, producție (`main`) | `https://roxanabadila.ro` | `https://roxanabadila.ro/` |
+| Cloudflare, producție (`main`) | `https://psihologroxanabadila.ro` | `https://psihologroxanabadila.ro/` |
 | Cloudflare, producție, fără `SITE_URL` | — | **build oprit** |
 | Cloudflare, preview | nesetat | URL-ul deployment-ului (`CF_PAGES_URL`) |
 | GitHub Pages / local | nesetat | `https://laur2198.github.io/roxana-elena-badila/` |
@@ -194,14 +194,14 @@ CF_PAGES=1 CF_PAGES_BRANCH=develop CF_PAGES_URL=https://test.exemplu.pages.dev n
 ```
 
 ## Mutarea pe domeniul propriu
-Domeniul `roxanabadila.ro` se leagă de **Cloudflare Pages**, nu de GitHub Pages. În repo nu
+Domeniul `psihologroxanabadila.ro` se leagă de **Cloudflare Pages**, nu de GitHub Pages. În repo nu
 se schimbă nimic: nici `site.config.ts`, nici fișiere noi. Adresa vine din `SITE_URL`.
 
-1. Serverele de nume ale `roxanabadila.ro` mutate pe Cloudflare (zona există în cont).
+1. Zona `psihologroxanabadila.ro` în contul Cloudflare, cu serverele de nume mutate pe Cloudflare.
 2. Proiectul Pages creat cu setările din [docs/cloudflare-pages.md](docs/cloudflare-pages.md).
-3. Pages → Custom domains → `roxanabadila.ro` (și `www.`, cu redirect spre domeniul principal).
-4. Verificare pe domeniu: `curl -I https://roxanabadila.ro/` arată CSP, HSTS și `x-robots-tag`;
-   canonical-ul și sitemap-ul indică `roxanabadila.ro`.
+3. Pages → Custom domains → `psihologroxanabadila.ro` (și `www.`, cu redirect spre domeniul principal).
+4. Verificare pe domeniu: `curl -I https://psihologroxanabadila.ro/` arată CSP, HSTS și `x-robots-tag`;
+   canonical-ul și sitemap-ul indică `psihologroxanabadila.ro`.
 5. GitHub Pages se oprește (Settings → Pages) și se dezactivează `deploy.yml`, ca să nu existe
    două surse publice divergente.
 6. După verificarea Google Workspace: `includeSubDomains` în HSTS (`public/_headers`).
@@ -213,7 +213,7 @@ se schimbă nimic: nici `site.config.ts`, nici fișiere noi. Adresa vine din `SI
 Practica e **online pe primul loc**; față în față în Brașov doar ocazional, la cerere, într-un spațiu închiriat ([CLAUDE.md](CLAUDE.md), regula 1). Ce urmează nu se rezolvă din
 cod, dar contează pentru vizibilitate:
 
-- [ ] **Google Search Console** — verifică domeniul `roxanabadila.ro` (după mutarea pe Cloudflare
+- [ ] **Google Search Console** — verifică domeniul `psihologroxanabadila.ro` (după mutarea pe Cloudflare
       Pages) și trimite `sitemap-index.xml`.
 - [ ] **Bing Webmaster Tools** — contează tot mai mult pentru căutarea AI (Copilot).
 - [ ] **Registrul Unic COPSI** — profilul public e sursa externă verificabilă a titulaturii și a

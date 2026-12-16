@@ -215,7 +215,7 @@ export const siteConfig = {
      *   origin: 'https://laur2198.github.io'   basePath: '/roxana-elena-badila'
      *
      * CLOUDFLARE PAGES — nu se schimbă nimic aici: proiectul Pages setează
-     *   SITE_URL=https://roxanabadila.ro (producție). Vezi docs/cloudflare-pages.md.
+     *   SITE_URL=https://psihologroxanabadila.ro (producție). Vezi docs/cloudflare-pages.md.
      * `withBase()` devine no-op automat când basePath e gol.
      */
     origin: 'https://laur2198.github.io',

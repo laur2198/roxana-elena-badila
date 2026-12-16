@@ -238,7 +238,7 @@ altundeva, nici în JSON-LD.”
 - **Rezultat:** **800×1200 (2:3, fără crop), 50,5 KB** (limita e 120 KB), JPEG progresiv,
   **fără EXIF/XMP/GPS**. Orientarea e aplicată înainte de eliminarea metadatelor.
 - **Verificat de `check-og`:** format, lățime, raport, greutate, lipsa metadatelor.
-- **JSON-LD:** `Person.image` = `https://roxanabadila.ro/images/roxana-badila.jpg` pe producția
+- **JSON-LD:** `Person.image` = `https://psihologroxanabadila.ro/images/roxana-badila.jpg` pe producția
   Cloudflare. `og:image` rămâne cardul tipografic.
 
 ## 5. Inventarul datelor colectate
@@ -272,7 +272,7 @@ pagină până jos și am deschis toate cartonașele. Rezultatele se potrivesc c
    - **Bot Fight Mode / Bot Management** (cookie `__cf_bm`);
    - **Challenge / Turnstile** (`cf_clearance`).
 
-   După primul deploy pe `roxanabadila.ro`, de verificat cu `curl -sI https://roxanabadila.ro/ | grep -i set-cookie`.
+   După primul deploy pe `psihologroxanabadila.ro`, de verificat cu `curl -sI https://psihologroxanabadila.ro/ | grep -i set-cookie`.
 3. **Viitor, încă inexistent:**
    - e-mailul de contact;
    - e-mailul de confirmare a programării, trimis de worker, cu coordonatele de plată din
@@ -323,7 +323,7 @@ pozițiile sunt identice cu referința. Nu am schimbat-o.
 | --- | --- | --- | --- | --- |
 | GitHub Pages (implicit) | **0** | 229 URL-uri, toate sub `https://laur2198.github.io/roxana-elena-badila/` | 15 pagini, 163 titluri | OK |
 | Preview Cloudflare (`develop`) | **0** | 229 URL-uri, toate sub `https://4f2a9c1e.roxana-elena-badila.pages.dev/` | 15 pagini, 163 titluri | OK |
-| Producție Cloudflare (`main` + `SITE_URL`) | 1 (intenționat) | 219 URL-uri, toate sub `https://roxanabadila.ro/` | 14 pagini, 148 titluri | OK |
+| Producție Cloudflare (`main` + `SITE_URL`) | 1 (intenționat) | 219 URL-uri, toate sub `https://psihologroxanabadila.ro/` | 14 pagini, 148 titluri | OK |
 
 **Producția pică doar în garda de placeholdere.** După runda 3 sunt **64** de probleme
 (runda 2: 65; prima rundă: 63; înainte de prelansare: 53):
@@ -388,7 +388,7 @@ sunt în secțiunile indicate.
       `npm run og` și versionează PNG-ul. (§2, §4)
 - [ ] **Politica de confidențialitate:** textul înlocuiește `[[politica-confidentialitate]]`.
       Pornește de la inventar. (§5)
-- [ ] **După primul deploy pe `roxanabadila.ro`:** `curl -sI https://roxanabadila.ro/ | grep -i set-cookie`
+- [ ] **După primul deploy pe `psihologroxanabadila.ro`:** `curl -sI https://psihologroxanabadila.ro/ | grep -i set-cookie`
       nu întoarce nimic, dacă inventarul din §5 rămâne valabil.
 
 
@@ -623,9 +623,51 @@ Excepții: fișierele cu extensie, `#…`, `mailto:`, `tel:`. Query-ul și fragm
 | `#sus`, `mailto:`, `tel:`, `/favicon.svg`, `/sitemap-index.xml`, `/contact/#intrebari` | trece |
 
 **Rezultat:**
-- **Canonical:** `https://roxanabadila.ro/despre/` (producție).
+- **Canonical:** `https://psihologroxanabadila.ro/despre/` (producție).
 - **Sitemap:** toate cele 13 `<loc>` au bară.
 - **Link-urile de pe homepage:** urmate în browser pe build-ul servit cu `wrangler pages dev`,
   toate cele 14: **0 redirect-uri**.
 - **Build-uri:** GitHub Pages și preview ies cu 0; producția pică doar pe cele 69 de placeholdere.
   CSP: 0 încălcări pe 28 de combinații pagină × viewport.
+
+## 13. Domeniul corect: `psihologroxanabadila.ro` (16.12.2026)
+
+Domeniul de producție e **`psihologroxanabadila.ro`**. Celălalt domeniu, folosit greșit până acum
+(fără „psiholog”), nu e al nostru. `SITE_URL` de producție în Cloudflare Pages era deja schimbat.
+
+**Înlocuiri:** 29 de apariții, în 10 fișiere: README, `astro.config.mjs` (comentariu),
+`docs/cloudflare-pages.md`, `docs/deploy-audit.md`, `docs/prelansare.md`, `public/_headers`
+(comentariu), `scripts/check-site-url.mjs` (comentariu), `scripts/site-url.mjs` (exemplul din
+mesajele de eroare), `src/lib/url.ts` (comentariu), `src/site.config.ts` (comentariu).
+- CLAUDE.md, `llms.txt`, `robots.txt` și `build-headers.mjs` nu conțineau domeniul: adresa lor vine
+  din `SITE_URL`.
+- Imaginea OG nu conține domeniul, deci n-am regenerat-o (hash neschimbat, `check-og` OK).
+
+**Grep final:** 0 apariții ale domeniului vechi care nu sunt precedate de „psiholog”.
+
+**Afirmații corectate, nu doar înlocuite:**
+- `docs/cloudflare-pages.md` spunea „Zona a fost adăugată în contul Cloudflare pe 15.12.2026”. Data
+  era a domeniului greșit. Acum spune doar că zona trebuie să fie în cont, cu serverele de nume mutate.
+- README „(zona există în cont)” → condiție, nu constatare.
+- `docs/deploy-audit.md`: testul de atunci a fost pe domeniul greșit. Textul păstrează faptul, fără
+  să repete domeniul, cu o notă de corecție.
+
+**`check-site-url`, întărit:**
+- **Lipsa:** testul negativ arăta că un canonical rămas pe domeniul greșit **nu** era prins (host-ul
+  nu era considerat „al site-ului”).
+- **Acum:** orice host care conține „roxana…badila” e verificat. Același test pică: „1 URL absolut în
+  afara `https://psihologroxanabadila.ro/`”.
+
+**Build-uri:**
+
+| Mod | Exit | `check-site-url` |
+| --- | --- | --- |
+| GitHub Pages | 0 | 227 URL-uri, toate sub `https://laur2198.github.io/roxana-elena-badila/` |
+| Preview Cloudflare | 0 | 227 URL-uri, toate sub URL-ul de preview |
+| Producție Cloudflare | 1, doar pe cele 69 de placeholdere | 217 URL-uri, toate sub **`https://psihologroxanabadila.ro/`** |
+
+Pe producție:
+- canonical `/despre/` = `https://psihologroxanabadila.ro/despre/`;
+- `robots.txt` `Sitemap:` = `https://psihologroxanabadila.ro/sitemap-index.xml`;
+- `Person.image` = `https://psihologroxanabadila.ro/images/roxana-badila.jpg`;
+- domeniul vechi apare în 0 fișiere din `dist/`.

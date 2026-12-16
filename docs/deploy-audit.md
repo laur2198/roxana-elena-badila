@@ -60,7 +60,8 @@ Singura urmă de Cloudflare în cod e `CF_PAGES_BRANCH` din `scripts/build-env.m
 ## 3. URL-uri care servesc site-ul
 
 Rețeaua sesiunii a fost extinsă **doar** cu `laur2198.github.io` (mediu cloud personal, aprobat prin card).
-`roxana-elena-badila.pages.dev` și `roxanabadila.ro` (domeniul dat ca exemplu în README) au fost refuzate de proxy înainte de extindere. Nu le-am cerut pentru că nimic din repo sau din API nu indică faptul că ar servi site-ul.
+`roxana-elena-badila.pages.dev` și domeniul dat atunci ca exemplu în README au fost refuzate de proxy înainte de extindere. Nu le-am cerut pentru că nimic din repo sau din API nu indică faptul că ar servi site-ul.
+Corecție 16.12.2026: acel domeniu-exemplu nu e al nostru; domeniul de producție e `psihologroxanabadila.ro`.
 **Nu sunt verificate.** Dacă există un proiect Cloudflare Pages, starea lui se vede doar din dashboard-ul Cloudflare.
 
 ### `https://laur2198.github.io/roxana-elena-badila/`

@@ -2,12 +2,13 @@
  * Verifică după build că TOATE URL-urile absolute către site indică adresa
  * build-ului curent (scripts/site-url.mjs), nu altă adresă a aceluiași site.
  *
- * Previne: build pentru roxanabadila.ro cu un canonical, og:url, <loc> din sitemap,
+ * Previne: build pentru psihologroxanabadila.ro cu un canonical, og:url, <loc> din sitemap,
  * Sitemap: din robots.txt sau @id din JSON-LD rămas pe laur2198.github.io (sau
  * invers), ori pe un preview *.pages.dev.
  *
  * Host-uri considerate „ale site-ului”: host-ul implicit din site.config.ts,
- * host-ul build-ului curent și orice *.pages.dev.
+ * host-ul build-ului curent, orice *.pages.dev și orice host care conține
+ * „roxana…badila” (prinde un domeniu greșit, ex. fără prefixul „psiholog”).
  *
  * Bară finală (`trailingSlash: 'always'`): Cloudflare Pages răspunde 308 la /despre
  * → /despre/. Orice URL intern (href relativ care începe cu /) sau absolut al site-ului
@@ -34,7 +35,10 @@ try {
 }
 
 const hosts = new Set([new URL(siteConfig.urls.origin).host, new URL(SITE.origin).host]);
-const isSiteHost = (h) => hosts.has(h) || h.endsWith('.pages.dev');
+// Plus orice host care seamănă cu numele site-ului (ex. un domeniu greșit, fără
+// „psiholog” în față): o scăpare spre el oprește build-ul, nu trece neobservată.
+const LOOKALIKE = /roxana[-.]?(?:elena[-.]?)?badila/i;
+const isSiteHost = (h) => hosts.has(h) || h.endsWith('.pages.dev') || LOOKALIKE.test(h);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
