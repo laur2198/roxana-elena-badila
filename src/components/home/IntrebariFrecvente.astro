@@ -1,7 +1,8 @@
 ---
-/** Primele 4 întrebări generale, ca <details>/<summary> (fără JS). Fără FAQPage în JSON-LD. */
+/** Primele 4 întrebări generale, ca <details>/<summary> (fără JS). FAQPage-ul din
+ * pages/index.astro folosește exact aceeași listă (FAQ_HOME). */
 import Faq from '../Faq.astro';
-import { FAQ_GENERAL } from '../../lib/proces';
+import { FAQ_HOME } from '../../lib/proces';
 import { withBase } from '../../lib/url';
 import Icon from '../Icon.astro';
 ---
@@ -9,7 +10,7 @@ import Icon from '../Icon.astro';
   <div class="wrap">
     <div class="intrebari-in">
       <h2 id="intrebari-titlu">Întrebări frecvente</h2>
-      <Faq items={FAQ_GENERAL.slice(0, 4)} openFirst={false} />
+      <Faq items={FAQ_HOME} openFirst={false} />
       <a class="link-sageata" href={withBase('/contact#intrebari')}>Toate întrebările<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a>
     </div>
   </div>

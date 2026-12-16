@@ -4,7 +4,8 @@
  * mutate aici din pages/index.astro și lib/services-content.ts.
  *
  *   STEPS        → /contact (secțiunea „Cum decurge”)
- *   FAQ_GENERAL  → homepage (primele 4) și /contact#intrebari (toate)
+ *   FAQ_GENERAL  → /contact#intrebari (toate)
+ *   FAQ_HOME     → homepage: primele 4, afișate ȘI emise ca FAQPage (aceeași sursă)
  */
 import { siteConfig } from '../site.config';
 
@@ -25,3 +26,6 @@ export const FAQ_GENERAL = [
   { q: 'Ne putem vedea și față în față?', a: `Dacă ești în ${siteConfig.identity.city} și preferi să ne vedem față în față, se poate, la cerere — scrie-mi și stabilim.` },
   { q: 'Care e diferența dintre consiliere și psihoterapie?', a: 'Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește.' },
 ];
+
+/** Întrebările de pe homepage: aceeași listă pentru afișare și pentru FAQPage (text identic). */
+export const FAQ_HOME = FAQ_GENERAL.slice(0, 4);

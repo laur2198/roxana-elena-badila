@@ -4,6 +4,8 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import ContactCta from '../components/ContactCta.astro';
 import Provizoriu from '../components/Provizoriu.astro';
+import { Picture } from 'astro:assets';
+import portret from '../assets/photos/IMG_9807.JPG';
 import { siteConfig } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 
@@ -38,7 +40,21 @@ const extraSchema = [
 
   <section class="sec sec-follow">
     <div class="wrap about-grid">
-      <div class="about-photo reveal">[ fotografie — de înlocuit ]</div>
+      <!-- 2:3, nedecupată (fără object-fit: cover). Pe desktop e în primul ecran, deci eager;
+           fetchpriority se decide după măsurarea LCP (docs/prelansare.md §14). -->
+      <div class="about-photo-wrap reveal">
+        <Picture
+          src={portret}
+          formats={['avif', 'webp']}
+          quality={70}
+          widths={[360, 540, 720, 960]}
+          sizes="(min-width: 821px) 38vw, min(320px, calc(100vw - 48px))"
+          alt={`${siteConfig.identity.name}, în picioare, zâmbind, într-o bluză roz și o fustă neagră`}
+          loading="eager"
+          decoding="async"
+          class="about-foto"
+        />
+      </div>
       <div class="reveal">
         <span class="eyebrow">Despre mine</span>
         <h1>Bună, sunt Roxana.</h1>

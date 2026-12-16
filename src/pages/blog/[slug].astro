@@ -9,6 +9,8 @@ import { siteConfig, CTA_LABEL } from '../../site.config';
 import { formatDate, readingTime } from '../../lib/reading-time';
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
+import { Picture } from 'astro:assets';
+import portret from '../../assets/photos/IMG_9806.JPG';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -103,6 +105,34 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
         <div class="prose">
           <Content />
         </div>
+
+        <!-- Sursele le adaugă autoarea; placeholder-ul blochează build-ul de producție. -->
+        <section class="article-surse" aria-labelledby="surse">
+          <h2 id="surse">Surse</h2>
+          <p>{`[[SURSE: articol ${post.id}]]`}</p>
+        </section>
+
+        <!-- E-E-A-T: autorul real, cu titulatura verificată (credentialShort, cu „în supervizare”).
+             Miniatură 2:3, nedecupată. În JSON-LD, Article.author → @id-ul Person. -->
+        <aside class="article-autor" aria-label="Despre autoare">
+          <Picture
+            src={portret}
+            formats={['avif', 'webp']}
+            widths={[56, 112, 168]}
+            sizes="56px"
+            width={56}
+            height={84}
+            alt={siteConfig.identity.name}
+            loading="lazy"
+            decoding="async"
+            class="article-autor-foto"
+          />
+          <div>
+            <p class="article-autor-nume"><a href={withBase('/despre')}>{siteConfig.identity.name}</a></p>
+            <p class="article-autor-titlu">{siteConfig.identity.credentialShort}</p>
+            <p class="article-autor-data">Ultima actualizare: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
+          </div>
+        </aside>
 
         <div class="disclaimer">
           <strong>Notă:</strong> Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic.

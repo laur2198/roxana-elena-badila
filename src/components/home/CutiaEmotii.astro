@@ -44,8 +44,8 @@ const cuvinte = (t: string) => t.split(' ').map((w) => ({ w, lipit: w.includes('
       />
     </div>
     <ul class="deck" role="list">
-      {cartonase.map(({ data: c }, i) => (
-        <li class={`carton${i === 0 ? ' carton--deschis' : ''}`} data-id={c.id}>
+      {cartonase.map(({ data: c }) => (
+        <li class={`carton${c.deschis ? ' carton--deschis' : ''}`} data-id={c.id}>
           {c.placeholder && <Provizoriu id={`emotii.json ${c.id}`} />}
           <div class="carton-rotire">
             <div class="carton-fata">

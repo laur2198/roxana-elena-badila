@@ -59,7 +59,10 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
   <!-- Marcaj „JS disponibil”, setat înainte de randare. Meniul mobil se pliază
        doar sub html.js; fără JS rămâne o listă simplă (global.css, NAV). -->
   <script is:inline>document.documentElement.classList.add('js');</script>
+  <!-- Iconițe generate din același SVG (scripts/build-favicon-svg.py + npm run icons). -->
+  <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
   <meta name="theme-color" content={siteConfig.identity.themeColor} />
 
   <!-- Fonturi self-hosted (src/styles/fonts.css). Preload doar pentru cele

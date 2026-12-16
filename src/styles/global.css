@@ -282,13 +282,10 @@ nav.site-nav {
 
 /* ABOUT */
 .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: var(--gutter); align-items: center; }
-.about-photo {
-  aspect-ratio: 1/1; border-radius: var(--radius); background: linear-gradient(155deg, var(--c-photo-alt-from), var(--c-photo-alt-to));
-  box-shadow: var(--shadow); display: flex; align-items: center; justify-content: center;
-  color: var(--text); font-weight: 500; font-size: var(--fs-caption); text-align: center; padding: var(--s-3);
-  object-fit: cover; width: 100%;
-}
 .about-grid h1, .about-grid h2 { margin-bottom: var(--s-2); }
+/* /despre: fotografie reală, 2:3, întreagă (nu se decupează). */
+.about-photo-wrap { width: 100%; }
+.about-foto { display: block; width: 100%; height: auto; aspect-ratio: 2 / 3; border-radius: var(--radius); box-shadow: var(--shadow); }
 .about-grid p { color: var(--ink-soft); margin-bottom: var(--s-2); }
 .about-grid .btn { margin-top: var(--s-1); }
 /* Citat: Fraunces italic la 500 — singura greutate italică încărcată.
@@ -397,6 +394,10 @@ nav.site-nav {
 /* FOOTER */
 footer.site-footer { background: var(--text); color: var(--c-footer-text); padding: var(--s-6) 0 var(--s-4); }
 .foot-grid { display: flex; justify-content: space-between; gap: var(--s-6); flex-wrap: wrap; margin-bottom: var(--s-4); }
+/* desktop: brand + Navigare + Servicii + Contact pe un singur rând (Contact nu mai cade singur pe rândul 2) */
+@media (min-width: 900px) {
+  .foot-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+}
 .foot-brand { font-family: var(--font-head); font-size: var(--fs-h3); font-weight: 500; color: var(--white); margin-bottom: var(--s-1); }
 .foot-brand span { display: block; font-family: var(--font-body); font-size: var(--fs-overline); letter-spacing: .12em; text-transform: uppercase; color: var(--c-footer-muted); margin-top: 4px; }
 .foot-brand-block p { max-width: 24em; opacity: .9; font-size: var(--fs-small); }
@@ -524,7 +525,7 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 }
 @media (max-width: 820px) {
   .about-grid { grid-template-columns: 1fr; gap: var(--s-4); }
-  .about-photo { order: 2; max-width: 320px; margin: 0 auto; aspect-ratio: 5/4; }
+  .about-photo-wrap { order: 2; max-width: 320px; margin: 0 auto; }
   .cards, .cards.cards-4 { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
   .cards.cards-2 { grid-template-columns: 1fr; }
   .steps, .steps.steps-3 { grid-template-columns: 1fr 1fr; }
@@ -568,3 +569,12 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
   .post-card:hover { transform: none; }
   .card:hover .card-link svg { transform: none; }
 }
+
+/* ARTICOL: surse + autoare (E-E-A-T). Miniatura e 2:3, întreagă (fără crop, fără cover). */
+.article-surse { margin-top: var(--s-5); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+.article-surse h2 { font-size: var(--fs-h3); line-height: var(--lh-h3); margin-bottom: var(--s-1); }
+.article-autor { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); padding: var(--s-2); border: 1px solid var(--line); border-radius: var(--radius); }
+.article-autor-foto { display: block; width: 56px; height: 84px; border-radius: 6px; flex: none; }
+.article-autor p { margin: 0; }
+.article-autor-nume { font-weight: 600; }
+.article-autor-titlu, .article-autor-data { font-size: var(--fs-small); color: var(--ink-soft); }

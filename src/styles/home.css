@@ -4,20 +4,21 @@
    Referință vizuală: docs/design/ (machetă, nu cod de copiat).
 
    Fotografii: cadrul are mereu aspect-ratio 2/3 = raportul fișierelor
-   (1600×2400), deci object-fit: cover NU taie nimic, la nicio lățime.
+   (1600×2400); `contain` (nu cover) garantează că nimic nu se taie, la nicio lățime.
    Fundalurile secțiunilor cu poze: --bg sau alb, niciodată roz.
    ================================================================= */
 
 .foto-2x3 {
   display: block; width: 100%; height: auto;
-  aspect-ratio: 2 / 3; object-fit: cover;
+  /* contain, niciodată cover: fotografiile nu se decupează (cadrul are oricum 2/3 = fișierul) */
+  aspect-ratio: 2 / 3; object-fit: contain;
   border-radius: var(--radius-photo);
 }
 
 /* ── 1. COPERTĂ ──────────────────────────────────────────────────── */
 .coperta { background: var(--bg); padding: var(--s-1) 0 var(--section-y); }
 .coperta-grid { display: grid; gap: var(--s-4); }
-.coperta-foto { position: relative; order: -1; }             /* mobil: portretul primul */
+.coperta-foto { position: relative; }   /* o coloană (<900px): textul întâi, portretul după, 2:3 întreg */
 .coperta-kicker {
   display: flex; align-items: center; gap: 12px;
   font-size: 1rem; margin-bottom: var(--s-2); color: var(--text);
@@ -79,11 +80,11 @@
 .deck {
   grid-area: deck; list-style: none;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-  grid-auto-flow: row dense;
 }
 @media (min-width: 900px) {
   .cartonase-grid {
-    grid-template-columns: .6fr 1.4fr; column-gap: var(--gutter); row-gap: var(--s-4);
+    /* coloana pozei mai lată: poza întreagă (2/3) ajunge cam la înălțimea textului + grilei */
+    grid-template-columns: .8fr 1fr; column-gap: var(--gutter); row-gap: var(--s-4);
     grid-template-areas: "foto text" "foto deck"; grid-template-rows: auto 1fr; align-items: start;
   }
   .cartonase-foto { width: 100%; }
@@ -123,8 +124,13 @@
 .nowrap { white-space: nowrap; }
 
 /* ── cu JS ── */
-html.js .carton { perspective: 1400px; aspect-ratio: 3 / 4; }
-html.js .carton--deschis { grid-column: 1 / -1; aspect-ratio: auto; }
+/* Înălțimea cartonașelor închise = conținutul feței (număr + titlu), cu un minim; fără
+   aspect-ratio fix (lăsa ~200px goi). Spatele unui cartonaș închis e scos din flux
+   (absolut), ca să nu-i dicteze înălțimea. Cel deschis ocupă o coloană pe DOUĂ rânduri,
+   deci grila se citește 01–05 în ordine, fără goluri. */
+html.js .carton { perspective: 1400px; display: grid; min-height: 8.5rem; }
+html.js .carton--deschis { grid-row: span 2; }
+html.js .carton:not(.carton--deschis) .carton-spate { position: absolute; inset: 0; }
 html.js .carton-rotire {
   display: grid; height: 100%;
   transform-style: preserve-3d; transition: transform 500ms ease-out;
@@ -160,8 +166,7 @@ html.js .carton--deschis .carton-h { bottom: auto; height: 52px; }     /* banda 
 html.js .carton--deschis .carton-btn { border-radius: var(--radius) var(--radius) 0 0; }
 .carton-btn:focus-visible { outline-offset: 3px; }
 @media (min-width: 900px) {
-  html.js .carton { aspect-ratio: 4 / 3; }               /* D3: desktop 4/3, mobil 3/4 */
-  html.js .carton--deschis { aspect-ratio: auto; }
+  html.js .carton { min-height: 9.5rem; }
 }
 /* mișcare redusă: fără rotire, doar crossfade (regula globală îl face instant) */
 @media (prefers-reduced-motion: reduce) {

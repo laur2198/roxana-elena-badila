@@ -12,12 +12,15 @@ import Interviu from '../components/home/Interviu.astro';
 import IntrebariFrecvente from '../components/home/IntrebariFrecvente.astro';
 import DinArticole from '../components/home/DinArticole.astro';
 import { siteConfig } from '../site.config';
+import { FAQ_HOME } from '../lib/proces';
+import { faqSchema } from '../lib/schema';
 import '../styles/home.css';
 ---
 <Base
   title={undefined}
   description={siteConfig.identity.defaultDescription}
   canonicalPath="/"
+  extraSchema={[faqSchema(FAQ_HOME)]}
 >
   <Coperta />
   <Scrisoare />
