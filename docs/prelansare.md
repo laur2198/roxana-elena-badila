@@ -2,7 +2,8 @@
 
 Branch `chore/prelansare`, din `develop` (`fffcf6c`). Data: 15.12.2026. Două runde: prima
 (`5284c2d`, `db6dc22`) și a doua, după feedback (§2 și §3 completate, §5 nou). Merge no-ff în
-`develop`, aprobat. `main` neatins. `isLive` rămâne `false`.
+`develop`, aprobat (`0a6c108`). Runda 3, 16.12.2026, pe `docs/link-uri-legale`: link-urile
+legale (§3). `main` neatins. `isLive` rămâne `false`.
 
 Sursa titulaturii: **Registrul Unic COPSI, versiunea 09.12.2026**. Am primit datele în
 conversație; nu le-am putut verifica direct, pentru că `copsi.ro` nu e accesibil din sesiune.
@@ -118,7 +119,7 @@ Nu exista nicio pagină legală. Secțiunea **„Date de identificare”**, dup�
 | Statul în care a fost acordat | România | — |
 | Atestat de liberă practică | nr. 34335 · link [Registrul Unic COPSI](https://www.copsi.ro/registre) | `professional` |
 | Organism profesional | Colegiul Psihologilor din România (COPSI), link spre `https://www.copsi.ro/` | `professional.copsiUrl` |
-| Reguli profesionale aplicabile | Legea nr. 213/2004 (link pe Portalul Legislativ) și Codul deontologic, cu hotărârea de aprobare și Monitorul Oficial → **`[[link-cod-deontologic]]`** (vezi „Link-urile legale”) | `professional.lawUrl`, `professional.deontologyCodeUrl` |
+| Reguli profesionale aplicabile | Legea nr. 213/2004 și Codul deontologic, ambele cu link spre forma consolidată de pe Portalul Legislativ (vezi „Link-urile legale”) | `professional.lawUrl`, `professional.deontologyCodeUrl` |
 
 Sub tabel: „Ședințele au loc exclusiv online. Sediul înregistrat este o mențiune legală, nu un loc
 în care se primesc clienți.”
@@ -137,48 +138,32 @@ conține „cabinet”. Pe pagină, JSON-LD conține doar `WebSite`, `Person` ș
 
 **Textul de pe `/confidentialitate`, rândul „Reguli profesionale aplicabile”:**
 
-> [Legea nr. 213/2004](https://legislatie.just.ro/Public/DetaliiDocument/52375) privind exercitarea
+> [Legea nr. 213/2004](https://legislatie.just.ro/Public/DetaliiDocument/155198) privind exercitarea
 > profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea
-> Colegiului Psihologilor din România
+> Colegiului Psihologilor din România, cu modificările și completările ulterioare
 >
-> [Codul deontologic al profesiei de psiholog cu drept de liberă practică](#) (`[[link-cod-deontologic]]`),
-> aprobat prin Hotărârea Convenției Naționale a Colegiului Psihologilor din România nr. 1/2018
-> (Monitorul Oficial nr. 143 din 22 februarie 2019), cu modificările și completările ulterioare.
+> [Codul deontologic al profesiei de psiholog cu drept de liberă practică](https://legislatie.just.ro/Public/DetaliiDocument/267043),
+> aprobat prin Hotărârea CN nr. 1/2018 (MO nr. 143 din 22 februarie 2019), modificat prin
+> Hotărârea CN nr. 4/2023 (MO nr. 405 din 11 mai 2023).
 
-**Accesul la portal.** `legislatie.just.ro` nu e în lista de host-uri permise ale sesiunii.
-Nu am deschis nicio pagină a portalului. Am verificat prin căutare restrânsă la
-`legislatie.just.ro`, din titlurile pe care portalul însuși le dă paginilor indexate.
+**Link-urile, verificate manual de tine în browser, pe 16.12.2026.** „(A)” = formă consolidată pe portal.
 
-**Legea 213/2004 → `DetaliiDocument/52375`: confirmat.** Titlul indexat al paginii e
-„LEGE 213 27/05/2004 - Portal Legislativ”: numărul și data (27 mai 2004) corespund. Link-ul e
-pus, în `professional.lawUrl`.
+| Act | URL folosit | Titlul pe portal | Nu se folosește |
+| --- | --- | --- | --- |
+| Legea nr. 213/2004 | [`DetaliiDocument/155198`](https://legislatie.just.ro/Public/DetaliiDocument/155198) | „LEGE (A) 213 27/05/2004”, forma consolidată | `52375`: forma de bază |
+| Codul deontologic | [`DetaliiDocument/267043`](https://legislatie.just.ro/Public/DetaliiDocument/267043) | „COD DEONT (A) 24/11/2018”, forma consolidată, cu modificările din Hotărârea CN nr. 4 din 8 aprilie 2023 (MO nr. 405 din 11 mai 2023) | `211126`: forma de bază din 2018; PDF-ul de pe copsi.ro, „valabil până la 31-08-2022” |
 
-Nu am putut verifica dacă pagina afișează direct forma consolidată actuală. Pe portal, pagina
-actului de bază are de obicei selectorul cu formele consolidate.
+**Cum am verificat eu, înainte de confirmarea ta.** Portalul nu e accesibil din sesiune, așa că
+m-am uitat doar la titlurile indexate. Pentru Legea 213/2004 am ales inițial `52375`, care e
+forma de bază. Pentru cod am recomandat `211126`, tot forma de bază. Ambele erau greșite pentru
+ce ai cerut, adică pagina care arată forma în vigoare. Corecția ta le înlocuiește.
 
-**Codul deontologic: placeholder păstrat.** Am identificat actul, dar nu și care pagină arată
-forma în vigoare:
+**În config:** `professional.lawUrl` și `professional.deontologyCodeUrl`, cu comentariul
+„(A) = formă consolidată pe portal; verificat manual 16.12.2026” și cu ID-urile excluse notate
+alături, ca să nu fie readuse. `[[link-cod-deontologic]]` a fost scos.
 
-| ID | Titlul indexat | Ce pare să fie |
-| --- | --- | --- |
-| [`211125`](https://legislatie.just.ro/Public/DetaliiDocument/211125) | „HOTARARE 1 24/11/2018” | hotărârea de aprobare (M.Of. 143/22.02.2019) |
-| [`211126`](https://legislatie.just.ro/Public/DetaliiDocument/211126) | „COD DEONT 24/11/2018” | **codul, actul de bază**: candidatul principal |
-| [`267043`](https://legislatie.just.ro/Public/DetaliiDocument/267043) | „COD DEONTOLOGIC din 24 noiembrie 2018” | altă formă a codului (probabil consolidată sau republicată); nu știu de la ce dată |
-| [`270099`](https://legislatie.just.ro/Public/DetaliiDocumentAfis/270099) | „HOTARARE 4 08/04/2023” | modificarea din 2023 a Hotărârii 1/2018 |
-
-**De făcut în browser:**
-1. Deschide `211126`.
-2. În lista „Forme” sau „Consolidări”, alege cea mai recentă formă consolidată. Verifică dacă e
-   cea de la `267043` sau una mai nouă (după Hotărârea 4/2023).
-3. Pune în `professional.deontologyCodeUrl` ID-ul paginii care afișează forma în vigoare.
-   Placeholder-ul dispare, iar build-ul de producție nu mai pică pe el.
-
-Dacă preferi un link stabil, care nu trebuie actualizat la următoarea consolidare, actul de bază
-(`211126`) e alegerea sigură: portalul afișează pe el formele consolidate.
-
-**PDF-ul de pe copsi.ro nu se folosește.** E o formă consolidată declarată „valabilă până la
-31-08-2022”, deci depășită (corecția ta). Comentariul din `site.config.ts` notează asta, ca să nu
-fie readus.
+**De reținut:** o formă consolidată primește un ID nou la următoarea modificare a actului. După
+orice modificare a Legii 213/2004 sau a codului, ID-urile trebuie verificate din nou.
 
 ### CLAUDE.md, regula 1 (runda 2)
 
@@ -210,8 +195,8 @@ altundeva, nici în JSON-LD.”
 ### Rezolvat în runda 2
 
 - **Legea 365/2002, art. 5, pentru profesii reglementate:** titlul profesional, statul, organismul
-  profesional și regulile aplicabile sunt pe pagină. Rămâne doar link-ul spre codul deontologic,
-  ca placeholder (mai sus).
+  profesional și regulile aplicabile sunt pe pagină. Link-urile spre lege și spre codul
+  deontologic duc la formele consolidate (runda 3, mai sus).
 - **CLAUDE.md, regula 1:** excepția e scrisă explicit.
 
 ## 4. Imagini sociale
@@ -340,18 +325,20 @@ pozițiile sunt identice cu referința. Nu am schimbat-o.
 | Preview Cloudflare (`develop`) | **0** | 229 URL-uri, toate sub `https://4f2a9c1e.roxana-elena-badila.pages.dev/` | 15 pagini, 163 titluri | OK |
 | Producție Cloudflare (`main` + `SITE_URL`) | 1 (intenționat) | 219 URL-uri, toate sub `https://roxanabadila.ro/` | 14 pagini, 148 titluri | OK |
 
-**Producția pică doar în garda de placeholdere.** După runda 2 sunt 65 de probleme (prima rundă:
-63; înainte: 53):
+**Producția pică doar în garda de placeholdere.** După runda 3 sunt **64** de probleme
+(runda 2: 65; prima rundă: 63; înainte de prelansare: 53):
 - 55 de marcaje `PROVIZORIU`;
 - 5 `[[LINK cartonaș]]`;
 - `[[URL CALENDAR]]`;
 - `[[CIF]]`;
 - `[[sediu]]`;
-- **`[[politica-confidentialitate]]`** (nou);
-- **`[[link-cod-deontologic]]`** (nou).
+- `[[politica-confidentialitate]]`.
 
-Diferența de 10 vine din placeholderele legale și din marcajele provizorii noi:
-`/despre`, `/confidentialitate`, `llms.txt` și pagina nouă, care primește și marcajele globale.
+`[[link-cod-deontologic]]` a dispărut în runda 3. Față de 53, diferența vine din placeholderele
+legale și din marcajele provizorii noi: `/despre`, `/confidentialitate`, `llms.txt` și pagina
+nouă, care primește și marcajele globale.
+
+Rezultatele din tabel sunt aceleași în runda 3 (build-uri refăcute pe `docs/link-uri-legale`).
 
 Fontul: toate caracterele au glifă.
 
