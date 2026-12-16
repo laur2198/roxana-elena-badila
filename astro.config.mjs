@@ -21,7 +21,9 @@ export default defineConfig({
   // basePath gol (domeniu propriu) ⇒ '/', iar withBase() devine no-op automat.
   base: SITE.basePath || '/',
   output: 'static',
-  trailingSlash: 'ignore',
+  // Cloudflare Pages servește /despre/ și face 308 de la /despre: toate URL-urile
+  // interne și canonice au bară finală (withBase() o adaugă; check-site-url o verifică).
+  trailingSlash: 'always',
   integrations: [
     mdx(),
     sitemap({
@@ -30,6 +32,7 @@ export default defineConfig({
     }),
   ],
   build: {
+    format: 'directory', // /despre/index.html → servit la /despre/
     inlineStylesheets: 'auto',
   },
   image: {

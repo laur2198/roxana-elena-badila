@@ -21,6 +21,8 @@ interface Props {
   fullTitle?: string;
   description?: string;
   canonicalPath?: string;
+  /** Fără canonical și og:url (pagina 404). */
+  noCanonical?: boolean;
   image?: string;
   type?: 'website' | 'article';
   noindex?: boolean;
@@ -35,6 +37,7 @@ const {
   fullTitle,
   description,
   canonicalPath,
+  noCanonical = false,
   image,
   type = 'website',
   noindex = false,
@@ -69,6 +72,7 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
     fullTitle={fullTitle}
     description={description}
     canonicalPath={canonicalPath}
+    noCanonical={noCanonical}
     image={image}
     type={type}
     noindex={noindex}
