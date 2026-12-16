@@ -79,6 +79,8 @@ p, .lead { text-wrap: pretty; }
 .legal-id { display: grid; grid-template-columns: minmax(10rem, 16rem) 1fr; gap: var(--s-1) var(--s-3); margin: var(--s-2) 0 var(--s-3); }
 .legal-id dt { font-weight: 600; }
 .legal-id dd { margin: 0; }
+.legal-id dd p { margin: 0 0 var(--s-1); }
+.legal-id dd p:last-child { margin-bottom: 0; }
 @media (max-width: 640px) { .legal-id { grid-template-columns: 1fr; gap: 0; } .legal-id dd { margin-bottom: var(--s-2); } }
 
 /* Româna are cuvinte lungi („cognitiv-comportamentală", „psihoterapeut").

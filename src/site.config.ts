@@ -77,9 +77,12 @@ export interface SiteConfig {
     readonly copsiUrl: string;
     /** Registrul Unic COPSI, public: de aici se verifică atestatul. */
     readonly registryUrl: string;
+    /** Legea nr. 213/2004, pe Portalul Legislativ (legislatie.just.ro), forma consolidată. */
+    readonly lawUrl: string;
     /**
-     * Codul deontologic al profesiei de psiholog (COPSI), pagina sau documentul oficial.
-     * Placeholder până când URL-ul e verificat (blochează producția).
+     * Codul deontologic al profesiei de psiholog cu drept de liberă practică, pe Portalul
+     * Legislativ (forma consolidată). NU PDF-ul de pe copsi.ro: e o formă consolidată
+     * „valabilă până la 31-08-2022”, depășită.
      */
     readonly deontologyCodeUrl: string;
     readonly university: string;
@@ -162,9 +165,13 @@ export const siteConfig = {
     copsiMembership: 'Colegiul Psihologilor din România (COPSI)',
     copsiUrl: 'https://www.copsi.ro/',
     registryUrl: 'https://www.copsi.ro/registre',
-    // Neverificat: copsi.ro nu e accesibil din mediul de lucru. Candidat găsit prin căutare
-    // (de confirmat în browser): docs/prelansare.md, „Codul deontologic”.
-    deontologyCodeUrl: '[[link-cod-deontologic]]',
+    // (A) = formă consolidată pe portal; verificat manual 16.12.2026.
+    // „LEGE (A) 213 27/05/2004” (forma de bază, 52375, nu se folosește).
+    lawUrl: 'https://legislatie.just.ro/Public/DetaliiDocument/155198',
+    // (A) = formă consolidată pe portal; verificat manual 16.12.2026.
+    // „COD DEONT (A) 24/11/2018”, cu modificările din Hotărârea CN nr. 4/2023 (MO nr. 405/11.05.2023).
+    // Nu 211126 (forma de bază din 2018) și nu PDF-ul de pe copsi.ro (valabil până la 31-08-2022).
+    deontologyCodeUrl: 'https://legislatie.just.ro/Public/DetaliiDocument/267043',
     university: 'Universitatea Babeș-Bolyai, Cluj-Napoca',
     supervisor: '[[SUPERVIZOR]]',
   },
