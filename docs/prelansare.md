@@ -373,3 +373,21 @@ cu același rezultat.
 | --- | --- |
 | `npm run og` | regenerează `public/images/og-default.png` + `.json` (necesită Playwright + Chromium) |
 | `npm run build` | … `build-headers` → `check-site-url` → **`check-outline`** → **`check-og`** → `check-font-coverage` → `check-placeholders` |
+
+## 10. Checklist de lansare
+
+Pașii care nu se rezolvă din cod sau care trebuie refăcuți înainte de `isLive = true`. Detaliile
+sunt în secțiunile indicate.
+
+- [ ] **Link-urile legale:** reverifică pe legislatie.just.ro că 155198 și 267043 sunt încă
+      formele consolidate curente (titlul conține „(A)” și nu există o formă mai nouă în „istoric
+      consolidări”). Repetă anual. (§3, „Link-urile legale”)
+- [ ] **Placeholderele:** 64 la ultimul build de producție. Build-ul de producție pică până la
+      zero. (§7)
+- [ ] **Titulatura:** după ce Roxana alege formularea, scoate câmpurile din `PROVISIONAL`, rulează
+      `npm run og` și versionează PNG-ul. (§2, §4)
+- [ ] **Politica de confidențialitate:** textul înlocuiește `[[politica-confidentialitate]]`.
+      Pornește de la inventar. (§5)
+- [ ] **După primul deploy pe `roxanabadila.ro`:** `curl -sI https://roxanabadila.ro/ | grep -i set-cookie`
+      nu întoarce nimic, dacă inventarul din §5 rămâne valabil.
+
