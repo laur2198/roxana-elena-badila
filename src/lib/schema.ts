@@ -2,7 +2,8 @@
  * Generatoare JSON-LD (schema.org) — implementare pe tip de pagină (brief sec. 8).
  * Validează cu Rich Results Test / Schema Markup Validator după deploy.
  *
- * PRACTICĂ EXCLUSIV ONLINE — fără nod de business.
+ * ONLINE PE PRIMUL LOC, față în față în Brașov ocazional (spațiu închiriat, fără
+ * adresă publică) — fără nod de business.
  * Nu există `LocalBusiness` / `Psychologist` în acest graf, și asta e intenționat:
  * `Psychologist` este subtip de `MedicalBusiness` → `LocalBusiness`, care implică
  * prin definiție un sediu fizic. Fără `address` real, nodul ar fi o declarație
@@ -24,8 +25,15 @@ const SITE_ROOT = abs('/');
 const WEBSITE_ID = `${SITE_ROOT}#website`;
 const PERSON_ID = `${SITE_ROOT}#roxana`;
 
-/** Țările deservite — practică online, fără localizare fizică. */
-const AREA_SERVED = [{ '@type': 'Country', name: 'România' }];
+/**
+ * Zona deservită, pe `Service` (proprietate valabilă fără `address`): online, de
+ * oriunde (text „Worldwide”), plus Brașov pentru ședințele față în față la cerere.
+ * Brașov e un `City`, nu un `Place` cu adresă: nu indică un sediu.
+ */
+const AREA_SERVED = [
+  { '@type': 'City', name: siteConfig.identity.city, containedInPlace: { '@type': 'Country', name: siteConfig.identity.country } },
+  'Worldwide',
+];
 
 /** WebSite — global, toate paginile. */
 export function websiteSchema() {

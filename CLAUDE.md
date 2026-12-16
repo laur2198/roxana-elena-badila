@@ -1,6 +1,7 @@
 # Reguli permanente — site Roxana Elena Bădilă
 
-Site Astro static, în română, pentru o practică de psihoterapie **exclusiv online**.
+Site Astro static, în română, pentru o practică de psihoterapie **online pe primul loc**
+(față în față în Brașov doar ocazional, la cerere).
 Datele variabile stau în `src/site.config.ts`. `scripts/check-placeholders.mjs` rulează
 după fiecare build și oprește build-ul (și deploy-ul) dacă regulile de mai jos sunt încălcate.
 Excepție: placeholderele `[[…]]` (texte provizorii, date necompletate) opresc doar build-ul
@@ -11,23 +12,25 @@ previne s-a întâmplat deja o dată, în producție.
 
 ---
 
-## 1. Nu există cabinet fizic
+## 1. Online pe primul loc; fără cabinet propriu public
 
-Practica e 100% online. **Nu adăuga niciodată** adresă, cod poștal, coordonate GEO, hartă,
-iframe de hartă, program de cabinet, sau formulări de tipul „la cabinet", „la cabinetul din
-Brașov", „în cabinet", „față în față".
+Practica e online pe primul loc. Ședințe față în față în Brașov sunt disponibile ocazional, la
+cerere, într-un spațiu închiriat. INTERZIS: adresă fizică publică, «cabinet» în textele de
+marketing, Google Business Profile, `address` sau `LocalBusiness` în JSON-LD, afirmații de tip
+program fix la cabinet. PERMIS: «online sau față în față, în Brașov, la cerere». Excepția legală
+(denumirea cabinetului și sediul pe `/confidentialitate`) rămâne.
 
 În JSON-LD: **fără** `address`, `geo`, `PostalAddress`, `GeoCoordinates`,
 `openingHoursSpecification`, `hasMap`, `LocalBusiness`, `Psychologist`. `Psychologist` e
 subtip de `MedicalBusiness` → `LocalBusiness` și implică prin definiție un sediu. Entitatea
 principală e `Person`; serviciile sunt `Service` cu `availableChannel` de tip `ServiceChannel`.
 
-Brașov se păstrează ca **marcaj geografic**, nu ca locație: „pentru adulți din Brașov — online",
-niciodată „psihoterapie în Brașov".
+Excepția legală, în detaliu: denumirea legală a cabinetului și sediul înregistrat apar DOAR în
+secțiunea «Date de identificare» din `/confidentialitate`, din obligație legală. Nicăieri
+altundeva, nici în JSON-LD.
 
-Singura excepție: denumirea legală a cabinetului și sediul înregistrat apar DOAR în secțiunea
-«Date de identificare» din `/confidentialitate`, din obligație legală. Nicăieri altundeva, nici în
-JSON-LD.
+Garda respinge și afirmațiile de exclusivitate care ar contrazice realitatea: «doar online»,
+«exclusiv online», «fără întâlniri fizice» și variantele lor.
 
 ## 2. Toate datele variabile vin din `src/site.config.ts`
 

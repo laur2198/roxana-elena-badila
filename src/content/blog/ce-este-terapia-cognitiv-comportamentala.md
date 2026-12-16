@@ -45,3 +45,6 @@ O ședință durează de obicei 50 de minute. La început stabilim împreună ob
 CBT nu înseamnă „gândire pozitivă" forțată și nu promite soluții instant. Nu îți cere să-ți ignori emoțiile, ci să le înțelegi și să le gestionezi mai sănătos. Schimbarea reală vine din practică și dintr-o relație terapeutică bazată pe încredere.
 
 Dacă te confrunți cu una dintre dificultățile de mai sus, CBT poate fi un sprijin real. Primul pas este o conversație în care clarificăm dacă ți se potrivește.
+
+<!-- [[PROVIZORIU: blog.cbt.urgenta (text nou, de validat de Roxana)]] -->
+Psihoterapia nu e un serviciu de urgență. Dacă ai gânduri de a-ți face rău, nu aștepta o programare: sună la **112**.

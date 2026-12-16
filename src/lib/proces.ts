@@ -6,6 +6,8 @@
  *   STEPS        → /contact (secțiunea „Cum decurge”)
  *   FAQ_GENERAL  → homepage (primele 4) și /contact#intrebari (toate)
  */
+import { siteConfig } from '../site.config';
+
 export const STEPS = [
   { n: '01', t: 'Primul contact', d: 'Îmi scrii. Stabilim împreună o primă întâlnire online.' },
   { n: '02', t: 'Ședința de evaluare', d: 'Ne cunoaștem, înțeleg ce te aduce în terapie și clarificăm obiectivele.' },
@@ -20,5 +22,6 @@ export const FAQ_GENERAL = [
   { q: 'Cât de eficiente sunt ședințele online?', a: 'Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet.' },
   // din lib/services-content.ts (ședințe online, consiliere)
   { q: 'De ce am nevoie pentru o ședință online?', a: 'Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt.' },
+  { q: 'Ne putem vedea și față în față?', a: `Dacă ești în ${siteConfig.identity.city} și preferi să ne vedem față în față, se poate, la cerere — scrie-mi și stabilim.` },
   { q: 'Care e diferența dintre consiliere și psihoterapie?', a: 'Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește.' },
 ];

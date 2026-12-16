@@ -1,7 +1,7 @@
 # Roxana Elena Bădilă — site (Astro, static)
 
 Site profesional pentru **Roxana Elena Bădilă** — psiholog clinician și psihoterapeut CBT, în
-supervizare (Registrul Unic COPSI, atestat 34335); ședințe exclusiv online, din Brașov. Construit cu [Astro](https://astro.build) (output static), optimizat
+supervizare (Registrul Unic COPSI, atestat 34335); ședințe online, de oriunde (publicul principal e diaspora); față în față în Brașov, ocazional, la cerere. Construit cu [Astro](https://astro.build) (output static), optimizat
 pentru SEO și pentru trafic AI (GEO/AEO): schema JSON-LD, `sitemap`, `robots.txt`, `llms.txt`.
 
 ## Cuprins
@@ -210,7 +210,7 @@ se schimbă nimic: nici `site.config.ts`, nici fișiere noi. Adresa vine din `SI
 > rulează în paralel, ambele adrese au `noindex` (`isLive === false`).
 
 ## Checklist SEO & taskuri în afara codului
-Practica e **exclusiv online** ([CLAUDE.md](CLAUDE.md), regula 1). Ce urmează nu se rezolvă din
+Practica e **online pe primul loc**; față în față în Brașov doar ocazional, la cerere, într-un spațiu închiriat ([CLAUDE.md](CLAUDE.md), regula 1). Ce urmează nu se rezolvă din
 cod, dar contează pentru vizibilitate:
 
 - [ ] **Google Search Console** — verifică domeniul `roxanabadila.ro` (după mutarea pe Cloudflare
@@ -220,13 +220,14 @@ cod, dar contează pentru vizibilitate:
       atestatului (34335); `/despre` trimite la el.
 - [ ] **Directoare de psihologi** care listează explicit ședințele online, cu aceeași titulatură
       ca pe site (`identity.credentialShort`) și link spre site.
-- [ ] **Brașovul ca loc de unde lucrează Roxana**, nu ca loc unde primește clienți: în pagini și
-      articole, formulări de tipul „din Brașov, online” sau „pentru adulți din Brașov și din toată
-      țara”; niciodată „psihoterapie în Brașov”, „la cabinet”, adresă sau hartă.
+- [ ] **Brașovul doar pentru ședințele față în față:** „Online, de oriunde ai fi — inclusiv din
+      afara țării. Față în față în Brașov, la cerere.” Publicul principal e diaspora: fără „pentru
+      adulți din Brașov” în H1 și în texte; „Brașov” poate rămâne în `<title>` (SEO). Niciodată
+      „la cabinet”, adresă sau hartă.
 
-> **GBP doar dacă se primesc clienți fizic la sediul înregistrat; decizie a Roxanei.**
-> Cât timp practica e exclusiv online, un profil Google Business Profile ar contrazice site-ul,
-> iar regulile Google nu acceptă afaceri care funcționează exclusiv online.
+> **GBP nu, cât timp ședințele fizice sunt ocazionale în spațiu închiriat. Se reevaluează dacă apare un spațiu fix.**
+> Un profil Google Business Profile cere o adresă unde se primesc clienți; un spațiu închiriat
+> ocazional, cu adresă variabilă, nu îndeplinește condiția și ar contrazice site-ul.
 
 ### Realism (de comunicat clientului)
 - Domeniu nou ⇒ 3–6 luni până la organic relevant.

@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import ContactCta from '../../components/ContactCta.astro';
-import { CTA_LABEL } from '../../site.config';
+import { CTA_LABEL, siteConfig } from '../../site.config';
 import { SERVICES_CONTENT } from '../../lib/services-content';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
@@ -49,6 +49,7 @@ const extraSchema = [
       <span class="eyebrow reveal"><Icon name={service.icon} width={14} height={14} /> Serviciu</span>
       <h1 class="reveal">{service.h1}</h1>
       <p class="lead reveal">{service.lead}</p>
+      <p class="page-head-reach reveal">{siteConfig.identity.reach}</p>
       <div class="reveal page-head-cta">
         <a href={withBase('/contact')} class="btn">
           <Icon name="calendar" width={17} height={17} />
@@ -98,6 +99,9 @@ const extraSchema = [
         ))}
       </div>
       <p class="cred-note reveal">{service.onlineVsOffice}</p>
+      {service.slug === 'sedinte-online' && (
+        <p class="cred-note reveal">Dacă ești în {siteConfig.identity.city} și preferi să ne vedem față în față, se poate, la cerere — <a href={withBase('/contact')}>scrie-mi</a> și stabilim.</p>
+      )}
     </div>
   </section>
 

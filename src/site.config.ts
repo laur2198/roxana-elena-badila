@@ -36,6 +36,11 @@ export interface SiteConfig {
     /** Sub nume, în header și footer. Descrie serviciul, nu titulatura. */
     readonly subtitle: string;
     /**
+     * Poziționarea, o frază: footer și intro-ul paginilor de serviciu. Publicul principal
+     * e diaspora; Brașov apare doar pentru ședințele față în față, la cerere.
+     */
+    readonly reach: string;
+    /**
      * Titulatura, varianta scurtă: JSON-LD (`Person.jobTitle`, `hasOccupation.name`),
      * llms.txt, /despre (title, description, primul paragraf) și imaginea OG.
      */
@@ -49,8 +54,8 @@ export interface SiteConfig {
     readonly lang: string;
     readonly locale: string;
     /**
-     * Marcaj geografic, NU adresă. Practica e exclusiv online; orașul apare
-     * doar ca reper („pentru adulți din Brașov — online"). Nu adăuga stradă,
+     * NU adresă. Practica e online pe primul loc; orașul e locul ședințelor față în
+     * față ocazionale, la cerere, într-un spațiu închiriat. Nu adăuga stradă,
      * cod poștal sau coordonate — vezi CLAUDE.md.
      */
     readonly city: string;
@@ -132,6 +137,7 @@ export const siteConfig = {
     name: 'Roxana Elena Bădilă',
     shortName: 'Roxana Elena Bădilă',
     subtitle: 'Psihoterapie CBT online',
+    reach: 'Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere.',
     // Titulatura verificată în Registrul Unic COPSI (versiunea 09.12.2026): atestat
     // 34335; Psihologie clinică — practicant, în supervizare; Psihoterapie
     // cognitiv-comportamentală — practicant, în supervizare. „CBT” e confirmat, dar
@@ -143,7 +149,7 @@ export const siteConfig = {
     cardName: 'Roxana Bădilă',
     defaultTitle: 'Roxana Elena Bădilă · Psihoterapie CBT online',
     defaultDescription:
-      'Psihoterapie individuală online pentru adulți din Brașov și din toată țara, în terapie cognitiv-comportamentală (CBT).',
+      'Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.',
     lang: 'ro',
     locale: 'ro_RO',
     city: 'Brașov',
@@ -193,6 +199,7 @@ export const siteConfig = {
   },
 
   booking: {
+    // Doar pentru ședințele ONLINE. Ședințele față în față se stabilesc prin e-mail (/contact).
     calendarUrl: '[[URL CALENDAR]]',
     baseTimezone: 'Europe/Bucharest',
   },

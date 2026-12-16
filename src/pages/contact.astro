@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
+import { siteConfig } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 import { STEPS, FAQ_GENERAL } from '../lib/proces';
 
@@ -24,6 +25,17 @@ const crumbs = [
         <span class="eyebrow">Contact</span>
         <h1>Programările se deschid în curând</h1>
         <p>Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile.</p>
+        <!-- Placeholdere vizibile intenționat: garda blochează producția până sunt completate.
+             Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
+             Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
+        <dl class="legal-id contact-date">
+          <dt>E-mail</dt>
+          <dd>{siteConfig.contact.email}</dd>
+          <dt>Programare online</dt>
+          <dd><a href={siteConfig.booking.calendarUrl} rel="noopener">Alege o oră pentru o ședință online</a></dd>
+          <dt>Față în față, în {siteConfig.identity.city}</dt>
+          <dd>La cerere: scrie-mi pe e-mail și stabilim.</dd>
+        </dl>
       </div>
     </div>
   </section>
