@@ -26,7 +26,7 @@ function parse(raw, label) {
   try {
     u = new URL(raw);
   } catch {
-    throw new Error(`${label}="${raw}" nu e un URL valid. Exemplu: https://roxanabadila.ro`);
+    throw new Error(`${label}="${raw}" nu e un URL valid. Exemplu: https://psihologroxanabadila.ro`);
   }
   if (u.protocol !== 'https:') {
     throw new Error(`${label}="${raw}" trebuie să înceapă cu https://`);
@@ -59,7 +59,7 @@ export function resolveSiteUrl(env, fallback) {
         'SITE_URL lipsește în build-ul de PRODUCȚIE Cloudflare Pages (CF_PAGES_BRANCH=main).',
         'Fără el, canonical, og:url, sitemap și JSON-LD ar indica adresa GitHub Pages.',
         'Setează în Cloudflare → proiectul Pages → Settings → Variables and secrets → Production:',
-        '  SITE_URL = https://roxanabadila.ro',
+        '  SITE_URL = https://psihologroxanabadila.ro',
         'Vezi docs/cloudflare-pages.md.',
         '',
       ].join('\n'),

@@ -21,7 +21,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Domeniul pages.dev de producție dublează roxanabadila.ro: nu se indexează.
+# Domeniul pages.dev de producție dublează psihologroxanabadila.ro: nu se indexează.
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 

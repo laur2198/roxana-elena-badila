@@ -4,8 +4,9 @@ Stare: **pregătit, neactivat.** Repo-ul poate fi construit pe Cloudflare Pages.
 GitHub Pages rămâne deploy-ul activ până la mutare. Nimic din acest document nu
 oprește GitHub Pages.
 
-Domeniul de producție: `roxanabadila.ro`. Zona a fost adăugată în contul Cloudflare
-pe 15.12.2026; serverele de nume se mută.
+Domeniul de producție: `psihologroxanabadila.ro`. (Corecție 16.12.2026: documentele mai vechi
+indicau greșit un alt domeniu, care nu e al nostru.) Zona trebuie să fie în contul Cloudflare,
+cu serverele de nume mutate, înainte de legarea domeniului de proiectul Pages.
 
 ---
 
@@ -39,7 +40,7 @@ Settings → Variables and secrets. Sunt separate pe Production și Preview.
 | Variabilă | Production | Preview | Rol |
 | --- | --- | --- | --- |
 | `NODE_VERSION` | `24` | `24` | versiunea de Node la build |
-| `SITE_URL` | `https://roxanabadila.ro` | **nu se setează** | adresa canonică: canonical, og:*, sitemap, robots, llms, JSON-LD |
+| `SITE_URL` | `https://psihologroxanabadila.ro` | **nu se setează** | adresa canonică: canonical, og:*, sitemap, robots, llms, JSON-LD |
 
 Setate automat de Cloudflare, folosite de build:
 
@@ -53,7 +54,7 @@ Setate automat de Cloudflare, folosite de build:
 
 **Producție fără `SITE_URL` = build oprit**, cu mesajul „SITE_URL lipsește în build-ul
 de PRODUCȚIE Cloudflare Pages”. E intenționat: altfel canonical-ul de pe
-`roxanabadila.ro` ar indica GitHub Pages.
+`psihologroxanabadila.ro` ar indica GitHub Pages.
 
 Nu există secrete de build. Coordonatele de plată nu intră nici aici, nici în repo
 (CLAUDE.md, regula 3): le citește doar worker-ul de e-mail, din variabilele lui.
@@ -102,7 +103,7 @@ Paginile HTML păstrează cache-ul implicit Cloudflare
 
 Acum: `max-age=31536000`, **fără** `includeSubDomains` și **fără** `preload`.
 
-Zona `roxanabadila.ro` va primi subdomeniile Google Workspace (verificare de domeniu,
+Zona `psihologroxanabadila.ro` va primi subdomeniile Google Workspace (verificare de domeniu,
 eventual `mail.`). `includeSubDomains` obligă browserul să folosească HTTPS pe **toate**
 subdomeniile timp de un an. Un subdomeniu fără certificat devine inaccesibil, iar
 efectul nu se poate retrage înainte de expirare.
@@ -173,7 +174,7 @@ Regula (CLAUDE.md, punctul 2): adresa e definită implicit în `src/site.config.
 
 | Build | `SITE_URL` | Adresă rezultată | Sursa |
 | --- | --- | --- | --- |
-| Cloudflare producție (`main`) | `https://roxanabadila.ro` | `https://roxanabadila.ro/` | `SITE_URL` |
+| Cloudflare producție (`main`) | `https://psihologroxanabadila.ro` | `https://psihologroxanabadila.ro/` | `SITE_URL` |
 | Cloudflare producție, fără `SITE_URL` | — | **build oprit** | — |
 | Cloudflare preview | nesetat | `CF_PAGES_URL`, ex. `https://4f2a9c1e.<proiect>.pages.dev/` | `CF_PAGES_URL` |
 | GitHub Pages (Actions) | nesetat | `https://laur2198.github.io/roxana-elena-badila/` | `site.config.ts` |
@@ -191,9 +192,9 @@ Nu acum. Ordinea, când `develop` e gata de producție:
 
 1. Proiectul Pages creat cu setările din §1. Primul build de producție pică până
    dispar placeholderele `[[…]]` (garda de producție), ca orice deploy de producție.
-2. Domeniul propriu: Pages → Custom domains → `roxanabadila.ro` (și `www.`, cu redirect).
+2. Domeniul propriu: Pages → Custom domains → `psihologroxanabadila.ro` (și `www.`, cu redirect).
    Necesită serverele de nume mutate pe Cloudflare.
-3. Verificare pe `https://roxanabadila.ro`: header-ele din §2, canonical, sitemap.
+3. Verificare pe `https://psihologroxanabadila.ro`: header-ele din §2, canonical, sitemap.
 4. Redirect de pe GitHub Pages: un project site nu poate trimite 301. Se publică acolo
    o pagină cu `<link rel="canonical">` spre domeniul nou, sau se oprește site-ul GitHub
    Pages din Settings → Pages. Decizie separată.

@@ -10,7 +10,7 @@ import { resolveSiteUrl } from './scripts/site-url.mjs';
 //  Adresa site-ului NU se definește aici.
 //  Implicit: `urls.origin` + `urls.basePath` din src/site.config.ts (GitHub Pages).
 //  Suprascrisă doar de variabila de mediu SITE_URL, la build (Cloudflare Pages:
-//  SITE_URL=https://roxanabadila.ro). Regulile complete: scripts/site-url.mjs.
+//  SITE_URL=https://psihologroxanabadila.ro). Regulile complete: scripts/site-url.mjs.
 //  Producția Cloudflare fără SITE_URL oprește build-ul aici, cu mesaj explicit.
 // ============================================================
 const SITE = resolveSiteUrl(process.env, siteConfig.urls);
