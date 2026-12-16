@@ -64,6 +64,15 @@ function occursAt(line, needle, index) {
 /** Placeholder: blocant în producție, avertisment în rest. */
 const PLACEHOLDER = [
   { re: /\[\[[^\]\n]*\]\]/g, why: 'placeholder necompletat' },
+  // Placeholdere VIZUALE, în afara formatului [[…]]: la fel de blocante în producție.
+  // (Au existat: caseta „[ fotografie — de înlocuit ]” de pe /despre.)
+  { re: />\s*\[ [^\]<\n]{1,80} \]/g, why: 'casetă-placeholder vizibilă („[ … ]”)' },
+  { re: /\[ ?fotografie/gi, why: 'casetă-placeholder în locul unei fotografii reale' },
+  { re: /de înlocuit/gi, why: 'marcaj „de înlocuit”' },
+  { re: /de completat/gi, why: 'marcaj „de completat”' },
+  { re: /\b(?:TODO|FIXME|XXX)\b/g, why: 'marcaj de lucru (TODO/FIXME/XXX)' },
+  { re: /\blorem\b|\bipsum\b/gi, why: 'text de umplutură (lorem ipsum)' },
+  { re: /text provizoriu/gi, why: 'marcaj „Text provizoriu” vizibil publicului' },
 ];
 
 /** Blocante MEREU, pe orice branch. */
@@ -121,9 +130,6 @@ if (ADDRESS && !ADDRESS.startsWith('[[')) {
 
 /** Tipare blocante DOAR la `isLive === true`. Normale acum, inacceptabile la lansare. */
 const WHEN_LIVE = [
-  { re: /\[ fotografie/gi, why: 'casetă placeholder în locul unei fotografii reale' },
-  { re: /de înlocuit/gi, why: 'marcaj „de înlocuit" vizibil publicului' },
-  { re: /de completat/gi, why: 'marcaj „de completat" vizibil publicului' },
   { re: /Programările se deschid în curând/gi, why: 'blocul de contact provizoriu' },
   { re: /Programările nu sunt încă deschise/gi, why: 'blocul de contact provizoriu' },
 ];

@@ -671,3 +671,129 @@ Pe producție:
 - `robots.txt` `Sitemap:` = `https://psihologroxanabadila.ro/sitemap-index.xml`;
 - `Person.image` = `https://psihologroxanabadila.ro/images/roxana-badila.jpg`;
 - domeniul vechi apare în 0 fișiere din `dist/`.
+
+## 14. Audit vizual + SEO (`fix/audit-vizual-seo`, 16.12.2026)
+
+Branch din `develop` (`3c5005a`). Am măsurat pe build-ul de preview, servit local cu
+`wrangler pages dev`, la desktop 1440 și mobil 375.
+
+### Blocant: placeholderele vizuale
+
+- **`/despre`:** caseta „[ fotografie — de înlocuit ]” e înlocuită de `IMG_9807.JPG`:
+  - `<Picture>` avif/webp, 2:3, **întreagă** (fără `object-fit: cover`), cu `width`/`height`, deci fără CLS;
+  - alt: „Roxana Elena Bădilă, în picioare, zâmbind, într-o bluză roz și o fustă neagră”;
+  - `loading="eager"`, fiind în primul ecran pe desktop.
+
+  CSS-ul vechi al casetei (`.about-photo`, cu `cover` și 5/4 pe mobil) e șters.
+- **Inventarul din `src/`** (grep: „de înlocuit”, „de completat”, TODO, FIXME, lorem, ipsum,
+  „text provizoriu”, „[ ”, inclusiv JSON):
+  - caseta de pe `/despre`, rezolvată;
+  - **„Text provizoriu: gândul îl scrie Roxana.”, vizibil pe 4 cartonașe** (din `emotii.json`);
+  - un marcaj PROVIZORIU (semnătura), deja blocant.
+- **Găsit de gardă la build:** `public/images/README.md`, o notă internă depășită, **servită
+  public** la `/images/README.md`. Am șters-o.
+- **Garda: tipare noi, blocante în producție**, ca `[[…]]`; în rest apar ca avertisment:
+
+  | Tipar | Motiv |
+  | --- | --- |
+  | `>[ … ]` (text vizibil între „[ ” și „ ]”) | casetă-placeholder vizibilă |
+  | `[ fotografie` / `[fotografie` | casetă în locul unei fotografii |
+  | `de înlocuit`, `de completat` | marcaje (blocau doar la `isLive`; acum blochează producția) |
+  | `TODO`, `FIXME`, `XXX` | marcaje de lucru |
+  | `lorem`, `ipsum` | text de umplutură |
+  | `text provizoriu` | marcaj vizibil publicului |
+
+  **Teste negative**, cu fraza pusă temporar pe `/despre`, `PRODUCTION_BUILD=1`: toate pică, cu
+  regula așteptată:
+  - „[ fotografie — de înlocuit ]” (3 reguli);
+  - „[ poză aici ]”;
+  - „Text de completat.”;
+  - „TODO: scrie paragraful”;
+  - „Lorem ipsum dolor sit amet.” (2 reguli);
+  - „Text provizoriu: de scris.”.
+
+  Fără producție, aceleași fraze dau doar avertisment.
+
+### Vizual
+
+- **Coperta pe mobil:** pe o singură coloană (sub 900px, unde se schimbă layout-ul), ordinea e
+  eyebrow → H1 → subtitlu → CTA → titulatura → poza (2:3, întreagă). Desktopul e neschimbat.
+  Pragul e 900px, nu 768px, pentru că între 768 și 899 layout-ul e tot pe o coloană. Altfel ar
+  fi existat o bandă cu poza tot deasupra.
+- **Cartonașele:**
+  - **ordinea:** `emotii.json` are `ordine` = numerotarea (01–05), iar „Dor de casă” are
+    `deschis: true`, câmp nou în schema colecției. Deschiderea lui 02 la încărcare era
+    intenționată, din designul de referință (`docs/emotion-cards.md`).
+  - **grila:** cu `grid-auto-flow: dense` și cartonașul deschis pe toată lățimea, grila s-ar fi
+    citit 01, 03 / 02 / 04, 05. Cartonașul deschis ocupă acum **o coloană pe două rânduri**:
+    01 | 02 / 03 | 02 / 04 | 05.
+  - **înălțimea:** cele închise nu mai au `aspect-ratio` fix (3/4 pe mobil, 4/3 pe desktop, cu
+    ~150–200px goi). Au doar înălțimea conținutului, cu minim 8,5rem / 9,5rem: **~150px**. Spatele
+    unui cartonaș închis e scos din flux, ca să nu-i dicteze înălțimea.
+  - **poza din stânga:** `object-fit: contain`, **niciodată `cover`** (și pe coperta și interviul
+    care folosesc `.foto-2x3`). Coloana e mai lată (`.8fr 1fr` în loc de `.6fr 1.4fr`), deci poza
+    întreagă are **429×644**, iar textul + grila **646px**. Coloanele sunt echilibrate fără
+    decupare.
+- **Footer:** pe desktop (≥900px), grilă cu 4 coloane. Brand, Navigare, Servicii și Contact sunt
+  pe același rând (aceeași poziție `top`, măsurată). Pe mobil a rămas ca înainte.
+
+### SEO tehnic
+
+- **Favicon:** `public/favicon.svg` e refăcut de `scripts/build-favicon-svg.py`:
+  - „R” din **Fraunces italic 500** (fontul site-ului, opsz 72) **ca path**, nu text;
+  - fundal `--text #2F4A3A`, litera `--bg #FAF7F2`, culori citite din `tokens.css`.
+
+  Varianta veche avea `#5B7468` și Georgia din sistem.
+
+  Din același SVG, `npm run icons` (`scripts/build-icons.mjs`, cu sharp) generează:
+  - `public/apple-touch-icon.png`, **180×180** (fundal până la margine, iOS rotunjește singur);
+  - `public/favicon.ico`, **32×32** (container ICO cu PNG).
+
+  În `<head>`: `icon` .ico 32×32, `icon` .svg și `apple-touch-icon`. Pentru regenerare:
+  `pip install fonttools brotli`, apoi `python3 scripts/build-favicon-svg.py && npm run icons`.
+- **`FAQPage` pe homepage:** construit din `FAQ_HOME`, aceeași listă pe care o randează
+  componenta. Verificat pe HTML-ul generat: 4/4 întrebări și 4/4 răspunsuri **identice** cu cele
+  vizibile.
+
+### E-E-A-T pe articole
+
+- **Blocul de autor**, la finalul fiecărui articol, după „Surse”:
+  - miniatură **56×84, 2:3, nedecupată**, din `IMG_9806` (avif/webp, 56/112/168w);
+  - nume cu link spre `/despre/`;
+  - `credentialShort`: „Psiholog clinician și psihoterapeut CBT, în supervizare”;
+  - „Ultima actualizare: <`updatedDate` ?? `publishDate`>”.
+- **`Article` JSON-LD:** `author` → `@id` Person (`…/#roxana`) și `dateModified` existau deja,
+  verificate. **`reviewedBy` nu e adăugat:** nu există un recenzent real.
+- **„Surse”:** o secțiune la finalul fiecărui articol, cu `[[SURSE: articol <slug>]]`, vizibil pe
+  preview și blocant în producție. N-am completat nimic.
+
+### Măsurători (Lighthouse 12.8, 3 rulări, mediana; preview local)
+
+| Pagină | Format | LCP înainte | Element LCP înainte | LCP după | Element LCP după | CLS după |
+| --- | --- | --- | --- | --- | --- | --- |
+| homepage | mobil | 2492 ms | poza copertei | **2148 ms** | H1-ul copertei | 0,002 |
+| homepage | desktop | 543 ms | poza copertei | 545 ms | poza copertei | 0,004 |
+| `/despre` | mobil | 2115 ms | primul paragraf | 2123 ms | primul paragraf | 0,000 |
+| `/despre` | desktop | 465 ms | primul paragraf | 463 ms | **fotografia** (`img.about-foto`) | 0,000 |
+
+- **Pe mobil, LCP-ul homepage-ului a scăzut cu ~340ms**, fiindcă H1-ul e acum primul.
+- **Poza copertei are încă `fetchpriority="high"`:** pe desktop e LCP-ul, iar atributul nu poate
+  depinde de lățime. Pe mobil, unde e sub text, ar putea concura inutil cu restul paginii, dar
+  măsurătoarea nu arată un cost.
+- **Pe `/despre`,** fotografia devine LCP pe desktop fără să întârzie pagina.
+
+### Verificări
+
+| Ce | Rezultat |
+| --- | --- |
+| GitHub Pages / preview | exit 0, `check-site-url` 227 URL-uri OK, outline 15 pagini / 167 titluri |
+| Producție (`SITE_URL=https://psihologroxanabadila.ro`) | pică doar pe placeholdere: **77** (72 `[[…]]`, cu +3 `[[SURSE]]`; 4 „Text provizoriu” de pe cartonașe; 1 „de înlocuit” în marcajul semnăturii) |
+| CSP (28 de combinații pagină × viewport) | 0 încălcări, 0 erori, 0 cereri eșuate |
+| Cartonașe | 02 deschis la încărcare; click, Enter, Escape funcționează |
+| Outline după JS | 13 pagini, 0 salturi, câte un `h1` |
+| Link-uri interne de pe homepage | 14 urmate, 0 redirect-uri |
+
+### Capturi (`docs/prelansare/audit/`)
+
+`inainte-…` / `dupa-…`, pentru `home` și `despre`, la `1440` (redus la 960px lățime) și `375`,
+pe pagină întreagă.

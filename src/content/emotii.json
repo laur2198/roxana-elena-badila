@@ -1,16 +1,8 @@
 [
   {
-    "id": "dor-de-casa",
-    "ordine": 1,
-    "numar": "02",
-    "titlu": "Dor de casă",
-    "gand": "Dorul nu e o slăbiciune. E felul în care inima ține legătura cu ce a lăsat în urmă, și se poate duce mai ușor.",
-    "link": "[[LINK cartonaș: dor de casă]]",
-    "placeholder": true
-  },
-  {
     "id": "coplesire",
-    "ordine": 2,
+    "ordine": 1,
+    "deschis": false,
     "numar": "01",
     "titlu": "Copleșire",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
@@ -18,8 +10,19 @@
     "placeholder": true
   },
   {
+    "id": "dor-de-casa",
+    "ordine": 2,
+    "deschis": true,
+    "numar": "02",
+    "titlu": "Dor de casă",
+    "gand": "Dorul nu e o slăbiciune. E felul în care inima ține legătura cu ce a lăsat în urmă, și se poate duce mai ușor.",
+    "link": "[[LINK cartonaș: dor de casă]]",
+    "placeholder": true
+  },
+  {
     "id": "nopti-fara-somn",
     "ordine": 3,
+    "deschis": false,
     "numar": "03",
     "titlu": "Nopți fără somn",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
@@ -29,6 +32,7 @@
   {
     "id": "un-gol",
     "ordine": 4,
+    "deschis": false,
     "numar": "04",
     "titlu": "Un gol pe care nu-l pot numi",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
@@ -38,6 +42,7 @@
   {
     "id": "nu-sunt-destul",
     "ordine": 5,
+    "deschis": false,
     "numar": "05",
     "titlu": "Nu sunt destul",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",

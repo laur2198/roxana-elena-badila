@@ -27,8 +27,8 @@ const blog = defineCollection({
 
 /**
  * Cartonașele de pe homepage („Trage un cartonaș.”). Nume intern: cutia cu
- * emoții — NU apare în textul public. Ordinea vine din `ordine`; primul e
- * cartonașul „deschis”. Toate textele sunt provizorii (`placeholder: true`):
+ * emoții — NU apare în textul public. Ordinea din grilă vine din `ordine` (01–05);
+ * cartonașul deschis la încărcare e cel cu `deschis: true` („Dor de casă”). Toate textele sunt provizorii (`placeholder: true`):
  * componenta emite marker-ul de placeholder pentru fiecare.
  */
 const emotii = defineCollection({
@@ -36,6 +36,8 @@ const emotii = defineCollection({
   schema: z.object({
     id: z.string(),
     ordine: z.number().int(),
+    /** Cartonașul deschis la încărcare (cel mult unul). Ordinea din grilă rămâne `ordine`. */
+    deschis: z.boolean().default(false),
     numar: z.string(),
     titlu: z.string(),
     gand: z.string(),
