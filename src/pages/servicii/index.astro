@@ -16,7 +16,6 @@ const serviceIcons: Record<string, string> = {
   'psihoterapie-individuala': 'user',
   'evaluare-psihologica': 'clipboard',
   'consiliere-psihologica': 'message',
-  'sedinte-online': 'monitor',
 };
 ---
 <Base
@@ -37,7 +36,7 @@ const serviceIcons: Record<string, string> = {
 
   <section class="sec sec-follow">
     <div class="wrap">
-      <div class="cards cards-2">
+      <div class="cards cards-servicii">
         {SERVICES.map((s) => (
           <a class="card reveal" href={withBase(`/servicii/${s.slug}`)}>
             <div class="ic"><Icon name={serviceIcons[s.slug]} width={26} height={26} /></div>

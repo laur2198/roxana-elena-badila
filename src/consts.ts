@@ -19,7 +19,7 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-/** Serviciile — sursă pentru nav dropdown, index servicii și internal linking. */
+/** Serviciile — sursă pentru nav dropdown, /servicii, footer și llms.txt. */
 export const SERVICES = [
   {
     slug: 'psihoterapie-individuala',
@@ -45,15 +45,16 @@ export const SERVICES = [
       'Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.',
     serviceType: 'Consiliere psihologică',
   },
-  {
-    slug: 'sedinte-online',
-    title: 'Ședințe online',
-    navLabel: 'Ședințe online',
-    short:
-      'Ședințe online, de oriunde te-ai afla — comod și confidențial.',
-    serviceType: 'Psihoterapie online',
-  },
 ] as const;
+
+/**
+ * „Ședințe online” NU e un serviciu în listă (e felul în care se livrează toate):
+ * pagina rămâne la același URL, legată din footer și din blocul verde de pe homepage.
+ */
+export const ONLINE_PAGE = {
+  path: '/servicii/sedinte-online',
+  label: 'Cum funcționează terapia online',
+} as const;
 
 export type ServiceMeta = (typeof SERVICES)[number];
 

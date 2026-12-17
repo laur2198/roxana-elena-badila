@@ -7,6 +7,7 @@ import Provizoriu from '../Provizoriu.astro';
 import { siteConfig, CTA_LABEL } from '../../site.config';
 import { withBase } from '../../lib/url';
 import Icon from '../Icon.astro';
+import { ONLINE_PAGE } from '../../consts';
 const durata = siteConfig.commercial.sessionDurationMin;
 ---
 <section class="cum-lucram" aria-labelledby="cum-lucram-titlu">
@@ -17,6 +18,7 @@ const durata = siteConfig.commercial.sessionDurationMin;
         <h3>Online</h3>
         <Provizoriu id="home.cum-lucram.online (DE VERIFICAT CA FAPT: platformă video securizată)" />
         <p>Pe o platformă video securizată, de acasă.</p>
+        <a class="link-alb fapt-link" href={withBase(ONLINE_PAGE.path)}>{ONLINE_PAGE.label}<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a>
       </li>
       <li>
         <h3>În română</h3>

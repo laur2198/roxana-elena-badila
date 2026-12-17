@@ -1,5 +1,5 @@
 ---
-import { SERVICES, URGENTA } from '../consts';
+import { SERVICES, URGENTA, ONLINE_PAGE } from '../consts';
 import { siteConfig } from '../site.config';
 import { withBase } from '../lib/url';
 const year = new Date().getFullYear();
@@ -16,6 +16,7 @@ const year = new Date().getFullYear();
         <a href={withBase('/despre')}>Despre mine</a>
         <a href={withBase('/servicii')}>Servicii</a>
         <a href={withBase('/blog')}>Blog</a>
+        <a href={withBase(ONLINE_PAGE.path)}>{ONLINE_PAGE.label}</a>
         <a href={withBase('/contact')}>Contact</a>
       </div>
       <div class="foot-col">
