@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Faq from '../components/Faq.astro';
-import { siteConfig } from '../site.config';
+import Provizoriu from '../components/Provizoriu.astro';
+import { siteConfig, isLive } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 import { STEPS, FAQ_GENERAL } from '../lib/proces';
 
@@ -10,10 +11,25 @@ const crumbs = [
   { name: 'Acasă', path: '/' },
   { name: 'Contact', path: '/contact' },
 ];
+
+// Textele depind de `isLive`: până la lansare spun că programările nu sunt deschise
+// (garda WHEN_LIVE le respinge la `true`); la lansare devin varianta de programare,
+// PROVIZORIE (marcată cu <Provizoriu>, deci build-ul de producție pică până e confirmată).
+const t = isLive
+  ? {
+      h1: 'Programează o primă discuție',
+      p: 'Alege o oră pentru o discuție online sau scrie-mi pe e-mail, dacă ai întâi o întrebare.',
+      description: `Programează o primă discuție online cu ${siteConfig.identity.name} sau scrie-i pe e-mail. Față în față în ${siteConfig.identity.city}, la cerere.`,
+    }
+  : {
+      h1: 'Programările se deschid în curând',
+      p: 'Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile.',
+      description: 'Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.',
+    };
 ---
 <Base
   title="Contact"
-  description="Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină."
+  description={t.description}
   canonicalPath="/contact"
   extraSchema={[breadcrumbSchema(crumbs)]}
 >
@@ -23,16 +39,17 @@ const crumbs = [
     <div class="wrap">
       <div class="contact-info reveal">
         <span class="eyebrow">Contact</span>
-        <h1>Programările se deschid în curând</h1>
-        <p>Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile.</p>
+        {isLive && <Provizoriu id="contact.texte-lansare (H1, paragraf, description)" />}
+        <h1>{t.h1}</h1>
+        <p>{t.p}</p>
         <!-- Placeholdere vizibile intenționat: garda blochează producția până sunt completate.
              Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
              Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
+        <!-- SINGURUL link direct spre calendar din tot site-ul (doar pentru ședințele online). -->
+        <p class="contact-calendar"><a class="btn" href={siteConfig.booking.calendarUrl} rel="noopener">Alege o oră în calendar</a></p>
         <dl class="legal-id contact-date">
           <dt>E-mail</dt>
-          <dd>{siteConfig.contact.email}</dd>
-          <dt>Programare online</dt>
-          <dd><a href={siteConfig.booking.calendarUrl} rel="noopener">Alege o oră pentru o ședință online</a></dd>
+          <dd>{siteConfig.contact.email} — pentru întrebări înainte de programare</dd>
           <dt>Față în față, în {siteConfig.identity.city}</dt>
           <dd>La cerere: scrie-mi pe e-mail și stabilim.</dd>
         </dl>

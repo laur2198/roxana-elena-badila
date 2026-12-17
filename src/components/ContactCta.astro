@@ -7,17 +7,20 @@ interface Props {
   title?: string;
   text?: string;
   alt?: boolean;
+  /** Eyebrow-ul de deasupra titlului; `false` îl scoate (homepage-ul nu are eyebrow-uri). */
+  eyebrow?: string | false;
 }
 const {
   title = 'Hai să facem primul pas împreună',
   text = 'Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede.',
   alt = false,
+  eyebrow = 'Contact',
 } = Astro.props;
 ---
 <section class={`sec ${alt ? 'sec-alt' : ''}`}>
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Contact</span>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
       <h2>{title}</h2>
       <p>{text}</p>
     </div>

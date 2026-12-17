@@ -4,7 +4,7 @@
  * Link-ul „Vezi serviciile” e alb: --accent pe --text are 1.17:1.
  */
 import Provizoriu from '../Provizoriu.astro';
-import { siteConfig } from '../../site.config';
+import { siteConfig, CTA_LABEL } from '../../site.config';
 import { withBase } from '../../lib/url';
 import Icon from '../Icon.astro';
 const durata = siteConfig.commercial.sessionDurationMin;
@@ -35,8 +35,7 @@ const durata = siteConfig.commercial.sessionDurationMin;
       </li>
     </ul>
     <div class="cum-lucram-cta">
-      <Provizoriu id="home.cum-lucram.buton (eticheta; ținta provizorie /contact până există pagina de tarife)" />
-      <a class="btn" href={withBase('/contact')}>Vezi tarife și programări</a>
+      <a class="btn" href={withBase('/contact')}>{CTA_LABEL}</a>
       <a class="link-alb" href={withBase('/servicii')}>Vezi serviciile<Icon name="arrow" class="ic-sageata" width={16} height={16} /></a>
     </div>
   </div>

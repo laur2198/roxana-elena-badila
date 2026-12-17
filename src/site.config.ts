@@ -234,7 +234,7 @@ export const siteConfig = {
  * Comutator de lansare. Cât timp este `false`, site-ul e tratat ca NEPUBLICAT:
  *   1. `SEO.astro` emite `<meta name="robots" content="noindex, nofollow">` pe toate paginile;
  *   2. `src/pages/robots.txt.ts` permite explicit crawling-ul, ca meta-ul să fie citit;
- *   3. `CTA_LABEL` folosește textul neutru;
+ *   3. `/contact` afișează textele „Programările se deschid în curând” (H1, paragraf, description);
  *   4. `scripts/check-placeholders.mjs` relaxează verificările de lansare.
  *
  * NU trece pe `true` înainte ca:
@@ -249,11 +249,11 @@ export const siteConfig = {
 export const isLive = false;
 
 /**
- * Eticheta butoanelor care duc spre /contact — sursă unică pentru cele 6 CTA-uri.
- * Cât timp `isLive` e `false`, nu există canal de contact, deci butonul nu poate
- * promite o programare: textul descrie destinația. La `true` revine singur.
+ * Eticheta UNICĂ a tuturor butoanelor de acțiune (header, copertă, blocul verde,
+ * finalul paginilor, articole). Toate duc la /contact/; singurul link direct spre
+ * calendar e butonul „Alege o oră în calendar” de pe /contact.
  */
-export const CTA_LABEL = isLive ? 'Programează o ședință' : 'Cum luăm legătura';
+export const CTA_LABEL = 'Programează o primă discuție';
 
 /**
  * Câmpuri din config cu valoare PROVIZORIE: faptul e verificat (ex. titulatura, în
