@@ -1,5 +1,5 @@
 ---
-import { SERVICES } from '../consts';
+import { SERVICES, URGENTA } from '../consts';
 import { siteConfig } from '../site.config';
 import { withBase } from '../lib/url';
 const year = new Date().getFullYear();
@@ -28,6 +28,7 @@ const year = new Date().getFullYear();
         <span class="foot-note">{siteConfig.identity.city}, {siteConfig.identity.country}</span>
       </div>
     </div>
+    <p class="foot-urgenta">{URGENTA}</p>
     <div class="foot-bottom">
       <span>© {year} {siteConfig.identity.name}. Toate drepturile rezervate.</span>
       <span>Membră {siteConfig.professional.copsiMembership}</span>

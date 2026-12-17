@@ -6,6 +6,7 @@ import Provizoriu from '../components/Provizoriu.astro';
 import { siteConfig, isLive } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 import { STEPS, FAQ_GENERAL } from '../lib/proces';
+import { URGENTA } from '../consts';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
@@ -53,6 +54,7 @@ const t = isLive
           <dt>Față în față, în {siteConfig.identity.city}</dt>
           <dd>La cerere: scrie-mi pe e-mail și stabilim.</dd>
         </dl>
+        <p class="contact-urgenta">{URGENTA}</p>
       </div>
     </div>
   </section>

@@ -56,3 +56,11 @@ export const SERVICES = [
 ] as const;
 
 export type ServiceMeta = (typeof SERVICES)[number];
+
+/**
+ * Mesajul de urgență: /contact (lângă datele de contact) și footer (toate paginile).
+ * 112 funcționează în toate statele UE și în Marea Britanie (alături de 999).
+ * Ton calm, fără alarmă (CLAUDE.md, regula 4).
+ */
+export const URGENTA =
+  'În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie).';

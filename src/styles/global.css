@@ -581,3 +581,7 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 
 /* /contact: butonul spre calendar (singurul link direct spre calendar din site) */
 .contact-calendar { margin: var(--s-3) 0 var(--s-2); }
+
+/* Mesajul de urgență (112): vizibil, calm, fără culoare de alarmă */
+.contact-urgenta { margin-top: var(--s-3); padding: var(--s-2) var(--s-3); border-left: 3px solid var(--sage); background: var(--white); font-size: var(--fs-small); color: var(--text); max-width: var(--measure); }
+.foot-urgenta { font-size: var(--fs-small); color: var(--c-footer-text); margin-bottom: var(--s-3); max-width: 60em; }
