@@ -115,7 +115,8 @@ Textele provizorii din pagini se marchează cu `<Provizoriu id="…" />` (coment
 
 ## Ce se schimbă la lansare
 
-`isLive = true` în `src/site.config.ts`. Elimină automat `noindex`, comută `CTA_LABEL` pe
-textul de programare și activează verificările stricte din gardă. Nu-l comuta înainte ca
+`isLive = true` în `src/site.config.ts`. Elimină automat `noindex`, comută textele de pe
+`/contact` (H1, paragraf, description) pe varianta de programare și activează verificările
+stricte din gardă. Nu-l comuta înainte ca
 placeholderele să fie completate, contactul să fie real și testat, credențialele verificate
 și fotografiile reale la locul lor.

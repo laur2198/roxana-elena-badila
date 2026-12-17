@@ -11,6 +11,7 @@ import CumLucram from '../components/home/CumLucram.astro';
 import Interviu from '../components/home/Interviu.astro';
 import IntrebariFrecvente from '../components/home/IntrebariFrecvente.astro';
 import DinArticole from '../components/home/DinArticole.astro';
+import ContactCta from '../components/ContactCta.astro';
 import { siteConfig } from '../site.config';
 import { FAQ_HOME } from '../lib/proces';
 import { faqSchema } from '../lib/schema';
@@ -28,5 +29,8 @@ import '../styles/home.css';
   <CumLucram />
   <Interviu />
   <IntrebariFrecvente />
+  <!-- Al doilea buton de acțiune, în a doua jumătate a paginii (pe mobil, coperta e departe).
+       Fundal --sage-light (sec-alt): separat de întrebări (alb) și de articole (--bg). -->
+  <ContactCta alt={true} eyebrow={false} />
   <DinArticole />
 </Base>

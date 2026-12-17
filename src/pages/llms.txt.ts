@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { siteConfig, isLive, PROVISIONAL } from '../site.config';
-import { SERVICES } from '../consts';
+import { SERVICES, ONLINE_PAGE } from '../consts';
 import { absoluteUrl } from '../lib/url';
 
 /**
@@ -53,6 +53,7 @@ Anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și difi
 - Acasă: ${abs('/')}
 - Despre mine: ${abs('/despre')}
 - Servicii: ${abs('/servicii')}
+- ${ONLINE_PAGE.label}: ${abs(ONLINE_PAGE.path)}
 - Blog: ${abs('/blog')}
 - Contact: ${abs('/contact')}
 

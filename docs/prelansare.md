@@ -797,3 +797,144 @@ Branch din `develop` (`3c5005a`). Am măsurat pe build-ul de preview, servit loc
 
 `inainte-…` / `dupa-…`, pentru `home` și `despre`, la `1440` (redus la 960px lățime) și `375`,
 pe pagină întreagă.
+
+## 15. Claritate și CTA (`fix/claritate-cta`, 17.12.2026)
+
+Branch din `develop` (`8f5854c`), câte un commit pe punct:
+
+| Commit | Punct |
+| --- | --- |
+| `e8d6784` | 1. CTA unic |
+| `86d9893` | 2. Urgență (112) |
+| `3fb31ca` | 3. Cartonașe |
+| `e7d3620` | 5. „Ședințe online” |
+
+Punctul 4 (genul) e doar în acest raport.
+
+### 1. Un singur CTA
+
+- **`CTA_LABEL`** e acum constanta „Programează o primă discuție” (nu mai depinde de `isLive`).
+- **Ținta e `/contact/` peste tot:** header, copertă (nu mai duce direct în calendar), blocul
+  verde, `ContactCta` (finalul paginilor), paginile de serviciu, articolele, 404. Verificat pe
+  HTML: **31 de butoane, toate „Programează o primă discuție” → `/contact/`**. Etichetele vechi
+  apar pe 0 pagini.
+- **Scoase:** „Vezi tarife și programări” (blocul verde) și „Cum luăm legătura”. Am scos și
+  marcajele PROVIZORIU ale butoanelor din copertă și din blocul verde: eticheta și ținta sunt
+  acum decise.
+- **Homepage:** `ContactCta` nou, între „Întrebări frecvente” (alb) și „Din articole” (`--bg`), pe
+  `--sage-light`, **fără eyebrow** (prop nou, `eyebrow={false}`).
+- **`/contact`:**
+  - „Alege o oră în calendar” e butonul principal (`.btn`) și **singurul link direct spre
+    calendar** din site;
+  - e-mailul rămâne alternativa („pentru întrebări înainte de programare”), inclusiv pentru față
+    în față.
+- **H1, paragraful și description de pe `/contact` depind de `isLive`:**
+  - `false`: textele de acum („Programările se deschid în curând”…);
+  - `true`: „Programează o primă discuție” / „Alege o oră pentru o discuție online sau scrie-mi pe
+    e-mail, dacă ai întâi o întrebare.” / „Programează o primă discuție online cu Roxana Elena
+    Bădilă sau scrie-i pe e-mail. Față în față în Brașov, la cerere.”, marcate `<Provizoriu>`.
+
+  **Test:** build local cu `isLive = true`. Garda e în modul LANSAT, iar regulile WHEN_LIVE au
+  găsit **0** potriviri. `/contact` și `llms.txt` n-au conținut nicio frază „Programările se
+  deschid / nu sunt încă deschise”. Am revenit la `false` înainte de commit.
+- **CLAUDE.md, „Ce se schimbă la lansare”:** „comută `CTA_LABEL`” → „comută textele de pe
+  `/contact` (H1, paragraf, description)”.
+
+### 2. Mesajul de urgență
+
+„În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și
+în Marea Britanie).”
+- O singură sursă: `URGENTA`, în `src/consts.ts`.
+- Pe `/contact`, sub datele de contact, cu chenar `--sage` (fără roșu, fără icon de alarmă).
+- În footer, pe toate cele 15 pagini.
+- Faptul e verificat: 112 funcționează în toate statele UE și în Marea Britanie (alături de 999).
+
+### 3. Cartonașele: eticheta și o coloană sub 600px
+
+**Cauza:** eticheta („02 · Dor de casă”) era poziționată absolut (`top`, `right: 56px`) peste
+spate, iar gândul începea fix la 52px. Când eticheta se rupea pe 2–5 rânduri, acoperea gândul.
+
+**Corecția:**
+- **Eticheta e în flux.** Are `min-height` = banda de închidere (52px) minus padding și
+  `margin-right: 40px` pentru ×. Gândul începe mereu sub ea și sub bandă.
+- **Sub 600px:**
+  - **o singură coloană**;
+  - cele închise sunt rânduri compacte (număr + titlu pe un rând, minimum 56px);
+  - cel deschis crește cât textul, fără `grid-row: span 2`.
+- **De la 600px:** două coloane, cu cel deschis pe două rânduri, ca înainte.
+- Ordinea 01–05 rămâne ordinea DOM. **Fără JS:** toate cele 5 gânduri sunt vizibile, în ordinea
+  01–05 (verificat la 375px, cu JavaScript dezactivat).
+
+**Măsurat:** fiecare cartonaș deschis pe rând, la 320, 375, 390, 430, 599, 600, 768, 1100 și 1440,
+adică 45 de combinații.
+
+| | Suprapuneri etichetă ∩ gând | etichetă ∩ × | Banda de închidere | Gând sub bandă |
+| --- | --- | --- | --- | --- |
+| Înainte (`8f5854c`) | **21 / 45** (toate 5 la 320 și 375; #4 la 430–1440, inclusiv 1100 și 1440) | 0 | 52px | 0 |
+| După | **0 / 45** | **0 / 45** | **52px** minimum (≥ 44px) | 0 |
+
+Lățimea cartonașului deschis, după: 272px la 320, 327px la 375, 342px la 390, 381px la 430,
+543px la 599, 266px la 600 (două coloane).
+
+Capturi în `docs/prelansare/cta/`:
+- `cartonase-inainte-…` / `cartonase-dupa-…`, la 320/375/390 (#2 deschis) și la 1440 (#4 deschis).
+
+### 4. Genul: forme la masculin adresate cititorului (doar listă, nimic modificat)
+
+| # | Unde | Text acum | Propunere fără acord de gen |
+| --- | --- | --- | --- |
+| 1 | `Interviu.astro` (homepage, citatul), marcat provizoriu | „Terapia nu înseamnă să fii **reparat**. Înseamnă să fii, în sfârșit, **ascultat**.” | „Terapia nu înseamnă să te repare cineva. Înseamnă ca, în sfârșit, cineva să te asculte.” |
+| 2 | `despre.astro` (citatul din primul ecran) | „Îți ofer un spațiu în care să fii **ascultat** și **ajutat** să mergi acolo unde e nevoie — în ritmul tău.” | „Îți ofer un spațiu în care te ascult și te ajut să mergi acolo unde e nevoie — în ritmul tău.” |
+| 3 | `lib/proces.ts`, pasul 04 (`/contact`, „Cum decurge”) | „…rărim întâlnirile și încheiem când te simți **pregătit**.” | „…rărim întâlnirile și încheiem când simți că a venit momentul.” |
+| 4 | `services-content.ts`, Psihoterapie individuală, pasul „Consolidare” | idem | idem |
+| 5 | `lib/proces.ts`, FAQ „De ce am nevoie pentru o ședință online?” (homepage, `/contact`, **FAQPage** pe homepage) | „…un spațiu privat, în care să nu fii **întrerupt**.” | „…un spațiu privat, în care nu te întrerupe nimeni.” |
+| 6 | `services-content.ts`, Ședințe online, același FAQ | idem | idem |
+| 7 | articolul „Diferența dintre psiholog, psihoterapeut și psihiatru”, finalul | „Dacă nu ești **sigur** ce ți se potrivește…” | „Dacă nu știi încă ce ți se potrivește…” |
+
+**Neutre deja**, verificate și lăsate:
+- „simți că te-ai blocat” (verb reflexiv, fără acord);
+- „Nu sunt destul” (adverb);
+- „„sigur am greșit cu ceva”” (adverb);
+- „Un singur atac de panică” (despre atac, nu despre cititor);
+- „programarea se ajustează singură”.
+
+**Despre Roxana, nu despre cititor** (de decis separat):
+- `/despre`, finalul: „Crezi că aș putea fi **psihologul** potrivit pentru tine?” (masculin
+  generic, despre ea). Variantă: „Crezi că te-aș putea ajuta?”;
+- `/blog`, meta description: „…scrise de **psihoterapeut**.” Variantă: „…scrise de o
+  psihoterapeută” sau „…scrise de Roxana Elena Bădilă”.
+
+Dacă se schimbă FAQ-ul de la punctul 5, `FAQPage` de pe homepage urmează automat (aceeași sursă,
+`FAQ_HOME`).
+
+### 5. „Ședințe online”: pagină separată, nu serviciu
+
+- **`SERVICES`** are 3 servicii, deci meniul, `/servicii`, coloana Servicii din footer și lista de
+  servicii din `llms.txt` au 3 intrări.
+- **Pagina `/servicii/sedinte-online/`** rămâne la același URL, **fără redirect**.
+  - Constanta nouă `ONLINE_PAGE` dă calea și eticheta „Cum funcționează terapia online”.
+  - **Footer:** e în coloana Navigare.
+  - **Blocul verde:** link **sub faptul „Online”**. Lângă buton rămâne doar „Vezi serviciile”.
+  - **`llms.txt`:** e la „Pagini cheie”.
+- **`/servicii`:**
+  - grila are 3 coloane de la 821px (`.cards-servicii`), un card pe rând sub 821px;
+  - niciun card nu rămâne singur pe rând la nicio lățime. Măsurat la 375, 600, 768, 820 (1+1+1)
+    și la 821, 900, 1024, 1280, 1440 (3 pe rând);
+  - la 821–900px cardurile sunt înguste (236–261px), dar lizibile.
+- **Scoasă:** intrarea `sedinte-online` din `serviceIcons`.
+
+### Verificări
+
+| Ce | Rezultat |
+| --- | --- |
+| GitHub Pages / preview | exit 0 · `check-site-url` 227 URL-uri OK · outline 15 pagini, 167 titluri |
+| Producție (`SITE_URL=https://psihologroxanabadila.ro`) | pică doar pe placeholdere: **74** (înainte 77: −2 marcaje PROVIZORIU ale butoanelor, −1 `[[URL CALENDAR]]` de pe copertă) |
+| CSP (28 de combinații pagină × viewport) | 0 încălcări, 0 erori, 0 cereri eșuate |
+| Outline după JS | 13 pagini, 0 salturi |
+| Link-uri interne de pe homepage | 14 urmate, 0 redirect-uri |
+
+**Capturi** (`docs/prelansare/cta/`):
+- `home-375`, `home-1440`;
+- `contact-375`, `contact-1440`;
+- `servicii-375`, `servicii-768`, `servicii-1440`;
+- cartonașele, înainte și după.

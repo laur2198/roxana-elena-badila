@@ -578,3 +578,16 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .article-autor p { margin: 0; }
 .article-autor-nume { font-weight: 600; }
 .article-autor-titlu, .article-autor-data { font-size: var(--fs-small); color: var(--ink-soft); }
+
+/* /contact: butonul spre calendar (singurul link direct spre calendar din site) */
+.contact-calendar { margin: var(--s-3) 0 var(--s-2); }
+
+/* Mesajul de urgență (112): vizibil, calm, fără culoare de alarmă */
+.contact-urgenta { margin-top: var(--s-3); padding: var(--s-2) var(--s-3); border-left: 3px solid var(--sage); background: var(--white); font-size: var(--fs-small); color: var(--text); max-width: var(--measure); }
+.foot-urgenta { font-size: var(--fs-small); color: var(--c-footer-text); margin-bottom: var(--s-3); max-width: 60em; }
+
+/* /servicii: 3 servicii → 3 coloane pe desktop (niciun card singur pe rând); sub 821px, o coloană
+   (regula .cards din media query-ul mobil). */
+@media (min-width: 821px) { .cards.cards-servicii { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* blocul verde: link sub faptul „Online” */
+.fapt-link { display: inline-block; margin-top: var(--s-1); font-size: var(--fs-small); }

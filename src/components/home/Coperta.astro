@@ -7,7 +7,8 @@
 import { Picture } from 'astro:assets';
 import portret from '../../assets/photos/IMG_9806.JPG';
 import Provizoriu from '../Provizoriu.astro';
-import { siteConfig } from '../../site.config';
+import { siteConfig, CTA_LABEL } from '../../site.config';
+import { withBase } from '../../lib/url';
 ---
 <header class="coperta" id="top">
   <div class="wrap coperta-grid">
@@ -17,8 +18,7 @@ import { siteConfig } from '../../site.config';
       <h1 class="coperta-h1">Nu trebuie să știi exact <em>ce simți</em> ca să începi.</h1>
       <Provizoriu id="home.coperta.subtitlu" />
       <p class="coperta-sub">Pentru românii din țară și din diaspora care simt că ceva nu mai e în echilibru și vor să vorbească despre asta în limba lor.</p>
-      <Provizoriu id="home.coperta.buton (eticheta și link-ul de programare)" />
-      <a class="btn coperta-btn" href={siteConfig.booking.calendarUrl}>Programează o primă discuție</a>
+      <a class="btn coperta-btn" href={withBase('/contact')}>{CTA_LABEL}</a>
       <p class="coperta-cred">{siteConfig.identity.credentialLine}</p>
     </div>
     <div class="coperta-foto">

@@ -139,14 +139,20 @@ html.js .carton-fata, html.js .carton-spate {
   grid-area: 1 / 1; height: 100%;
   -webkit-backface-visibility: hidden; backface-visibility: hidden;
 }
-html.js .carton-spate { transform: rotateY(180deg); padding-top: 52px; }
+html.js .carton-spate { transform: rotateY(180deg); }
 html.js .carton--deschis .carton-rotire { transform: rotateY(180deg); }
 /* fața ascunsă: și invizibilă după rotire (fallback pentru `inert`) */
 html.js .carton-spate { visibility: hidden; transition: visibility 0s linear 500ms; }
 html.js .carton--deschis .carton-spate { visibility: visible; transition: visibility 0s linear 0s; }
 html.js .carton-fata { transition: visibility 0s linear 0s; }
 html.js .carton--deschis .carton-fata { visibility: hidden; transition: visibility 0s linear 500ms; }
-html.js .carton-kicker { display: block; position: absolute; top: var(--s-2); left: var(--s-2); right: 56px; }
+/* Eticheta („02 · Dor de casă”) e în FLUX, nu absolută: dacă se rupe pe mai multe rânduri,
+   împinge gândul în jos în loc să-l acopere. Ocupă cel puțin banda de închidere (52px),
+   deci gândul nu începe niciodată sub bandă; în dreapta are loc rezervat pentru ×. */
+html.js .carton-kicker {
+  display: block; position: static; margin: 0;
+  min-height: calc(52px - var(--s-2)); margin-right: 40px;
+}
 /* × vizual, aliniat cu banda butonului */
 html.js .carton-x {
   display: block; position: absolute; top: 14px; right: 14px; width: 20px; height: 20px;
@@ -167,6 +173,16 @@ html.js .carton--deschis .carton-btn { border-radius: var(--radius) var(--radius
 .carton-btn:focus-visible { outline-offset: 3px; }
 @media (min-width: 900px) {
   html.js .carton { min-height: 9.5rem; }
+}
+/* Sub 600px: o singură coloană (în 2 coloane, cartonașul deschis avea 130–189px).
+   Cele închise sunt rânduri compacte (număr + titlu, minimum 56px); cel deschis crește
+   cât textul, fără span pe două rânduri. Ordinea 01–05 rămâne ordinea DOM. */
+@media (max-width: 599.98px) {
+  .deck { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  html.js .carton { min-height: 56px; }
+  html.js .carton--deschis { grid-row: auto; }
+  html.js .carton-fata { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; padding-block: 12px; }
+  html.js .carton-fata .carton-titlu { font-size: var(--fs-lead); }
 }
 /* mișcare redusă: fără rotire, doar crossfade (regula globală îl face instant) */
 @media (prefers-reduced-motion: reduce) {

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { withBase } from '../lib/url';
+import { CTA_LABEL } from '../site.config';
 ---
 <Base title="Pagina nu a fost găsită (404)" description="Pagina căutată nu există." noindex={true} noCanonical={true}>
   <section class="page-error">
@@ -13,7 +14,7 @@ import { withBase } from '../lib/url';
       </p>
       <div class="page-error-cta">
         <a href={withBase('/')} class="btn"><Icon name="arrow" width={17} height={17} /> Acasă</a>
-        <a href={withBase('/contact')} class="btn btn-ghost">Contact</a>
+        <a href={withBase('/contact')} class="btn btn-ghost">{CTA_LABEL}</a>
       </div>
     </div>
   </section>
