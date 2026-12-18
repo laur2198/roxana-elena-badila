@@ -331,3 +331,39 @@ Aici rămâne H1-ul actual, „Bună, sunt Roxana.”, deci primul ecran diferă
 
 Mă opresc aici, conform condiției (a): V11 pică pe paginile de serviciu, iar repararea cere o decizie de design.
 Pasul 7 (homepage) nu e început.
+
+## Deciziile D31 și D32
+
+**D31:** accepți +150 ms la LCP-ul mobil pe cele 4 pagini de serviciu (1951–1957 ms față de 1802–1807 ms; tabelul
+din pasul 5). Fotografia rămâne vizibilă pe mobil. Este excepția de la criteriul V11 „≤ baseline”.
+
+**D32:** frazele care exclud copiii sunt marcate `<Provizoriu>`, fără să fie rescrise. Producția a trecut de la 80 la
+84 de blocaje. Textul vizibil nu se schimbă (page-compare: identic).
+
+### Frazele marcate
+
+| Pagina | Fraza actuală | Înlocuitorul din v2 (etapa 3) |
+| --- | --- | --- |
+| `/servicii/` | description: „Servicii de psihologie online pentru adulți, de oriunde: …” | `content/services.ts`, `servicesMeta.description` („Psihoterapie CBT pentru adulți, copii și adolescenți, consiliere pentru părinți…”) |
+| `/servicii/` | lead: „Servicii de psihologie și psihoterapie online pentru adulți, de oriunde ai fi — …” | `content/services.ts`, `servicesIndex.lead` („…pentru adulți, copii și părinți…”) |
+| `/servicii/` | cardul Evaluare: „Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare.” | `content/services-evaluare.ts`, `cardText` |
+| `/servicii/evaluare-psihologica/` | H1 „Evaluare psihologică clinică online pentru adulți” (deci și numele din JSON-LD `Service` și din breadcrumb), lead „Evaluare și psihodiagnostic clinic pentru adulți, …”, description „…online pentru adulți, de oriunde, …” | `content/services-evaluare.ts`: `title` („Evaluare psihologică — copii și adulți”), `lead`, `meta.description`; pagina e rescrisă integral în v2 |
+| `/despre/` | „Lucrez doar cu adulți, individual: online sau, în Brașov, față în față, la cerere.” | `content/about.ts`, `aboutApproach.closing` („Lucrez individual cu adulți, cu copii și adolescenți și cu părinți: …”). Atenție: varianta v2 nu mai are „la cerere” (contrazice D22), de corectat în etapa 3. |
+
+### Verificate, nemarcate (v2 păstrează formularea pentru adulți)
+
+| Pagina | Fraza | De ce nu e marcată |
+| --- | --- | --- |
+| `/servicii/psihoterapie-individuala/` | H1, lead, description, cardul și nav-ul „…adulți” | Serviciul rămâne cel pentru adulți; v2 îl numește „Psihoterapie adulți”, iar copiii au pagina lor. |
+| `/servicii/psihoterapie-individuala/` | FAQ: „Lucrez cu adulți pe teme precum…” | Identic în v2 (răspunsul e despre serviciul pentru adulți). |
+| `/servicii/consiliere-psihologica/` | H1 și description „…pentru adulți” | v2 spune explicit că serviciul e doar pentru adulți. |
+| `/servicii/sedinte-online/` | H1 și description „…pentru adulți” | Identice în v2. |
+| Paginile de serviciu, `/contact/` (FAQ) | „Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare.” | Afirmație despre dovezi, nu despre public; identică în v2. |
+| `/despre/` | lead: „Lucrez online cu adulți de oriunde, inclusiv din afara țării; …” | Textul Roxanei, păstrat cuvânt cu cuvânt în v2 („What is hers, word for word”). |
+
+### În afara paginilor mutate (de tratat la pasul 7 sau în etapa 3)
+
+- `site.config.ts`, `defaultDescription`: „Psihoterapie individuală online pentru adulți, …”. Se folosește pe homepage,
+  deci îl verific la pasul 7.
+- `llms.txt`: „Public: adulți” exclude copiii. Nu e o pagină mutată și nu are layout; nu l-am marcat. Se actualizează
+  în etapa 3, odată cu paginile noi (garda nu ar ști să blocheze aici fără un marker vizibil în text).
