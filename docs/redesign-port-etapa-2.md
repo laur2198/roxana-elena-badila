@@ -367,3 +367,73 @@ din pasul 5). Fotografia rămâne vizibilă pe mobil. Este excepția de la crite
   deci îl verific la pasul 7.
 - `llms.txt`: „Public: adulți” exclude copiii. Nu e o pagină mutată și nu are layout; nu l-am marcat. Se actualizează
   în etapa 3, odată cu paginile noi (garda nu ar ști să blocheze aici fără un marker vizibil în text).
+
+## Pasul 7: homepage-ul
+
+Designul `Home.tsx` din v2, pe textele de dinainte (D21). Componente noi în `src/components/site/home/`:
+
+| Secțiunea | Ce s-a portat | Ce NU s-a portat (și de ce) |
+| --- | --- | --- |
+| Coperta (`Hero.astro`) | kicker, H1 cu „ce simți” subliniat roz, subtitlul, butonul, titulatura (`credentialLine`, aceleași cuvinte, pe cele două cartonașe din v2), portretul `IMG_9806` (2:3 întreg, D20, eager + `fetchpriority=high`), filele pastel, eticheta „Aici poți veni așa cum ești.” | Banda de fapte („Online · Fizic: Brașov · …”): text nou + „Fizic” fără „la cerere” (D22). Titlul și subtitlul noi ai Roxanei: etapa 3. |
+| Scrisoarea (`Letter.astro`) | foaia cu linii, ușor rotită, washi, linia de margine, semnătura „Roxana” în Caveat, cu linia care se desenează (doar când secțiunea apare; fără JS sau cu reduced motion, întreagă); titlul „O scrisoare de la Roxana” devine vizibil, ca eyebrow | Fotografia de lângă scrisoare (D6). |
+| Cartonașele (`CardDeck.astro`) | evantaiul (≥1280 px) / teancul de fișe, cartonașul tras pe „masă”, pânza cu fața în jos, pagina goală pentru gândurile nescrise. **Vanilla, tot conținutul în HTML** (în v2, 4 din 5 gânduri lipseau). Link-urile din D23 (`emotii.json`, cu `<Provizoriu>` pe fiecare) | Citatul, „Un prim pas”, notele de siguranță și disclaimerul (texte noi, etapa 3). |
+| Banda închisă (`HowWeWork.astro`) | titlul, cele 4 fapte cu iconițe și `<Provizoriu>`, „Cum funcționează terapia online”, **ambele** acțiuni (v2 o scotea pe cea principală; textul rămâne cel de dinainte) | Faptul „Fizic: Brașov” (D22). |
+| Interviul (`Interview.astro`) | portretul `IMG_9807` (2:3, forma roz în spate), citatul, „Roxana Bădilă, despre de ce face meseria asta” (forma de dinainte), paragraful, „Povestea mea” | — |
+| Întrebări, invitație, articole | `FAQ_HOME` (și `FAQPage`, identic), „Toate întrebările”, `CtaBlock` fără eyebrow, ultimele 3 articole pe rânduri, „Toate articolele” | „Pentru cine lucrez” și teaserul chestionarului (trimit spre pagini din etapa 3). |
+| Mărturiile | nimic de randat (`REVIEWS` gol) | Componenta: titlul și nota de consimțământ din v2 sunt texte noi; vine în etapa 3. `check-config` oprește oricum build-ul dacă apar mărturii fără `reviewsApproved`. |
+
+- **D32 pe homepage:** description-ul (`identity.defaultDescription`, „Psihoterapie individuală online pentru adulți, …”)
+  e marcat `<Provizoriu>`; înlocuitorul din v2: `content/home.ts`, `homeMeta.description`.
+- **Producție:** 80 de blocaje (84 − 5 placeholdere `[[LINK cartonaș]]`, înlocuite de D23, + 1 marker D32 pe homepage).
+- **Diferențe permise pe `/`:** doar reordonări și decor: titlurile cartonașelor stau acum într-o listă, iar gândurile
+  dedesubt (înainte alternau); separatoarele „·” (titulatura, eticheta cartonașelor); acțiunile benzii închise, „Toate
+  întrebările” și „Toate articolele” stau înaintea conținutului lor, ca în v2; numerotarea și data articolelor.
+  JSON-LD și meta: identice.
+- **Toate paginile publice sunt acum pe `Site.astro`:** `check-font-coverage` raportează „layout vechi: 0”.
+- **Defect reparat:** pe mobil, banda de washi acoperea finalul titlului scrisorii. Spațiul de sub titlu e mai mare
+  doar sub 640 px; verificat la 320–1440 px (fără suprapunere).
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+✓ page-check: 14 pagin(i), 320/375/1440 px, cu și fără JS: fără conținut ascuns, fără overflow, fără cuvinte rupte, axe 0
+✓ deck-check: toate verificările trec   (docs/redesign-etapa-2/deck-check.cjs: 375 și 1440 px, mouse, Enter, Space,
+   săgeți cu rotire, Escape cu focusul înapoi, aria-expanded/aria-controls/inert/aria-live, link-urile D23, meniul mobil,
+   reveal, reduced motion fără animație, fără JS: 5 h3, 0 butoane, toate gândurile vizibile)
+/ @375: pixeli diferiți 20.1% · monogramă Δx 0 Δy 0 · / @1440: 16.1% · CTA Δx 2 Δw -2
+```
+
+V5 (`capturi/v2-vs-acum--root-*.webp`): structura primului ecran e cea din v2. Diferă textul (H1-ul actual, nu cel nou
+al Roxanei), lipsa benzii de fapte și fotografia 2:3 în locul ramei 4:5 cu arc.
+
+### V11 pe homepage: ce am găsit
+
+Baza (homepage-ul vechi): FCP 1505 ms, LCP 2479 ms (elementul LCP: H1-ul).
+
+1. **Prima variantă:** FCP 1658 ms (+153), LCP 2480 ms. Cauza: HTML-ul a crescut de la 8 KB la 16,5 KB gz (clasele
+   Tailwind, SVG-urile inline, cartonașele cu tot conținutul). Trece de fereastra TCP inițială (~14,6 KB), iar Lantern
+   simulează un dus-întors în plus pe 4G lent. Fonturile și imaginile încărcate înainte de FCP au, de fapt, mai puțini
+   bytes decât la bază (253 KB față de 270 KB).
+2. **Toate scripturile procesate în fișiere separate + comentariile explicative scoase din HTML:** homepage FCP 1505,
+   LCP 2253–2334 (sub bază), HTML 14,5 KB. Dar celelalte pagini au pierdut 150–300 ms la FCP: cele trei cereri de
+   script intră înaintea primei randări (`/contact/` 903 → 1057, `/servicii/psihoterapie-individuala/` LCP +299).
+   Variantă respinsă.
+3. **Starea commit-uită:** doar scriptul cartonașelor (care există numai pe homepage) e în fișier separat; header-ul
+   și reveal-ul rămân inline. Celelalte pagini au revenit la bază. Homepage-ul are HTML-ul de 15,3 KB gz:
+
+| Pagina | FCP bază | FCP nou | LCP bază | LCP nou |
+| --- | --- | --- | --- | --- |
+| `/` | 1506 | **1656 (+150)** | 2479 | 2404 (−75) |
+| `/contact/` | 903 | 904 | 1802 | 1802 |
+| `/servicii/` | 903 | 906 | 1802 | 1804 |
+| `/servicii/psihoterapie-individuala/` | 907 | 908 | 1804 | 1956 (D31) |
+
+Datele: `docs/redesign-etapa-2/lighthouse-pasul-7.json`. LCP-ul homepage-ului e sub bază și sub 2,5 s. **FCP-ul e cu
+150 ms peste bază**, deci condiția de oprire se aplică. Ca homepage-ul să intre sub fereastra TCP fără să atingă
+celelalte pagini, trebuie tăiați ~900 bytes gz din HTML-ul lui. Singurele bucăți invizibile de mărimea asta sunt
+markerele `<Provizoriu>` (775 bytes gz), care nu se scot. Restul înseamnă schimbări vizibile sau de structură
+(variantele, în raportul de oprire).
+
+## Oprire după pasul 7 (condiția c)
+
+Pasul 7 e făcut. Mă opresc înainte de curățenie (pasul 8) și de îmbinare, cum ai cerut. Decizia deschisă: FCP-ul
+homepage-ului (+150 ms).

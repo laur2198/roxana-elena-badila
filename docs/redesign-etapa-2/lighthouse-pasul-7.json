@@ -1,0 +1,105 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3 rulări; server local cu gzip. A = baza (paginile vechi), B = layout-ul nou după pasul 7. doc = bytes transferați pentru HTML.",
+ "stareFinala": {
+  "_": "După ce doar scriptul cartonașelor rămâne extern (commit-ul final al pasului 7).",
+  "pagini": {
+   "acasa": {
+    "fcpBaza": 1506,
+    "fcpNou": 1656,
+    "lcpBaza": 2479,
+    "lcpNou": 2404,
+    "clsNou": 0.002,
+    "htmlBytes": 15654
+   },
+   "contact": {
+    "fcpBaza": 903,
+    "fcpNou": 904,
+    "lcpBaza": 1802,
+    "lcpNou": 1802,
+    "clsNou": 0,
+    "htmlBytes": 8955
+   },
+   "servicii": {
+    "fcpBaza": 903,
+    "fcpNou": 906,
+    "lcpBaza": 1802,
+    "lcpNou": 1804,
+    "clsNou": 0,
+    "htmlBytes": 9974
+   },
+   "servicii_psihoterapie-individuala": {
+    "fcpBaza": 907,
+    "fcpNou": 908,
+    "lcpBaza": 1804,
+    "lcpNou": 1956,
+    "clsNou": 0,
+    "htmlBytes": 9679
+   }
+  }
+ },
+ "toateScripturileExterne": {
+  "_": "Varianta intermediară, cu toate scripturile procesate externe (respinsă).",
+  "pagini": {
+   "acasa": {
+    "fA": 1506,
+    "fB": 1505,
+    "lA": 2479,
+    "lB": 2253,
+    "cA": "0.001",
+    "cB": "0.002",
+    "doc": 14533,
+    "el": "Nu trebuie să știi exact ce simți "
+   },
+   "blog_atac-de-panica-ce-sa-faci": {
+    "fA": 906,
+    "fB": 1207,
+    "lA": 1804,
+    "lB": 1805,
+    "cA": "0.000",
+    "cB": "0.000",
+    "doc": 9333,
+    "el": "Atac de panică: ce să faci în prim"
+   },
+   "contact": {
+    "fA": 903,
+    "fB": 1057,
+    "lA": 1802,
+    "lB": 1805,
+    "cA": "0.000",
+    "cB": "0.000",
+    "doc": 7948,
+    "el": "Formularul de contact și datele de"
+   },
+   "despre": {
+    "fA": 1354,
+    "fB": 1505,
+    "lA": 2252,
+    "lB": 2253,
+    "cA": "0.000",
+    "cB": "0.000",
+    "doc": 8844,
+    "el": "Sunt psiholog clinician și psihote"
+   },
+   "servicii": {
+    "fA": 903,
+    "fB": 1059,
+    "lA": 1802,
+    "lB": 1803,
+    "cA": "0.000",
+    "cB": "0.000",
+    "doc": 8962,
+    "el": "Servicii de psihologie și psihoter"
+   },
+   "servicii_psihoterapie-individuala": {
+    "fA": 907,
+    "fB": 1204,
+    "lA": 1804,
+    "lB": 2103,
+    "cA": "0.000",
+    "cB": "0.000",
+    "doc": 8666,
+    "el": "Psihoterapie individuală online pe"
+   }
+  }
+ }
+}
