@@ -5,7 +5,7 @@
  *
  *   npm run icons
  *
- * SVG-ul are litera ca path (scripts/build-favicon-svg.py), deci randarea nu depinde
+ * SVG-ul (monograma din redesign v2, decizia D8) are litera ca path, deci randarea nu depinde
  * de fonturile instalate. Rezultatele se versionează.
  *
  * ICO: container cu o singură imagine PNG 32×32 (format valid din Windows Vista; toate
