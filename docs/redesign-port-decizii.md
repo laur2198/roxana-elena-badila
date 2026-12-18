@@ -58,6 +58,7 @@ ce s-a decis și motivul. Planul etapei 1 e la final și **nu e aprobat încă**
 | D16 (Î6) | **`/tarife/` rămâne ascuns până există prețuri.** | Pagina cu „de completat” nu ajută vizitatorul și pică în producție oricum. | Ruta nu se generează până nu există prețuri în `commercial` (flag în `site.config.ts`, în etapa paginii). |
 | D17 (Î14) | **`/chestionar/` intră în sitemap** (și în `llms.txt`). | E o pagină utilă, fără date colectate. | Doar `BreadcrumbList` în JSON-LD. |
 | D18 | **Corectura „Membră a Colegiului Psihologilor din România”** se aplică în etapa în care se mută footer-ul public (și pe /despre/, când se mută pagina). | Greșeală gramaticală existentă („a Colegiul”). | Nu se atinge în etapa 1: footer-ul nou apare doar pe `/dev/site/`. Footer-ul nou citește formularea din config; corectura intră odată cu pagina publică. |
+| D19 | **Garda „link WhatsApp fictiv” prinde doar forma placeholderului:** `/wa\.me\/\d*[Xx]{4,}/` în loc de `/wa\.me\/407/` (`scripts/check-placeholders.mjs`). | Regula veche bloca orice mobil românesc real (toate încep cu +407): cu numărul Roxanei și WhatsApp activ, build-ul ar fi picat. | Numărul real e validat de `check-config.mjs` (E.164). Verificat pe o copie în `/tmp`: `+40722123456` cu WhatsApp trece; `wa.me/407XXXXXXXX` și `wa.me/407xxxxxxxx` pică. Commit `d9c7082`. |
 
 Rămân deschise și **nu se ating în etapa 1**: Î4 (masca de arc), Î7 (drafturi cu `<Provizoriu>`), Î8 (regula 1),
 Î9 (credențiale), Î10 (link-urile cartonașelor), Î12 (treapta H1 a articolelor), Î16 (imaginea OG).

@@ -439,7 +439,10 @@ public/apple-touch-icon.png: PNG image data, 180 x 180, 8-bit/color RGBA, non-in
 
 ## 8. Ce rămâne deschis
 
-1. **Garda `wa\.me/407` (existentă, `check-placeholders.mjs`) blochează orice mobil românesc real cu WhatsApp.**
+1. **Rezolvat după raport (decizia D19, commit `d9c7082`):** garda a fost restrânsă la `/wa\.me\/\d*[Xx]{4,}/`.
+   Pe o copie în `/tmp`, `+40722123456` cu WhatsApp trece (`npm run build`, exit 0, `href="https://wa.me/40722123456"`),
+   iar `wa.me/407XXXXXXXX` și `wa.me/407xxxxxxxx` pică („link WhatsApp fictiv”, exit 1). Textul inițial:
+   **Garda `wa\.me/407` (existentă, `check-placeholders.mjs`) blochează orice mobil românesc real cu WhatsApp.**
    Regula voia să prindă placeholderul fictiv vechi (`wa.me/407XXXXXXXX`), dar prinde orice `+407…`. Propunere:
    restrângerea la `wa\.me\/\d*X{4,}` (cifre urmate de cel puțin patru litere X, adică forma placeholderului), cu numărul real validat oricum de `check-config` (E.164). Nu
    am atins-o: e o gardă existentă și ține de decizia ta.
