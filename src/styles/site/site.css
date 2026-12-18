@@ -1,0 +1,220 @@
+/* =================================================================
+   SISTEMUL NOU DE STILURI (redesign), portat din redesign-rox/src/index.css (v2).
+   Importat DOAR de src/layouts/Site.astro. Procesat de Tailwind prin
+   postcss.config.cjs (limitat la src/styles/site/).
+
+   Nu conține încă: cartonașele, chestionarul, articolele, semnătura animată —
+   intră în etapele lor. Nu încarcă nimic extern (fără Google Fonts).
+   ================================================================= */
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-cream font-sans text-lg text-forest antialiased;
+    line-height: 1.6;
+    font-feature-settings: 'kern', 'liga';
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-forest;
+    font-weight: 400;
+    text-wrap: balance;
+    /* Fără efect cu fișierul Fraunces actual (fără axa SOFT); rămâne pentru decizia de font. */
+    font-variation-settings: 'SOFT' 60;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  ::selection {
+    @apply bg-blush text-forest;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  main:focus {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Cadrul paginii: gutieră fluidă (≈7vw), niciodată sub 20px de margine. */
+  .shell {
+    @apply mx-auto w-full max-w-shell;
+    padding-inline: clamp(1.25rem, 7vw, 7.5rem);
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 font-sans text-eyebrow font-semibold uppercase text-accent;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply block h-px w-7 bg-sage;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-fuchsia px-6 py-3.5 font-sans text-base font-semibold text-cream shadow-paper;
+    transition: transform 200ms theme('transitionTimingFunction.calm'), background-color 200ms, box-shadow 200ms;
+  }
+  .btn-primary:hover {
+    @apply bg-fuchsia-hover shadow-lift;
+    transform: translateY(-2px);
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px theme('colors.forest.DEFAULT / 12%');
+  }
+  .btn-primary svg {
+    transition: transform 200ms theme('transitionTimingFunction.calm');
+  }
+  .btn-primary:hover svg {
+    transform: translateX(3px);
+  }
+
+  .link-quiet {
+    @apply inline-flex items-center gap-2 font-sans text-base font-semibold text-accent underline decoration-accent/30 underline-offset-[0.35em];
+    text-decoration-thickness: 0.08em;
+    transition: color 200ms, text-decoration-color 200ms;
+  }
+  .link-quiet:hover {
+    @apply text-accent-hover decoration-accent;
+  }
+  @media (max-width: 767px) {
+    .link-quiet {
+      min-height: 2.75rem;
+    }
+  }
+  .link-quiet svg {
+    transition: transform 200ms theme('transitionTimingFunction.calm');
+  }
+  .link-quiet:hover svg {
+    transform: translateX(3px);
+  }
+
+  .lead {
+    @apply max-w-measure text-xl text-forest-soft;
+    line-height: 1.55;
+  }
+  .body-copy {
+    @apply max-w-measure text-lg text-forest-soft;
+    line-height: 1.65;
+  }
+
+  .rule {
+    @apply h-px w-full bg-sage/40;
+  }
+
+  /* Hârtie cu linii fine (scrisoarea, cartonașul tras). */
+  .paper-ruled {
+    background-color: theme('colors.cream.light');
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(var(--rule, 2.125rem) - 1px),
+      theme('colors.sage.DEFAULT / 30%') calc(var(--rule, 2.125rem) - 1px),
+      theme('colors.sage.DEFAULT / 30%') var(--rule, 2.125rem)
+    );
+  }
+
+  /* ── Header (src/components/site/Header.tsx + SiteHeader.astro) ──────────────
+     FĂRĂ JS: header-ul nu e sticky, iar pe mobil meniul e o listă simplă sub bară
+     (nimic ascuns, nimic de deschis). CU JS (`html.js`, pus în <head>): header sticky,
+     meniul mobil devine o foaie fixă, închisă până la apăsarea butonului. */
+  .site-header {
+    @apply relative z-40 border-b border-transparent bg-cream;
+    transition: background-color 300ms, border-color 300ms;
+  }
+  html.js .site-header {
+    @apply sticky top-0;
+  }
+  html.js .site-header.is-scrolled {
+    @apply border-sage/35 bg-cream/95 backdrop-blur-md;
+  }
+  /* Fără backdrop-filter cât foaia e deschisă: ar închide foaia fixă în interiorul header-ului. */
+  html.js .site-header.is-open {
+    @apply border-sage/35 bg-cream;
+    backdrop-filter: none;
+  }
+  .site-menu-btn {
+    display: none;
+  }
+  html.js .site-menu-btn {
+    display: grid;
+  }
+  .site-sheet {
+    @apply border-t border-sage/35 bg-cream;
+  }
+  html.js .site-sheet {
+    @apply fixed inset-x-0 bottom-0 overflow-y-auto;
+    top: 4.75rem;
+    overscroll-behavior: contain;
+  }
+  html.js .site-sheet:not(.is-open) {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .site-menu-btn,
+    html.js .site-menu-btn,
+    .site-sheet,
+    html.js .site-sheet {
+      display: none;
+    }
+  }
+  /* Submeniul Servicii (desktop): hover, focus în interior sau butonul deschis. */
+  .site-submenu {
+    @apply invisible translate-y-1 opacity-0;
+    transition: opacity 300ms theme('transitionTimingFunction.calm'), transform 300ms theme('transitionTimingFunction.calm'),
+      visibility 300ms;
+  }
+  .site-drop:hover .site-submenu,
+  .site-drop:focus-within .site-submenu,
+  .site-drop.is-open .site-submenu {
+    @apply visible translate-y-0 opacity-100;
+  }
+  .site-drop:hover .site-drop-chevron,
+  .site-drop.is-open .site-drop-chevron {
+    transform: rotate(180deg);
+  }
+}
+
+/* ── Apariție la scroll (un singur script, src/layouts/Site.astro) ──────────────
+   Ascuns DOAR cu JS și doar sub pliu (scriptul pune `pending`); fără JS sau cu
+   prefers-reduced-motion conținutul e vizibil de la început. */
+html.js [data-reveal='pending'] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+[data-reveal='shown'] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js [data-reveal='pending'] {
+    opacity: 1;
+    transform: none;
+  }
+}

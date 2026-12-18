@@ -1,0 +1,41 @@
+/* =================================================================
+   TOKENURI ALE SISTEMULUI NOU (redesign) — ce nu stă în tailwind.config.cjs.
+
+   FONTURI: SINGURUL LOC. Decizia de font e încă deschisă (D12/D15 în
+   docs/redesign-port-decizii.md); până atunci se folosesc fonturile DEJA
+   self-hosted în repo (src/styles/fonts.css). Tailwind citește variabilele
+   (font-display, font-sans, font-hand), deci schimbarea se face doar aici.
+
+   ACCENT PE SUPRAFAȚĂ: textul de accent (link-uri, eyebrow, numerale, focus)
+   își schimbă nuanța după fundal, ca să rămână AA. Valori RGB (pentru <alpha-value>).
+   ================================================================= */
+
+:root {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Semnătura provizorie (src/styles/signature.css, încărcat doar unde apare). */
+  --font-hand: 'Semnatura', 'Segoe Script', cursive;
+}
+
+/* fucsia pe crem, crem deschis și roz foarte pal */
+:root,
+.bg-cream,
+.bg-cream-light,
+.bg-blush-50,
+.paper-ruled {
+  --accent: 200 30 120;       /* #C81E78 */
+  --accent-hover: 163 23 95;  /* #A3175F */
+}
+/* fucsia închis pe roz pal și salvie deschis */
+.bg-blush,
+.bg-sage-light,
+[class*='bg-blush/'],
+[class*='bg-sage-light/'] {
+  --accent: 181 26 107;       /* #B51A6B */
+  --accent-hover: 163 23 95;
+}
+/* pe verde pădure fucsia nu se citește (1,8:1): roz pal, cu hover crem */
+.bg-forest {
+  --accent: 246 220 231;      /* #F6DCE7 */
+  --accent-hover: 250 247 242; /* #FAF7F2 */
+}
