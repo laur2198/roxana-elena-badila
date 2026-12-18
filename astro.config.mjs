@@ -50,12 +50,13 @@ export default defineConfig({
       // (docs/redesign-port-etapa-2.md, pasul 5). `undefined` = regula implicită a Vite (sub 4 KB → inline),
       // deci CSS-ul paginilor vechi nu se schimbă.
       //
-      // Scripturile procesate (<script> din componente, type=module, deci amânate oricum) ies tot în fișiere
-      // separate: inline, ele împingeau HTML-ul homepage-ului peste fereastra TCP inițială (~14 KB gz), cu un
-      // dus-întors în plus înainte de prima randare (Lighthouse mobil: FCP +150 ms; pasul 7).
+      // Scriptul cartonașelor (doar pe homepage) iese în fișier separat: inline, împingea HTML-ul homepage-ului
+      // mai departe peste fereastra TCP inițială (~14 KB gz). Scripturile header-ului și ale reveal-ului rămân
+      // inline: ca fișiere separate, întârziau prima randare pe toate celelalte pagini (Lighthouse mobil: FCP
+      // +150–300 ms; docs/redesign-port-etapa-2.md, pasul 7).
       assetsInlineLimit: (file) => {
         if (/assets\/fonts\/site\/(caveat-|fraunces-[^/]*-italic-)/.test(file)) return false;
-        if (/\.js$/.test(file)) return false;
+        if (/CardDeck\.astro.*\.js$/.test(file)) return false;
         return undefined;
       },
     },
