@@ -1,0 +1,119 @@
+# Etapa 2 a portului: mutarea paginilor publice pe layout-ul nou
+
+Branch: `redesign/port` (local, fără push) · Planul: `docs/redesign-port-pregatire-etapa-2.md`, partea B ·
+Deciziile: D20–D30 (`docs/redesign-port-decizii.md`). Câte un paragraf pe pas, cu verificările rulate.
+
+**Verificările standard** (B.3 din plan), rulate la fiecare pas:
+
+| Script | Ce verifică |
+| --- | --- |
+| `npm run build` | toate gărzile (inclusiv `check-config` și `check-font-coverage` per layout, D26) |
+| `docs/redesign-etapa-1/assets-snapshot.cjs` | V2: CSS/JS ale paginilor încă nemutate, față de `docs/redesign-etapa-2/baza-assets.json` |
+| `docs/redesign-etapa-2/page-facts.cjs` + `page-compare.cjs` | V6–V9: meta/OG, canonical, JSON-LD, textul din `<main>`/header/footer față de `baza-facts.json`; unicitatea title/description |
+| `docs/redesign-etapa-2/page-check.cjs` | V3, V4, D24: fără JS, axe, overflow și cuvinte rupte la 320/375/1440 px |
+| `docs/redesign-etapa-2/fold-diff.cjs` | V5: primul ecran față de capturile v2 |
+
+## Înainte de pasul 0
+
+### D27: corecția `.reveal` și garda D19 pe `develop`
+
+Branch-ul `fix/reveal-fara-js-garda-whatsapp`, din `develop` (`37779ce`), conține cherry-pick doar pentru `da67de9`
+(`.reveal`) și `d9c7082` (D19). Într-un worktree separat, cu `npm ci` propriu:
+
+```
+$ npm run build
+✓ build-headers: CSP cu 4 hash(uri) de script, 0 de stil, din 15 pagini · …
+✓ check-site-url: 227 URL-uri absolute … · toate link-urile interne cu bară finală
+✓ check-outline: 15 pagini, 167 titluri, fără salturi, câte un <h1>
+✓ check-og: OG 1200×630 55.0 KB (text = config) · foto 800×1200 50.5 KB, fără EXIF
+check-font-coverage: toate caracterele au glifă în fonturile web.
+check-placeholders: fără erori blocante (doar avertismentele de mai sus).
+build exit 0
+$ PRODUCTION_BUILD=1 npm run build
+check-placeholders: 74 problem(e) găsite în dist/        ← exit 1, aceeași listă ca înainte
+$ … wa.me/40722123456 + wa.me/407XXXXXXXX injectate în dist/contact/:
+    găsit : wa.me/407XXXXXXXX
+    motiv : link WhatsApp fictiv                         ← exit 1; numărul real trece
+```
+
+Îmbinat în `develop` (local, fără push): `fb2ba01 Merge branch 'fix/reveal-fara-js-garda-whatsapp' into develop`,
+2 fișiere (`global.css`, `check-placeholders.mjs`). Apoi `develop` → `redesign/port` (`f68788b`), fără diferență
+de conținut. `main` nu a fost atins.
+
+**De știut:** comentariul din garda D19 spune că formatul numărului real e validat de `check-config.mjs`, care pe
+`develop` nu există încă (rămâne în port, D27). Până la îmbinarea portului, comentariul descrie o gardă care vine;
+regula însăși e corectă pe `develop`.
+
+### D28: Fraunces SOFT 60 — adoptat
+
+Instanța din fișierul „full” (`@fontsource-variable/fraunces`), cu SOFT 60 și WONK 1 (valoarea implicită, aceeași
+ca în fișierele „standard”), păstrează opsz și wght (italicul la wght 500):
+
+```
+fraunces-soft60-latin-normal.woff2           66140 B  axe: ['opsz', 'wght']
+fraunces-soft60-latin-ext-normal.woff2        6956 B  axe: ['opsz', 'wght']
+fraunces-soft60-latin-italic-500.woff2       42368 B  axe: ['opsz']
+fraunces-soft60-latin-ext-italic-500.woff2    3808 B  axe: ['opsz']
+total actual 120356 B · total SOFT 60 119272 B · diferență -1084 B (-1.1 KB)
+```
+
+**Adaugă −1 084 B** (e mai mic), deci sub pragul de 30 KB: adoptat (`ece2be2`), doar pe `Site.astro`. Paginile
+vechi rămân pe fișierele lor (V2: identice). Virgula dedesubt e verificată (componenta `commaaccentbelowcmb` în
+Fraunces); captura `docs/redesign-pregatire-etapa-2/virgula-vs-sedila.webp` arată SOFT 60 lângă Fraunces-ul vechi.
+
+## Pasul 0: infrastructura
+
+Commit-uri: `4f3ad30`, `7b43d78`, `31468c6`, `248aab2`.
+
+- **Componentele de conținut** (Preact, statice, 0 JS), în `src/components/site/`: `PageIntro`, `Steps`, `Faq`,
+  `CtaBlock` (evantaiul de cartonașe pe clase, fără `style=`), `Breadcrumbs`, `Eyebrow`.
+- **`Photo.astro`** (D20): `<Picture>` 2:3, colțuri de 12 px, fotografia întreagă, arcul (contur sau roz pal) în
+  spate, `aria-hidden`.
+- **`Words`:** cuvintele cu cratimă care au o parte de cel mult 4 litere (clitice și articole: „să-ți”, „într-o”,
+  „site-ului”) nu se rup la capăt de rând. Compusele lungi („cognitiv-comportamentală”) se pot rupe la cratimă,
+  altfel ar ieși din ecran la 320 px.
+- **Treapta `display-article`** (32–44 px, D24).
+- **Footer:** „Membră a Colegiului Psihologilor din România (COPSI)” (D18), din câmpul nou
+  `professional.copsiMembershipGenitive`.
+- **Submeniul Servicii:** `aria-label`-ul lui e acum „Servicii” (textul existent). Formularea din etapa 1 nu exista
+  în Astro (D21).
+- **Pagina `/dev/componente/`** randează componentele cu cele mai lungi titluri reale ale site-ului.
+- **`check-font-coverage` per layout și blocantă** (D26): `<html data-layout="site">` pe `Site.astro`. Demonstrația,
+  pe o copie în `/tmp/guard-fonts`:
+
+```
+### 1) „½” (U+00BD) pe o pagină din layout-ul VECHI: Inter are glifa, deci trece
+check-font-coverage: toate caracterele au glifă în fonturile layout-ului lor.
+exit=0
+### 2) aceeași pagină marcată data-layout="site": Instrument Sans nu are „½” → pică
+✗ check-font-coverage: 1 caracter(e) fără glifă în fonturile layout-ului lor (s-ar desena cu fontul de rezervă)
+  [layout nou] „½” U+00BD — lipsește din: Instrument Sans normal · 1 pagină
+      /despre/  (dist/despre/index.html, ×1)  …Despre mine ½ Bună, sunt Roxana. Sunt p…
+Build oprit. Înlocuiește caracterul în sursă sau adaugă-l în fontul layout-ului (build-fonts*.py).
+exit=1
+### 3) „Ł ó ź” (latin-ext nesubsetat) pe o pagină din layout-ul VECHI → pică în continuare
+✗ check-font-coverage: 2 caracter(e) fără glifă în fonturile layout-ului lor (s-ar desena cu fontul de rezervă)
+  [layout vechi] „Ł” U+0141 — lipsește din: Inter normal, Fraunces normal, Fraunces italic · 1 pagină
+  [layout vechi] „ź” U+017A — lipsește din: Inter normal, Fraunces normal, Fraunces italic · 1 pagină
+exit=1
+```
+
+- **Instrumentele de verificare** (tabelul de sus) și **baza** (`baza-facts.json`, `baza-assets.json`), luate
+  înaintea oricărei mutări.
+- **Declarația `*.JPG`** (`src/env.d.ts`, D29 adus înainte, ca paginile mutate să nu adune erori de tip):
+  `astro check` scade de la 6 la 1 eroare (rămâne Buffer/Response, pentru pasul 8).
+
+**Verificări:**
+
+```
+$ npm run build                          → exit 0, 17 pagini, toate gărzile verzi
+V2: paginile vechi IDENTICE cu baza: 14
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza …; fără title/description duplicate
+$ page-check /dev/componente/ /dev/site/
+/dev/componente/  H1 „Evaluare psihologică clinică online pentru adulți” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+/dev/site/  H1 „Sistemul nou: fundația” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+✓ page-check: 2 pagin(i), 320/375/1440 px, cu și fără JS: fără conținut ascuns, fără overflow, fără cuvinte rupte, axe 0
+```
+
+Prima rulare a prins două probleme, corectate înainte de commit: overflow-ul de 27 px la 320 px venea din cardurile
+de logo de pe `/dev/site/` (doar pagina de dezvoltare), iar „site-|ului” era rupt într-un `.lead` (de aici `Words`).
