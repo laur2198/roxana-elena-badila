@@ -109,7 +109,10 @@ const ALWAYS = [
 
   // Canale de contact false.
   { re: /407XXXXXXXX/g, why: 'număr de telefon fictiv' },
-  { re: /wa\.me\/407/g, why: 'link WhatsApp fictiv' },
+  // Doar forma placeholderului (cifre urmate de X-uri, ex. wa.me/407XXXXXXXX). Un număr real,
+  // inclusiv orice mobil românesc (+407…), trece: formatul lui e validat de check-config.mjs (E.164).
+  // Regula veche, /wa\.me\/407/, bloca orice mobil românesc real (decizia D19).
+  { re: /wa\.me\/\d*[Xx]{4,}/g, why: 'link WhatsApp fictiv' },
   { re: /mailto:\[\[/g, why: 'mailto cu placeholder' },
   { re: /web3forms|access_key/gi, why: 'formular fără cheie configurată' },
 
