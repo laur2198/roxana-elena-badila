@@ -3,8 +3,8 @@
 Fonturile SISTEMULUI NOU (redesign, src/styles/site/), self-hosted. Decizia de font din
 18.12.2026: Instrument Sans (corp), Fraunces (titluri), Caveat (doar semnătura „Roxana”).
 
-Separat de scripts/build-fonts.py, care generează fonturile paginilor existente: acela
-nu se rulează din nou, ca fonturile paginilor vechi să rămână byte cu byte la fel.
+(Fonturile paginilor vechi, Inter + Fraunces fără SOFT, și scriptul lor, build-fonts.py, au fost
+șterse la curățenia din etapa 2 a portului.)
 
 Sursa: pachetele @fontsource (devDependencies, versiuni fixe; licență OFL-1.1).
 Rezultatul se commitează în src/assets/fonts/site/, deci build-ul Astro NU depinde de Python.
@@ -24,7 +24,7 @@ Ce produce:
                     Decizia D28: SOFT se adoptă doar dacă adaugă sub 30 KB; instanța e de fapt cu
                     ~1 KB MAI MICĂ decât fișierele actuale (opsz + wght, fără SOFT).
 
-latin-ext REDUS, ca în build-fonts.py: Ă ă Ș ș Ț ț + variantele cu sedilă Ş ş Ţ ţ, câte există
+latin-ext REDUS: Ă ă Ș ș Ț ț + variantele cu sedilă Ş ş Ţ ţ, câte există
 în font (Instrument Sans nu are Ţ ţ; sedilele sunt oricum respinse de gardă în dist/).
 
 Verificări (scriptul se oprește cu eroare):

@@ -1,7 +1,7 @@
 /**
  * Invitația de final („Hai să facem primul pas împreună”) pe un panou roz pal, cu un mic teanc de
- * cartonașe decorative. Portat din redesign v2 (CtaBlock.tsx): textele implicite sunt cele din
- * components/ContactCta.astro; evantaiul de cartonașe pe clase fixe (fără style=, CSP).
+ * cartonașe decorative. Portat din redesign v2 (CtaBlock.tsx): textele implicite sunt cele ale
+ * vechiului ContactCta.astro; evantaiul de cartonașe pe clase fixe (fără style=, CSP).
  */
 import { CTA_LABEL } from '../../site.config';
 import { ButtonLink } from './ButtonLink';

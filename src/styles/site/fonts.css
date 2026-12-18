@@ -4,12 +4,11 @@
    Caveat (doar semnătura „Roxana”). Familia folosită se alege DOAR în
    tokens.css (--font-body, --font-display, --font-hand).
 
-   Inclus prin @import în site.css, deci doar paginile de pe Site.astro îl
-   primesc. Paginile vechi rămân pe src/styles/fonts.css (Inter + Fraunces).
+   Inclus prin @import în site.css (singurul CSS al site-ului).
 
    Toate în src/assets/fonts/site/, generate de scripts/build-fonts-site.py
    (care verifică și unicode-range de mai jos). Fraunces: instanță cu SOFT 60
-   (decizia D28), separată de fișierele paginilor vechi.
+   (decizia D28).
    latin-ext e REDUS la Ă ă Ș ș Ț ț (+ variantele cu sedilă, unde există).
    ================================================================= */
 

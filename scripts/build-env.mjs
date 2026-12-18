@@ -1,7 +1,7 @@
 /**
  * Sursa unică pentru „este build de producție?”. Folosit de:
  *   - scripts/check-placeholders.mjs (placeholderele blochează doar în producție)
- *   - src/pages/dev/[pagina].astro (paginile /dev/ nu se generează în producție)
+ *   - src/pages/dev/site/ și dev/componente/ (paginile /dev/ nu se generează în producție)
  *
  * Producție = oricare dintre:
  *   CF_PAGES_BRANCH=main                     Cloudflare Pages, branch-ul de producție

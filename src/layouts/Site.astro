@@ -1,11 +1,10 @@
 ---
 /**
- * Layout-ul sistemului nou (redesign). Rulează în PARALEL cu layouts/Base.astro: paginile trec
- * pe el una câte una (docs/redesign-port-decizii.md, planul de port). Importă DOAR CSS-ul nou
- * (src/styles/site/site.css, care include src/styles/site/fonts.css), deci global.css / home.css nu ajung pe paginile lui și invers.
+ * Layout-ul tuturor paginilor (sistemul de stiluri din redesign; docs/redesign-port-decizii.md).
+ * Importă singurul CSS al site-ului: src/styles/site/site.css (care include src/styles/site/fonts.css).
  *
- * `<head>`-ul e același ca în Base.astro: SEO, JSON-LD global (WebSite + Person), markerii
- * PROVISIONAL, iconițe, preload de fonturi. Scripturile inline sunt hash-uite automat în CSP.
+ * `<head>`: SEO, JSON-LD global (WebSite + Person), markerii PROVISIONAL, iconițe, preload de
+ * fonturi. Scripturile inline sunt hash-uite automat în CSP.
  */
 // Fonturile (src/styles/site/fonts.css) sunt incluse prin @import în site.css.
 import '../styles/site/site.css';
@@ -50,7 +49,7 @@ const {
   extraSchema = [],
 } = Astro.props;
 
-// Ca în Base.astro: Person e emisă global; paginile nu o mai adaugă în extraSchema.
+// Person e emisă global, aici; paginile nu o mai adaugă în extraSchema.
 const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
 ---
 <!DOCTYPE html>

@@ -1,6 +1,5 @@
 /**
- * Acasă / [părinți…] / pagina curentă. Aceleași `items` ca components/Breadcrumbs.astro (și ca
- * breadcrumbSchema din lib/schema.ts). Portat din redesign v2 (Breadcrumbs.tsx).
+ * Acasă / [părinți…] / pagina curentă. Aceleași `items` ca breadcrumbSchema din lib/schema.ts. Portat din redesign v2 (Breadcrumbs.tsx).
  */
 import { withBase } from '../../lib/url';
 

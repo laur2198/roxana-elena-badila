@@ -1,20 +1,19 @@
 #!/usr/bin/env node
 /**
- * Verificare de acoperire a fonturilor, PER LAYOUT (decizia D26, docs/redesign-port-decizii.md).
- * OPREȘTE build-ul (exit 1) dacă un caracter din textul vizibil nu are glifă în fonturile
- * layout-ului paginii. (Până la D26 doar lista, cu exit 0.)
- *
- *   layout vechi  (layouts/Base.astro)              → src/assets/fonts/coverage.json
- *   layout nou    (layouts/Site.astro, <html data-layout="site">) → src/assets/fonts/site/coverage.json
+ * Verificare de acoperire a fonturilor (decizia D26, docs/redesign-port-decizii.md).
+ * OPREȘTE build-ul (exit 1) dacă un caracter din textul vizibil nu are glifă în fonturile site-ului
+ * (src/assets/fonts/site/coverage.json). Toate paginile sunt pe layouts/Site.astro
+ * (<html data-layout="site">); o pagină fără acest atribut oprește și ea build-ul.
+ * (Până la curățenia din etapa 2 exista și un layout vechi, cu fonturile lui.)
  *
  * Scanează textul vizibil din dist/**\/*.html (fără <script>, <style>,
  * comentarii și atribute) și raportează orice caracter pentru care fonturile
  * web servite NU au glifă, deci browserul îl desenează cu fontul de rezervă
  * (Georgia / system-ui).
  *
- * „Servit” = codepoint-urile din src/assets/fonts/coverage.json: cmap-ul
- * fiecărui fișier ∩ unicode-range-ul lui din fonts.css (generat de
- * scripts/build-fonts.py). latin-ext e redus la Ă ă Ș ș Ț ț + Ş ş Ţ ţ, deci
+ * „Servit” = codepoint-urile din src/assets/fonts/site/coverage.json: cmap-ul
+ * fiecărui fișier ∩ unicode-range-ul lui din src/styles/site/fonts.css (generat de
+ * scripts/build-fonts-site.py). latin-ext e redus la Ă ă Ș ș Ț ț + Ş ş Ţ ţ, deci
  * orice alt caracter latin-ext (ł, ő, č…) apare aici.
  *
  * Semnătura (font separat, doar „Roxana”) nu e verificată. Paginile interne din
@@ -24,7 +23,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
-const COVERAGE = { base: 'src/assets/fonts/coverage.json', site: 'src/assets/fonts/site/coverage.json' };
+const COVERAGE = { site: 'src/assets/fonts/site/coverage.json' };
 
 if (!existsSync(DIST)) {
   console.error(`check-font-coverage: lipsește ${DIST}/. Rulează întâi "astro build".`);
@@ -35,7 +34,7 @@ for (const [layout, file] of Object.entries(COVERAGE)) {
   if (!existsSync(file)) { console.error(`check-font-coverage: lipsește ${file} (layout ${layout}).`); process.exit(1); }
   SETS[layout] = Object.fromEntries(Object.entries(JSON.parse(readFileSync(file, 'utf8')).families).map(([k, v]) => [k, new Set(v)]));
 }
-const layoutOf = (html) => ((html.match(/<html[^>]*\sdata-layout="([^"]+)"/) || [])[1] === 'site' ? 'site' : 'base');
+const layoutOf = (html) => (html.match(/<html[^>]*\sdata-layout="([^"]+)"/) || [])[1] ?? 'fără layout';
 
 function walk(dir, out = []) {
   for (const e of readdirSync(dir)) {
@@ -63,12 +62,14 @@ const pageOf = (file) => '/' + relative(DIST, file).replace(/\\/g, '/').replace(
 
 const found = new Map(); // `${layout}:${cp}` → { layout, cp, missingIn, pages: Map(page → {file, n, ctx}) }
 const files = walk(DIST);
-const perLayout = { base: 0, site: 0 };
+let pages = 0;
+const noLayout = [];
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
   const layout = layoutOf(html);
-  perLayout[layout]++;
   const sets = SETS[layout];
+  if (!sets) { noLayout.push(relative(process.cwd(), file).replace(/\\/g, '/')); continue; }
+  pages++;
   const text = visibleText(html);
   let i = 0;
   for (const ch of text) {
@@ -89,16 +90,20 @@ for (const file of files) {
 }
 
 const desc = (l) => Object.entries(SETS[l]).map(([k, v]) => `${k} ${v.size}`).join(' · ');
-console.log(`check-font-coverage: ${files.length} pagini HTML · layout vechi: ${perLayout.base} (${desc('base')}) · layout nou: ${perLayout.site} (${desc('site')}) codepoint-uri servite`);
+console.log(`check-font-coverage: ${pages} pagini HTML (${desc('site')} codepoint-uri servite)`);
+if (noLayout.length) {
+  console.error(`\n✗ check-font-coverage: ${noLayout.length} pagin(i) fără <html data-layout="site">: ${noLayout.join(', ')}\n`);
+  process.exit(1);
+}
 if (found.size === 0) {
-  console.log('check-font-coverage: toate caracterele au glifă în fonturile layout-ului lor.');
+  console.log('check-font-coverage: toate caracterele au glifă în fonturile site-ului.');
   process.exit(0);
 }
-console.error(`\n✗ check-font-coverage: ${found.size} caracter(e) fără glifă în fonturile layout-ului lor (s-ar desena cu fontul de rezervă)\n`);
-for (const { layout, cp, missingIn, pages } of [...found.values()].sort((a, b) => a.cp - b.cp)) {
+console.error(`\n✗ check-font-coverage: ${found.size} caracter(e) fără glifă în fonturile site-ului (s-ar desena cu fontul de rezervă)\n`);
+for (const { cp, missingIn, pages } of [...found.values()].sort((a, b) => a.cp - b.cp)) {
   const u = 'U+' + cp.toString(16).toUpperCase().padStart(4, '0');
-  console.error(`  [${layout === 'site' ? 'layout nou' : 'layout vechi'}] „${String.fromCodePoint(cp)}” ${u} — lipsește din: ${missingIn.join(', ')} · ${pages.size} pagin${pages.size === 1 ? 'ă' : 'i'}`);
+  console.error(`  „${String.fromCodePoint(cp)}” ${u} — lipsește din: ${missingIn.join(', ')} · ${pages.size} pagin${pages.size === 1 ? 'ă' : 'i'}`);
   for (const [pg, { file, n, ctx }] of pages) console.error(`      ${pg}  (${file}, ×${n})  …${ctx}…`);
 }
-console.error('\nBuild oprit. Înlocuiește caracterul în sursă sau adaugă-l în fontul layout-ului (build-fonts*.py).\n');
+console.error('\nBuild oprit. Înlocuiește caracterul în sursă sau adaugă-l în fonturile site-ului (scripts/build-fonts-site.py).\n');
 process.exit(1);

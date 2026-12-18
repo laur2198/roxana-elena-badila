@@ -1,13 +1,10 @@
 /* =================================================================
-   SISTEMUL NOU DE STILURI (redesign), portat din redesign-rox/src/index.css (v2).
-   Importat DOAR de src/layouts/Site.astro. Procesat de Tailwind prin
-   postcss.config.cjs (limitat la src/styles/site/).
+   SISTEMUL DE STILURI AL SITE-ULUI (redesign), portat din redesign-rox/src/index.css (v2).
+   Importat de src/layouts/Site.astro. Procesat de Tailwind prin postcss.config.cjs.
 
    Nu conține încă chestionarul (etapa 3). Nu încarcă nimic extern (fără Google Fonts).
    ================================================================= */
-/* Fonturile sistemului nou intră prin @import, nu ca import separat în layout: un modul CSS
-   comun cu Base.astro ar fi scos într-un chunk partajat și ar fi schimbat CSS-ul paginilor
-   existente. src/styles/site/fonts.css e propriu sistemului nou. */
+/* Fonturile și tokenurile intră prin @import: un singur fișier CSS pe pagină. */
 @import './fonts.css';
 @import './tokens.css';
 

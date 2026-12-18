@@ -63,7 +63,7 @@ export interface SiteConfig {
     /**
      * `<meta name="theme-color">` — bara browserului pe mobil. Un atribut HTML
      * nu poate citi o proprietate CSS, deci valoarea e duplicată manual din
-     * `--bg` (src/styles/tokens.css). Se schimbă împreună.
+     * `cream.DEFAULT` (tailwind.config.cjs), fundalul paginilor. Se schimbă împreună.
      */
     readonly themeColor: string;
   };
@@ -173,7 +173,7 @@ export const siteConfig = {
     locale: 'ro_RO',
     city: 'Brașov',
     country: 'România',
-    themeColor: '#FAF7F2', // = --bg
+    themeColor: '#FAF7F2', // = cream.DEFAULT (tailwind.config.cjs)
   },
 
   contact: {
@@ -282,7 +282,7 @@ export const CTA_LABEL = 'Programează o primă discuție';
 /**
  * Câmpuri din config cu valoare PROVIZORIE: faptul e verificat (ex. titulatura, în
  * Registrul Unic COPSI), dar formularea exactă n-a ales-o încă Roxana.
- * `layouts/Base.astro` emite pentru fiecare un comentariu `<!-- [[PROVIZORIU: …]] -->`
+ * `layouts/Site.astro` emite pentru fiecare un comentariu `<!-- [[PROVIZORIU: …]] -->`
  * pe toate paginile, deci build-ul de PRODUCȚIE pică până când lista e goală
  * (garda: scripts/check-placeholders.mjs). Valorile rămân lizibile, fără paranteze,
  * pentru că alimentează JSON-LD.
