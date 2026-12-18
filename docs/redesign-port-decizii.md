@@ -48,6 +48,20 @@ ce s-a decis și motivul. Planul etapei 1 e la final și **nu e aprobat încă**
 | (F.7.10) | „Membră a Colegiul…” → „Membră a Colegiului…” (în ambele surse). | conținut | Corectură gramaticală; o aplic doar cu acordul tău. |
 | (D5) | Ce înseamnă „completat” pentru `phoneDisplay` (vezi planul, punctul 3). | gărzi | Șir gol = fără telefon (nimic randat); `[[…]]` nu mai e permis în aceste două câmpuri. |
 
+## Deciziile din 18.12.2026 (a doua tranșă)
+
+| # | Decizia | Motivul | Consecințe pentru implementare |
+| --- | --- | --- | --- |
+| D13 | **Planul etapei 1 e aprobat** așa cum e scris mai jos (commit `38fa651`). | — | Commit-uri mici, câte unul pe pas logic. Fără push. |
+| D14 | **Telefon: „șir gol = fără telefon”.** Telefonul e opțional la lansare; e-mailul rămâne obligatoriu. | Nu toți terapeuții oferă telefon; un câmp gol nu trebuie să blocheze lansarea. | `contact.phoneDisplay: ''` și `contact.phoneE164: ''` = nimic randat. `[[…]]` nu mai e permis în aceste câmpuri (garda `check-config`). |
+| D15 | **Fonturile rămân cele actuale din repo** (Fraunces opsz+wght, Inter, semnătura provizorie). Nu se face self-host la nimic nou. | Decizia de font vine separat (D12). | Tokenurile de font stau doar în `src/styles/site/tokens.css`. |
+| D16 (Î6) | **`/tarife/` rămâne ascuns până există prețuri.** | Pagina cu „de completat” nu ajută vizitatorul și pică în producție oricum. | Ruta nu se generează până nu există prețuri în `commercial` (flag în `site.config.ts`, în etapa paginii). |
+| D17 (Î14) | **`/chestionar/` intră în sitemap** (și în `llms.txt`). | E o pagină utilă, fără date colectate. | Doar `BreadcrumbList` în JSON-LD. |
+| D18 | **Corectura „Membră a Colegiului Psihologilor din România”** se aplică în etapa în care se mută footer-ul public (și pe /despre/, când se mută pagina). | Greșeală gramaticală existentă („a Colegiul”). | Nu se atinge în etapa 1: footer-ul nou apare doar pe `/dev/site/`. Footer-ul nou citește formularea din config; corectura intră odată cu pagina publică. |
+
+Rămân deschise și **nu se ating în etapa 1**: Î4 (masca de arc), Î7 (drafturi cu `<Provizoriu>`), Î8 (regula 1),
+Î9 (credențiale), Î10 (link-urile cartonașelor), Î12 (treapta H1 a articolelor), Î16 (imaginea OG).
+
 ---
 
 ## Planul etapei 1: fundația (propus, neaprobat)
