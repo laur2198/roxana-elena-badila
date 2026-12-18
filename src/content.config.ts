@@ -41,8 +41,12 @@ const emotii = defineCollection({
     numar: z.string(),
     titlu: z.string(),
     gand: z.string(),
-    link: z.string(),
+    /** Cale internă logică (fără base), ex. '/servicii/sedinte-online/'. D23: rutele propuse de redesign,
+     *  provizorii până confirmă Roxana; „Nu sunt destul” → articolul CBT până în etapa 3. */
+    link: z.string().startsWith('/'),
     placeholder: z.boolean(),
+    /** `false` = gândul nu e scris încă (textul vizibil spune asta); cartonașul arată ca o pagină goală. */
+    gandScris: z.boolean().default(false),
   }),
 });
 

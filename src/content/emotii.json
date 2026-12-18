@@ -6,8 +6,9 @@
     "numar": "01",
     "titlu": "Copleșire",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
-    "link": "[[LINK cartonaș: copleșire]]",
-    "placeholder": true
+    "link": "/servicii/consiliere-psihologica/",
+    "placeholder": true,
+    "gandScris": false
   },
   {
     "id": "dor-de-casa",
@@ -16,8 +17,9 @@
     "numar": "02",
     "titlu": "Dor de casă",
     "gand": "Dorul nu e o slăbiciune. E felul în care inima ține legătura cu ce a lăsat în urmă, și se poate duce mai ușor.",
-    "link": "[[LINK cartonaș: dor de casă]]",
-    "placeholder": true
+    "link": "/servicii/sedinte-online/",
+    "placeholder": true,
+    "gandScris": true
   },
   {
     "id": "nopti-fara-somn",
@@ -26,8 +28,9 @@
     "numar": "03",
     "titlu": "Nopți fără somn",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
-    "link": "[[LINK cartonaș: nopți fără somn]]",
-    "placeholder": true
+    "link": "/blog/ce-este-terapia-cognitiv-comportamentala/",
+    "placeholder": true,
+    "gandScris": false
   },
   {
     "id": "un-gol",
@@ -36,8 +39,9 @@
     "numar": "04",
     "titlu": "Un gol pe care nu-l pot numi",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
-    "link": "[[LINK cartonaș: un gol pe care nu-l pot numi]]",
-    "placeholder": true
+    "link": "/servicii/psihoterapie-individuala/",
+    "placeholder": true,
+    "gandScris": false
   },
   {
     "id": "nu-sunt-destul",
@@ -46,7 +50,8 @@
     "numar": "05",
     "titlu": "Nu sunt destul",
     "gand": "Text provizoriu: gândul îl scrie Roxana.",
-    "link": "[[LINK cartonaș: nu sunt destul]]",
-    "placeholder": true
+    "link": "/blog/ce-este-terapia-cognitiv-comportamentala/",
+    "placeholder": true,
+    "gandScris": false
   }
 ]
