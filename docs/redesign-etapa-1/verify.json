@@ -1,0 +1,220 @@
+{
+ "nojs": {
+  "/dev/site/ @375": {
+   "h1": {
+    "text": "Sistemul nou: fundația",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 3,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true,
+   "menu": {
+    "sheetDisplay": "block",
+    "sheetLinksVisible": 7,
+    "sheetLinksTotal": 7,
+    "menuButtonDisplay": "none",
+    "headerPosition": "relative",
+    "desktopNavDisplay": "none"
+   }
+  },
+  "/dev/site/ @1440": {
+   "h1": {
+    "text": "Sistemul nou: fundația",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 3,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true,
+   "menu": {
+    "sheetDisplay": "none",
+    "sheetLinksVisible": 0,
+    "sheetLinksTotal": 7,
+    "menuButtonDisplay": "none",
+    "headerPosition": "relative",
+    "desktopNavDisplay": "flex"
+   }
+  },
+  "/ @375": {
+   "h1": {
+    "text": "Nu trebuie să știi exact ce simți ca să începi.",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 6,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true
+  },
+  "/ @1440": {
+   "h1": {
+    "text": "Nu trebuie să știi exact ce simți ca să începi.",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 6,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true
+  },
+  "/despre/ @375": {
+   "h1": {
+    "text": "Bună, sunt Roxana.",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 10,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true
+  },
+  "/despre/ @1440": {
+   "h1": {
+    "text": "Bună, sunt Roxana.",
+    "opacity": 1,
+    "display": "block"
+   },
+   "revealTotal": 10,
+   "revealHidden": 0,
+   "footerVisible": true,
+   "urgentaVisible": true
+  }
+ },
+ "menuMobile": {
+  "initial": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": true,
+   "focus": null,
+   "headerPosition": "sticky"
+  },
+  "openKeyboard": {
+   "expanded": "true",
+   "label": "Închide meniul",
+   "sheetDisplay": "block",
+   "inert": false,
+   "focus": "a \"Despre mine\"",
+   "headerPosition": "sticky"
+  },
+  "afterEscape": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": true,
+   "focus": "button[menu-btn] \"Deschide meniul\"",
+   "headerPosition": "sticky"
+  },
+  "afterTabOut": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": true,
+   "focus": "a \"Programează o primă discuție\"",
+   "headerPosition": "sticky",
+   "tabs": 7
+  },
+  "afterTapOutside": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": true,
+   "focus": "a \"Roxana Elena BădilăPsihoterapi\"",
+   "headerPosition": "sticky",
+   "navigated": false
+  },
+  "afterResizeDesktop": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": false,
+   "focus": null,
+   "headerPosition": "sticky"
+  },
+  "backToMobile": {
+   "expanded": "false",
+   "label": "Deschide meniul",
+   "sheetDisplay": "none",
+   "inert": true,
+   "focus": null,
+   "headerPosition": "sticky"
+  },
+  "axeOpen": []
+ },
+ "submenuDesktop": {
+  "initial": {
+   "expanded": "false",
+   "visibility": "hidden",
+   "opacity": "0",
+   "focusOnButton": false
+  },
+  "openKeyboard": {
+   "expanded": "true",
+   "visibility": "visible",
+   "opacity": "1",
+   "focusOnButton": true
+  },
+  "firstChildFocus": "Psihoterapie individuală adulți",
+  "afterEscape": {
+   "expanded": "false",
+   "visibility": "hidden",
+   "opacity": "0",
+   "focusOnButton": true
+  },
+  "afterFocusOut": {
+   "expanded": "false",
+   "visibility": "hidden",
+   "opacity": "0",
+   "focusOnButton": false
+  },
+  "hover": {
+   "expanded": "false",
+   "visibility": "visible",
+   "opacity": "1",
+   "focusOnButton": false
+  },
+  "axeHeaderFooter": [],
+  "axePage": []
+ },
+ "scrollAndReveal": {
+  "top": {
+   "scrolledClass": false,
+   "position": "sticky"
+  },
+  "revealBeforeScroll": [
+   "pending:0",
+   "pending:0",
+   "pending:0"
+  ],
+  "scrolled": true,
+  "revealAfterScroll": [
+   "shown:1",
+   "shown:1",
+   "shown:1"
+  ]
+ },
+ "reducedMotion": {
+  "reveal": [
+   "shown:1",
+   "shown:1",
+   "shown:1"
+  ],
+  "btnTransition": "1e-05s"
+ },
+ "network": {
+  "total": 6,
+  "js": [],
+  "external": [],
+  "list": [
+   "/roxana-elena-badila/dev/site/",
+   "/roxana-elena-badila/_astro/inter-latin-normal.B-_oQOMI.woff2",
+   "/roxana-elena-badila/_astro/fraunces-latin-normal.CKNOLCeG.woff2",
+   "/roxana-elena-badila/_astro/_rest_.CPonLBvJ.css",
+   "/roxana-elena-badila/_astro/fraunces-latin-italic-500.olcYwXu3.woff2",
+   "/roxana-elena-badila/_astro/fraunces-latin-ext-normal.AsHP2QOw.woff2"
+  ]
+ }
+}
