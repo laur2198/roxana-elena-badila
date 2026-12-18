@@ -1,13 +1,31 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Icon from '../../components/Icon.astro';
-import Faq from '../../components/Faq.astro';
-import ContactCta from '../../components/ContactCta.astro';
+/**
+ * Paginile de serviciu pe layout-ul nou (etapa 2, pasul 5). Designul: redesign v2 (pages/ServiceDetail.tsx):
+ * intro cu fotografia (D20: 2:3, întreagă, forma decorativă în spate), introducerea pe două coloane,
+ * „Pentru cine” pe un panou roz pal, pașii cu notele de format, întrebările și invitația.
+ * Fără `ServiceFormat` (D22): sub buton rămâne fraza `identity.reach`, ca înainte.
+ * Textele: cele de dinainte (D21), din src/content/servicii.ts (sursa unică).
+ * JSON-LD: Service + FAQPage + BreadcrumbList, aceleași funcții ca înainte.
+ */
+import type { ImageMetadata } from 'astro';
+import { Check, Info } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import Photo from '../../components/site/Photo.astro';
+import { Breadcrumbs } from '../../components/site/Breadcrumbs';
+import { PageIntro } from '../../components/site/PageIntro';
+import { Eyebrow } from '../../components/site/Eyebrow';
+import { ButtonLink } from '../../components/site/ButtonLink';
+import { Steps } from '../../components/site/Steps';
+import { Faq } from '../../components/site/Faq';
+import { CtaBlock } from '../../components/site/CtaBlock';
+import { Words } from '../../components/site/Words';
 import { CTA_LABEL, siteConfig } from '../../site.config';
 import { SERVICII } from '../../content/servicii';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
+import cuCaiet from '../../assets/photos/IMG_9806.JPG';
+import inPicioare from '../../assets/photos/IMG_9807.JPG';
+import peScaunel from '../../assets/photos/IMG_9825.JPG';
 
 export function getStaticPaths() {
   return SERVICII.map((s) => ({
@@ -18,6 +36,22 @@ export function getStaticPaths() {
 
 const { service } = Astro.props;
 const url = `/servicii/${service.slug}`;
+const name = siteConfig.identity.name;
+
+// Fotografia fiecărei pagini (alegerea din v2) și forma din spatele ei. Textele alternative: cele existente.
+const PHOTOS: Record<string, { src: ImageMetadata; alt: string }> = {
+  cuCaiet: { src: cuCaiet, alt: `${name}, zâmbind, cu un caiet roz în mâini` },
+  inPicioare: { src: inPicioare, alt: `${name}, în picioare, zâmbind, într-o bluză roz și o fustă neagră` },
+  peScaunel: { src: peScaunel, alt: `${name}, așezată pe un scăunel de lemn, cu un caiet roz în mâini` },
+};
+const ART: Record<string, { photo: keyof typeof PHOTOS; arch: 'blush' | 'outline' }> = {
+  'psihoterapie-individuala': { photo: 'cuCaiet', arch: 'blush' },
+  'evaluare-psihologica': { photo: 'inPicioare', arch: 'outline' },
+  'consiliere-psihologica': { photo: 'peScaunel', arch: 'outline' },
+  'sedinte-online': { photo: 'cuCaiet', arch: 'blush' },
+};
+const art = ART[service.slug] ?? ART['psihoterapie-individuala'];
+const photo = PHOTOS[art.photo];
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
@@ -35,86 +69,95 @@ const extraSchema = [
   faqSchema(service.faq),
   breadcrumbSchema(crumbs),
 ];
+
+const steps = service.how.map((s, i) => ({ number: String(i + 1).padStart(2, '0'), title: s.t, text: s.d }));
+const twoCols = service.forWho.length % 2 === 0;
+const note = 'flex items-start gap-3 text-lg leading-relaxed text-forest-soft';
 ---
-<Base
+<Site
   title={service.metaTitle}
   description={service.metaDescription}
   canonicalPath={url}
   extraSchema={extraSchema}
 >
   <Breadcrumbs items={crumbs} />
-
-  <section class="page-head">
-    <div class="wrap">
-      <span class="eyebrow reveal"><Icon name={service.icon} width={14} height={14} /> Serviciu</span>
-      <h1 class="reveal">{service.h1}</h1>
-      <p class="lead reveal">{service.lead}</p>
-      <p class="page-head-reach reveal">{siteConfig.identity.reach}</p>
-      <div class="reveal page-head-cta">
-        <a href={withBase('/contact')} class="btn">
-          <Icon name="calendar" width={17} height={17} />
-          {CTA_LABEL}
-        </a>
-      </div>
+  <PageIntro id="service-title" eyebrow="Serviciu" title={service.h1} lead={service.lead}>
+    <div class="mt-10 flex flex-col gap-6">
+      <div><ButtonLink href="/contact">{CTA_LABEL}</ButtonLink></div>
+      <p class="max-w-[52ch] border-t border-sage/40 pt-6 text-lg leading-relaxed text-forest-soft">{siteConfig.identity.reach}</p>
     </div>
+    <Fragment slot="aside">
+      <Photo
+        src={photo.src}
+        alt={photo.alt}
+        sizes="(min-width: 1024px) 20rem, (min-width: 384px) 20rem, calc(100vw - 2.5rem)"
+        widths={[360, 540, 720, 960]}
+        eager
+        arch={art.arch}
+        side="left"
+        class="mx-auto max-w-xs"
+      />
+    </Fragment>
+  </PageIntro>
+
+  <section class="shell grid gap-8 border-t border-sage/35 py-16 md:py-24 lg:grid-cols-12">
+    {service.intro.map((p, i) => (
+      <div data-reveal class:list={[i === 0 ? 'lg:col-span-6' : 'lg:col-span-5 lg:col-start-8 lg:pt-2', i > 0 && '[--reveal-delay:90ms]']}>
+        <p class={i === 0 ? 'font-display text-display-sm font-light text-forest' : 'body-copy'}>{p}</p>
+      </div>
+    ))}
   </section>
 
-  <section class="sec sec-follow">
-    <div class="wrap">
-      <div class="prose flush reveal">
-        {service.intro.map((p) => <p>{p}</p>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- PENTRU CINE -->
-  <section class="sec sec-alt">
-    <div class="wrap">
-      <div class="sec-head left reveal">
-        <span class="eyebrow">Pentru cine</span>
-        <h2>Acest serviciu te poate ajuta dacă…</h2>
-      </div>
-      <div class="prose flush reveal">
-        <ul>
-          {service.forWho.map((item) => <li>{item}</li>)}
+  <section aria-labelledby="audience-title" class="shell">
+    <div data-reveal class="rounded-[1.75rem] bg-blush-50 px-6 py-14 sm:px-10 md:rounded-tl-[8rem] md:px-16 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-4">
+          <Eyebrow>Pentru cine</Eyebrow>
+          <h2 id="audience-title" class="mt-6 text-display-md"><Words text="Acest serviciu te poate ajuta dacă…" /></h2>
+        </div>
+        <ul class:list={['grid gap-4 lg:col-span-7 lg:col-start-6', twoCols && 'sm:grid-cols-2']}>
+          {service.forWho.map((item) => (
+            <li class="flex gap-4 rounded-2xl bg-cream-light p-5 shadow-paper">
+              <span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blush text-accent">
+                <Check className="h-4 w-4" strokeWidth={2} />
+              </span>
+              <span class="text-lg leading-relaxed text-forest">{item}</span>
+            </li>
+          ))}
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- CUM DECURGE -->
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Cum decurge</span>
-        <h2>Pașii colaborării</h2>
-      </div>
-      <div class={`steps ${service.how.length === 3 ? 'steps-3' : ''}`}>
-        {service.how.map((s, i) => (
-          <div class="step reveal">
-            <div class="num">{String(i + 1).padStart(2, '0')}</div>
-            <h3 class="step-h">{s.t}</h3>
-            <p>{s.d}</p>
-          </div>
-        ))}
-      </div>
-      <p class="cred-note reveal">{service.onlineVsOffice}</p>
+  <section aria-labelledby="steps-title" class="shell py-24 md:py-32">
+    <div data-reveal class="mb-14 max-w-2xl">
+      <Eyebrow>Cum decurge</Eyebrow>
+      <h2 id="steps-title" class="mt-6 text-display-lg">Pașii colaborării</h2>
+    </div>
+    <Steps steps={steps} />
+    <div data-reveal class="mt-14 space-y-3 rounded-card border border-sage/40 p-6 md:max-w-3xl">
+      <p class={note}>
+        <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+        <span>{service.onlineVsOffice}</span>
+      </p>
       {service.slug === 'sedinte-online' && (
-        <p class="cred-note reveal">Dacă ești în {siteConfig.identity.city} și preferi să ne vedem față în față, se poate, la cerere — <a href={withBase('/contact')}>scrie-mi</a> și stabilim.</p>
+        <p class={note}>
+          <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <span>Dacă ești în {siteConfig.identity.city} și preferi să ne vedem față în față, se poate, la cerere — <a href={withBase('/contact')} class="font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em]">scrie-mi</a> și stabilim.</span>
+        </p>
       )}
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="sec sec-alt">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Întrebări frecvente</span>
-        <h2>Despre {service.serviceType.toLowerCase()}</h2>
-      </div>
-      <Faq items={service.faq} />
+  <section aria-labelledby="service-faq-title" class="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div data-reveal class="lg:col-span-4">
+      <Eyebrow>Întrebări frecvente</Eyebrow>
+      <h2 id="service-faq-title" class="mt-6 text-display-md"><Words text={`Despre ${service.serviceType.toLowerCase()}`} /></h2>
+    </div>
+    <div data-reveal class="lg:col-span-7 lg:col-start-6 [--reveal-delay:90ms]">
+      <Faq items={service.faq} openFirst />
     </div>
   </section>
 
-  <ContactCta />
-</Base>
+  <CtaBlock />
+</Site>

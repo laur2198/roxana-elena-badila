@@ -1,53 +1,95 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Icon from '../../components/Icon.astro';
-import ContactCta from '../../components/ContactCta.astro';
+/**
+ * /servicii/ pe layout-ul nou (etapa 2, pasul 5). Designul: redesign v2 (pages/Services.tsx): intro cu
+ * fotografia (D20: 2:3, întreagă, arcul în spate), cardurile numerotate, secțiunea CBT (D9) și invitația.
+ * Fără `ServiceFormat` (D22), fără link-ul spre chestionar și fără tarife (etapa 3).
+ * Textele: cele de dinainte (D21); secțiunea CBT e draftul D9, marcat <Provizoriu>.
+ * Cardurile vin din `SERVICES` (derivat din src/content/servicii.ts).
+ */
+import { ArrowRight, ClipboardList, HeartHandshake, MessagesSquare } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import Provizoriu from '../../components/Provizoriu.astro';
+import Photo from '../../components/site/Photo.astro';
+import { Breadcrumbs } from '../../components/site/Breadcrumbs';
+import { PageIntro } from '../../components/site/PageIntro';
+import { CbtEvidence } from '../../components/site/CbtEvidence';
+import { CtaBlock } from '../../components/site/CtaBlock';
+import { Words } from '../../components/site/Words';
+import { revealDelay } from '../../components/site/reveal';
 import { SERVICES } from '../../consts';
+import { siteConfig } from '../../site.config';
 import { breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
+import portret from '../../assets/photos/IMG_9806.JPG';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
   { name: 'Servicii', path: '/servicii' },
 ];
 
-const serviceIcons: Record<string, string> = {
-  'psihoterapie-individuala': 'user',
-  'evaluare-psihologica': 'clipboard',
-  'consiliere-psihologica': 'message',
-};
+const icons = {
+  'psihoterapie-individuala': HeartHandshake,
+  'evaluare-psihologica': ClipboardList,
+  'consiliere-psihologica': MessagesSquare,
+} as const;
+const tabs = ['bg-blush', 'bg-sage-light', 'bg-sage'];
 ---
-<Base
+<Site
   title="Servicii de psihologie și psihoterapie online — Brașov"
   description="Servicii de psihologie online pentru adulți, de oriunde: psihoterapie individuală (CBT), evaluare psihologică clinică și consiliere psihologică. Față în față în Brașov, la cerere."
   canonicalPath="/servicii"
   extraSchema={[breadcrumbSchema(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
+  <PageIntro
+    id="services-title"
+    eyebrow="Servicii"
+    title="Cum te pot ajuta"
+    asideClassName="hidden lg:block"
+    lead="Servicii de psihologie și psihoterapie online pentru adulți, de oriunde ai fi — inclusiv din afara țării; față în față în Brașov, la cerere. Alege serviciul potrivit pentru tine — sau scrie-mi și clarificăm împreună."
+  >
+    <Fragment slot="aside">
+      <!-- Doar pe ecrane late (ca în v2); `lazy`, ca pe mobil fotografia ascunsă să nu se descarce. -->
+      <Photo
+        src={portret}
+        alt={`${siteConfig.identity.name}, zâmbind, cu un caiet roz în mâini`}
+        sizes="(min-width: 1024px) 20rem, 1px"
+        widths={[360, 540, 720]}
+        arch="outline"
+        side="left"
+        class="mx-auto max-w-xs"
+      />
+    </Fragment>
+  </PageIntro>
 
-  <section class="page-head">
-    <div class="wrap">
-      <span class="eyebrow reveal">Servicii</span>
-      <h1 class="reveal">Cum te pot ajuta</h1>
-      <p class="lead reveal">Servicii de psihologie și psihoterapie online pentru adulți, de oriunde ai fi — inclusiv din afara țării; față în față în Brașov, la cerere. Alege serviciul potrivit pentru tine — sau scrie-mi și clarificăm împreună.</p>
-    </div>
-  </section>
-
-  <section class="sec sec-follow">
-    <div class="wrap">
-      <div class="cards cards-servicii">
-        {SERVICES.map((s) => (
-          <a class="card reveal" href={withBase(`/servicii/${s.slug}`)}>
-            <div class="ic"><Icon name={serviceIcons[s.slug]} width={26} height={26} /></div>
-            <h2 class="card-title">{s.title}</h2>
-            <p>{s.short}</p>
-            <span class="card-link">Detalii <Icon name="arrow" width={15} height={15} /></span>
+  <ul class="shell grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {SERVICES.map((s, i) => {
+      const Icon = icons[s.slug as keyof typeof icons] ?? HeartHandshake;
+      return (
+        <li data-reveal class:list={['h-full', revealDelay(i)]}>
+          <a
+            href={withBase(`/servicii/${s.slug}`)}
+            class="group relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-card rounded-tr-[4rem] border border-sage/30 bg-cream-light p-8 shadow-paper transition-all duration-300 ease-calm hover:-translate-y-1.5 hover:shadow-lift md:p-10"
+          >
+            <span aria-hidden="true" class:list={['absolute inset-x-0 top-0 h-2', tabs[i % tabs.length]]}></span>
+            <span class="flex items-start justify-between">
+              <span aria-hidden="true" class="font-display text-5xl italic text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+              <Icon aria-hidden="true" className="h-7 w-7 text-accent" strokeWidth={1.4} />
+            </span>
+            <h2 class="mt-10 text-display-sm transition-colors group-hover:text-accent-hover"><Words text={s.title} /></h2>
+            <p class="mt-4 flex-1 text-lg leading-relaxed text-forest-soft">{s.short}</p>
+            <span class="mt-8 inline-flex items-center gap-2 border-t border-sage/30 pt-5 text-base font-semibold text-accent">
+              Detalii
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </span>
           </a>
-        ))}
-      </div>
-    </div>
-  </section>
+        </li>
+      );
+    })}
+  </ul>
 
-  <ContactCta alt={true} />
-</Base>
+  <Provizoriu id="D9: secțiunea „Pentru ce este eficientă CBT” (textul din redesign, de confirmat de Roxana)" />
+  <CbtEvidence />
+
+  <CtaBlock />
+</Site>

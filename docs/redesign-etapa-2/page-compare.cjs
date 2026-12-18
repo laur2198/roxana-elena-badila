@@ -4,12 +4,14 @@
  *
  *   node docs/redesign-etapa-2/page-compare.cjs baza-facts.json acum-facts.json [--allow=fisier.json]
  *
+ * --full: segmentele de text întregi (altfel trunchiate la 160 de caractere).
  * --allow: diferențele intenționate, { "/pagina/": { "main": ["text adăugat", "-text scos"], "meta": {...}, "footer": [...] } };
  * orice altă diferență de meta/canonical/JSON-LD sau de text = eșec (exit 1).
  */
 const fs = require('fs');
 const [A, B] = process.argv.slice(2, 4).map((f) => JSON.parse(fs.readFileSync(f, 'utf8')));
 const allowArg = process.argv.find((a) => a.startsWith('--allow='));
+const FULL = process.argv.includes('--full'); // segmentele întregi, pentru permise.json
 const ALLOW = allowArg ? JSON.parse(fs.readFileSync(allowArg.slice(8), 'utf8')) : {};
 const canon = (v) => (Array.isArray(v) ? v.map(canon) : v && typeof v === 'object' ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v);
 const J = (v) => JSON.stringify(canon(v));
@@ -60,7 +62,7 @@ for (const p of pagesA.filter((q) => B[q])) {
     const allowed = new Set(al[part] || []);
     for (const seg of d) {
       const ok = allowed.has(seg);
-      lines.push(`${ok ? '·' : '✗'} ${part} ${seg.slice(0, 160)}${seg.length > 160 ? '…' : ''}${ok ? ' (permis)' : ''}`);
+      lines.push(`${ok ? '·' : '✗'} ${part} ${FULL ? seg : seg.slice(0, 160)}${!FULL && seg.length > 160 ? '…' : ''}${ok ? ' (permis)' : ''}`);
       if (!ok) fail++;
     }
   }

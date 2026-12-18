@@ -13,11 +13,13 @@ interface PageIntroProps {
   lead?: ComponentChildren;
   children?: ComponentChildren;
   aside?: ComponentChildren;
+  /** Clase în plus pe coloana laterală (ex. `hidden lg:block`, ca rândul gol să nu lase spațiu pe mobil). */
+  asideClassName?: string;
   /** Treapta titlului: `display-xl` (implicit) sau `article` (H1-ul articolelor, D24). */
   size?: 'display' | 'article';
 }
 
-export function PageIntro({ id, eyebrow, title, lead, children, aside, size = 'display' }: PageIntroProps) {
+export function PageIntro({ id, eyebrow, title, lead, children, aside, asideClassName = '', size = 'display' }: PageIntroProps) {
   return (
     <section aria-labelledby={id} className="shell grid items-end gap-12 pb-16 pt-10 md:pb-20 md:pt-14 lg:grid-cols-12 lg:gap-8">
       <div className={aside ? 'lg:col-span-7' : 'lg:col-span-10'}>
@@ -28,7 +30,7 @@ export function PageIntro({ id, eyebrow, title, lead, children, aside, size = 'd
         {lead && <div className="lead mt-8">{words(lead)}</div>}
         {children}
       </div>
-      {aside && <div className="lg:col-span-4 lg:col-start-9">{aside}</div>}
+      {aside && <div className={`lg:col-span-4 lg:col-start-9 ${asideClassName}`}>{aside}</div>}
     </section>
   );
 }

@@ -44,5 +44,37 @@
     "main": [
       "+·"
     ]
+  },
+  "/servicii/": {
+    "main": [
+      "+01",
+      "+02",
+      "+03",
+      "+Abordarea Pentru ce este eficientă CBT Terapia cognitiv-comportamentală este una dintre cele mai studiate forme de psihoterapie. Are o bază solidă de dovezi pentru dificultățile de mai jos. Adulți Anxietate Atacuri de panică Depresie TOC Insomnie Stres posttraumatic Vezi detalii Anxietate: inclusiv anxietatea generalizată (griji greu de oprit), anxietatea socială și fobiile specifice (zbor, ace, înălțimi, animale). Atacuri de panică: și tulburarea de panică. TOC: tulburarea obsesiv-compulsivă. Insomnie: printr-o formă specifică, CBT-I (CBT pentru insomnie). Stres posttraumatic: PTSD. Copii și adolescenți Anxietate Dificultăți de comportament Crize de furie Dificultăți legate de școală Vezi detalii Anxietate: inclusiv anxietate de separare, griji, frici. Dificultăți de comportament: opoziție, conflicte frecvente. Crize de furie: și reglare emoțională. Dificultăți legate de școală: anxietate de performanță, refuz școlar, adaptare. Lucrul cu părinții Programele de training pentru părinți au dovezi bune mai ales pentru dificultățile de comportament ale copiilor. Ce învață părinții Atenție pozitivă Limite clare Rutine Vezi detalii Cum funcționează: programele sunt bazate pe principii comportamentale. Părinții învață strategii concrete, care sprijină schimbarea și acasă. Dovezile vin din studii, la nivel de grup: rezultatele variază, iar planul se stabilește după o evaluare inițială."
+    ]
+  },
+  "/servicii/psihoterapie-individuala/": {
+    "main": [
+      "+Programează o primă discuție",
+      "-Programează o primă discuție"
+    ]
+  },
+  "/servicii/evaluare-psihologica/": {
+    "main": [
+      "+Programează o primă discuție",
+      "-Programează o primă discuție"
+    ]
+  },
+  "/servicii/consiliere-psihologica/": {
+    "main": [
+      "+Programează o primă discuție",
+      "-Programează o primă discuție"
+    ]
+  },
+  "/servicii/sedinte-online/": {
+    "main": [
+      "+Programează o primă discuție",
+      "-Programează o primă discuție"
+    ]
   }
 }
