@@ -11,6 +11,7 @@ import type { ImageMetadata } from 'astro';
 import { Check, Info } from 'lucide-react';
 import Site from '../../layouts/Site.astro';
 import Photo from '../../components/site/Photo.astro';
+import Provizoriu from '../../components/Provizoriu.astro';
 import { Breadcrumbs } from '../../components/site/Breadcrumbs';
 import { PageIntro } from '../../components/site/PageIntro';
 import { Eyebrow } from '../../components/site/Eyebrow';
@@ -70,6 +71,13 @@ const extraSchema = [
   breadcrumbSchema(crumbs),
 ];
 
+// D32: fraze „pentru adulți” care exclud copiii (evaluarea e și pentru copii, în clarificările Roxanei).
+// Marcate <Provizoriu> (blochează producția); textul se înlocuiește în etapa 3, după confirmarea Roxanei.
+const D32: Record<string, string> = {
+  'evaluare-psihologica':
+    'D32 /servicii/evaluare-psihologica/: H1 (și numele din JSON-LD și breadcrumb), lead și description „…pentru adulți…” (v2: content/services-evaluare.ts, title, lead, meta.description)',
+};
+
 const steps = service.how.map((s, i) => ({ number: String(i + 1).padStart(2, '0'), title: s.t, text: s.d }));
 const twoCols = service.forWho.length % 2 === 0;
 const note = 'flex items-start gap-3 text-lg leading-relaxed text-forest-soft';
@@ -81,6 +89,7 @@ const note = 'flex items-start gap-3 text-lg leading-relaxed text-forest-soft';
   extraSchema={extraSchema}
 >
   <Breadcrumbs items={crumbs} />
+  {D32[service.slug] && <Provizoriu id={D32[service.slug]} />}
   <PageIntro id="service-title" eyebrow="Serviciu" title={service.h1} lead={service.lead}>
     <div class="mt-10 flex flex-col gap-6">
       <div><ButtonLink href="/contact">{CTA_LABEL}</ButtonLink></div>

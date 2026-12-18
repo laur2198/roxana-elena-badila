@@ -41,6 +41,8 @@ const tabs = ['bg-blush', 'bg-sage-light', 'bg-sage'];
   extraSchema={[breadcrumbSchema(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
+  <!-- D32: „pentru adulți” exclude copiii și părinții; înlocuitorul vine în etapa 3, după confirmarea Roxanei. -->
+  <Provizoriu id="D32 /servicii/: description și lead „…pentru adulți…” (v2: content/services.ts, servicesMeta.description și servicesIndex.lead)" />
   <PageIntro
     id="services-title"
     eyebrow="Servicii"
@@ -67,6 +69,7 @@ const tabs = ['bg-blush', 'bg-sage-light', 'bg-sage'];
       const Icon = icons[s.slug as keyof typeof icons] ?? HeartHandshake;
       return (
         <li data-reveal class:list={['h-full', revealDelay(i)]}>
+          {s.slug === 'evaluare-psihologica' && <Provizoriu id="D32 /servicii/: cardul Evaluare „…pentru adulți…” (v2: content/services-evaluare.ts, cardText)" />}
           <a
             href={withBase(`/servicii/${s.slug}`)}
             class="group relative flex h-full min-h-[22rem] flex-col overflow-hidden rounded-card rounded-tr-[4rem] border border-sage/30 bg-cream-light p-8 shadow-paper transition-all duration-300 ease-calm hover:-translate-y-1.5 hover:shadow-lift md:p-10"
