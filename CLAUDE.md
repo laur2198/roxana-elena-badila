@@ -101,13 +101,48 @@ text în footer.
 | Comandă | Ce face |
 | --- | --- |
 | `npm run dev` | server de dezvoltare |
-| `npm run build` | build + gardă (eșuează la regresii; `[[…]]` = avertisment în afara producției) |
+| `npm run build` | `check-config` → build → gărzi pe `dist/` (eșuează la regresii; `[[…]]` = avertisment în afara producției) |
 | `PRODUCTION_BUILD=1 npm run build` | build cu garda de producție: eșuează și la orice `[[…]]` |
-| `npm run check` | doar garda, pe `dist/` existent |
+| `npm run check` | doar gărzile (`check-config` + gărzile pe `dist/` existent) |
+| `npx astro check` | verificarea tipurilor (`.astro`, `.ts`, `.tsx`); nu face parte din build |
 | `ALLOW_PLACEHOLDERS=1 npm run build` | build fără gardă (escape hatch) |
 
 Producție, pentru gardă: `CF_PAGES_BRANCH=main`, workflow-ul de deploy din GitHub Actions
 (`.github/workflows/deploy.yml`) sau `PRODUCTION_BUILD=1`.
+
+### Garda de configurare (`scripts/check-config.mjs`)
+
+Rulează **înainte** de `astro build`, pe orice branch, fără escape hatch: verifică sursa
+(`src/site.config.ts`, `src/content/reviews.ts`), nu `dist/`. Pică (exit 1, „Build oprit
+înainte de astro build”) dacă:
+
+- **Telefon:** e opțional la lansare; **șir gol = fără telefon**, nimic nu se randează
+  (`contact.phoneDisplay: ''`, `contact.phoneE164: ''`). Pică dacă `phoneDisplay` e completat
+  și `phoneE164` nu respectă `^\+[1-9]\d{7,14}$` (E.164, ex. `+40722123456`), dacă `phoneE164`
+  e completat fără `phoneDisplay`, dacă oricare conține `[[…]]` sau dacă `contact.whatsapp: true`
+  fără număr. Link-urile `tel:` și `wa.me` se generează DOAR din `phoneE164` (`src/lib/phone.ts`).
+  E-mailul rămâne obligatoriu la lansare.
+- **Mărturii:** `REVIEWS` din `src/content/reviews.ts` are elemente, dar `reviewsApproved` din
+  `src/site.config.ts` nu e `true`. Flag-ul se pune doar după consimțământul scris al fiecărui
+  client, anonimizare și verificarea Codului deontologic COPSI.
+
+Garda „link WhatsApp fictiv” din `check-placeholders.mjs` prinde doar forma placeholderului
+(`wa.me/` + cifre + cel puțin patru `X`/`x`, ex. `wa.me/407XXXXXXXX`). Un mobil românesc real
+(`wa.me/407…`) trece; formatul lui îl validează `check-config`.
+
+### Sistemul nou de stiluri (portul redesign-ului)
+
+Paginile trec una câte una de pe `layouts/Base.astro` (CSS vechi: `src/styles/*.css`) pe
+`layouts/Site.astro` (Tailwind 3.4 + `src/styles/site/`). Componentele noi stau în
+`src/components/site/` (Preact, randate static: 0 JS).
+
+- **PostCSS (Tailwind + autoprefixer) rulează DOAR pe `src/styles/site/`** (`postcss.config.cjs`).
+  Config-ul PostCSS e global în Vite: fără limită, autoprefixer rescrie CSS-ul paginilor vechi,
+  iar Tailwind interpretează `@layer` din `tokens.css`. Nu scoate limita cât timp există
+  `Base.astro`.
+- Fonturile sistemului nou se schimbă DOAR în `src/styles/site/tokens.css`. Nu importa un CSS comun
+  în ambele layout-uri: Vite îl scoate într-un chunk partajat și schimbă CSS-ul paginilor vechi.
+- Deciziile portului: `docs/redesign-port-decizii.md`.
 
 Textele provizorii din pagini se marchează cu `<Provizoriu id="…" />` (comentariu invizibil
 `<!-- [[PROVIZORIU: …]] -->`). Câmpurile de config provizorii stau în `PROVISIONAL`

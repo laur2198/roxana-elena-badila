@@ -24,8 +24,30 @@ Workers & Pages → Create → Pages → Connect to Git → `laur2198/roxana-ele
 | Production branch | `main` |
 | Automatic production branch deployments | activat |
 
-`npm run build` rulează, în ordine: `astro build` → `build-headers` → `check-site-url`
-→ `check-font-coverage` → `check-placeholders`. Oricare pică, deploy-ul nu se face.
+`npm run build` rulează, în ordine: `check-config` → `astro build` → `build-headers` →
+`check-site-url` → `check-outline` → `check-og` → `check-font-coverage` → `check-placeholders`.
+Oricare pică, deploy-ul nu se face (excepție: `check-font-coverage` doar avertizează).
+
+### Gărzile din build, pe scurt
+
+| Gardă | Rulează pe | Pică dacă |
+| --- | --- | --- |
+| `check-config` | sursă (`src/site.config.ts`, `src/content/reviews.ts`), **înainte** de `astro build`, pe orice branch, fără escape hatch | telefon incoerent: `phoneDisplay` completat fără `phoneE164` valid (`^\+[1-9]\d{7,14}$`), `phoneE164` fără `phoneDisplay`, `[[…]]` în câmpurile de telefon, `whatsapp: true` fără număr; mărturii în `REVIEWS` fără `reviewsApproved: true` |
+| `build-headers` | `dist/` | `style=`, `on…=`, `javascript:` în afara `/dev/`; linie > 2000 de caractere; > 100 de reguli |
+| `check-site-url` | `dist/` | URL absolut în afara adresei build-ului, link intern fără bară finală, pagină fără canonical |
+| `check-outline` | `dist/` | ≠ un `<h1>`, primul titlu nu e `<h1>`, salt de nivel |
+| `check-og` | `dist/` | imaginea OG sau fotografia `Person.image` nu respectă formatul, mărimea sau textul din config |
+| `check-placeholders` | `dist/` | mereu: „cabinet” în afara excepției legale, „doar online”, date GEO în JSON-LD, sedile, contacte fictive (inclusiv „link WhatsApp fictiv” = doar forma placeholderului, `wa.me/` + cifre + `XXXX…`; un mobil românesc real trece); în producție și `[[…]]` |
+
+Convenții care afectează gărzile:
+
+- **Telefonul e opțional: șir gol = fără telefon**, nimic randat. `[[…]]` nu mai e permis în
+  `contact.phoneDisplay` / `contact.phoneE164`. Link-urile `tel:` și `wa.me` vin doar din E.164.
+- **`reviewsApproved`** (în `src/site.config.ts`) rămâne `false` până la consimțământul scris,
+  anonimizare și verificarea Codului deontologic COPSI.
+- **PostCSS (Tailwind 3.4 + autoprefixer) e limitat la `src/styles/site/`** (`postcss.config.cjs`):
+  config-ul PostCSS e global în Vite, iar fără limită autoprefixer ar rescrie CSS-ul paginilor
+  existente (verificat: 14 din 14 pagini schimbate). Detalii: `docs/redesign-port-etapa-1.md`.
 
 ### Node.js
 
