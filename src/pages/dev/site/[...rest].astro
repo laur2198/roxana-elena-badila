@@ -1,0 +1,126 @@
+---
+/**
+ * /dev/site/ — pagina de verificare a sistemului nou (etapa 1 a portului, docs/redesign-port-etapa-1.md).
+ * Layout-ul nou cu header și footer, tokenurile, butoanele, logo-ul și apariția la scroll.
+ *
+ * NU se generează în producție (ca /dev/tokens/), `noindex` permanent, exclusă din sitemap.
+ * Fișier separat de dev/[pagina].astro: acela importă Base.astro, deci global.css ar fi ajuns și aici.
+ */
+import Site from '../../../layouts/Site.astro';
+import { isProductionBuild } from '../../../../scripts/build-env.mjs';
+import { Logo, LogoMark } from '../../../components/site/Logo';
+import { ButtonLink } from '../../../components/site/ButtonLink';
+import { CrisisNotice } from '../../../components/site/CrisisNotice';
+
+export function getStaticPaths() {
+  return isProductionBuild() ? [] : [{ params: { rest: undefined } }];
+}
+
+const PALETA = [
+  { c: 'bg-cream', n: 'cream', v: '#FAF7F2', u: 'fundalul paginii' },
+  { c: 'bg-cream-light', n: 'cream-light', v: '#FFFDF9', u: 'hârtie: carduri, scrisoarea, formularul' },
+  { c: 'bg-blush', n: 'blush', v: '#F6DCE7', u: 'roz pal: benzi calde, panouri' },
+  { c: 'bg-blush-50', n: 'blush-50', v: '#FBEEF3', u: 'note discrete (112)' },
+  { c: 'bg-sage-light', n: 'sage-light', v: '#E3EAE1', u: 'salvie deschis: benzi de secțiune' },
+  { c: 'bg-sage', n: 'sage', v: '#8FA58C', u: 'doar decor, niciodată text' },
+  { c: 'bg-sage-deep', n: 'sage-deep', v: '#7A9177', u: 'borduri de formular' },
+  { c: 'bg-forest', n: 'forest', v: '#2F4A3A', u: 'titluri, benzi închise, footer' },
+  { c: 'bg-forest-soft', n: 'forest-soft', v: '#425B4C', u: 'text de corp' },
+  { c: 'bg-forest-muted', n: 'forest-muted', v: '#4F6858', u: 'text secundar' },
+  { c: 'bg-fuchsia', n: 'fuchsia', v: '#C81E78', u: 'butonul principal, accent pe crem' },
+  { c: 'bg-fuchsia-deep', n: 'fuchsia-deep', v: '#B51A6B', u: 'accent pe roz pal și salvie deschis' },
+];
+
+const SUPRAFETE = [
+  { c: 'bg-cream', n: 'crem' },
+  { c: 'bg-blush', n: 'roz pal' },
+  { c: 'bg-sage-light', n: 'salvie deschis' },
+  { c: 'bg-forest text-sage-light', n: 'verde pădure' },
+];
+---
+<Site
+  title="Sistemul nou: fundația"
+  description="Pagină de dezvoltare. Verifică layout-ul, header-ul, footer-ul și tokenurile sistemului nou."
+  canonicalPath="/dev/site"
+  noindex={true}
+>
+  <section class="shell pb-16 pt-16 md:pt-24">
+    <span class="eyebrow">Pagină de dezvoltare</span>
+    <h1 class="mt-6 max-w-[18ch] text-display-xl font-light">Sistemul nou: fundația</h1>
+    <p class="lead mt-8">
+      Layout-ul, header-ul, footer-ul și tokenurile portate din redesign. Fonturile sunt cele actuale ale site-ului;
+      decizia de font vine separat.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <ButtonLink href="/contact">Programează o primă discuție</ButtonLink>
+      <ButtonLink href="/servicii" variant="quiet">Vezi serviciile</ButtonLink>
+    </div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="paleta">
+    <h2 id="paleta" class="text-display-md">Paleta</h2>
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {PALETA.map((p) => (
+        <li class="flex items-center gap-4 rounded-card border border-forest/10 bg-cream-light p-4">
+          <span aria-hidden="true" class={`h-14 w-14 shrink-0 rounded-xl border border-forest/10 ${p.c}`}></span>
+          <span class="text-base leading-snug">
+            <strong class="block font-semibold text-forest">{p.n} <code class="font-normal text-forest-muted">{p.v}</code></strong>
+            <span class="text-forest-soft">{p.u}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="suprafete">
+    <h2 id="suprafete" class="text-display-md">Accentul pe suprafețe</h2>
+    <p class="body-copy mt-6">Textul de accent își schimbă nuanța după fundal, ca să rămână lizibil (AA).</p>
+    <div class="mt-10 grid gap-4 md:grid-cols-2">
+      {SUPRAFETE.map((s) => (
+        <div class={`rounded-card p-8 ${s.c}`}>
+          <span class="eyebrow">Eyebrow pe {s.n}</span>
+          <p class="mt-4 text-lg">Text pe {s.n}, cu un <a class="link-quiet" href="#suprafete">link discret</a>.</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="tipografie">
+    <h2 id="tipografie" class="text-display-md">Tipografia</h2>
+    <div class="mt-10 space-y-6">
+      <p class="font-display text-display-xl font-light">Display XL</p>
+      <p class="font-display text-display-lg">Display LG</p>
+      <p class="font-display text-display-md">Display MD</p>
+      <p class="font-display text-display-sm">Display SM</p>
+      <p class="lead">Lead: cinci întrebări scurte, cu diacritice corecte: ă â î ș ț Ă Â Î Ș Ț.</p>
+      <p class="body-copy">Corp: ședințele au loc online sau față în față, în Brașov, la cerere.</p>
+    </div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="logo">
+    <h2 id="logo" class="text-display-md">Logo</h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div class="rounded-card bg-cream-light p-8"><Logo /></div>
+      <div class="rounded-card bg-forest p-8"><Logo tone="dark" /></div>
+      <div class="flex gap-6 rounded-card bg-cream-light p-8"><LogoMark className="h-16 w-auto" /><LogoMark tone="dark" className="h-16 w-auto rounded-xl bg-forest p-2" /></div>
+    </div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="note">
+    <h2 id="note" class="text-display-md">Mesajul 112 și hârtia</h2>
+    <CrisisNotice className="mt-10" />
+    <div class="paper-ruled mt-8 rounded-[1.5rem] border border-sage/30 p-8 shadow-paper">
+      <p class="font-display text-xl leading-[2.125rem] text-forest">Hârtie liniată, pentru scrisoare și pentru cartonașul tras.</p>
+    </div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="aparitie">
+    <h2 id="aparitie" class="text-display-md">Apariția la scroll</h2>
+    <p class="body-copy mt-6">Blocurile de mai jos apar o singură dată, cu întârziere în cascadă. Fără JS sau cu mișcare redusă, sunt vizibile de la început.</p>
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      <div data-reveal class="rounded-card bg-sage-light p-8"><p class="text-lg">Primul bloc</p></div>
+      <div data-reveal class="rounded-card bg-blush p-8 [--reveal-delay:120ms]"><p class="text-lg">Al doilea bloc</p></div>
+      <div data-reveal class="rounded-card bg-cream-light p-8 [--reveal-delay:240ms]"><p class="text-lg">Al treilea bloc</p></div>
+    </div>
+  </section>
+</Site>
