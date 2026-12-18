@@ -1,0 +1,46 @@
+---
+/**
+ * „Despre, ca într-un interviu” pe layout-ul nou (etapa 2, pasul 7). Designul: redesign v2 (sections/home/Interview.tsx):
+ * citat de revistă lângă un portret. Portretul: 2:3 întreg (D20), forma roz în spate.
+ * Textele: cele de dinainte (D21), inclusiv „Roxana Bădilă, despre de ce face meseria asta” și „Povestea mea”.
+ */
+import Provizoriu from '../../Provizoriu.astro';
+import Photo from '../Photo.astro';
+import { ButtonLink } from '../ButtonLink';
+import foto from '../../../assets/photos/IMG_9807.JPG';
+import { siteConfig } from '../../../site.config';
+---
+<section aria-labelledby="interview-title" class="relative py-24 md:py-32">
+  <h2 id="interview-title" class="sr-only">Despre Roxana</h2>
+  <div class="shell grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+    <div data-reveal class="mx-auto w-full max-w-sm lg:col-span-4 lg:col-start-2 lg:max-w-none">
+      <Photo
+        src={foto}
+        alt={`${siteConfig.identity.name}, în picioare, zâmbind`}
+        sizes="(min-width: 1024px) 26vw, min(24rem, calc(100vw - 2.5rem))"
+        widths={[360, 540, 720, 960]}
+        arch="blush"
+        side="left"
+      />
+    </div>
+
+    <div data-reveal class="lg:col-span-6 lg:col-start-7 [--reveal-delay:120ms]">
+      <figure>
+        <span aria-hidden="true" class="mb-8 block h-px w-16 bg-sage"></span>
+        <Provizoriu id="home.interviu.citat" />
+        <blockquote>
+          <p class="font-display text-display-md font-light italic text-forest">„Terapia nu înseamnă să fii reparat. Înseamnă să fii, în sfârșit, ascultat.”</p>
+        </blockquote>
+        <figcaption class="mt-8 flex items-center gap-4 text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">
+          <span aria-hidden="true" class="h-px w-10 shrink-0 bg-sage"></span>
+          Roxana Bădilă, despre de ce face meseria asta
+        </figcaption>
+      </figure>
+      <Provizoriu id="home.interviu.paragraf (explicația „în supervizare”)" />
+      <p class="body-copy mt-10">Lucrez online cu oameni din România și din diaspora. Practic psihoterapia în supervizare, adică munca mea e discutată periodic cu un psiholog cu experiență.</p>
+      <div class="mt-6">
+        <ButtonLink href="/despre" variant="quiet">Povestea mea</ButtonLink>
+      </div>
+    </div>
+  </div>
+</section>

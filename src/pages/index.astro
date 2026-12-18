@@ -1,36 +1,69 @@
 ---
 /**
- * Homepage — direcția „revistă + scrisoare + cartonașe” (docs/homepage-editorial.md).
- * Stilurile secțiunilor: src/styles/home.css (doar pe această pagină).
+ * Homepage pe layout-ul nou (etapa 2, pasul 7). Designul: redesign v2 (pages/Home.tsx), fără „Pentru cine lucrez”
+ * și fără teaserul chestionarului (trimit spre pagini din etapa 3). Textele: cele de dinainte (D21).
+ *
+ * Mărturiile: nimic de randat (REVIEWS e gol, iar check-config oprește build-ul fără `reviewsApproved`).
+ * Componenta vine în etapa 3: titlul ei și nota de consimțământ din v2 sunt texte noi.
+ *
+ * JSON-LD: FAQPage din FAQ_HOME (aceeași listă afișată), ca înainte.
  */
-import Base from '../layouts/Base.astro';
-import Coperta from '../components/home/Coperta.astro';
-import Scrisoare from '../components/home/Scrisoare.astro';
-import CutiaEmotii from '../components/home/CutiaEmotii.astro';
-import CumLucram from '../components/home/CumLucram.astro';
-import Interviu from '../components/home/Interviu.astro';
-import IntrebariFrecvente from '../components/home/IntrebariFrecvente.astro';
-import DinArticole from '../components/home/DinArticole.astro';
-import ContactCta from '../components/ContactCta.astro';
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Provizoriu from '../components/Provizoriu.astro';
+import Hero from '../components/site/home/Hero.astro';
+import Letter from '../components/site/home/Letter.astro';
+import CardDeck from '../components/site/home/CardDeck.astro';
+import HowWeWork from '../components/site/home/HowWeWork.astro';
+import Interview from '../components/site/home/Interview.astro';
+import { Faq } from '../components/site/Faq';
+import { ButtonLink } from '../components/site/ButtonLink';
+import { CtaBlock } from '../components/site/CtaBlock';
+import { ArticleList } from '../components/site/ArticleList';
 import { siteConfig } from '../site.config';
 import { FAQ_HOME } from '../lib/proces';
 import { faqSchema } from '../lib/schema';
-import '../styles/home.css';
+
+const articles = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
+  .slice(0, 3)
+  .map((p) => ({ slug: p.id, title: p.data.title, description: p.data.description, category: p.data.category, date: p.data.publishDate }));
 ---
-<Base
+<Site
   title={undefined}
   description={siteConfig.identity.defaultDescription}
   canonicalPath="/"
   extraSchema={[faqSchema(FAQ_HOME)]}
 >
-  <Coperta />
-  <Scrisoare />
-  <CutiaEmotii />
-  <CumLucram />
-  <Interviu />
-  <IntrebariFrecvente />
-  <!-- Al doilea buton de acțiune, în a doua jumătate a paginii (pe mobil, coperta e departe).
-       Fundal --sage-light (sec-alt): separat de întrebări (alb) și de articole (--bg). -->
-  <ContactCta alt={true} eyebrow={false} />
-  <DinArticole />
-</Base>
+  {/* D32: description-ul („Psihoterapie individuală online pentru adulți, …”) exclude copiii; etapa 3. */}
+  <Provizoriu id="D32 /: description „…online pentru adulți…” (identity.defaultDescription; v2: content/home.ts, homeMeta.description)" />
+  <Hero />
+  <Letter />
+  <CardDeck />
+  <HowWeWork />
+  <Interview />
+
+  <section id="intrebari" aria-labelledby="home-faq-title" class="shell grid gap-10 py-12 lg:grid-cols-12 lg:gap-8">
+    <div data-reveal class="lg:col-span-4">
+      <h2 id="home-faq-title" class="text-display-lg">Întrebări frecvente</h2>
+      <div class="mt-8">
+        <ButtonLink href="/contact#intrebari" variant="quiet">Toate întrebările</ButtonLink>
+      </div>
+    </div>
+    <div data-reveal class="lg:col-span-7 lg:col-start-6 [--reveal-delay:90ms]">
+      <Faq items={FAQ_HOME} />
+    </div>
+  </section>
+
+  <CtaBlock eyebrow={false} />
+
+  {articles.length > 0 && (
+    <section aria-labelledby="articles-title" class="shell mt-24 md:mt-32">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <h2 id="articles-title" class="text-display-lg">Din articole</h2>
+        <ButtonLink href="/blog" variant="quiet">Toate articolele</ButtonLink>
+      </div>
+      <ArticleList articles={articles} heading="h3" layout="rows" showCategory={false} />
+    </section>
+  )}
+</Site>

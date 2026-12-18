@@ -3,8 +3,7 @@
    Importat DOAR de src/layouts/Site.astro. Procesat de Tailwind prin
    postcss.config.cjs (limitat la src/styles/site/).
 
-   Nu conține încă: cartonașele, chestionarul, articolele, semnătura animată —
-   intră în etapele lor. Nu încarcă nimic extern (fără Google Fonts).
+   Nu conține încă chestionarul (etapa 3). Nu încarcă nimic extern (fără Google Fonts).
    ================================================================= */
 /* Fonturile sistemului nou intră prin @import, nu ca import separat în layout: un modul CSS
    comun cu Base.astro ar fi scos într-un chunk partajat și ar fi schimbat CSS-ul paginilor
@@ -289,6 +288,77 @@
   .site-drop:hover .site-drop-chevron,
   .site-drop.is-open .site-drop-chevron {
     transform: rotate(180deg);
+  }
+}
+
+/* ── Homepage: scrisoarea (src/components/site/home/Letter.astro) ─────────────── */
+/* Bandă de washi roz care ține colțul scrisorii: capete rupte, dungi fine. Decor. */
+.washi {
+  clip-path: polygon(3% 0, 97% 0, 100% 12%, 97% 25%, 100% 38%, 97% 50%, 100% 62%, 97% 75%, 100% 88%, 97% 100%,
+      3% 100%, 0 88%, 3% 75%, 0 62%, 3% 50%, 0 38%, 3% 25%, 0 12%);
+  background-image: repeating-linear-gradient(90deg, theme('colors.cream.light / 35%') 0 6px, transparent 6px 14px);
+}
+/* Linia de sub semnătură se desenează o dată, când scrisoarea apare (fără JS sau cu reduced motion: întreagă). */
+.sig-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+}
+html.js [data-reveal='pending'] .sig-line {
+  stroke-dashoffset: 260;
+}
+[data-reveal='shown'] .sig-line {
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 0.61, 0.36, 1) 500ms;
+}
+
+/* ── Homepage: „Trage un cartonaș” (src/components/site/home/CardDeck.astro) ──────
+   Fără JS: lista titlurilor și, dedesubt, toate gândurile, fiecare cu numărul și titlul lui.
+   Cu JS (html.js, pus înainte de randare, deci fără salt de layout): doar gândul deschis se vede;
+   cartonașul tras are clasa .is-open din HTML, scriptul schimbă doar clasele. */
+.card-cloth {
+  background-image: repeating-linear-gradient(45deg, theme('colors.cream.DEFAULT / 9%') 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, theme('colors.cream.DEFAULT / 9%') 0 1px, transparent 1px 14px);
+}
+.deck-card {
+  transition: transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 300ms;
+}
+html.js .deck-back:not(.is-open),
+html.js .deck-stage.has-open .deck-cloth,
+.deck-cloth {
+  display: none;
+}
+html.js .deck-stage:not(.has-open) .deck-cloth {
+  display: grid;
+}
+.deck-back.is-drawing {
+  animation: card-draw 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes card-draw {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) rotate(-2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Evantaiul (≥ 1280px): rotația și coborârea fiecărui cartonaș, cel din mijloc cel mai sus. */
+@media (min-width: 1280px) {
+  .deck-fan > li:nth-child(1) { --r: -10deg; --y: 22px; }
+  .deck-fan > li:nth-child(2) { --r: -5deg; --y: 6px; }
+  .deck-fan > li:nth-child(3) { --r: 0deg; --y: 0px; }
+  .deck-fan > li:nth-child(4) { --r: 5deg; --y: 6px; }
+  .deck-fan > li:nth-child(5) { --r: 10deg; --y: 22px; }
+  .deck-fan .deck-card {
+    transform: translateY(var(--y)) rotate(var(--r));
+    transform-origin: 50% 120%;
+  }
+  .deck-fan .deck-card:hover,
+  .deck-fan .deck-card:focus-visible {
+    transform: translateY(calc(var(--y) - 18px)) rotate(calc(var(--r) * 0.4));
+  }
+  .deck-fan .deck-card[aria-expanded='true'] {
+    transform: translateY(calc(var(--y) - 34px)) rotate(0deg);
   }
 }
 

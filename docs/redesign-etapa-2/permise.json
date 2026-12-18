@@ -87,5 +87,24 @@
       "-Colegiul",
       "+Colegiului"
     ]
+  },
+  "/": {
+    "main": [
+      "-·",
+      "+02 Dor de casă 03 Nopți fără somn 04 Un gol pe care nu-l pot numi 05 Nu sunt destul",
+      "-02 · Dor de casă",
+      "-03 · Nopți fără somn",
+      "-04 · Un gol pe care nu-l pot numi",
+      "-05 · Nu sunt destul",
+      "+Programează o primă discuție Vezi serviciile",
+      "-Programează o primă discuție Vezi serviciile",
+      "+Toate întrebările",
+      "-Toate întrebările",
+      "+Toate articolele 01",
+      "+10 iunie 2026 02",
+      "+5 iunie 2026 03",
+      "-Toate articolele",
+      "+28 mai 2026"
+    ]
   }
 }

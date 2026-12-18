@@ -1,0 +1,83 @@
+---
+/**
+ * Coperta homepage-ului pe layout-ul nou (etapa 2, pasul 7). Designul: redesign v2 (sections/home/Hero.tsx).
+ * Textele: cele de dinainte (D21): kicker, H1 cu „ce simți” subliniat, subtitlul, butonul, titulatura din config
+ * (aceleași cuvinte, așezate ca în v2 pe două cartonașe), eticheta de sub fotografie. Fără banda de fapte din v2
+ * (text nou + „Fizic: Brașov”, D22).
+ * Portretul e LCP pe desktop: 2:3 întreg (D20), eager + fetchpriority high.
+ */
+import { BookOpen, HeartHandshake } from 'lucide-react';
+import Provizoriu from '../../Provizoriu.astro';
+import Photo from '../Photo.astro';
+import { Eyebrow } from '../Eyebrow';
+import { ButtonLink } from '../ButtonLink';
+import portret from '../../../assets/photos/IMG_9806.JPG';
+import { siteConfig, CTA_LABEL } from '../../../site.config';
+
+// „Psiholog clinician practicant în supervizare · Psihoterapeut … practicant în supervizare” → două cartonașe:
+// rolul și statutul, aceleași cuvinte. Dacă titulatura schimbă forma, se afișează întreagă, ca înainte.
+const parts = siteConfig.identity.credentialLine.split(' · ').map((line) => {
+  const i = line.indexOf(' practicant');
+  return i > 0 ? { title: line.slice(0, i), status: line.slice(i + 1) } : null;
+});
+const credentials = parts.every(Boolean) ? (parts as { title: string; status: string }[]) : null;
+const icons = [BookOpen, HeartHandshake];
+---
+<section aria-labelledby="hero-title" class="relative overflow-hidden">
+  {/* Arcul de nisip din spatele fotografiei: forma „ușii” care revine pe pagină. Decor. */}
+  <div aria-hidden="true" class="absolute -right-[12%] top-10 hidden h-[115%] w-[46%] rounded-t-full bg-sage-light lg:block"></div>
+
+  <div class="shell relative grid items-center gap-12 pb-20 pt-10 md:pt-16 lg:grid-cols-12 lg:gap-8 lg:pb-28 lg:pt-20">
+    <div class="lg:col-span-7">
+      <Eyebrow>Psihoterapie online, în limba română</Eyebrow>
+      <Provizoriu id="home.coperta.h1" />
+      <h1 id="hero-title" class="mt-7 max-w-[15ch] text-display-xl font-light">
+        Nu trebuie să știi exact <em class="relative whitespace-nowrap font-light italic text-accent">ce simți<svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none" class="absolute -bottom-[0.06em] left-0 h-[0.16em] w-full text-fuchsia/25"><path d="M3 11 C 60 4, 140 3, 297 7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"></path></svg></em> ca să începi.
+      </h1>
+      <Provizoriu id="home.coperta.subtitlu" />
+      <p class="lead mt-8 max-w-[50ch]">Pentru românii din țară și din diaspora care simt că ceva nu mai e în echilibru și vor să vorbească despre asta în limba lor.</p>
+      <div class="mt-10">
+        <ButtonLink href="/contact">{CTA_LABEL}</ButtonLink>
+      </div>
+      {credentials ? (
+        <ul class="mt-12 grid max-w-2xl gap-4 sm:grid-cols-2">
+          {credentials.map((c, i) => {
+            const Icon = icons[i] ?? BookOpen;
+            return (
+              <li class="flex flex-col items-start rounded-card rounded-tr-[2rem] border border-sage/30 bg-cream-light p-5 shadow-paper">
+                <span aria-hidden="true" class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-blush">
+                  <Icon className="h-5 w-5 text-forest" strokeWidth={1.5} />
+                </span>
+                <span class="mt-4 flex flex-col">
+                  <span class="font-display text-xl leading-snug text-forest sm:min-h-[2.75em]">{c.title}</span>
+                  <span class="mt-1.5 text-sm font-medium uppercase tracking-[0.08em] text-forest-muted">{c.status}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="mt-10 max-w-2xl text-base text-forest-muted">{siteConfig.identity.credentialLine}</p>
+      )}
+    </div>
+
+    <Photo
+      src={portret}
+      alt={`${siteConfig.identity.name}, zâmbind, cu un caiet roz în mâini`}
+      sizes="(min-width: 1024px) 34vw, min(28rem, calc(100vw - 2.5rem))"
+      widths={[360, 540, 720, 960, 1080]}
+      eager
+      arch="none"
+      class="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none"
+    >
+      {/* Filele pastel care ies din spatele fotografiei, ca o cutie de cartonașe. Decor. */}
+      <div aria-hidden="true" class="absolute -left-4 top-[18%] -z-10 flex flex-col gap-2 sm:-left-6">
+        <span class="h-10 w-14 rounded-l-lg bg-sage-light"></span>
+        <span class="h-10 w-14 rounded-l-lg bg-blush"></span>
+        <span class="h-10 w-14 rounded-l-lg bg-sage"></span>
+      </div>
+      <Provizoriu id="home.coperta.eticheta-foto" />
+      <figcaption class="absolute -bottom-6 left-4 right-10 rotate-[-2deg] rounded-xl bg-cream-light px-5 py-4 font-display text-xl italic text-forest shadow-paper sm:-left-8 sm:right-auto sm:max-w-[18rem] sm:text-2xl">„Aici poți veni așa cum ești.”</figcaption>
+    </Photo>
+  </div>
+</section>
