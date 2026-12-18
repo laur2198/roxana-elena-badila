@@ -1,0 +1,96 @@
+---
+/**
+ * Header-ul sistemului nou = markup-ul static din Header.tsx (Preact, 0 JS trimis) + comportamentul
+ * de mai jos, vanilla, hash-uit automat în CSP de scripts/build-headers.mjs.
+ *
+ * Modelul e cel din src/components/Header.astro (testat: docs/mobile-nav-focus.md), adaptat:
+ * meniul mobil e o foaie full-screen (aspectul din redesign), dar rămâne DISCLOSURE, nu dialog:
+ * fără blocarea scroll-ului, fără `inert` pe restul paginii. Se închide la buton, Escape (focus
+ * înapoi pe buton), focusul care pleacă din header, tap/click în afara foii și a barei.
+ */
+import { Header } from './Header';
+---
+<Header pathname={Astro.url.pathname} />
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const btn = header?.querySelector<HTMLButtonElement>('[data-site-menu-btn]');
+  const panel = header?.querySelector<HTMLElement>('[data-site-menu]');
+
+  // ── Starea „derulat” (fundal translucid + linie): o santinelă la începutul paginii, fără scroll listener.
+  const sentinel = document.querySelector('[data-scroll-sentinel]');
+  if (header && sentinel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => header.classList.toggle('is-scrolled', !e.isIntersecting)).observe(sentinel);
+  }
+
+  // ── Meniul mobil (sub 1024px).
+  if (header && btn && panel) {
+    const mobile = window.matchMedia('(max-width: 1023.98px)');
+    const LABEL = { open: 'Închide meniul', closed: 'Deschide meniul' };
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+
+    // Tap în afara foii și a butonului: închide fără să activeze elementul de dedesubt
+    // (click-ul care urmează aceluiași pointerdown e anulat; expiră după 1s sau la pointercancel).
+    let swallow: { target: EventTarget | null; until: number } | null = null;
+    const onOutsidePointer = (e: PointerEvent) => {
+      const t = e.target as Node | null;
+      if (!t || btn.contains(t) || panel.contains(t)) return;
+      swallow = { target: e.target, until: performance.now() + 1000 };
+      setOpen(false);
+    };
+    document.addEventListener('click', (e) => {
+      if (!swallow) return;
+      const s = swallow;
+      swallow = null;
+      const t = e.target as Node | null;
+      const same = t && s.target instanceof Node && (t === s.target || s.target.contains(t) || t.contains(s.target));
+      if (same && performance.now() <= s.until) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    document.addEventListener('pointercancel', () => { swallow = null; }, true);
+
+    const setOpen = (open: boolean, focus: 'first' | 'button' | null = null) => {
+      panel.classList.toggle('is-open', open);
+      header.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? LABEL.open : LABEL.closed);
+      panel.inert = mobile.matches && !open;
+      if (open && mobile.matches) document.addEventListener('pointerdown', onOutsidePointer, true);
+      else document.removeEventListener('pointerdown', onOutsidePointer, true);
+      if (focus === 'first' && open) panel.querySelector<HTMLElement>('a')?.focus();
+      if (focus === 'button') btn.focus();
+    };
+
+    btn.addEventListener('click', () => {
+      const open = !isOpen();
+      setOpen(open, open ? 'first' : panel.contains(document.activeElement) ? 'button' : null);
+    });
+    header.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) { e.preventDefault(); setOpen(false, 'button'); }
+    });
+    // Focusul pleacă din header (bara + foaia) → se închide. Nu și când merge pe buton sau
+    // când relatedTarget lipsește (click pe zonă nefocusabilă, Safari).
+    header.addEventListener('focusout', (e) => {
+      if (!isOpen()) return;
+      const to = e.relatedTarget as Node | null;
+      if (!to || to === btn || btn.contains(to) || header.contains(to)) return;
+      setOpen(false);
+    });
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    mobile.addEventListener('change', () => setOpen(false));
+    setOpen(false);
+  }
+
+  // ── Submeniul Servicii (desktop): butonul deschide/închide; Escape și focusul care pleacă îl închid.
+  header?.querySelectorAll<HTMLElement>('[data-site-drop]').forEach((drop) => {
+    const b = drop.querySelector<HTMLButtonElement>('[data-site-drop-btn]');
+    if (!b) return;
+    const set = (open: boolean) => { drop.classList.toggle('is-open', open); b.setAttribute('aria-expanded', String(open)); };
+    b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+    drop.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { e.preventDefault(); set(false); b.focus(); }
+    });
+    drop.addEventListener('focusout', (e) => {
+      if (!drop.contains(e.relatedTarget as Node | null)) set(false);
+    });
+  });
+</script>

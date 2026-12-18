@@ -6,6 +6,10 @@
    Nu conține încă: cartonașele, chestionarul, articolele, semnătura animată —
    intră în etapele lor. Nu încarcă nimic extern (fără Google Fonts).
    ================================================================= */
+/* Fonturile (aceleași fișiere ca restul site-ului) intră prin @import, nu ca import separat în
+   layout: un modul CSS comun cu Base.astro ar fi scos într-un chunk partajat și ar fi schimbat
+   CSS-ul paginilor existente (două fișiere în loc de unul). */
+@import '../fonts.css';
 @import './tokens.css';
 
 @tailwind base;
@@ -173,14 +177,23 @@
       display: none;
     }
   }
+  /* Butonul submeniului există doar cu JS; fără JS, lista se deschide la hover și la focus. */
+  .site-drop-btn {
+    display: none;
+  }
+  html.js .site-drop-btn {
+    display: grid;
+  }
   /* Submeniul Servicii (desktop): hover, focus în interior sau butonul deschis. */
   .site-submenu {
     @apply invisible translate-y-1 opacity-0;
     transition: opacity 300ms theme('transitionTimingFunction.calm'), transform 300ms theme('transitionTimingFunction.calm'),
       visibility 300ms;
   }
+  /* Fără JS, focusul din interior deschide lista (tastatură). Cu JS, starea o ține butonul:
+     după Escape focusul revine pe buton, care e tot în listă, iar lista trebuie să se închidă. */
   .site-drop:hover .site-submenu,
-  .site-drop:focus-within .site-submenu,
+  html:not(.js) .site-drop:focus-within .site-submenu,
   .site-drop.is-open .site-submenu {
     @apply visible translate-y-0 opacity-100;
   }
