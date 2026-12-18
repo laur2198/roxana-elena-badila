@@ -145,3 +145,25 @@ check-font-coverage: … layout vechi: 13 … · layout nou: 1 … · toate cara
 ```
 
 V5: nu există captură v2 pentru 404. Capturile noi sunt în `docs/redesign-etapa-2/capturi/404.html-*.webp`.
+
+## Pasul 2: `/confidentialitate/`
+
+Designul `Privacy.tsx` din v2: cuprins lateral pe desktop (`aria-label="Cuprins"`, eticheta existentă din articole),
+lista de definiții pe două coloane și nota într-o casetă salvie. Textele sunt cele de dinainte; markerii
+`<Provizoriu>` (denumirea juridică, politica) rămân. Placeholderele `[[sediu]]` și `[[politica-confidentialitate]]`
+rămân vizibile, ca înainte (D21). **CIF-ul 54705159** intră în `legal.fiscalCode`, cum prevedea planul (B.4, pasul 2).
+
+- **Garda „cabinet”:** trece. Denumirea juridică apare doar aici, ca șir exact.
+- **Producție:** 73 de placeholdere (înainte 74); singura diferență e `[[CIF]]`.
+- **Diferențe permise:** cuprinsul (aceleași două titluri de secțiune) și `-[[CIF]] +54705159`.
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+V2: paginile încă nemutate IDENTICE cu baza: 12
+/confidentialitate/  H1 „Confidențialitate și date de identificare” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+/confidentialitate/ @375: pixeli diferiți 6.6% · monogramă Δx 0 Δy 0 · CTA n/a
+/confidentialitate/ @1440: pixeli diferiți 2.9% · monogramă Δx 0 Δy 0 · CTA Δx 2 Δw -2
+```
+
+V5 (`capturi/v2-vs-acum-confidentialitate-1440.webp`): același layout ca v2. Diferențele sunt „Tarife” în nav
+(ascuns, D16) și CIF-ul completat în loc de pastila „De completat”.

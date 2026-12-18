@@ -1,77 +1,88 @@
 ---
-import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+/**
+ * Pagina legală (etapa 2, pasul 2): date de identificare a furnizorului (Legea 365/2002, art. 5)
+ * și a operatorului de date (GDPR, art. 13). SINGURUL loc unde apar `legal.entityName`
+ * („Cabinet individual de psihologie …”) și sediul înregistrat (CLAUDE.md, regula 1, excepția);
+ * garda (check-placeholders.mjs) permite „cabinet” doar ca acest șir exact, doar aici.
+ * Fără JSON-LD pentru entitate.
+ *
+ * Designul: redesign v2 (pages/Privacy.tsx): cuprins lateral pe desktop, lista de definiții, nota
+ * într-o casetă. Textele: cele de dinainte (D21). Politica: placeholder-ul [[politica-confidentialitate]],
+ * care blochează producția până o redactează titularul.
+ */
+import Site from '../layouts/Site.astro';
 import Provizoriu from '../components/Provizoriu.astro';
+import { Breadcrumbs } from '../components/site/Breadcrumbs';
+import { Eyebrow } from '../components/site/Eyebrow';
 import { siteConfig } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
+import { Info } from 'lucide-react';
 
-/**
- * Pagina legală: date de identificare a furnizorului (Legea 365/2002, art. 5,
- * inclusiv mențiunile pentru o profesie reglementată) și a operatorului de date
- * (GDPR, art. 13). SINGURUL loc din site unde apar `legal.entityName`
- * („Cabinet individual de psihologie …”) și sediul înregistrat (CLAUDE.md,
- * regula 1, excepția). Garda (scripts/check-placeholders.mjs) permite „cabinet”
- * doar ca acest șir exact, doar pe această pagină.
- *
- * Fără JSON-LD pentru entitate: nu există `LocalBusiness` și nu există `address`
- * în datele structurate.
- *
- * Politica de confidențialitate NU e redactată aici: o scrie titularul. Până
- * atunci, secțiunea conține placeholder-ul [[politica-confidentialitate]], care
- * oprește build-ul de producție. Inventarul datelor colectate de site, de la care
- * pornește politica: docs/prelansare.md, „Inventarul datelor colectate”.
- */
 const crumbs = [
   { name: 'Acasă', path: '/' },
   { name: 'Confidențialitate', path: '/confidentialitate' },
 ];
 const { legal, professional, identity } = siteConfig;
+const sections = [
+  { id: 'date-de-identificare', title: 'Date de identificare' },
+  { id: 'politica', title: 'Politica de confidențialitate' },
+];
+const row = 'grid gap-2 border-b border-sage/40 py-5 md:grid-cols-12 md:gap-8';
+const dt = 'text-base font-semibold text-forest md:col-span-5';
+const dd = 'text-lg leading-relaxed text-forest-soft md:col-span-7 [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/30 [&_a]:underline-offset-[0.2em] hover:[&_a]:decoration-accent';
 ---
-<Base
+<Site
   title="Confidențialitate și date de identificare"
   description="Datele de identificare ale furnizorului serviciilor de psihologie și psihoterapie online și ale operatorului de date personale."
   canonicalPath="/confidentialitate"
   extraSchema={[breadcrumbSchema(crumbs)]}
 >
   <Breadcrumbs items={crumbs} />
+  <section aria-labelledby="privacy-title">
+    <div class="shell pb-14 pt-10 md:pb-20 md:pt-14">
+      <Eyebrow>Confidențialitate</Eyebrow>
+      <h1 id="privacy-title" class="mt-6 max-w-[18ch] text-display-xl font-light">Confidențialitate și date de identificare</h1>
+    </div>
 
-  <section class="sec sec-follow">
-    <div class="wrap prose flush">
-      <span class="eyebrow">Confidențialitate</span>
-      <h1>Confidențialitate și date de identificare</h1>
+    <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <nav aria-label="Cuprins" class="hidden lg:col-span-3 lg:block">
+        <ol class="sticky top-28 space-y-1 border-l border-sage/50">
+          {sections.map((s) => (
+            <li><a href={`#${s.id}`} class="-ml-px block border-l border-transparent py-1.5 pl-4 text-base text-forest-soft transition-colors hover:border-accent hover:text-accent-hover">{s.title}</a></li>
+          ))}
+        </ol>
+      </nav>
 
-      <h2 id="date-de-identificare">Date de identificare</h2>
-      <p>Furnizorul serviciilor descrise pe acest site și operatorul datelor personale transmise prin el:</p>
-      <dl class="legal-id">
-        <dt>Denumire</dt>
-        <dd><Provizoriu id="legal.entityName (denumirea exactă o confirmă Roxana)" />{legal.entityName}</dd>
-        <dt>Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică</dt>
-        <dd>{legal.rupNumber}</dd>
-        <dt>Cod de identificare fiscală</dt>
-        <dd>{legal.fiscalCode}</dd>
-        <dt>Sediu înregistrat</dt>
-        <dd>{legal.registeredAddress}</dd>
-        <dt>Titular</dt>
-        <dd>{identity.name}</dd>
-        <dt>Titlu profesional</dt>
-        <dd>{identity.credentialLine}</dd>
-        <dt>Statul în care a fost acordat</dt>
-        <dd>România</dd>
-        <dt>Atestat de liberă practică</dt>
-        <dd>nr. {professional.attestationNumber} · <a href={professional.registryUrl} rel="noopener">Registrul Unic COPSI</a></dd>
-        <dt>Organism profesional</dt>
-        <dd><a href={professional.copsiUrl} rel="noopener">{professional.copsiMembership}</a></dd>
-        <dt>Reguli profesionale aplicabile</dt>
-        <dd>
-          <p><a href={professional.lawUrl} rel="noopener">Legea nr. 213/2004</a> privind exercitarea profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea Colegiului Psihologilor din România, cu modificările și completările ulterioare</p>
-          <p><a href={professional.deontologyCodeUrl} rel="noopener">Codul deontologic al profesiei de psiholog cu drept de liberă practică</a>, aprobat prin Hotărârea Convenției Naționale a Colegiului Psihologilor din România (CN) nr. 1/2018, publicată în Monitorul Oficial al României (MO) nr. 143 din 22 februarie 2019, modificat prin Hotărârea CN nr. 4/2023 (MO nr. 405 din 11 mai 2023).</p>
-        </dd>
-      </dl>
-      <p>Ședințele au loc online; față în față în {identity.city}, ocazional, la cerere, într-un spațiu închiriat. Sediul înregistrat este o mențiune legală, nu un loc în care se primesc clienți.</p>
+      <div class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <h2 id="date-de-identificare" class="text-display-md">Date de identificare</h2>
+        <p class="body-copy mt-5">Furnizorul serviciilor descrise pe acest site și operatorul datelor personale transmise prin el:</p>
+        <dl class="mt-10 border-t border-sage/40">
+          <div class={row}><dt class={dt}>Denumire</dt><dd class={dd}><Provizoriu id="legal.entityName (denumirea exactă o confirmă Roxana)" />{legal.entityName}</dd></div>
+          <div class={row}><dt class={dt}>Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică</dt><dd class={dd}>{legal.rupNumber}</dd></div>
+          <div class={row}><dt class={dt}>Cod de identificare fiscală</dt><dd class={dd}>{legal.fiscalCode}</dd></div>
+          <div class={row}><dt class={dt}>Sediu înregistrat</dt><dd class={dd}>{legal.registeredAddress}</dd></div>
+          <div class={row}><dt class={dt}>Titular</dt><dd class={dd}>{identity.name}</dd></div>
+          <div class={row}><dt class={dt}>Titlu profesional</dt><dd class={dd}>{identity.credentialLine}</dd></div>
+          <div class={row}><dt class={dt}>Statul în care a fost acordat</dt><dd class={dd}>România</dd></div>
+          <div class={row}><dt class={dt}>Atestat de liberă practică</dt><dd class={dd}>nr. {professional.attestationNumber} · <a href={professional.registryUrl} rel="noopener">Registrul Unic COPSI</a></dd></div>
+          <div class={row}><dt class={dt}>Organism profesional</dt><dd class={dd}><a href={professional.copsiUrl} rel="noopener">{professional.copsiMembership}</a></dd></div>
+          <div class={row}>
+            <dt class={dt}>Reguli profesionale aplicabile</dt>
+            <dd class={dd}>
+              <p class="break-words"><a href={professional.lawUrl} rel="noopener">Legea nr. 213/2004</a> privind exercitarea profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea Colegiului Psihologilor din România, cu modificările și completările ulterioare</p>
+              <p class="mt-3 break-words"><a href={professional.deontologyCodeUrl} rel="noopener">Codul deontologic al profesiei de psiholog cu drept de liberă practică</a>, aprobat prin Hotărârea Convenției Naționale a Colegiului Psihologilor din România (CN) nr. 1/2018, publicată în Monitorul Oficial al României (MO) nr. 143 din 22 februarie 2019, modificat prin Hotărârea CN nr. 4/2023 (MO nr. 405 din 11 mai 2023).</p>
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-8 flex max-w-measure items-start gap-3 rounded-card bg-sage-light p-5 text-lg leading-relaxed text-forest-soft">
+          <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          Ședințele au loc online; față în față în {identity.city}, ocazional, la cerere, într-un spațiu închiriat. Sediul înregistrat este o mențiune legală, nu un loc în care se primesc clienți.
+        </p>
 
-      <h2 id="politica">Politica de confidențialitate</h2>
-      <Provizoriu id="confidentialitate.politica (o redactează titularul; inventar: docs/prelansare.md, „Inventarul datelor colectate”)" />
-      <p>[[politica-confidentialitate]]</p>
+        <h2 id="politica" class="mt-20 text-display-md">Politica de confidențialitate</h2>
+        <Provizoriu id="confidentialitate.politica (o redactează titularul; inventar: docs/prelansare.md, „Inventarul datelor colectate”)" />
+        <p class="body-copy mt-6">[[politica-confidentialitate]]</p>
+      </div>
     </div>
   </section>
-</Base>
+</Site>

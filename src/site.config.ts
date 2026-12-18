@@ -207,7 +207,7 @@ export const siteConfig = {
     // PROVIZORIU: denumirea exactă o confirmă Roxana (<Provizoriu> pe /confidentialitate).
     entityName: 'Cabinet individual de psihologie Bădilă Roxana-Elena',
     rupNumber: '1BV18269',
-    fiscalCode: '[[CIF]]',
+    fiscalCode: '54705159',
     registeredAddress: '[[sediu]]',
   },
 
