@@ -218,6 +218,20 @@ const why = buildReason();
 
 const blocking = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
 const hard = scan(files, production ? [...PLACEHOLDER, ...blocking] : blocking);
+
+// D34 (docs/redesign-port-decizii.md): llms.txt nu poate purta un marker <Provizoriu>. Cât timp site-ul are
+// markere D32 (fraze „pentru adulți” care exclud copiii), producția pică și dacă llms.txt spune același lucru.
+const D32_MARKER = /\[\[PROVIZORIU: D32 /;
+const LLMS_EXCLUDE_KIDS = {
+  // „Public: adulți” fără altă categorie după (virgulă = urmează copii/părinți) și „doar/numai/exclusiv (cu/pentru) adulți”.
+  re: /Public:\s*adulți(?![\p{L},])|(?<!\p{L})(?:doar|numai|exclusiv)\s+(?:cu\s+|pentru\s+)?adulți(?!\p{L})/giu,
+  why: 'llms.txt exclude copiii, iar site-ul are încă markere D32 (D34)',
+};
+if (production) {
+  const llms = files.filter((f) => relative(DIST, f).replace(/\\/g, '/') === 'llms.txt');
+  const hasD32 = files.some((f) => extname(f) === '.html' && D32_MARKER.test(readFileSync(f, 'utf8')));
+  if (hasD32 && llms.length) hard.push(...scan(llms, [LLMS_EXCLUDE_KIDS]));
+}
 const soft = production ? [] : scan(files, PLACEHOLDER);
 const findings = hard;
 
