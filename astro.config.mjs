@@ -49,8 +49,15 @@ export default defineConfig({
       // descărcate doar unde apar. Inline (base64) ar umfla CSS-ul care blochează randarea pe fiecare pagină
       // (docs/redesign-port-etapa-2.md, pasul 5). `undefined` = regula implicită a Vite (sub 4 KB → inline),
       // deci CSS-ul paginilor vechi nu se schimbă.
-      assetsInlineLimit: (file) =>
-        /assets\/fonts\/site\/(caveat-|fraunces-[^/]*-italic-)/.test(file) ? false : undefined,
+      //
+      // Scripturile procesate (<script> din componente, type=module, deci amânate oricum) ies tot în fișiere
+      // separate: inline, ele împingeau HTML-ul homepage-ului peste fereastra TCP inițială (~14 KB gz), cu un
+      // dus-întors în plus înainte de prima randare (Lighthouse mobil: FCP +150 ms; pasul 7).
+      assetsInlineLimit: (file) => {
+        if (/assets\/fonts\/site\/(caveat-|fraunces-[^/]*-italic-)/.test(file)) return false;
+        if (/\.js$/.test(file)) return false;
+        return undefined;
+      },
     },
   },
   image: {
