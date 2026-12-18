@@ -1,21 +1,35 @@
 ---
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { withBase } from '../lib/url';
+/**
+ * 404 — pe layout-ul nou (etapa 2, pasul 1). Textele sunt cele de dinainte (D21); designul e cel
+ * din redesign-ul v2 (pages/NotFound.tsx): o ușă goală cu un cartonaș căzut din pachet, decorativ.
+ * noindex, fără canonical (nu are o adresă proprie).
+ */
+import Site from '../layouts/Site.astro';
+import { Eyebrow } from '../components/site/Eyebrow';
+import { ButtonLink } from '../components/site/ButtonLink';
 import { CTA_LABEL } from '../site.config';
 ---
-<Base title="Pagina nu a fost găsită (404)" description="Pagina căutată nu există." noindex={true} noCanonical={true}>
-  <section class="page-error">
-    <div class="wrap">
-      <span class="eyebrow">Eroare 404</span>
-      <h1>Pagina nu a fost găsită</h1>
-      <p class="lead">
-        Se pare că pagina pe care o cauți nu există sau a fost mutată. Hai înapoi la pagini sigure.
-      </p>
-      <div class="page-error-cta">
-        <a href={withBase('/')} class="btn"><Icon name="arrow" width={17} height={17} /> Acasă</a>
-        <a href={withBase('/contact')} class="btn btn-ghost">{CTA_LABEL}</a>
+<Site title="Pagina nu a fost găsită (404)" description="Pagina căutată nu există." noindex={true} noCanonical={true}>
+  <section aria-labelledby="not-found-title" class="shell grid items-center gap-16 py-16 md:py-24 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-6">
+      <Eyebrow>Eroare 404</Eyebrow>
+      <h1 id="not-found-title" class="mt-6 max-w-[14ch] text-display-xl font-light">Pagina nu a fost găsită</h1>
+      <p class="lead mt-8">Se pare că pagina pe care o cauți nu există sau a fost mutată. Hai înapoi la pagini sigure.</p>
+      <div class="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+        <ButtonLink href="/" variant="quiet">Acasă</ButtonLink>
+        <ButtonLink href="/contact">{CTA_LABEL}</ButtonLink>
+      </div>
+    </div>
+
+    <!-- O ușă goală cu un cartonaș căzut din pachet. Decorativ. -->
+    <div aria-hidden="true" class="relative mx-auto hidden h-[26rem] w-full max-w-sm sm:block lg:col-span-5 lg:col-start-8">
+      <div class="absolute inset-x-6 bottom-0 top-0 rounded-arch bg-sage-light"></div>
+      <div class="absolute inset-x-12 bottom-0 top-8 rounded-arch border border-sage/50"></div>
+      <div class="absolute bottom-4 left-[58%] h-40 w-32 rotate-[14deg] rounded-2xl border border-forest/10 bg-blush shadow-paper"></div>
+      <div class="absolute bottom-10 left-1/2 h-48 w-36 -translate-x-1/2 rotate-[-9deg] overflow-hidden rounded-2xl border border-forest/10 bg-cream-light shadow-lift">
+        <span class="block h-3 bg-sage"></span>
+        <span class="block p-5 font-display text-6xl italic text-accent">404</span>
       </div>
     </div>
   </section>
-</Base>
+</Site>

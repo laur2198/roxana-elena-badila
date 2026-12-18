@@ -117,3 +117,31 @@ $ page-check /dev/componente/ /dev/site/
 
 Prima rulare a prins două probleme, corectate înainte de commit: overflow-ul de 27 px la 320 px venea din cardurile
 de logo de pe `/dev/site/` (doar pagina de dezvoltare), iar „site-|ului” era rupt într-un `.lead` (de aici `Words`).
+
+## Pasul 1: `/404.html`
+
+Pe `Site.astro`, cu designul `NotFound.tsx` din v2 (ușa goală cu un cartonaș „404” căzut din pachet, decorativ,
+`aria-hidden`) și textele de dinainte: „Eroare 404”, titlul, lead-ul, „Acasă” și CTA-ul. `noindex`, fără canonical,
+ca înainte.
+
+Diferențele de text față de bază, toate permise explicit în `docs/redesign-etapa-2/permise.json`:
+
+- **`main +404`:** cifra din cartonașul decorativ (`aria-hidden`).
+- **`header -Toate serviciile`:** în meniul nou, link-ul „Servicii” duce chiar la pagina de ansamblu, ca în v2
+  (header-ul aprobat în etapa 1). Valabil pe toate paginile mutate (cheia `*`).
+- **footer:** mesajul 112 e mutat la începutul footer-ului (aceeași frază), iar „Membră Colegiul…” devine „Membră a
+  Colegiului…” (D18). Valabil pe toate paginile mutate.
+
+```
+· /404.html [base → site]
+    · main +404 (permis)
+    · header -Toate serviciile (permis)
+    · footer … (permis) ×4
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); fără title/description duplicate
+V2: paginile încă nemutate IDENTICE cu baza: 13
+/404.html  H1 „Pagina nu a fost găsită” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+✓ page-check: 1 pagin(i), 320/375/1440 px, cu și fără JS: …, axe 0
+check-font-coverage: … layout vechi: 13 … · layout nou: 1 … · toate caracterele au glifă în fonturile layout-ului lor.
+```
+
+V5: nu există captură v2 pentru 404. Capturile noi sunt în `docs/redesign-etapa-2/capturi/404.html-*.webp`.

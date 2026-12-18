@@ -1,0 +1,13 @@
+{
+  "_": "Diferențele intenționate față de baza-facts.json (page-compare.cjs --allow). Fiecare are motivul în docs/redesign-port-etapa-2.md. Cheia * = header/footer pe orice pagină mutată pe Site.astro.",
+  "*": {
+    "header": ["-Toate serviciile"],
+    "footer": [
+      "+În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie).",
+      "-În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie).",
+      "-Colegiul",
+      "+a Colegiului"
+    ]
+  },
+  "/404.html": { "main": ["+404"] }
+}
