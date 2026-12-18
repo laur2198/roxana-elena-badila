@@ -1,23 +1,32 @@
 ---
+/**
+ * Articolele pe layout-ul nou (etapa 2, pasul 3). Designul: redesign v2 (pages/Article.tsx):
+ * titlu la treapta display-article (D24), cuprins lateral, text cu literă inițială, caseta de autor,
+ * nota informativă, întrebările „Pe scurt”, invitația și articolele similare (rânduri).
+ * Textele și datele: cele de dinainte (D21): corpul din Markdown, sursele cu placeholder-ul lor
+ * (blochează producția), titulatura și „Ultima actualizare” ca înainte.
+ * JSON-LD: Article + BreadcrumbList + FAQPage, aceleași funcții ca înainte.
+ */
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
-import Base from '../../layouts/Base.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import Icon from '../../components/Icon.astro';
-import Faq from '../../components/Faq.astro';
+import { Picture } from 'astro:assets';
+import { Clock3, Info } from 'lucide-react';
+import Site from '../../layouts/Site.astro';
+import { Breadcrumbs } from '../../components/site/Breadcrumbs';
+import { Eyebrow } from '../../components/site/Eyebrow';
+import { Faq } from '../../components/site/Faq';
+import { ButtonLink } from '../../components/site/ButtonLink';
+import { ArticleList } from '../../components/site/ArticleList';
+import { Words } from '../../components/site/Words';
 import { siteConfig, CTA_LABEL } from '../../site.config';
 import { formatDate, readingTime } from '../../lib/reading-time';
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
-import { Picture } from 'astro:assets';
 import portret from '../../assets/photos/IMG_9806.JPG';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
@@ -26,22 +35,18 @@ const url = `/blog/${post.id}`;
 const published = post.data.publishDate;
 const updated = post.data.updatedDate ?? published;
 const minutes = readingTime(post.body ?? '');
-
 const crumbs = [
   { name: 'Acasă', path: '/' },
   { name: 'Blog', path: '/blog' },
   { name: post.data.title, path: url },
 ];
-
 // articole similare (aceeași categorie), max 2
 const related = (await getCollection('blog', ({ data }) => !data.draft))
   .filter((p) => p.id !== post.id && p.data.category === post.data.category)
   .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 2);
-
-// cuprins din headingurile h2
+  .slice(0, 2)
+  .map((p) => ({ slug: p.id, title: p.data.title, description: p.data.description, category: p.data.category, date: p.data.publishDate }));
 const toc = headings.filter((h) => h.depth === 2);
-
 const extraSchema = [
   articleSchema({
     title: post.data.title,
@@ -54,10 +59,8 @@ const extraSchema = [
   breadcrumbSchema(crumbs),
   ...(post.data.faq ? [faqSchema(post.data.faq)] : []),
 ];
-
-const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
-<Base
+<Site
   title={post.data.title}
   description={post.data.description}
   canonicalPath={url}
@@ -68,53 +71,49 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
   extraSchema={extraSchema}
 >
   <Breadcrumbs items={crumbs} />
-
-  <article>
-    <header class="article-head">
-      <div class="wrap"><div class="article-head-in">
-        <span class="eyebrow reveal">{post.data.category}</span>
-        <h1 class="reveal">{post.data.title}</h1>
-        <div class="meta-row reveal">
-          <span class="article-author">
-            <span class="av">{initials}</span>
-            <span>{post.data.author}</span>
-          </span>
-          <i class="dot-sep"></i>
+  <article aria-labelledby="article-title">
+    <header class="shell pb-14 pt-10 md:pb-20 md:pt-14">
+      <div class="max-w-5xl">
+        <Eyebrow>{post.data.category}</Eyebrow>
+        <h1 id="article-title" class="mt-6 max-w-[24ch] text-display-article"><Words text={post.data.title} /></h1>
+        <p class="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-sage/40 pt-6 text-base text-forest-muted tabular-nums">
+          <span class="basis-full font-semibold text-forest sm:basis-auto">{post.data.author}</span>
+          <span aria-hidden="true" class="hidden h-1 w-1 rounded-full bg-sage sm:block"></span>
           <time datetime={published.toISOString()}>{formatDate(published)}</time>
-          <i class="dot-sep"></i>
-          <span>{minutes} min citire</span>
-        </div>
-      </div></div>
+          <span aria-hidden="true" class="h-1 w-1 rounded-full bg-sage"></span>
+          <span class="inline-flex items-center gap-1.5"><Clock3 aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />{minutes} min citire</span>
+        </p>
+      </div>
       {post.data.cover && (
-        <img class="article-cover reveal" src={withBase(post.data.cover)} alt={post.data.title} width="900" height="506" loading="eager" />
+        <img class="mt-10 w-full max-w-5xl rounded-[12px]" src={withBase(post.data.cover)} alt={post.data.title} width="900" height="506" loading="eager" />
       )}
     </header>
 
-    <div class="sec sec-follow">
-      <div class="wrap">
-        <div class="article-col">
-        {toc.length > 1 && (
-          <nav class="toc reveal" aria-label="Cuprins">
-            <h2>Cuprins</h2>
-            <ol>
-              {toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
+      {toc.length > 1 && (
+        <nav aria-label="Cuprins" class="lg:col-span-3">
+          <div class="rounded-card bg-sage-light p-6 lg:sticky lg:top-28 lg:bg-transparent lg:p-0">
+            <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">Cuprins</h2>
+            <ol class="mt-4 space-y-1 border-l border-sage/50">
+              {toc.map((h) => (
+                <li><a href={`#${h.slug}`} class="-ml-px block border-l border-transparent py-1.5 pl-4 text-base leading-snug text-forest-soft transition-colors hover:border-accent hover:text-accent-hover">{h.text}</a></li>
+              ))}
             </ol>
-          </nav>
-        )}
+          </div>
+        </nav>
+      )}
 
-        <div class="prose">
-          <Content />
-        </div>
+      <div class="min-w-0 lg:col-span-8 lg:col-start-5">
+        <div class="prose-article"><Content /></div>
 
         <!-- Sursele le adaugă autoarea; placeholder-ul blochează build-ul de producție. -->
-        <section class="article-surse" aria-labelledby="surse">
-          <h2 id="surse">Surse</h2>
-          <p>{`[[SURSE: articol ${post.id}]]`}</p>
+        <section aria-labelledby="surse" class="mt-14 max-w-measure border-t border-sage/40 pt-8">
+          <h2 id="surse" class="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">Surse</h2>
+          <p class="mt-4 text-base text-forest-soft">{`[[SURSE: articol ${post.id}]]`}</p>
         </section>
 
-        <!-- E-E-A-T: autorul real, cu titulatura verificată (credentialShort, cu „în supervizare”).
-             Miniatură 2:3, nedecupată. În JSON-LD, Article.author → @id-ul Person. -->
-        <aside class="article-autor" aria-label="Despre autoare">
+        <!-- E-E-A-T: autorul real, cu titulatura verificată (credentialShort). Fotografie 2:3, întreagă (D20). -->
+        <aside aria-label="Despre autoare" class="mt-16 flex max-w-measure items-center gap-5 border-y border-sage/40 py-6">
           <Picture
             src={portret}
             formats={['avif', 'webp']}
@@ -125,64 +124,42 @@ const initials = post.data.author.split(' ').map((w) => w[0]).slice(0, 2).join('
             alt={siteConfig.identity.name}
             loading="lazy"
             decoding="async"
-            class="article-autor-foto"
+            class="h-[84px] w-14 shrink-0 rounded-[12px]"
           />
           <div>
-            <p class="article-autor-nume"><a href={withBase('/despre')}>{siteConfig.identity.name}</a></p>
-            <p class="article-autor-titlu">{siteConfig.identity.credentialShort}</p>
-            <p class="article-autor-data">Ultima actualizare: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
+            <p class="font-display text-xl"><a href={withBase('/despre')} class="text-forest underline decoration-accent/30 underline-offset-[0.2em] hover:text-accent-hover hover:decoration-accent">{siteConfig.identity.name}</a></p>
+            <p class="mt-1 text-base text-forest-soft">{siteConfig.identity.credentialShort}</p>
+            <p class="mt-1 text-base text-forest-muted tabular-nums">Ultima actualizare: <time datetime={updated.toISOString()}>{formatDate(updated)}</time></p>
           </div>
         </aside>
 
-        <div class="disclaimer">
-          <strong>Notă:</strong> Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic.
-        </div>
+        <p class="mt-8 flex max-w-measure items-start gap-3 rounded-card bg-sage-light p-5 text-base leading-relaxed text-forest-soft">
+          <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <span><strong class="font-semibold text-forest">Notă:</strong> Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic.</span>
+        </p>
 
         {post.data.faq && post.data.faq.length > 0 && (
-          <div class="article-faq">
-            <div class="sec-head left reveal">
-              <span class="eyebrow">Întrebări frecvente</span>
-              <h2>Pe scurt</h2>
-            </div>
+          <section aria-labelledby="article-faq-title" class="mt-20 max-w-measure">
+            <Eyebrow>Întrebări frecvente</Eyebrow>
+            <h2 id="article-faq-title" class="mb-8 mt-5 text-display-md">Pe scurt</h2>
             <Faq items={post.data.faq} />
-          </div>
+          </section>
         )}
 
-        <div class="article-cta reveal">
-          <h3>Ai nevoie de sprijin?</h3>
-          <p>Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online.</p>
-          <a href={withBase('/contact')} class="btn">
-            <Icon name="calendar" width={17} height={17} />
-            {CTA_LABEL}
-          </a>
-        </div>
-        </div>
+        <section aria-labelledby="article-cta-title" class="mt-16 max-w-measure rounded-[1.5rem] rounded-tr-[6rem] bg-blush p-6 sm:p-8 md:p-12">
+          <h3 id="article-cta-title" class="text-display-sm">Ai nevoie de sprijin?</h3>
+          <p class="body-copy mt-4">Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online.</p>
+          <div class="mt-8"><ButtonLink href="/contact">{CTA_LABEL}</ButtonLink></div>
+        </section>
       </div>
     </div>
 
     {related.length > 0 && (
-      <section class="sec sec-alt">
-        <div class="wrap">
-          <div class="sec-head reveal">
-            <span class="eyebrow">Citește în continuare</span>
-            <h2>Articole similare</h2>
-          </div>
-          <div class="blog-grid">
-            {related.map((p) => (
-              <a class="post-card reveal" href={withBase(`/blog/${p.id}`)}>
-                <div class="post-body">
-                  <span class="post-cat">{p.data.category}</span>
-                  <h3>{p.data.title}</h3>
-                  <p>{p.data.description}</p>
-                  <div class="post-meta">
-                    <span>{formatDate(p.data.publishDate)}</span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+      <section aria-labelledby="related-title" class="shell mt-24 md:mt-32">
+        <Eyebrow>Citește în continuare</Eyebrow>
+        <h2 id="related-title" class="mb-10 mt-5 text-display-lg">Articole similare</h2>
+        <ArticleList articles={related} heading="h3" layout="rows" />
       </section>
     )}
   </article>
-</Base>
+</Site>
