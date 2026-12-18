@@ -167,3 +167,40 @@ V2: paginile încă nemutate IDENTICE cu baza: 12
 
 V5 (`capturi/v2-vs-acum-confidentialitate-1440.webp`): același layout ca v2. Diferențele sunt „Tarife” în nav
 (ascuns, D16) și CIF-ul completat în loc de pastila „De completat”.
+
+## Pasul 3: `/blog/` și cele trei articole
+
+Indexul folosește `PageIntro` și cardurile din `Blog.tsx` (v2); textul pentru lista goală rămâne cel vechi.
+Articolele urmează `Article.tsx`: titlul la treapta `display-article` (D24, 32–44 px prin `clamp()`), linia de meta
+(autor, dată, minute de citire), cuprinsul lateral (`aria-label="Cuprins"`), textul cu literă inițială, sursele
+(placeholderul `[[SURSE: …]]` rămâne și blochează producția, ca înainte), caseta autoarei (fotografia reală,
+2:3, colțuri de 12 px, D20), nota informativă, „Pe scurt” (FAQ), invitația și articolele similare pe rânduri.
+JSON-LD (Article, BreadcrumbList, FAQPage) e generat de aceleași funcții. Componentă nouă: `ArticleList.tsx`
+(carduri sau rânduri).
+
+- **Overflow la 320 px (31 px), reparat:** butonul principal are `white-space: nowrap`, iar în caseta invitației
+  rămâneau 211 px pentru un buton de 296 px. Acum `.btn-primary` are `max-width: 100%` și, sub 640 px,
+  eticheta trece pe două rânduri. Caseta are `p-6` pe mobil. Schimbarea atinge doar sistemul nou.
+- **Linia de meta la 320 px:** „•” rămânea la capătul rândului după nume. Pe mobil, numele stă pe rândul lui.
+- **Diferențe permise:** `-RE` (inițialele din caseta veche a autoarei, înlocuite de fotografie), `+01` (numărul
+  rândului din articolele similare) și `+·` (separatorul din meta cardurilor, pe index).
+- **Paginile vechi:** numele chunk-ului CSS comun s-a schimbat din `_slug_.*.css` în `contact.*.css`, pentru că
+  Vite numește chunk-ul după prima rută care îl folosește, iar articolele nu-l mai folosesc. Conținutul e același
+  (același sha), deci V2 compară conținutul, nu numele fișierului: 8 pagini nemutate, toate identice.
+- **Producție:** aceleași 80 de apariții blocante ca înainte de pas (niciun placeholder nou, niciunul eliminat).
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+V2 (conținut CSS/JS): nemutate identice cu baza: 8
+/blog/  H1 „Resurse despre sănătatea ta emoțională” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+/blog/atac-de-panica-ce-sa-faci/  H1 „Atac de panică: ce să faci în primele minute” · … 0/0 px · cuvinte rupte 0 · axe 0
+/blog/ce-este-terapia-cognitiv-comportamentala/  H1 „Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează” · … 0/0 px · 0 · axe 0
+/blog/diferenta-psiholog-psihoterapeut-psihiatru/  H1 „Diferența dintre psiholog, psihoterapeut și psihiatru” · … 0/0 px · 0 · axe 0
+✓ page-check: 4 pagin(i), 320/375/1440 px, cu și fără JS: …, axe 0
+/blog/ @375: pixeli diferiți 7.8% · monogramă Δx 0 Δy 0 · CTA n/a
+/blog/ @1440: pixeli diferiți 4.6% · monogramă Δx 0 Δy 0 · CTA Δx -230 Δw 230
+```
+
+V5 (`capturi/v2-vs-acum-blog-*.webp`): același layout ca v2. „CTA Δx −230” e un artefact al detectorului: linkul
+activ „Blog” e fucsia, în jumătatea dreaptă a benzii, și detectorul îl lipește de cutia CTA; în captură butonul
+are aceeași poziție și lățime. Pentru articole nu există captură v2; le-am verificat pe captura completă la 320 și 1440 px.
