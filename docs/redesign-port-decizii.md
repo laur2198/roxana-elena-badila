@@ -63,6 +63,22 @@ ce s-a decis și motivul. Planul etapei 1 e la final și **nu e aprobat încă**
 Rămân deschise și **nu se ating în etapa 1**: Î4 (masca de arc), Î7 (drafturi cu `<Provizoriu>`), Î8 (regula 1),
 Î9 (credențiale), Î10 (link-urile cartonașelor), Î12 (treapta H1 a articolelor), Î16 (imaginea OG).
 
+## Deciziile din 18.12.2026 (a treia tranșă: etapa 2)
+
+| # | Decizia | Motivul | Consecințe pentru implementare |
+| --- | --- | --- | --- |
+| D20 (Î4) | **Fotografiile: dreptunghi 2:3, colțuri de 12 px, arcul ca formă decorativă ÎN SPATELE fotografiei.** Fără mască de arc, fără `object-cover`. D6 rămâne. | Nicio fotografie nu se decupează (D6); metafora „ușii” se păstrează fără să taie imaginea. | O componentă `Photo.astro` (`<Picture>`, `aspect-[2/3]`, `rounded-[12px]`), cu arcul ca element separat, `aria-hidden`. |
+| D21 (Î7) | **Niciun draft Biela în etapa 2.** Drafturile merg în etapa 3, într-un singur document pentru Roxana (draftul lângă textul actual). Excepția: D9. | Fiecare diff din etapa 2 rămâne „doar design” și se poate verifica separat. | Textele paginilor din etapa 2 = textele actuale din Astro (+ D9, D18). Orice text care nu e în Astro, în D9 sau în D18 oprește lucrul. |
+| D22 (Î8) | **„La cerere” peste tot, inclusiv la copii.** Regula 1 din `CLAUDE.md` nu se schimbă. | Regula 1 descrie realitatea confirmată; schimbarea ei cere confirmarea scrisă a Roxanei. | Fără „Fizic: Brașov” fără „la cerere”; `ServiceFormat` nu se folosește în etapa 2. |
+| D23 (Î10) | **Link-urile cartonașelor: da, pentru cele 4 spre pagini existente, marcate `<Provizoriu>`.** „Nu sunt destul” → articolul CBT, până în etapa 3. | Paginile de destinație există; „Dezvoltare personală” vine abia în etapa 3. | `emotii.json`: link-urile reale, cu `<Provizoriu>` pe fiecare. |
+| D24 (Î12) | **1440 px și scara mare din redesign; H1-ul articolelor la 32–44 px.** Toate titlurile mari folosesc `clamp()`. Verificare obligatorie la 320 și 375 px: niciun overflow orizontal, niciun cuvânt rupt urât, pe cele mai lungi titluri reale din site. | Titlurile de articol (până la 78 de caractere) ar avea 5–6 rânduri la 92 px. | Treaptă `display-article` (`clamp(2rem, 1.6rem + 1.5vw, 2.75rem)`); test automat la 320/375 px pe toate paginile mutate (overflow + cuvinte rupte). |
+| D25 (Î16) | **Imaginea OG se regenerează o singură dată, la pasul 8.** | Fonturile și monograma sunt acum decise. | `npm run og` în curățenie. |
+| D26 | **`check-font-coverage` per layout: aprobat.** Fiecare layout e verificat pe fonturile lui. Garda PICĂ la un glif lipsă (demonstrat pe o copie în `/tmp`, în layout-ul nou și în cel vechi). | Paginile noi folosesc Instrument Sans, nu Inter. | `<html data-layout="site">` pe `Site.astro`; coverage din `src/assets/fonts/site/coverage.json` pentru acestea. Garda trece din avertisment în eroare (exit 1). |
+| D27 | **O singură îmbinare a portului în `develop`, la final.** EXCEPȚIE: corecția `.reveal` (`da67de9`) și garda D19 (`d9c7082`) merg ACUM pe `develop`, printr-un branch mic din `develop`, cu cherry-pick doar pe aceste commit-uri, îmbinat după ce build-ul și gărzile trec. Fără push pe `main`. `check-config` rămâne în port. | Cele două sunt corecții independente de stil, utile imediat. | Branch-ul `fix/reveal-fara-js-garda-whatsapp`. |
+| D28 | **Fraunces SOFT 60:** se măsoară cât adaugă fișierul cu axa SOFT. Sub 30 KB în total → se adoptă; peste → rămâne fără SOFT și se notează cifra. | Aspectul titlurilor din redesign. | Rezultatul: în `docs/redesign-port-etapa-2.md`. |
+| D29 | **Pasul 8 (curățenia) include repararea celor 6 erori `astro check`** din codul vechi (tipurile pentru `.JPG`, Buffer/Response). | `astro check` curat la final. | — |
+| D30 (Î9) | **Î9 rămâne deschisă** (așteaptă confirmarea Roxanei); etapa 2 nu atinge credențialele. | Regula 8. | Cardurile de credențiale rămân cele 3 actuale. |
+
 ---
 
 ## Planul etapei 1: fundația (propus, neaprobat)
