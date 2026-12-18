@@ -76,5 +76,16 @@
       "+Programează o primă discuție",
       "-Programează o primă discuție"
     ]
+  },
+  "/despre/": {
+    "main": [
+      "+—",
+      "+01",
+      "+02",
+      "+03",
+      "+04",
+      "-Colegiul",
+      "+Colegiului"
+    ]
   }
 }
