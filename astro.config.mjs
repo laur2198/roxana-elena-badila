@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import mdx from '@astrojs/mdx';
+import preact from '@astrojs/preact';
 import { siteConfig } from './src/site.config.ts';
 
 import { resolveSiteUrl } from './scripts/site-url.mjs';
@@ -25,6 +26,9 @@ export default defineConfig({
   // interne și canonice au bară finală (withBase() o adaugă; check-site-url o verifică).
   trailingSlash: 'always',
   integrations: [
+    // Componentele portate din redesign (.tsx) se randează cu Preact; `compat` mapează
+    // importurile `react` (ex. lucide-react) pe preact/compat. Decizia D1, docs/redesign-port-decizii.md.
+    preact({ compat: true }),
     mdx(),
     sitemap({
       // /dev/* sunt pagini de dezvoltare (ex. /dev/tokens) — au și noindex explicit.
@@ -34,6 +38,12 @@ export default defineConfig({
   build: {
     format: 'directory', // /despre/index.html → servit la /despre/
     inlineStylesheets: 'auto',
+  },
+  vite: {
+    // lucide-react importă `react`; în SSR, pachetele din node_modules sunt externe și ocolesc
+    // alias-ul spre preact/compat. Fără asta, randarea statică pică („[object Object] is not a valid
+    // HTML tag name”). Verificat în spike, docs/redesign-port-decizii.md (D1).
+    ssr: { noExternal: ['lucide-react'] },
   },
   image: {
     service: { entrypoint: 'astro/assets/services/sharp' },
