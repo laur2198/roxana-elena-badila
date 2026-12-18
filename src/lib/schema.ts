@@ -55,7 +55,7 @@ export function personSchema() {
     name: siteConfig.identity.name,
     jobTitle: siteConfig.identity.credentialShort,
     url: abs('/despre'),
-    // Fotografia reală (generată la build din src/assets/photos/IMG_9806.JPG), nu cardul OG.
+    // Fotografia reală (generată la build din src/assets/photos/IMG_9806.jpg), nu cardul OG.
     image: abs(siteConfig.urls.personImage),
     alumniOf: { '@type': 'CollegeOrUniversity', name: siteConfig.professional.university },
     knowsAbout: ['Terapie cognitiv-comportamentală (CBT)', 'Psihologie clinică', 'Anxietate', 'Depresie'],

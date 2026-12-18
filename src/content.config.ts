@@ -3,7 +3,7 @@ import { glob, file } from 'astro/loaders';
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
-  schema: ({ image }) =>
+  schema: () =>
     z.object({
       title: z.string(),
       description: z.string().max(170, 'description ≤ 160 caractere recomandat (pt. meta + SERP)'),

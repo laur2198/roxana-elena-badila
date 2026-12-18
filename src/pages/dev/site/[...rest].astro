@@ -3,8 +3,7 @@
  * /dev/site/ — pagina de verificare a sistemului nou (etapa 1 a portului, docs/redesign-port-etapa-1.md).
  * Layout-ul nou cu header și footer, tokenurile, butoanele, logo-ul și apariția la scroll.
  *
- * NU se generează în producție (ca /dev/tokens/), `noindex` permanent, exclusă din sitemap.
- * Fișier separat de dev/[pagina].astro: acela importă Base.astro, deci global.css ar fi ajuns și aici.
+ * NU se generează în producție, `noindex` permanent, exclusă din sitemap.
  */
 import Site from '../../../layouts/Site.astro';
 import { isProductionBuild } from '../../../../scripts/build-env.mjs';

@@ -14,7 +14,7 @@ import sharp from 'sharp';
  *
  * Calea e relativă la rădăcina proiectului: build-ul rulează din ea.
  */
-const SOURCE = join(process.cwd(), 'src/assets/photos/IMG_9806.JPG');
+const SOURCE = join(process.cwd(), 'src/assets/photos/IMG_9806.jpg');
 export const WIDTH = 800;
 const QUALITY = 78;
 
@@ -24,5 +24,6 @@ export const GET: APIRoute = async () => {
     .resize({ width: WIDTH, withoutEnlargement: true })
     .jpeg({ quality: QUALITY, progressive: true, mozjpeg: true })
     .toBuffer();
-  return new Response(jpg, { headers: { 'Content-Type': 'image/jpeg' } });
+  // Response cere BodyInit; Buffer-ul din sharp nu se potrivește tipului (Uint8Array<ArrayBufferLike>).
+  return new Response(new Uint8Array(jpg), { headers: { 'Content-Type': 'image/jpeg' } });
 };

@@ -22,7 +22,7 @@ import { siteConfig, CTA_LABEL } from '../../site.config';
 import { formatDate, readingTime } from '../../lib/reading-time';
 import { articleSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
-import portret from '../../assets/photos/IMG_9806.JPG';
+import portret from '../../assets/photos/IMG_9806.jpg';
 
 export const getStaticPaths = (async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);

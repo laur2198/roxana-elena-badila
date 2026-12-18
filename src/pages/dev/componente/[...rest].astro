@@ -17,7 +17,7 @@ import Photo from '../../../components/site/Photo.astro';
 import { STEPS, FAQ_GENERAL } from '../../../lib/proces';
 import { SERVICII } from '../../../content/servicii';
 import { siteConfig } from '../../../site.config';
-import portret from '../../../assets/photos/IMG_9807.JPG';
+import portret from '../../../assets/photos/IMG_9807.jpg';
 
 export function getStaticPaths() {
   return isProductionBuild() ? [] : [{ params: { rest: undefined } }];
