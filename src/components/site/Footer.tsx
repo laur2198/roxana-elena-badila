@@ -2,8 +2,7 @@
  * Footer-ul sistemului nou: mesajul 112, logo, poziționarea, trei coloane de link-uri,
  * copyright (anul curent), apartenența COPSI și link-ul de confidențialitate.
  * Portat din redesign v2 (components/Footer.tsx). Textele vin din config/consts, nu din redesign:
- * formularea „Membră …” rămâne cea actuală; corectura gramaticală intră odată cu footer-ul
- * public (decizia D18).
+ * „Membră a Colegiului …” (corectura D18, aplicată odată cu footer-ul public).
  */
 import { ONLINE_PAGE, SERVICES } from '../../consts';
 import { siteConfig } from '../../site.config';
@@ -73,7 +72,7 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col gap-3 border-t border-cream/15 py-8 text-base text-sage-light md:flex-row md:items-center md:justify-between">
           <p>
-            © {year} {siteConfig.identity.name}. Toate drepturile rezervate. Membră {siteConfig.professional.copsiMembership}
+            © {year} {siteConfig.identity.name}. Toate drepturile rezervate. Membră a {siteConfig.professional.copsiMembershipGenitive}
           </p>
           <a
             href={withBase('/confidentialitate')}

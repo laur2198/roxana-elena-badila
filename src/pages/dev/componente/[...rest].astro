@@ -1,0 +1,57 @@
+---
+/**
+ * /dev/componente/ — componentele de conținut ale etapei 2 (docs/redesign-port-etapa-2.md, pasul 0),
+ * cu texte REALE din site: cele mai lungi titluri (verificarea D24 la 320/375 px), pașii și
+ * întrebările din lib/proces.ts, invitația de final din ContactCta.astro, o fotografie (D20).
+ * Doar în afara producției, noindex, exclusă din sitemap.
+ */
+import { getCollection } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import { isProductionBuild } from '../../../../scripts/build-env.mjs';
+import { Breadcrumbs } from '../../../components/site/Breadcrumbs';
+import { PageIntro } from '../../../components/site/PageIntro';
+import { Steps } from '../../../components/site/Steps';
+import { Faq } from '../../../components/site/Faq';
+import { CtaBlock } from '../../../components/site/CtaBlock';
+import Photo from '../../../components/site/Photo.astro';
+import { STEPS, FAQ_GENERAL } from '../../../lib/proces';
+import { SERVICES_CONTENT } from '../../../lib/services-content';
+import { siteConfig } from '../../../site.config';
+import portret from '../../../assets/photos/IMG_9807.JPG';
+
+export function getStaticPaths() {
+  return isProductionBuild() ? [] : [{ params: { rest: undefined } }];
+}
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const longestArticle = posts.map((p) => p.data.title).sort((a, b) => b.length - a.length)[0];
+const longestService = Object.values(SERVICES_CONTENT).map((s) => s.h1).sort((a, b) => b.length - a.length)[0];
+const steps = STEPS.map((s) => ({ number: s.n, title: s.t, text: s.d }));
+---
+<Site title="Componentele etapei 2" description="Pagină de dezvoltare. Componentele de conținut ale sistemului nou." canonicalPath="/dev/componente" noindex={true}>
+  <Breadcrumbs items={[{ name: 'Acasă', path: '/' }, { name: 'Componente', path: '/dev/componente' }]} />
+  <PageIntro id="titlu" eyebrow="Pagină de dezvoltare" title={longestService} lead="Cel mai lung titlu de serviciu, la treapta display-xl." />
+
+  <section class="shell py-16" aria-labelledby="articol">
+    <h2 id="articol" class="text-display-md">Titlul de articol (treapta D24)</h2>
+    <p class="mt-8 max-w-[24ch] font-display text-display-article" data-longest-article>{longestArticle}</p>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="pasi">
+    <h2 id="pasi" class="text-display-md">Pașii</h2>
+    <div class="mt-12"><Steps steps={steps} /></div>
+  </section>
+
+  <section class="shell py-16" aria-labelledby="intrebari">
+    <h2 id="intrebari" class="text-display-md">Întrebări frecvente</h2>
+    <Faq items={FAQ_GENERAL} className="mt-10" />
+  </section>
+
+  <section class="shell grid gap-16 py-16 md:grid-cols-2" aria-labelledby="foto">
+    <h2 id="foto" class="text-display-md md:col-span-2">Fotografia (D20): 2:3, întreagă, arcul în spate</h2>
+    <Photo src={portret} alt={`${siteConfig.identity.name}, în picioare, zâmbind`} sizes="(min-width: 768px) 40vw, 80vw" class="mx-auto w-full max-w-sm" />
+    <Photo src={portret} alt={`${siteConfig.identity.name}, în picioare, zâmbind`} sizes="(min-width: 768px) 40vw, 80vw" arch="blush" side="left" class="mx-auto w-full max-w-sm" />
+  </section>
+
+  <CtaBlock />
+</Site>

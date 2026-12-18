@@ -12,7 +12,7 @@ module.exports = {
   content: [
     './src/layouts/Site.astro',
     './src/components/site/**/*.{astro,tsx,ts}',
-    './src/pages/dev/site/**/*.astro',
+    './src/pages/**/*.astro',
   ],
   theme: {
     // Paleta înlocuiește paleta implicită Tailwind (theme.colors, nu extend): doar aceste culori există.
@@ -41,6 +41,8 @@ module.exports = {
         'display-lg': ['clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
         'display-md': ['clamp(1.875rem, 1.4rem + 2vw, 3rem)', { lineHeight: '1.1', letterSpacing: '-0.015em' }],
         'display-sm': ['clamp(1.5rem, 1.25rem + 1vw, 2rem)', { lineHeight: '1.2', letterSpacing: '-0.01em' }],
+        // H1-ul articolelor (D24): titluri de până la 78 de caractere; 32 → 44 px.
+        'display-article': ['clamp(2rem, 1.6rem + 1.5vw, 2.75rem)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
         eyebrow: ['0.875rem', { lineHeight: '1.4', letterSpacing: '0.1em' }],
       },
       maxWidth: { measure: '68ch', shell: '1440px' },

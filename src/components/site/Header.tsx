@@ -56,7 +56,7 @@ export function Header({ pathname }: HeaderProps) {
                   type="button"
                   aria-expanded="false"
                   aria-controls="site-services-menu"
-                  aria-label={`${item.label}: deschide lista`}
+                  aria-label={item.label}
                   className="site-drop-btn h-8 w-8 place-items-center rounded-full text-forest-soft transition-colors hover:bg-sage-light hover:text-forest"
                   data-site-drop-btn
                 >

@@ -90,6 +90,8 @@ export interface SiteConfig {
     readonly copsiCode: string;
     readonly attestationNumber: string;
     readonly copsiMembership: string;
+    /** Aceeași denumire la genitiv, pentru „Membră a …” (corectura D18). */
+    readonly copsiMembershipGenitive: string;
     readonly copsiUrl: string;
     /** Registrul Unic COPSI, public: de aici se verifică atestatul. */
     readonly registryUrl: string;
@@ -187,6 +189,7 @@ export const siteConfig = {
     // Verificat în Registrul Unic COPSI, versiunea 09.12.2026.
     attestationNumber: '34335',
     copsiMembership: 'Colegiul Psihologilor din România (COPSI)',
+    copsiMembershipGenitive: 'Colegiului Psihologilor din România (COPSI)',
     copsiUrl: 'https://www.copsi.ro/',
     registryUrl: 'https://www.copsi.ro/registre',
     // (A) = formă consolidată pe portal; verificat manual 16.12.2026.
