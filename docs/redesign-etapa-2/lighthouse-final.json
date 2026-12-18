@@ -1,0 +1,131 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3 rulări; server local cu gzip. A = baza (site-ul de dinainte de port), B = după pasul 8.",
+ "pagini": {
+  "acasa": {
+   "fA": 1513,
+   "fB": 1656,
+   "lA": 2484,
+   "lB": 2404,
+   "cB": 0.002,
+   "tB": 0,
+   "doc": 15649
+  },
+  "404.html": {
+   "fA": 903,
+   "fB": 904,
+   "lA": 1802,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 6964
+  },
+  "confidentialitate": {
+   "fA": 905,
+   "fB": 906,
+   "lA": 1803,
+   "lB": 1654,
+   "cB": 0,
+   "tB": 0,
+   "doc": 8078
+  },
+  "blog": {
+   "fA": 908,
+   "fB": 905,
+   "lA": 1805,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 7641
+  },
+  "blog_atac-de-panica-ce-sa-faci": {
+   "fA": 905,
+   "fB": 904,
+   "lA": 1804,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 10376
+  },
+  "blog_ce-este-terapia-cognitiv-comportamentala": {
+   "fA": 904,
+   "fB": 905,
+   "lA": 1803,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 10410
+  },
+  "blog_diferenta-psiholog-psihoterapeut-psihiatru": {
+   "fA": 906,
+   "fB": 905,
+   "lA": 1804,
+   "lB": 1804,
+   "cB": 0,
+   "tB": 0,
+   "doc": 10087
+  },
+  "contact": {
+   "fA": 907,
+   "fB": 905,
+   "lA": 1804,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 8954
+  },
+  "servicii": {
+   "fA": 906,
+   "fB": 905,
+   "lA": 1804,
+   "lB": 1803,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9972
+  },
+  "servicii_psihoterapie-individuala": {
+   "fA": 907,
+   "fB": 908,
+   "lA": 1805,
+   "lB": 1955,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9675
+  },
+  "servicii_evaluare-psihologica": {
+   "fA": 906,
+   "fB": 906,
+   "lA": 1804,
+   "lB": 1954,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9495
+  },
+  "servicii_consiliere-psihologica": {
+   "fA": 906,
+   "fB": 906,
+   "lA": 1804,
+   "lB": 1954,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9242
+  },
+  "servicii_sedinte-online": {
+   "fA": 904,
+   "fB": 907,
+   "lA": 1803,
+   "lB": 1955,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9366
+  },
+  "despre": {
+   "fA": 1354,
+   "fB": 1355,
+   "lA": 2103,
+   "lB": 2103,
+   "cB": 0,
+   "tB": 0,
+   "doc": 9857
+  }
+ }
+}

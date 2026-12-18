@@ -437,3 +437,82 @@ markerele `<Provizoriu>` (775 bytes gz), care nu se scot. Restul înseamnă schi
 
 Pasul 7 e făcut. Mă opresc înainte de curățenie (pasul 8) și de îmbinare, cum ai cerut. Decizia deschisă: FCP-ul
 homepage-ului (+150 ms).
+
+## Deciziile D33–D35
+
+- **D33:** FCP +150 ms pe homepage, acceptat. Reducerea invizibilă propusă a fost încercată pe o copie (mai jos,
+  pasul 8): fără efect măsurabil, deci nu a intrat în cod.
+- **D34:** regula pentru `llms.txt` în `scripts/check-placeholders.mjs` (doar producție). Demonstrată pe o copie în
+  `/tmp`: (1) cu „Public: adulți” și markere D32 → pică (81 de blocaje, motiv „llms.txt exclude copiii…”); (2) cu
+  „Public: adulți, copii și adolescenți, părinți” → regula D34 nu mai apare (80); (3) fără markere D32 → regula nu se
+  aplică. Regex-ul folosește proprietăți Unicode (`\b` nu funcționează după „ț” în JS).
+- **D35:** notat pentru etapa 3: „la cerere” rămâne în textul `/despre/` preluat din v2.
+
+## Pasul 8: curățenia
+
+| Ce | Rezultat |
+| --- | --- |
+| Reziduuri Biela | Niciunul în repo (căutat: Dockerfile, `data/`, `tests/ui`, `.docx`, Pexels, `data-ai-id`, `data-testid`, `data-ui`). `package.json` spunea „exclusiv online” (contrazicea regula 1): acum „online pe primul loc”. |
+| Paginile de dezvoltare | `/dev/tokens/` (pe `Base.astro`) ștearsă. `/dev/site/` și `/dev/componente/` rămân: nu se generează în producție (`build-env.mjs`), au `noindex` permanent și sunt excluse din sitemap. |
+| Sistemul vechi | Șterse: `layouts/Base.astro`, 6 componente vechi + `components/home/*` (8), `src/styles/{fonts,global,home,signature,tokens}.css`, fonturile Inter / Fraunces fără SOFT / semnătura, `coverage.json` vechi, `scripts/build-fonts.py`. Dovada: grep fără nicio referință rămasă în cod (doar în comentarii, actualizate), build verde, `check-font-coverage`: 14 pagini, toate pe `Site.astro`. |
+| PostCSS | Fără limitare (`postcss.config.cjs`): CSS-ul generat e **identic byte cu byte** cu cel de dinainte. |
+| `check-font-coverage` | Un singur set (fonturile site-ului). Pică și la o pagină fără `data-layout="site"`. Demonstrat pe o copie: „½” → exit 1; pagină fără layout → exit 1. |
+| Imaginea OG (D25) | `scripts/build-og.mjs` portat: paleta din `tailwind.config.cjs`, fonturile din `site/` (Fraunces SOFT 60, Instrument Sans), monograma din `public/favicon.svg`. `check-og` trece (1200×630, 74,3 KB, textul = config). |
+| `astro check` (D29) | 0 erori, 0 avertismente (4 sugestii, în scripturi vechi din `docs/`). Fotografiile `.JPG` → `.jpg` (declarația de tip provizorie din `env.d.ts` scoasă); `Response` primește `Uint8Array` (fotografia JSON-LD iese identică byte cu byte). |
+| Documentația | `CLAUDE.md` (secțiunea „Sistemul de stiluri”, garda D34), `docs/cloudflare-pages.md` (sistemul unic, scripturile din CSP, `font-src data:`, D34). |
+
+### D33: reducerea invizibilă, încercată
+
+Pe o copie a `dist/index.html`: (a) iconițele lucide ca un singur set de `<symbol>` cu `<use>` → **−50 bytes gz**
+(gzip elimina deja repetițiile); (b) plus cele 20 de liste lungi de clase repetate, scurtate → **−590 bytes gz în
+total**. HTML-ul ar coborî de la 15,4 la 14,8 KB gz, tot peste fereastra TCP. Lighthouse pe copie: FCP 1659 ms,
+LCP 2403 ms, adică fără schimbare. Refactorizarea nu a intrat în cod: risc fără efect.
+
+**Pe lista de lansare:** markerele `<Provizoriu>` (azi ~0,8 KB gz pe homepage) dispar la lansare, odată cu textele
+confirmate. Atunci FCP-ul homepage-ului se remăsoară (Lighthouse mobil față de baza din
+`docs/redesign-etapa-2/lighthouse-final.json`).
+
+### Verificările finale (toate paginile)
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+✓ page-check: 14 pagin(i), 320/375/1440 px, cu și fără JS: fără conținut ascuns, fără overflow, fără cuvinte rupte, axe 0
+✓ deck-check: toate verificările trec
+✓ check-outline: 17 pagini · ✓ check-site-url · ✓ check-og · check-font-coverage: toate caracterele au glifă
+sitemap, robots.txt, llms.txt: identice cu baza
+astro check: 0 errors, 0 warnings
+Producție (PRODUCTION_BUILD=1): 79 de blocaje (−2 din /dev/tokens/, ștearsă, care oricum nu se genera în producție; +1 D34)
+```
+
+Lighthouse mobil (simulat, mediana din 3, server cu gzip; `docs/redesign-etapa-2/lighthouse-final.json`):
+
+| Pagina | FCP bază | FCP nou | LCP bază | LCP nou | Δ LCP |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 1513 | **1656 (+143, D33)** | 2484 | 2404 | −80 |
+| `/404.html` | 903 | 904 | 1802 | 1803 | +1 |
+| `/confidentialitate/` | 905 | 906 | 1803 | 1654 | −149 |
+| `/blog/` | 908 | 905 | 1805 | 1803 | −2 |
+| 3 articole | 904–906 | 904–905 | 1803–1804 | 1803–1804 | 0 |
+| `/contact/` | 907 | 905 | 1804 | 1803 | −1 |
+| `/servicii/` | 906 | 905 | 1804 | 1803 | −1 |
+| 4 pagini de serviciu | 904–907 | 906–908 | 1803–1805 | 1954–1955 | **+150 (D31)** |
+| `/despre/` | 1354 | 1355 | 2103 | 2103 | 0 |
+
+CLS 0 (homepage 0,002, ca la bază), TBT 0 pe toate. Singurele abateri sunt cele acceptate (D31, D33).
+
+## Preview
+
+**Dovada noindex** (build simulat ca un preview Cloudflare: `CF_PAGES_BRANCH=redesign/port`, `CF_PAGES_URL` de
+preview, într-un worktree separat):
+
+- 16/16 pagini HTML (14 publice + 2 `/dev/`) au `<meta name="robots" content="noindex, nofollow">` (`isLive = false`);
+- `_headers`: `X-Robots-Tag: noindex` pe `/*`, pe `https://:project.pages.dev/*` și pe `https://:version.:project.pages.dev/*`;
+- build tratat ca neproducție; canonical, `og:url`, sitemap și `robots.txt` trimit spre adresa preview-ului, nu spre domeniu;
+- `main` și domeniul nu sunt atinse: `deploy.yml` (GitHub Pages) rulează doar la push pe `main`; producția
+  Cloudflare e branch-ul `main`.
+
+**Blocajul:** în configurația Cloudflare documentată (`docs/cloudflare-pages.md`, „Branch control”), preview-urile
+se construiesc doar pentru `develop`, `feat/*`, `fix/*`, `chore/*`, `perf/*`, `design/*`, `docs/*`. Branch-ul
+`redesign/port` nu se potrivește cu niciun prefix, deci un push al lui nu produce niciun preview și n-aș avea ce URL
+să-ți dau. Setările din dashboard nu le pot verifica din sesiune. **Nu am făcut push**; variantele sunt în raportul
+de oprire.

@@ -45,9 +45,13 @@ Convenții care afectează gărzile:
   `contact.phoneDisplay` / `contact.phoneE164`. Link-urile `tel:` și `wa.me` vin doar din E.164.
 - **`reviewsApproved`** (în `src/site.config.ts`) rămâne `false` până la consimțământul scris,
   anonimizare și verificarea Codului deontologic COPSI.
-- **PostCSS (Tailwind 3.4 + autoprefixer) e limitat la `src/styles/site/`** (`postcss.config.cjs`):
-  config-ul PostCSS e global în Vite, iar fără limită autoprefixer ar rescrie CSS-ul paginilor
-  existente (verificat: 14 din 14 pagini schimbate). Detalii: `docs/redesign-port-etapa-1.md`.
+- **Un singur sistem de stiluri:** toate paginile sunt pe `layouts/Site.astro`, cu Tailwind 3.4 +
+  autoprefixer (`postcss.config.cjs`) peste `src/styles/site/`. Layout-ul și CSS-ul vechi au fost
+  șterse în etapa 2 a portului (`docs/redesign-port-etapa-2.md`, pasul 8).
+- **`check-font-coverage`** oprește build-ul dacă un caracter vizibil nu are glifă în fonturile
+  site-ului (`src/assets/fonts/site/coverage.json`) sau dacă o pagină nu e pe `Site.astro`.
+- **D34:** în producție, cât timp există markere `[[PROVIZORIU: D32 …]]`, `llms.txt` nu poate
+  conține „Public: adulți” sau „doar cu adulți”.
 
 ### Node.js
 
@@ -154,16 +158,20 @@ upgrade-insecure-requests
 ```
 
 **Scripturi inline (hash sha256, recalculate la fiecare build):**
-- clasa `js` (`Base.astro`);
-- meniul mobil (`Header.astro`);
-- reveal-ul la scroll (`Base.astro`);
-- cartonașele (`CutiaEmotii.astro`, doar pe homepage).
+- clasa `js` (`layouts/Site.astro`, `is:inline`);
+- meniul mobil (`components/site/SiteHeader.astro`);
+- reveal-ul la scroll (`layouts/Site.astro`).
+
+**Scripturi externe (`script-src 'self'`):** cartonașele de pe homepage
+(`components/site/home/CardDeck.astro`), în fișier separat ca HTML-ul homepage-ului să nu
+crească (`assetsInlineLimit` din `astro.config.mjs`).
 
 **Ce nu are nevoie de hash:**
 - JSON-LD (`application/ld+json`), pentru că nu se execută.
 
-**`font-src data:`:** Vite inlinează ca data URI fișierele sub 4 KB, adică subseturile
-latin-ext ale Inter și Fraunces italic. Nu e un vector de atac relevant.
+**`font-src data:`:** Vite inlinează ca data URI fișierele sub 4 KB, adică subsetul
+latin-ext al Instrument Sans (Caveat și Fraunces italic latin-ext rămân fișiere separate,
+prin `assetsInlineLimit`). Nu e un vector de atac relevant.
 
 **Build-ul pică** dacă o pagină din afara `/dev/` are:
 - atribut `style="…"`;

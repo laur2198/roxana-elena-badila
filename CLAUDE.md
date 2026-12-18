@@ -126,22 +126,26 @@ Rulează **înainte** de `astro build`, pe orice branch, fără escape hatch: ve
   `src/site.config.ts` nu e `true`. Flag-ul se pune doar după consimțământul scris al fiecărui
   client, anonimizare și verificarea Codului deontologic COPSI.
 
+Garda D34 din `check-placeholders.mjs` (doar în producție): cât timp site-ul are markere `[[PROVIZORIU: D32 …]]`
+(fraze „pentru adulți” care exclud copiii), `llms.txt` nu are voie să conțină „Public: adulți” sau „doar cu adulți”.
+
 Garda „link WhatsApp fictiv” din `check-placeholders.mjs` prinde doar forma placeholderului
 (`wa.me/` + cifre + cel puțin patru `X`/`x`, ex. `wa.me/407XXXXXXXX`). Un mobil românesc real
 (`wa.me/407…`) trece; formatul lui îl validează `check-config`.
 
-### Sistemul nou de stiluri (portul redesign-ului)
+### Sistemul de stiluri
 
-Paginile trec una câte una de pe `layouts/Base.astro` (CSS vechi: `src/styles/*.css`) pe
-`layouts/Site.astro` (Tailwind 3.4 + `src/styles/site/`). Componentele noi stau în
-`src/components/site/` (Preact, randate static: 0 JS).
+Toate paginile folosesc `layouts/Site.astro` (Tailwind 3.4 + `src/styles/site/`, singurul CSS al site-ului).
+Componentele stau în `src/components/site/` (Preact, randate static: 0 JS trimis; comportamentul e în scripturi
+vanilla, hash-uite automat în CSP). Fără `style=` în HTML: CSP-ul nu permite stiluri inline.
 
-- **PostCSS (Tailwind + autoprefixer) rulează DOAR pe `src/styles/site/`** (`postcss.config.cjs`).
-  Config-ul PostCSS e global în Vite: fără limită, autoprefixer rescrie CSS-ul paginilor vechi,
-  iar Tailwind interpretează `@layer` din `tokens.css`. Nu scoate limita cât timp există
-  `Base.astro`.
-- Fonturile sistemului nou se schimbă DOAR în `src/styles/site/tokens.css`. Nu importa un CSS comun
-  în ambele layout-uri: Vite îl scoate într-un chunk partajat și schimbă CSS-ul paginilor vechi.
+- Fonturile (Instrument Sans, Fraunces SOFT 60, Caveat doar pentru „Roxana”) se generează DOAR cu
+  `scripts/build-fonts-site.py` și se schimbă DOAR în `src/styles/site/tokens.css` / `fonts.css`.
+  `check-font-coverage` oprește build-ul dacă un caracter nu are glifă.
+- Fotografiile: 2:3, întregi, colțuri de 12 px, fără `object-cover` (`components/site/Photo.astro`, D6/D20).
+- Performanță (docs/redesign-port-etapa-2.md, pașii 5 și 7): HTML-ul unei pagini trebuie să rămână sub
+  fereastra TCP inițială (~14 KB gz); homepage-ul o depășește deja (D33). Fonturile rare și scriptul cartonașelor
+  rămân fișiere separate (`assetsInlineLimit` din `astro.config.mjs`).
 - Deciziile portului: `docs/redesign-port-decizii.md`.
 
 Textele provizorii din pagini se marchează cu `<Provizoriu id="…" />` (comentariu invizibil
