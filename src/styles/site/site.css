@@ -33,7 +33,8 @@
     @apply font-display text-forest;
     font-weight: 400;
     text-wrap: balance;
-    /* Fără efect cu fișierul Fraunces actual (fără axa SOFT); rămâne pentru decizia de font. */
+    /* SOFT 60 e deja fixat în fișierul Fraunces al sistemului nou (D28, instanță fără axa SOFT);
+       declarația rămâne ca intenție și nu are efect asupra unei axe inexistente. */
     font-variation-settings: 'SOFT' 60;
   }
   p,

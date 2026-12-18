@@ -18,8 +18,11 @@ Ce produce:
   Instrument Sans   variabil wght 400–700, latin + latin-ext REDUS — copiat
                     (@fontsource-variable/instrument-sans, fișierele „wght”: fără axa wdth)
   Caveat 600        subset DOAR la glifele din „Roxana” (semnătura), static
-  Fraunces          NU se generează aici: se refolosesc fișierele existente din
-                    src/assets/fonts/ (opsz + wght, italic 500), aceleași ca pe paginile vechi.
+  Fraunces          INSTANȚĂ cu SOFT 60 (aspectul din redesign) și WONK 1 (valoarea implicită,
+                    aceeași ca în fișierele „standard” de pe paginile vechi), din fișierul „full”
+                    (@fontsource-variable/fraunces): drept = opsz + wght; italic = wght 500, opsz.
+                    Decizia D28: SOFT se adoptă doar dacă adaugă sub 30 KB; instanța e de fapt cu
+                    ~1 KB MAI MICĂ decât fișierele actuale (opsz + wght, fără SOFT).
 
 latin-ext REDUS, ca în build-fonts.py: Ă ă Ș ș Ț ț + variantele cu sedilă Ş ş Ţ ţ, câte există
 în font (Instrument Sans nu are Ţ ţ; sedilele sunt oricum respinse de gardă în dist/).
@@ -41,6 +44,7 @@ from pathlib import Path
 
 from fontTools import subset as ftsubset
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
 NMV = ROOT / "node_modules" / "@fontsource-variable"
@@ -63,10 +67,13 @@ INSTRUMENT = [
     for s in ("latin", "latin-ext")
 ]
 CAVEAT = ("caveat", "caveat-latin-600-normal.woff2", "caveat-600-roxana.woff2", "Roxana")
-FRAUNCES = {  # refolosite, nu copiate
-    "Fraunces normal": ["fraunces-latin-normal.woff2", "fraunces-latin-ext-normal.woff2"],
-    "Fraunces italic": ["fraunces-latin-italic-500.woff2", "fraunces-latin-ext-italic-500.woff2"],
-}
+SOFT, WONK, ITALIC_WGHT = 60, 1, 500
+FRAUNCES = [  # (fișier sursă „full”, fișier țintă, locația instanței, subset)
+    *[(f"fraunces-{s}-full-normal.woff2", f"fraunces-soft{SOFT}-{s}-normal.woff2", {"SOFT": SOFT, "WONK": WONK}, s)
+      for s in ("latin", "latin-ext")],
+    *[(f"fraunces-{s}-full-italic.woff2", f"fraunces-soft{SOFT}-{s}-italic-{ITALIC_WGHT}.woff2",
+       {"SOFT": SOFT, "WONK": WONK, "wght": ITALIC_WGHT}, s) for s in ("latin", "latin-ext")],
+]
 
 
 def parse_range(r: str) -> set[int]:
@@ -105,9 +112,12 @@ def comma_check(path: Path) -> list[str]:
             continue
         comps = [c.glyphName for c in font["glyf"][g].components] if font["glyf"][g].isComposite() else []
         names = {comps_name.lower() for comps_name in comps}
-        if comps and not ({"uni0326", "commaaccentcomb", "commaaccent"} & names or (comma_glyph and comma_glyph in comps)):
+        # Numele virgulei combinante diferă de la un font la altul: uni0326 (Instrument Sans, Caveat),
+        # commaaccentbelowcmb (Fraunces); toate conțin „commaaccent” sau sunt uni0326.
+        is_comma = any(n == "uni0326" or "commaaccent" in n for n in names) or (comma_glyph and comma_glyph in comps)
+        if comps and not is_comma:
             errors.append(f"{path.name}: {ch} U+{cp:04X} = {comps}: nu conține virgula de dedesubt (U+0326)")
-        if {"cedilla", "uni0327", "cedillacomb"} & names:
+        if any("cedilla" in n or n == "uni0327" for n in names):
             errors.append(f"{path.name}: {ch} U+{cp:04X} e construit cu SEDILĂ: {comps}")
         print(f"    {ch} U+{cp:04X}  glifă {g:<10} componente {comps or '(contur propriu)'}")
     return errors
@@ -157,13 +167,27 @@ def main() -> int:
     print(f"  {dst:<38} {(OUT / dst).stat().st_size:>6} B  static, glife: {''.join(sorted(set(chr(c) for c in cav if c > 32)))}"
           f" (pentru „{text}”: {'toate' if not lipsa else 'LIPSESC ' + ''.join(lipsa)})")
 
-    # ── Fraunces: refolosit; doar verificarea virgulei pe fișierul existent (componentele n-au nume aici)
-    print("Fraunces — fișierele existente din src/assets/fonts/ (refolosite):")
-    fr = TTFont(OLD / "fraunces-latin-ext-normal.woff2").getBestCmap()
-    lipsa_fr = [f"U+{cp:04X}" for cp in RO_EXT if cp not in fr]
-    if lipsa_fr:
-        errors.append(f"fraunces-latin-ext-normal.woff2: lipsesc {' '.join(lipsa_fr)}")
-    print(f"  fraunces-latin-ext-normal.woff2        Ș ș Ț ț Ă ă: {'da' if not lipsa_fr else 'NU'}")
+    # ── Fraunces: instanță SOFT 60 / WONK 1 din fișierul „full”, latin-ext redus
+    print(f"Fraunces — instanță SOFT {SOFT}, WONK {WONK} (@fontsource-variable/fraunces, „full”):")
+    errors += comma_check(NMV / "fraunces" / "files" / "fraunces-latin-ext-full-normal.woff2")
+    for src, dst, loc, sub in FRAUNCES:
+        font = TTFont(NMV / "fraunces" / "files" / src)
+        inst = instantiateVariableFont(font, loc, inplace=False)
+        inst["head"].modified = font["head"].modified  # determinism
+        inst.recalcTimestamp = False
+        inst.flavor = "woff2"
+        inst.save(OUT / dst)
+        if sub == "latin-ext":
+            keep_src = set(TTFont(OUT / dst).getBestCmap())
+            subset_to(OUT / dst, unicodes=[cp for cp in RO_EXT + CEDILLA if cp in keep_src])
+        cmap = set(TTFont(OUT / dst).getBestCmap())
+        need = RO_EXT if sub == "latin-ext" else RO_LATIN
+        lipsa = [f"U+{cp:04X}" for cp in need if cp not in cmap]
+        if lipsa:
+            errors.append(f"{dst}: lipsesc {' '.join(lipsa)}")
+        t = TTFont(OUT / dst)
+        axes = ", ".join(f"{a.axisTag} {a.minValue:g}–{a.maxValue:g}" for a in t["fvar"].axes) if "fvar" in t else "static"
+        print(f"  {dst:<38} {(OUT / dst).stat().st_size:>6} B  axe: {axes}")
 
     # ── unicode-range din src/styles/site/fonts.css
     css = SITE_CSS.read_text(encoding="utf-8")
@@ -174,8 +198,11 @@ def main() -> int:
 
     # ── coverage.json (citit de check-font-coverage când paginile trec pe sistemul nou)
     rng = {"latin": parse_range(LATIN_RANGE), "latin-ext": parse_range(EXT_RANGE)}
-    fams = {"Instrument Sans normal": [OUT / d for _, _, d, _ in INSTRUMENT]}
-    fams.update({k: [OLD / f for f in v] for k, v in FRAUNCES.items()})
+    fams = {
+        "Instrument Sans normal": [OUT / d for _, _, d, _ in INSTRUMENT],
+        "Fraunces normal": [OUT / d for _, d, loc, _ in FRAUNCES if "wght" not in loc],
+        "Fraunces italic": [OUT / d for _, d, loc, _ in FRAUNCES if "wght" in loc],
+    }
     coverage = {}
     for fam, files in fams.items():
         cps: set[int] = set()
@@ -188,7 +215,8 @@ def main() -> int:
     }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("  coverage.json: " + " · ".join(f"{k} {len(v)}" for k, v in coverage.items()) + " codepoint-uri")
 
-    total = sum((OUT / d).stat().st_size for _, _, d, _ in INSTRUMENT) + (OUT / CAVEAT[2]).stat().st_size
+    total = (sum((OUT / d).stat().st_size for _, _, d, _ in INSTRUMENT) + (OUT / CAVEAT[2]).stat().st_size
+             + sum((OUT / d).stat().st_size for _, d, _, _ in FRAUNCES))
     print(f"Total fișiere noi: {total} B")
     if errors:
         print("\nEROARE:\n  " + "\n  ".join(errors), file=sys.stderr)

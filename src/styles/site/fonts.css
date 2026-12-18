@@ -7,9 +7,9 @@
    Inclus prin @import în site.css, deci doar paginile de pe Site.astro îl
    primesc. Paginile vechi rămân pe src/styles/fonts.css (Inter + Fraunces).
 
-   Instrument Sans și Caveat: src/assets/fonts/site/, generate de
-   scripts/build-fonts-site.py (care verifică și unicode-range de mai jos).
-   Fraunces: aceleași fișiere ca pe paginile vechi (src/assets/fonts/).
+   Toate în src/assets/fonts/site/, generate de scripts/build-fonts-site.py
+   (care verifică și unicode-range de mai jos). Fraunces: instanță cu SOFT 60
+   (decizia D28), separată de fișierele paginilor vechi.
    latin-ext e REDUS la Ă ă Ș ș Ț ț (+ variantele cu sedilă, unde există).
    ================================================================= */
 
@@ -31,13 +31,13 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Fraunces drept: opsz 9–144 + wght 100–900 (fișierele existente) ─ */
+/* ── Fraunces drept, SOFT 60: opsz 9–144 + wght 100–900 ──────────── */
 @font-face {
   font-family: 'Fraunces';
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('../../assets/fonts/fraunces-latin-ext-normal.woff2') format('woff2');
+  src: url('../../assets/fonts/site/fraunces-soft60-latin-ext-normal.woff2') format('woff2');
   unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 @font-face {
@@ -45,17 +45,17 @@
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
-  src: url('../../assets/fonts/fraunces-latin-normal.woff2') format('woff2');
+  src: url('../../assets/fonts/site/fraunces-soft60-latin-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* ── Fraunces italic: instanță statică wght 500 (fișierele existente) ─ */
+/* ── Fraunces italic, SOFT 60: wght 500, opsz 9–144 ──────────────── */
 @font-face {
   font-family: 'Fraunces';
   font-style: italic;
   font-display: swap;
   font-weight: 500;
-  src: url('../../assets/fonts/fraunces-latin-ext-italic-500.woff2') format('woff2');
+  src: url('../../assets/fonts/site/fraunces-soft60-latin-ext-italic-500.woff2') format('woff2');
   unicode-range: U+0102-0103, U+015E-015F, U+0162-0163, U+0218-021B;
 }
 @font-face {
@@ -63,7 +63,7 @@
   font-style: italic;
   font-display: swap;
   font-weight: 500;
-  src: url('../../assets/fonts/fraunces-latin-italic-500.woff2') format('woff2');
+  src: url('../../assets/fonts/site/fraunces-soft60-latin-italic-500.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 

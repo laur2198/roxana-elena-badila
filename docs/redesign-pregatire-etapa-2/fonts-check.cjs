@@ -23,8 +23,10 @@ const BASE = '/roxana-elena-badila';
 const FONTS = {
   '/f/instrument-latin.woff2': 'src/assets/fonts/site/instrument-sans-latin-normal.woff2',
   '/f/instrument-ext.woff2': 'src/assets/fonts/site/instrument-sans-latin-ext-normal.woff2',
-  '/f/fraunces-latin.woff2': 'src/assets/fonts/fraunces-latin-normal.woff2',
-  '/f/fraunces-ext.woff2': 'src/assets/fonts/fraunces-latin-ext-normal.woff2',
+  '/f/fraunces-latin.woff2': 'src/assets/fonts/site/fraunces-soft60-latin-normal.woff2',
+  '/f/fraunces-ext.woff2': 'src/assets/fonts/site/fraunces-soft60-latin-ext-normal.woff2',
+  '/f/fraunces-old-latin.woff2': 'src/assets/fonts/fraunces-latin-normal.woff2',
+  '/f/fraunces-old-ext.woff2': 'src/assets/fonts/fraunces-latin-ext-normal.woff2',
   '/f/caveat-ext.woff2': 'node_modules/@fontsource/caveat/files/caveat-latin-ext-600-normal.woff2',
   '/f/caveat-latin.woff2': 'node_modules/@fontsource/caveat/files/caveat-latin-600-normal.woff2',
 };
@@ -34,6 +36,8 @@ const TEST = `<!doctype html><html lang="ro"><meta charset="utf-8"><style>
 @font-face{font-family:IS;src:url(/f/instrument-latin.woff2);unicode-range:U+0000-00FF}
 @font-face{font-family:FR;src:url(/f/fraunces-ext.woff2);unicode-range:${E}}
 @font-face{font-family:FR;src:url(/f/fraunces-latin.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:FO;src:url(/f/fraunces-old-ext.woff2);unicode-range:${E}}
+@font-face{font-family:FO;src:url(/f/fraunces-old-latin.woff2);unicode-range:U+0000-00FF}
 @font-face{font-family:CV;src:url(/f/caveat-ext.woff2);unicode-range:${E}}
 @font-face{font-family:CV;src:url(/f/caveat-latin.woff2);unicode-range:U+0000-00FF}
 body{margin:24px;background:#FAF7F2;color:#2F4A3A;font:16px system-ui}
@@ -43,7 +47,9 @@ body{margin:24px;background:#FAF7F2;color:#2F4A3A;font:16px system-ui}
 </style><body>
 <p>Stânga: U+0218–U+021B (virgulă dedesubt) · <span class="c">dreapta, fucsia: U+015E/U+015F (sedilă), doar pentru comparație</span></p>
 <div class="row"><span class="lab">Instrument Sans (fișierele generate)</span><span class="s" style="font-family:IS" id="is">Ș ș Ț ț <span class="c">Ş ş</span></span></div>
-<div class="row"><span class="lab">Fraunces (fișierele existente)</span><span class="s" style="font-family:FR" id="fr">Ș ș Ț ț <span class="c">Ş ş</span></span></div>
+<div class="row"><span class="lab">Fraunces SOFT 60 (sistemul nou)</span><span class="s" style="font-family:FR" id="fr">Ș ș Ț ț <span class="c">Ş ş</span></span></div>
+<div class="row"><span class="lab">Fraunces SOFT 60 · titlu</span><span class="s" style="font-family:FR;font-size:56px" id="frt">Ședința, în Brașov</span></div>
+<div class="row"><span class="lab">Fraunces fără SOFT (paginile vechi) · titlu</span><span class="s" style="font-family:FO;font-size:56px" id="fot">Ședința, în Brașov</span></div>
 <div class="row"><span class="lab">Caveat 600 (sursa, latin-ext)</span><span class="s" style="font-family:CV;font-weight:600" id="cv">Ș ș Ț ț <span class="c">Ş ş</span></span></div>
 </body></html>`;
 
@@ -90,11 +96,11 @@ async function platformFonts(page, selector) {
   await page.waitForTimeout(1200); // reveal-ul nu e pe această secțiune, dar header-ul își schimbă starea
   await sec.screenshot({ path: path.join(OUT, 'fonturi-dev-site.png') });
 
-  const t = await b.newPage({ viewport: { width: 1100, height: 520 }, deviceScaleFactor: 2 });
+  const t = await b.newPage({ viewport: { width: 1100, height: 700 }, deviceScaleFactor: 2 });
   await t.goto(`http://localhost:${port}/test/`, { waitUntil: 'networkidle' });
   await t.evaluate(() => document.fonts.ready);
   R.test = {};
-  for (const id of ['is', 'fr', 'cv']) R.test[id] = await platformFonts(t, `#${id}`);
+  for (const id of ['is', 'fr', 'frt', 'fot', 'cv']) R.test[id] = await platformFonts(t, `#${id}`);
   await t.screenshot({ path: path.join(OUT, 'virgula-vs-sedila.png'), fullPage: true });
 
   await b.close();
