@@ -1,0 +1,61 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3 rulări; server local cu gzip. A = baza (paginile vechi), B = layout-ul nou, după corecții.",
+ "pagini": {
+  "contact": {
+   "fA": 905,
+   "fB": 909,
+   "lA": 1804,
+   "lB": 1806,
+   "c": "0.000",
+   "el": "Formularul de contact și datele de"
+  },
+  "despre": {
+   "fA": 1353,
+   "fB": 1354,
+   "lA": 2102,
+   "lB": 2102,
+   "c": "0.000",
+   "el": "Sunt psiholog clinician și psihote"
+  },
+  "servicii": {
+   "fA": 903,
+   "fB": 905,
+   "lA": 1802,
+   "lB": 1803,
+   "c": "0.000",
+   "el": "Servicii de psihologie și psihoter"
+  },
+  "servicii_consiliere-psihologica": {
+   "fA": 904,
+   "fB": 902,
+   "lA": 1802,
+   "lB": 1951,
+   "c": "0.000",
+   "el": "Consiliere psihologică online pent"
+  },
+  "servicii_evaluare-psihologica": {
+   "fA": 903,
+   "fB": 907,
+   "lA": 1802,
+   "lB": 1955,
+   "c": "0.000",
+   "el": "Evaluare psihologică clinică onlin"
+  },
+  "servicii_psihoterapie-individuala": {
+   "fA": 905,
+   "fB": 911,
+   "lA": 1803,
+   "lB": 1957,
+   "c": "0.000",
+   "el": "Psihoterapie individuală online pe"
+  },
+  "servicii_sedinte-online": {
+   "fA": 910,
+   "fB": 911,
+   "lA": 1807,
+   "lB": 1957,
+   "c": "0.000",
+   "el": "Ședințe de psihoterapie online pen"
+  }
+ }
+}

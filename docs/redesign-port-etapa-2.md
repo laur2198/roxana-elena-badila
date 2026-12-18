@@ -236,3 +236,98 @@ V2 (conținut CSS/JS): nemutate identice cu baza: 7
 V5 (`capturi/v2-vs-acum-contact-1440.webp`): titlul, coloanele și caseta 112 au aceeași poziție ca în v2.
 Diferența mare de pixeli vine din formularul care lipsește și din ordinea blocurilor de date (în v2, e-mailul
 apărea doar în formular).
+
+## Pasul 5: `/servicii/` și cele 4 pagini de serviciu
+
+**O singură sursă pentru servicii (datoria tehnică 7, închisă).** `src/lib/services-content.ts` → `src/content/servicii.ts`
+(`SERVICII`, date pure). Câmpul `list` ține ce apare în liste (nav, footer, carduri, `llms.txt`); „Ședințe online” are
+`list: null`. `consts.ts` derivă `SERVICES` din ea. Verificare: `dist/` **identic byte cu byte** înainte și după
+refactorizare (build pe un worktree al commit-ului anterior, `diff -rq`).
+
+**`/servicii/`** urmează `Services.tsx` din v2: intro cu fotografia (`IMG_9806`, D20, doar de la `lg` în sus, ca în v2,
+`lazy` ca să nu se descarce pe mobil), cele 3 carduri numerotate (textele din `SERVICES`, „Detalii”), secțiunea
+**„Pentru ce este eficientă CBT” (D9)** și invitația. Secțiunea D9 (`src/content/cbt.ts`, `CbtEvidence.tsx`) e
+textul v2, fără link-ul spre chestionar, marcată `<Provizoriu>`. Producția are un blocaj nou: 79 → 80, doar markerul D9.
+
+**Paginile de serviciu** urmează `ServiceDetail.tsx`: intro cu fotografia (individuală și ședințe online: `IMG_9806`,
+formă roz; evaluare: `IMG_9807`; consiliere: `IMG_9825`, contur), introducerea pe două coloane, „Pentru cine” pe
+panoul roz, pașii cu notele de format, FAQ-ul și invitația. Fără `ServiceFormat` (D22): sub buton rămâne fraza
+`identity.reach`. Textele alternative ale fotografiilor sunt cele existente în Astro. JSON-LD (`Service`, `FAQPage`,
+`BreadcrumbList`) e identic.
+
+- **Diferențe permise:** pe `/servicii/`, numerotarea cardurilor (`+01..03`) și textul D9; pe paginile de serviciu,
+  butonul vine înaintea frazei `reach` (ordinea din v2; același text, `±Programează o primă discuție`).
+- **`PageIntro`** primește `asideClassName`: cu fotografia ascunsă pe mobil, rândul gol din grilă lăsa 48 px în plus.
+- **`page-compare.cjs --full`:** afișează segmentele întregi, pentru `permise.json`.
+- `llms.txt`, `robots.txt` și sitemap-ul: identice cu baza. Paginile încă vechi (`/`, `/despre/` la acel moment):
+  CSS/JS identic.
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+✓ page-check: 5 pagin(i), 320/375/1440 px, cu și fără JS: …, axe 0
+/servicii/ @1440: pixeli diferiți 8.6% · monogramă Δx 0 Δy 0 · CTA Δx -328 Δw 328   (artefact: linkul activ „Servicii”, ca la blog)
+/servicii/psihoterapie-individuala/ @1440: 7.4% · … · /servicii/evaluare-psihologica/ @1440: 7.6% · …
+```
+
+### V11 (performanță): ce am găsit și ce am reparat
+
+Lighthouse 12.8.2, mobil simulat, mediana din 3 rulări, A = baza (`dist-baza2`), B = layout-ul nou. Prima măsurare
+folosea serverul din `docs/typography-tokens/scripts/serve.cjs`, care **nu comprimă**: HTML-ul nou (42 KB brut,
+din clasele Tailwind și SVG-urile inline) ieșea penalizat nerealist. Cloudflare și GitHub Pages servesc comprimat,
+deci am măsurat cu un server cu gzip (scratchpad, `serve-gz.cjs`), pentru ambele variante.
+
+Cu gzip, layout-ul nou avea **FCP +600 ms** și **LCP +150 ms** pe toate paginile mutate. Am izolat cauzele pe copii în `/tmp`:
+
+| Cauza | Efectul | Reparația (commit `0b9a3ce`) |
+| --- | --- | --- |
+| Fraunces italic latin (42 KB) se descărca pe fiecare pagină, înaintea primei randări, pentru „Roxana” din footer și cifrele 01–04 | FCP +450 ms, LCP +150 ms | Italicul e împărțit pe `unicode-range`: un fișier de 5,3 KB cu cifrele și literele din „Roxana”; cel mare se descarcă doar unde apare text italic lung (azi doar `/despre/`). Generat de `build-fonts-site.py`; celelalte fișiere au rămas identice byte cu byte, iar `coverage.json` nu s-a schimbat. |
+| Vite punea inline, în base64, Caveat și Fraunces italic latin-ext (12,9 KB în CSS-ul care blochează randarea) | CSS 18,7 KB gz față de 14,2 KB | `assetsInlineLimit` ca funcție: `false` doar pentru aceste fonturi ale sistemului nou; în rest rămâne regula implicită, deci CSS-ul paginilor vechi nu se schimbă (același hash). CSS nou: 11,25 KB gz. |
+| Fraunces latin-ext (ă, ș, ț din titluri) se descoperea abia după CSS | FCP +150 ms pe paginile cu H1 cu diacritice | `preload` în `Site.astro` (7 KB). |
+| `fetchpriority="high"` pe fotografia paginilor de serviciu | niciun efect (testat: fără `fetchpriority`, cu `lazy`) | — |
+
+Rezultatul final (`docs/redesign-etapa-2/lighthouse-pasii-5-6.json`):
+
+| Pagina | FCP vechi | FCP nou | LCP vechi | LCP nou | Δ LCP |
+| --- | --- | --- | --- | --- | --- |
+| `/contact/` | 905 | 909 | 1804 | 1806 | +2 |
+| `/despre/` | 1353 | 1354 | 2102 | 2102 | 0 |
+| `/servicii/` | 903 | 905 | 1802 | 1803 | +1 |
+| `/servicii/consiliere-psihologica/` | 904 | 902 | 1802 | **1951** | **+149** |
+| `/servicii/evaluare-psihologica/` | 903 | 907 | 1802 | **1955** | **+153** |
+| `/servicii/psihoterapie-individuala/` | 905 | 911 | 1803 | **1957** | **+154** |
+| `/servicii/sedinte-online/` | 910 | 911 | 1807 | **1957** | **+150** |
+
+CLS 0 peste tot. **V11 pică pe cele 4 pagini de serviciu**, cu +150 ms. Cauza e fotografia însăși (AVIF de 32,6 KB, la
+marginea primului ecran pe 412×823): fără ea, pe o copie, LCP-ul e 1806 ms, egal cu baza. Cu `loading="lazy"` se
+descarcă oricum, fiindcă e în marja de încărcare a browserului. Repararea cere o decizie de design (vezi raportul de
+oprire). Valorile rămân sub pragul „bun” de 2,5 s, dar criteriul planului este „≤ baseline”.
+
+## Pasul 6: `/despre/`
+
+Designul `About.tsx` din v2: intro cu portretul (`IMG_9807`, D20, eager, contur de arc în dreapta), citatul pe o bandă
+roz pal, abordarea cu lista numerotată (aceleași 4 puncte) și „Lucrez doar cu adulți…” într-o casetă salvie,
+formarea (**cele 3 carduri actuale**, D30; fără cardul „profesor consilier școlar” din v2), membra COPSI și atestatul
+(textul și link-ul de dinainte, fără `target`), invitația cu titlul și textul de dinainte. Credențialele nu se schimbă (Î9).
+
+- **D18:** „Membră a **Colegiului** Psihologilor din România (COPSI).” (`copsiMembershipGenitive`).
+- **Cuvânt rupt la 320 px:** „Cluj-|Napoca.” în lead. Numele orașului (cu punctul) stă acum într-un `whitespace-nowrap`;
+  textul e identic.
+- **Diferențe permise:** `+—` (liniuța decorativă a citatului, `aria-hidden`), `+01..04`, `-Colegiul +Colegiului`.
+- **JSON-LD:** identic (`Person` vine tot din layout, nu din pagină).
+- **V11:** LCP 2102 ms, egal cu baza.
+
+```
+✓ page-compare: 14 pagini; … (în afară de cele permise); fără title/description duplicate
+✓ page-check: 13 pagin(i) (toate paginile mutate), 320/375/1440 px, cu și fără JS: …, axe 0
+/despre/ @375: pixeli diferiți 16.6% · monogramă Δx 0 Δy 0 · /despre/ @1440: 7.9% · CTA Δx 2 Δw -2
+check-font-coverage: layout vechi: 1 · layout nou: 13 · toate caracterele au glifă în fonturile layout-ului lor.
+Producție: 80 de blocaje (doar D9 în plus față de pasul 4).
+```
+
+V5 (`capturi/v2-vs-acum-despre-*.webp`): în v2, H1-ul e un titlu lung („Psiholog clinician…”) cu salutul separat.
+Aici rămâne H1-ul actual, „Bună, sunt Roxana.”, deci primul ecran diferă ca text, nu ca structură.
+
+## Oprire după pasul 6
+
+Mă opresc aici, conform condiției (a): V11 pică pe paginile de serviciu, iar repararea cere o decizie de design.
+Pasul 7 (homepage) nu e început.
