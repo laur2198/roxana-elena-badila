@@ -510,8 +510,9 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
 .article-cta h3 { margin-bottom: 12px; }
 .article-cta p { color: var(--ink-soft); margin-bottom: var(--s-3); margin-left: auto; margin-right: auto; }
 
-/* reveal */
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+/* reveal — ascuns DOAR cu JS (html.js, pus în <head>): fără JS conținutul rămâne vizibil.
+   `.reveal.in` (0,2,0) câștigă în continuare peste `html.js .reveal` (0,1,1). */
+html.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
 
 /* RESPONSIVE
@@ -558,7 +559,7 @@ footer.site-footer { background: var(--text); color: var(--c-footer-text); paddi
     animation-iteration-count: 1 !important;
   }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; }
+  html.js .reveal { opacity: 1; transform: none; }
   /* Fără animație, `visibility: hidden` se aplică instant la închidere
      (regula de mai sus scurtează durata, nu și întârzierea). */
   html.js .nav-links { transition-delay: 0s !important; }
