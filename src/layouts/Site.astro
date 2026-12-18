@@ -1,0 +1,127 @@
+---
+/**
+ * Layout-ul sistemului nou (redesign). Rulează în PARALEL cu layouts/Base.astro: paginile trec
+ * pe el una câte una (docs/redesign-port-decizii.md, planul de port). Importă DOAR CSS-ul nou
+ * (src/styles/site/site.css, care include fonts.css), deci global.css / home.css nu ajung pe paginile lui și invers.
+ *
+ * `<head>`-ul e același ca în Base.astro: SEO, JSON-LD global (WebSite + Person), markerii
+ * PROVISIONAL, iconițe, preload de fonturi. Scripturile inline sunt hash-uite automat în CSP.
+ */
+// fonts.css e inclus prin @import în site.css (de ce: comentariul de acolo).
+import '../styles/site/site.css';
+import interLatin from '../assets/fonts/inter-latin-normal.woff2?url';
+import frauncesLatin from '../assets/fonts/fraunces-latin-normal.woff2?url';
+import { siteConfig, PROVISIONAL } from '../site.config';
+import Provizoriu from '../components/Provizoriu.astro';
+import SEO from '../components/SEO.astro';
+import JsonLd from '../components/JsonLd.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import { Footer } from '../components/site/Footer';
+import { graph, websiteSchema, personSchema } from '../lib/schema';
+import { withBase } from '../lib/url';
+
+interface Props {
+  title?: string;
+  fullTitle?: string;
+  description?: string;
+  canonicalPath?: string;
+  noCanonical?: boolean;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: string;
+  modifiedTime?: string;
+  extraSchema?: Record<string, any>[];
+}
+
+const {
+  title,
+  fullTitle,
+  description,
+  canonicalPath,
+  noCanonical = false,
+  image,
+  type = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  extraSchema = [],
+} = Astro.props;
+
+// Ca în Base.astro: Person e emisă global; paginile nu o mai adaugă în extraSchema.
+const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
+---
+<!DOCTYPE html>
+<html lang={siteConfig.identity.lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- „JS disponibil”, înainte de randare: header sticky, meniul mobil pliabil și reveal-ul
+       există doar sub html.js; fără JS totul e vizibil (src/styles/site/site.css). -->
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
+  <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+  <meta name="theme-color" content={siteConfig.identity.themeColor} />
+  <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+
+  <SEO
+    title={title}
+    fullTitle={fullTitle}
+    description={description}
+    canonicalPath={canonicalPath}
+    noCanonical={noCanonical}
+    image={image}
+    type={type}
+    noindex={noindex}
+    publishedTime={publishedTime}
+    modifiedTime={modifiedTime}
+  />
+  <JsonLd schema={globalSchema} />
+  {PROVISIONAL.map((id) => <Provizoriu id={`config ${id}`} />)}
+  <slot name="head" />
+</head>
+<body>
+  <!-- Santinela pentru starea „derulat” a header-ului (SiteHeader.astro). -->
+  <div data-scroll-sentinel aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-2 w-px"></div>
+  <a
+    href="#main"
+    class="sr-only z-50 rounded-full bg-forest px-5 py-3 text-base font-semibold text-cream focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+  >Sari la conținut</a>
+  <SiteHeader />
+  <main id="main" tabindex="-1" class="min-h-[60vh]">
+    <slot />
+  </main>
+  <Footer />
+
+  <script>
+    /*
+     * Apariție la scroll — UN singur observer, comun tuturor paginilor (docs/redesign-port-inventar.md, F.4).
+     * Elementele `[data-reveal]` deja vizibile la încărcare nu se ascund niciodată; cele de sub pliu primesc
+     * `pending` (ascunse doar sub html.js, în CSS) și apar o dată. Fără IntersectionObserver sau cu
+     * prefers-reduced-motion: totul e vizibil imediat. Întârzierea în cascadă: clasa [--reveal-delay:…ms].
+     */
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) {
+      els.forEach((el) => (el.dataset.reveal = 'shown'));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            (e.target as HTMLElement).dataset.reveal = 'shown';
+            io.unobserve(e.target);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px' },
+      );
+      for (const el of els) {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.dataset.reveal = 'shown';
+        else { el.dataset.reveal = 'pending'; io.observe(el); }
+      }
+    }
+  </script>
+</body>
+</html>
