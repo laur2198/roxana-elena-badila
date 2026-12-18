@@ -44,6 +44,14 @@ export default defineConfig({
     // alias-ul spre preact/compat. Fără asta, randarea statică pică („[object Object] is not a valid
     // HTML tag name”). Verificat în spike, docs/redesign-port-decizii.md (D1).
     ssr: { noExternal: ['lucide-react'] },
+    build: {
+      // Sistemul nou: Caveat („Roxana”) și Fraunces italic latin-ext sunt rare, deci rămân fișiere separate,
+      // descărcate doar unde apar. Inline (base64) ar umfla CSS-ul care blochează randarea pe fiecare pagină
+      // (docs/redesign-port-etapa-2.md, pasul 5). `undefined` = regula implicită a Vite (sub 4 KB → inline),
+      // deci CSS-ul paginilor vechi nu se schimbă.
+      assetsInlineLimit: (file) =>
+        /assets\/fonts\/site\/(caveat-|fraunces-[^/]*-italic-)/.test(file) ? false : undefined,
+    },
   },
   image: {
     service: { entrypoint: 'astro/assets/services/sharp' },

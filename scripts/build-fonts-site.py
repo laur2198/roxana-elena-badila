@@ -75,6 +75,14 @@ FRAUNCES = [  # (fișier sursă „full”, fișier țintă, locația instanței
        {"SOFT": SOFT, "WONK": WONK, "wght": ITALIC_WGHT}, s) for s in ("latin", "latin-ext")],
 ]
 
+# Italicul se împarte pe unicode-range: „Roxana” din footer (pe fiecare pagină) și cifrele numerotărilor
+# (01, 02…) se servesc dintr-un fișier mic; restul literelor latine, doar unde apare text italic lung
+# (citatul de pe /despre/). Altfel cele ~42 KB ale italicului se descarcă pe fiecare pagină, înainte de
+# prima randare (Lighthouse mobil: +450 ms FCP, +150 ms LCP; docs/redesign-port-etapa-2.md, pasul 5).
+ITALIC_CORE_TEXT = " 0123456789Roxan"
+ITALIC_CORE = f"fraunces-soft{SOFT}-latin-italic-{ITALIC_WGHT}-cifre.woff2"
+ITALIC_LATIN = f"fraunces-soft{SOFT}-latin-italic-{ITALIC_WGHT}.woff2"
+
 
 def parse_range(r: str) -> set[int]:
     out: set[int] = set()
@@ -82,6 +90,25 @@ def parse_range(r: str) -> set[int]:
         a, _, b = part[2:].partition("-")
         out.update(range(int(a, 16), int(b or a, 16) + 1))
     return out
+
+
+def to_range(cps: set[int]) -> str:
+    out, run = [], []
+    for cp in sorted(cps):
+        if run and cp == run[-1] + 1:
+            run.append(cp)
+            continue
+        if run:
+            out.append(run)
+        run = [cp]
+    if run:
+        out.append(run)
+    return ", ".join(f"U+{r[0]:04X}" if len(r) == 1 else f"U+{r[0]:04X}-{r[-1]:04X}" for r in out)
+
+
+ITALIC_CORE_CPS = {ord(c) for c in ITALIC_CORE_TEXT}
+ITALIC_CORE_RANGE = to_range(ITALIC_CORE_CPS)
+ITALIC_REST_RANGE = to_range(parse_range(LATIN_RANGE) - ITALIC_CORE_CPS)
 
 
 def subset_to(path: Path, *, unicodes: list[int] | None = None, text: str | None = None) -> None:
@@ -189,25 +216,36 @@ def main() -> int:
         axes = ", ".join(f"{a.axisTag} {a.minValue:g}–{a.maxValue:g}" for a in t["fvar"].axes) if "fvar" in t else "static"
         print(f"  {dst:<38} {(OUT / dst).stat().st_size:>6} B  axe: {axes}")
 
+    # ── italicul: fișierul mic cu „Roxana” și cifrele (restul latin rămâne în ITALIC_LATIN)
+    shutil.copyfile(OUT / ITALIC_LATIN, OUT / ITALIC_CORE)
+    subset_to(OUT / ITALIC_CORE, unicodes=sorted(ITALIC_CORE_CPS))
+    core_cmap = set(TTFont(OUT / ITALIC_CORE).getBestCmap())
+    if not ITALIC_CORE_CPS <= core_cmap:
+        errors.append(f"{ITALIC_CORE}: lipsesc {sorted(hex(c) for c in ITALIC_CORE_CPS - core_cmap)}")
+    print(f"  {ITALIC_CORE:<38} {(OUT / ITALIC_CORE).stat().st_size:>6} B  glife: „{ITALIC_CORE_TEXT.strip()}” + spațiu")
+
     # ── unicode-range din src/styles/site/fonts.css
     css = SITE_CSS.read_text(encoding="utf-8")
-    for needle, n in ((f"unicode-range: {EXT_RANGE};", 3), (f"unicode-range: {LATIN_RANGE};", 3)):
+    for needle, n in ((f"unicode-range: {EXT_RANGE};", 3), (f"unicode-range: {LATIN_RANGE};", 2),
+                      (f"unicode-range: {ITALIC_CORE_RANGE};", 1), (f"unicode-range: {ITALIC_REST_RANGE};", 1)):
         got = css.count(needle)
         if got != n:
             errors.append(f"src/styles/site/fonts.css: „{needle[:40]}…” apare de {got} ori (trebuie {n})")
 
     # ── coverage.json (citit de check-font-coverage când paginile trec pe sistemul nou)
-    rng = {"latin": parse_range(LATIN_RANGE), "latin-ext": parse_range(EXT_RANGE)}
+    rng = {"latin": parse_range(LATIN_RANGE), "latin-ext": parse_range(EXT_RANGE),
+           ITALIC_LATIN: parse_range(ITALIC_REST_RANGE), ITALIC_CORE: ITALIC_CORE_CPS}
     fams = {
         "Instrument Sans normal": [OUT / d for _, _, d, _ in INSTRUMENT],
         "Fraunces normal": [OUT / d for _, d, loc, _ in FRAUNCES if "wght" not in loc],
-        "Fraunces italic": [OUT / d for _, d, loc, _ in FRAUNCES if "wght" in loc],
+        "Fraunces italic": [OUT / d for _, d, loc, _ in FRAUNCES if "wght" in loc] + [OUT / ITALIC_CORE],
     }
     coverage = {}
     for fam, files in fams.items():
         cps: set[int] = set()
         for f in files:
-            cps |= set(TTFont(f).getBestCmap()) & rng["latin-ext" if "latin-ext" in f.name else "latin"]
+            key = f.name if f.name in rng else ("latin-ext" if "latin-ext" in f.name else "latin")
+            cps |= set(TTFont(f).getBestCmap()) & rng[key]
         coverage[fam] = sorted(cps)
     COVERAGE.write_text(json.dumps({
         "_": "Generat de scripts/build-fonts-site.py. Sistemul nou (src/styles/site/). Codepoint-uri servite (cmap ∩ unicode-range).",
@@ -216,7 +254,7 @@ def main() -> int:
     print("  coverage.json: " + " · ".join(f"{k} {len(v)}" for k, v in coverage.items()) + " codepoint-uri")
 
     total = (sum((OUT / d).stat().st_size for _, _, d, _ in INSTRUMENT) + (OUT / CAVEAT[2]).stat().st_size
-             + sum((OUT / d).stat().st_size for _, d, _, _ in FRAUNCES))
+             + sum((OUT / d).stat().st_size for _, d, _, _ in FRAUNCES) + (OUT / ITALIC_CORE).stat().st_size)
     print(f"Total fișiere noi: {total} B")
     if errors:
         print("\nEROARE:\n  " + "\n  ".join(errors), file=sys.stderr)

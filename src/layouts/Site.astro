@@ -12,6 +12,7 @@ import '../styles/site/site.css';
 // Aceleași fișiere pe care le referă src/styles/site/fonts.css: același URL hashuit, fără dublă descărcare.
 import instrumentLatin from '../assets/fonts/site/instrument-sans-latin-normal.woff2?url';
 import frauncesLatin from '../assets/fonts/site/fraunces-soft60-latin-normal.woff2?url';
+import frauncesLatinExt from '../assets/fonts/site/fraunces-soft60-latin-ext-normal.woff2?url';
 import { siteConfig, PROVISIONAL } from '../site.config';
 import Provizoriu from '../components/Provizoriu.astro';
 import SEO from '../components/SEO.astro';
@@ -66,6 +67,9 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
   <meta name="theme-color" content={siteConfig.identity.themeColor} />
   <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
+  <!-- ă, ș, ț din titluri (7 KB): fără preload, fișierul se descoperă abia după CSS și întârzie primul
+       ecran (Lighthouse mobil: FCP 1053 → 914 ms pe paginile de serviciu; docs/redesign-port-etapa-2.md). -->
+  <link rel="preload" href={frauncesLatinExt} as="font" type="font/woff2" crossorigin />
 
   <SEO
     title={title}
