@@ -3,10 +3,15 @@
 Data: 18.12.2026 · Branch: `redesign/port` (din `develop` @ `37779ce`) · Doar inventar: niciun fișier de cod,
 config sau conținut nu a fost modificat. Singurul fișier creat în repo e acesta.
 
-Sursa redesign-ului: arhiva atașată `redisign_rox.zip` (470 de fișiere, 21,7 MB). `../redesign-rox/` **nu exista**
-la începutul sesiunii (vezi „Setup”); am dezarhivat arhiva acolo. Din `../redesign-rox/` nu s-a executat nimic
-(nici `npm install`, nici scripturi, nici build). Măsurătorile de bundle s-au făcut într-un proiect separat, în
-scratchpad, cu pachetele instalate direct din npm (secțiunea B.4).
+**Revizia 2 (18.12.2026):** secțiunile B, C, D și E sunt refăcute pentru **v2** a redesign-ului, iar secțiunea
+„Diff v1 → v2” e nouă. A și F sunt cele din prima versiune, cu completări marcate „(v2)”; planul și întrebările sunt
+actualizate.
+
+Surse: **v1** = arhiva `redisign_rox.zip` (470 de fișiere, 21,7 MB), acum în `../redesign-rox-v1/`; **v2** = arhiva
+`redisign_rox_1.zip` (249 de fișiere, 7,8 MB), în `../redesign-rox/`. `../redesign-rox/` **nu exista** la începutul
+sesiunii (vezi „Setup”); am dezarhivat arhivele acolo. Din ele nu s-a executat nimic (nici `npm install`, nici scripturi, nici build). Măsurătorile de bundle s-au făcut
+într-un proiect separat, în scratchpad: pachetele instalate direct din npm, iar pentru chestionar o copie a surselor,
+doar împachetată cu esbuild (fără execuție), secțiunea B.4.
 
 ## Rezumat
 
@@ -24,6 +29,11 @@ scratchpad, cu pachetele instalate direct din npm (secțiunea B.4).
    (clasele Tailwind se copiază 1:1) și **fără** `@astrojs/react`. O insulă React ar costa ~67 KB gzip doar pentru
    runtime, iar formularul încă ~40 KB (măsurat, B.4). Repo-ul trimite azi 0 fișiere JS și 1,3 KB de JS inline (gzip)
    pe homepage.
+
+4. **(v2) Chestionarul `/chestionar/` e singura parte care justifică o insulă.** Am confirmat în cod că răspunsurile
+   nu pleacă nicăieri (fără fetch, storage, analytics, URL) și că panoul de criză blochează rezultatul cât opțiunea
+   „gânduri de a-mi face rău” e bifată. În React costă ~87 KB gzip; în Preact ~16–21 KB (B.4). Mărturiile și
+   telefonul nu randează nimic cât sunt goale (E).
 
 **Blocante pentru conținut, înainte de port:**
 
@@ -65,6 +75,17 @@ $ unzip -Z1 redisign_rox.zip | grep -E '(^/|\.\./)'      # (nimic)
 $ mkdir ../redesign-rox && cd ../redesign-rox && unzip -q redisign_rox.zip
 $ cat package.json   # există
   "name": "roxana-elena-badila-site", … "build": "tsc -b && vite build", …
+```
+
+**(v2)** Pentru a doua arhivă: v1 mutat în `../redesign-rox-v1/`, v2 dezarhivat în `../redesign-rox/`, după
+aceeași verificare a căilor:
+
+```
+$ unzip -Z1 redisign_rox_1.zip | grep -E '(^/|\.\./)'      # (nimic)
+$ mv ../redesign-rox ../redesign-rox-v1 && mkdir ../redesign-rox && cd ../redesign-rox && unzip -q redisign_rox_1.zip
+$ ls  → .gitignore .oxlintrc.json ARCHITECTURE.md CONTENT_NOTES.md Dockerfile README.md data/ design_planning.md docs/
+        index.html package-lock.json package.json postcss.config.js public/ site infomatii si clarificari.docx src/
+        tailwind.config.js tests/ tsconfig*.json vite.config.ts
 ```
 
 Mediu: `node v22.23.5`, `npm 10.9.9`. `engines` cere Node ≥ 24 (`npm ci` dă `EBADENGINE`, dar build-ul trece).
@@ -383,28 +404,124 @@ Nu sunt referite din HTML; costă doar spațiu la deploy.
 
 ---
 
-## B. Redesign-ul (`../redesign-rox/`)
+## Diff v1 → v2 (redesign)
 
-Stack: Vite 8.4.4, React 19.3.1, react-router-dom 7.18.8, Tailwind 3.4.19 (PostCSS clasic), TypeScript 7.0.2,
-react-hook-form 7.93.0, zod 4.6.7, @hookform/resolvers 7.0.22, lucide-react 1.94.0 (din `package-lock.json`).
+v2 = arhiva `redisign_rox_1.zip` (249 de fișiere, 7,8 MB), din 18.12.2026. v1 a rămas în `../redesign-rox-v1/`, pentru
+comparație. Nimic nu s-a rulat din niciuna dintre ele.
+
+```
+$ diff -rq ../redesign-rox-v1 ../redesign-rox -x tests
+Files …/.gitignore differ
+Files …/CONTENT_NOTES.md differ
+Only in redesign-rox: Dockerfile
+Only in redesign-rox: data
+Files …/design_planning.md differ
+Files …/public/apple-touch-icon.png differ
+Files …/public/favicon.ico differ
+Files …/public/favicon.svg differ
+Files …/src/App.tsx differ
+Files …/src/components/Footer.tsx differ
+Files …/src/components/Header.tsx differ
+Only in redesign-rox/src/components: Logo.tsx
+Only in redesign-rox/src/components: PhoneLink.tsx
+Files …/src/content/cbt.ts differ
+Files …/src/content/contact.ts differ
+Files …/src/content/home.ts differ
+Only in redesign-rox/src/content: quiz.ts
+Only in redesign-rox/src/content: reviews.ts
+Files …/src/content/site.ts differ
+Files …/src/index.css differ
+Files …/src/pages/Contact.tsx differ
+Files …/src/pages/Home.tsx differ
+Only in redesign-rox/src/pages: Quiz.tsx
+Files …/src/pages/Services.tsx differ
+Files …/src/sections/CbtEvidence.tsx differ
+Only in redesign-rox/src/sections: Reviews.tsx
+Files …/src/sections/home/Hero.tsx differ
+Files …/src/sections/home/Letter.tsx differ
+Only in redesign-rox/src/sections/home: QuizTeaser.tsx
+Only in redesign-rox/src/sections: quiz
+```
+
+Neschimbate: `package.json`, `package-lock.json` (deci nicio dependență nouă), `tailwind.config.js`, `index.html`
+(scriptul Biela e tot acolo), `public/images/*`, toate celelalte fișiere de conținut și componente.
+
+| Schimbare | Fișiere | Ce înseamnă pentru port |
+| --- | --- | --- |
+| **Ruta nouă `/chestionar/`**: chestionar în 5 pași, cu rezultat și panou de criză | `App.tsx`, `pages/Quiz.tsx`, `sections/quiz/*` (5 fișiere), `content/quiz.ts` (288 de rânduri, draft) | Singura parte cu adevărat interactivă din tot site-ul: aici are sens o insulă (B.2, B.4). |
+| **Teaser pe homepage**, după „Pentru cine lucrez” | `sections/home/QuizTeaser.tsx`, `pages/Home.tsx` | Static. |
+| **Linkuri spre chestionar** de pe /servicii/ și din secțiunea CBT | `pages/Services.tsx`, `sections/CbtEvidence.tsx`, `content/quiz.ts` (`quizLinks`) | Static. |
+| **„Ce spun clienții” (mărturii)**: secțiune care nu randează nimic cât `REVIEWS` e gol | `content/reviews.ts`, `sections/Reviews.tsx`, pe homepage și pe /servicii/ | Static, generat condiționat la build. |
+| **Telefon și WhatsApp**: constantele `PHONE`, `PHONE_E164`, `WHATSAPP` și `PhoneLink`/`WhatsAppLink` (header, meniul mobil, footer, /contact/, panoul de criză) | `content/site.ts`, `components/PhoneLink.tsx`, `Header.tsx`, `Footer.tsx`, `pages/Contact.tsx`, `content/contact.ts` | Dublează `contact.phone/phoneE164/whatsapp` din `site.config.ts`: la port se citesc de acolo (E). |
+| **Logo nou**: monogramă SVG (R italic Fraunces ca path, în arc roz pal, contur salvie, punct fucsia) + nume + rol | `components/Logo.tsx`, `Header.tsx`, `Footer.tsx` | Static, fără dependență de font. Înlocuiește `.brand` din `Header.astro`. |
+| **Favicon-uri noi**, cu aceeași monogramă (SVG 2 005 B; ICO cu 3 imagini 16/32/…; apple-touch 180×180) | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Repo-ul generează ICO și PNG din SVG (`scripts/build-favicon-svg.py`, `npm run icons`). Se adoptă SVG-ul nou și se regenerează. Nu se copiază binarele. |
+| **Hero**: titulaturile devin două carduri (rol + „practicant în supervizare”) | `sections/home/Hero.tsx`, `content/home.ts` | Textul vine din `identity.credentialLine` (config, `PROVISIONAL`), nu din a doua copie hardcodată din `home.ts`. |
+| **Scrisoarea**: portretul așezat (`seatedStool`) în arc, lângă scrisoare; ștampila poștală devine o bandă washi roz | `sections/home/Letter.tsx`, `content/home.ts` | ⚠ crop mai agresiv (`aspect-[3/4]` + `scale-[1.2]`); ⚠ al treilea `style=` (clip-path, gradient); ⚠ aceeași fotografie apare de două ori pe homepage (scrisoare + cartonașe). |
+| **Secțiunea CBT scurtată** la cererea Roxanei („text prea aglomerat”): doar numele în coloane, explicațiile în `<details>` „Vezi detalii”; părinții devin a treia coloană; nota de subsol scurtată | `content/cbt.ts`, `sections/CbtEvidence.tsx` | Static (`<details>` nativ). Textul e mai nou decât v1 și decât Astro (C). |
+| **Animație pe pașii chestionarului** (`.quiz-step`, 450 ms, dezactivată cu `prefers-reduced-motion`) | `src/index.css` | Se portează în CSS-ul insulei. |
+| **Reziduuri Biela noi**: `Dockerfile` (Node 22 + nginx cu fallback SPA), folderul gol `data/`, reguli noi în `.gitignore` (`/.deepsec/`, `/data/workspace/*`); `tests/ui` regenerat (117 fișiere, 7,9 MB, tot cu `.biela-managed.json` și host-ul hubdesk) | rădăcină, `tests/` | Nimic de portat (D). |
+| **Documentația**: secțiunile „Chestionar” și „Ce spun clienții” în `CONTENT_NOTES.md` (reguli de consimțământ, anonimizare, fără promisiuni), punctele deschise #10 și #11; componentele noi în `design_planning.md` | `CONTENT_NOTES.md`, `design_planning.md` | Material pentru E și pentru întrebările deschise. |
+
+Ce **nu** s-a schimbat de la v1 și rămâne blocant: formularul de contact cu succes fals
+(`sendContactMessage.ts`), mesajul de eroare cu „WhatsApp” (care apare acum condiționat în header, dar textul de
+eroare rămâne fix), fotografiile decupate, scriptul Pexels din `index.html`, Google Fonts, `SHOW_PRICING = true` cu
+prețuri `null`.
+
+---
+
+## B. Redesign-ul (`../redesign-rox/`, v2)
+
+Stack (neschimbat față de v1): Vite 8.4.4, React 19.3.1, react-router-dom 7.18.8, Tailwind 3.4.19 (PostCSS clasic),
+TypeScript 7.0.2, react-hook-form 7.93.0, zod 4.6.7, @hookform/resolvers 7.0.22, lucide-react 1.94.0 (din
+`package-lock.json`).
 
 ### B.1 Rute → componentă → conținut
 
 | Rută (`App.tsx`) | Pagină | Conținut |
 | --- | --- | --- |
-| `/` | `pages/Home.tsx` + `sections/home/*` | `home.ts`, `audience.ts`, `cards.ts`, `faq.ts` (`homeFaq`), `blog.ts`, `site.ts` |
+| `/` | `pages/Home.tsx` + `sections/home/*` + `sections/Reviews.tsx` | `home.ts`, `audience.ts`, `quiz.ts` (`quizTeaser`), `cards.ts`, `faq.ts` (`homeFaq`), `reviews.ts`, `blog.ts`, `site.ts` |
 | `/despre/` | `pages/About.tsx` | `about.ts` |
-| `/servicii/` (+ `#eficienta-cbt`) | `pages/Services.tsx` | `services.ts`, `cbt.ts` |
+| `/servicii/` (+ `#eficienta-cbt`) | `pages/Services.tsx` + `sections/Reviews.tsx` | `services.ts`, `cbt.ts`, `quiz.ts` (`quizLinks`), `reviews.ts` |
 | `/servicii/:slug/` (7) | `pages/ServiceDetail.tsx` | `services.ts`, `services-familie.ts`, `services-evaluare.ts`, `service-shared.ts`, `faq.ts` |
+| **`/chestionar/` (nouă în v2)** | `pages/Quiz.tsx` + `sections/quiz/*` | `quiz.ts` (draft); refolosește `cbt.ts`, `services.ts`, `cards.ts`, `site.ts` (`phone`) |
 | `/blog/` | `pages/Blog.tsx` | `blog.ts` |
 | `/blog/:slug/` (3) | `pages/Article.tsx` + `sections/ArticleBody.tsx` | `articles/*.ts` |
-| `/tarife/` **(nouă)** | `pages/Pricing.tsx` | `pricing.ts` |
-| `/contact/` | `pages/Contact.tsx` + `sections/ContactForm.tsx` | `contact.ts`, `faq.ts` (`contactFaqGroups`) |
+| `/tarife/` (nouă în v1) | `pages/Pricing.tsx` | `pricing.ts` |
+| `/contact/` | `pages/Contact.tsx` + `sections/ContactForm.tsx` | `contact.ts`, `faq.ts` (`contactFaqGroups`), `site.ts` (`phone`) |
 | `/confidentialitate/` | `pages/Privacy.tsx` | `privacy.ts` |
 | `*` | `pages/NotFound.tsx` | `notFound.ts` |
 
-Paginile noi de serviciu: `psihoterapie-copii-adolescenti`, `consiliere-parinti`, `dezvoltare-personala`. Niciun URL
-existent nu s-a schimbat, deci nu e nevoie de redirect-uri.
+Paginile noi de serviciu (din v1): `psihoterapie-copii-adolescenti`, `consiliere-parinti`, `dezvoltare-personala`.
+Niciun URL existent nu s-a schimbat, deci nu e nevoie de redirect-uri. `/chestionar/` nu apare în nav-ul principal și
+nici în footer. E legat din teaserul de pe homepage, de sub cardurile de pe /servicii/ și din secțiunea CBT.
+
+**Sitemap-ul propus după port** (`@astrojs/sitemap`, același filtru: fără `/404` și `/dev/`). 18 URL-uri, plus
+`/tarife/` doar dacă flag-ul de prețuri e activ:
+
+```
+/
+/despre/
+/servicii/
+/servicii/psihoterapie-individuala/
+/servicii/psihoterapie-copii-adolescenti/        (nou)
+/servicii/consiliere-parinti/                    (nou)
+/servicii/dezvoltare-personala/                  (nou)
+/servicii/evaluare-psihologica/
+/servicii/consiliere-psihologica/
+/servicii/sedinte-online/
+/chestionar/                                     (nou, v2)
+/blog/
+/blog/atac-de-panica-ce-sa-faci/
+/blog/ce-este-terapia-cognitiv-comportamentala/
+/blog/diferenta-psiholog-psihoterapeut-psihiatru/
+/contact/
+/confidentialitate/
+/tarife/                                         (nou; generat doar cu flag-ul activ, întrebarea 6)
+```
+
+Azi sunt 13. `/chestionar/` intră și în `llms.txt` (cu mențiunea că nu pune diagnostic) și primește doar
+`BreadcrumbList` în JSON-LD. Fără `Quiz` din schema.org: tipul e gândit pentru materiale educaționale, nu pentru un
+instrument de orientare.
 
 ### B.2 Clasificarea componentelor
 
@@ -412,65 +529,114 @@ Comanda (rezultat pe scurt mai jos):
 
 ```
 $ for f in $(find components sections pages -name '*.tsx' -o -name '*.ts' | sort); do … grep -oE "use(State|Effect|Ref|…)|IntersectionObserver|on(Click|…)=|\b(Link|NavLink|Outlet|Suspense)\b|document\.|window\.|style=\{|react-router-dom|zodResolver|lucide-react" $f …; done
-components/Header.tsx   216  Link×3 NavLink×9 document.×3 lucide-react×1 onBlur=×1 onClick=×6 onKeyDown=×1 react-router-dom×1 useEffect×3 useLocation×2 useRef×3 useState×5 window.×5
+components/Header.tsx   …  Link NavLink document. onClick= useEffect useLocation useRef useState window. (+ Logo, PhoneLink în v2)
 sections/home/CardDeck.tsx  140  document.×1 onClick=×1 onKeyDown=×1 style={×2 useRef×2 useState×3 window.×1
 sections/ContactForm.tsx    144  lucide-react×1 onClick=×1 onSubmit=×1 useForm×2 useState×2 zodResolver×2
-…
+sections/quiz/QuizCard.tsx  247  useState×5 useEffect×1 useRef×2 onSubmit=×1 onClick=×1 (v2)
+$ grep -rn "style={" src
+components/Photo.tsx:23 · components/CtaBlock.tsx:51 · components/Reveal.tsx:16 · sections/Reviews.tsx:34 (v2)
+sections/home/Letter.tsx:12 (v2), :46, :52 · sections/home/CardDeck.tsx:91, :100
 ```
 
 Legendă: **S** = STATIC · **I** = INSULĂ · **A** = NECESITĂ ADAPTARE. `⚑style` = atribut `style=` în SSR, pe care
-`build-headers` îl respinge. `Rv` = folosește `<Reveal>`, care se înlocuiește cu scriptul comun (F.4).
+`build-headers` îl respinge. `Rv` = folosește `<Reveal>`, care se înlocuiește cu scriptul comun (F.4). (v2) = nou
+sau schimbat în v2.
 
 | Fișier | Clasă | Ce trebuie făcut |
 | --- | --- | --- |
 | `components/Layout.tsx` | A | `Outlet`, `Suspense`: devine layout-ul Astro (skip link, Header, `<main>`, Footer). |
-| `components/ScrollToTop.tsx` | A | Specific SPA: **se elimină** (navigarea e multi-page; ancorele funcționează nativ). |
-| `components/usePageMeta.ts` | A | `document.title`: **se elimină**; titlu și description prin props pe layout (`SEO.astro`). |
-| `components/Header.tsx` | I + A | `NavLink`, `useLocation`, `useState` ×5, scroll listener, foaie mobilă full-screen cu `inert` pe frați și `overflow:hidden` pe `<html>`. Vezi insulele, mai jos. |
-| `components/Footer.tsx` | A | `Link` → `<a href={withBase()}>`. |
-| `components/Breadcrumbs.tsx` | A | `Link` → `<a>`; repo-ul are deja `Breadcrumbs.astro` + `breadcrumbSchema`. |
+| `components/ScrollToTop.tsx` | A | Specific SPA: **se elimină**. |
+| `components/usePageMeta.ts` | A | `document.title`: **se elimină**; titlu și description prin props pe layout. |
+| `components/Header.tsx` (v2) | I + A | `NavLink`, `useLocation`, `useState` ×5, scroll listener, foaie mobilă modală. v2: `Logo` și `PhoneLink` (număr la ≥ 1280 px, buton-iconiță sub, plus în meniul mobil). Port: vanilla (insulele, mai jos). |
+| `components/Footer.tsx` (v2) | A | `Link` → `<a>`. v2: `Logo tone="dark"` și telefonul în coloana Contact. |
+| `components/Logo.tsx` (v2) | S | SVG inline, fără hooks. Se portează ca `Logo.astro`; numele și rolul din `identity.name` / `identity.subtitle`. |
+| `components/PhoneLink.tsx` (v2) | S | `<a href="tel:…">` și `<a href="https://wa.me/…">`; `onClick` servește doar la închiderea meniului (o face scriptul meniului). Randat doar dacă numărul există (E). |
+| `components/Breadcrumbs.tsx` | A | `Link` → `<a>`; repo-ul are deja `Breadcrumbs.astro`. |
 | `components/ArticleList.tsx` | A, Rv | `Link` → `<a>`. |
-| `components/RichText.tsx` | A | `Link` pentru linkurile interne din `Rich` → `<a href={withBase()}>`. |
-| `components/ui/ButtonLink.tsx` | A | `Link` + `onClick` opțional (folosit doar de meniu pentru închidere) → `<a>`. |
-| `components/Reveal.tsx`, `components/useReveal.ts` | I → script | `useLayoutEffect` + IntersectionObserver + `style` (`--reveal-delay`). Se înlocuiesc cu un script comun (F.4). |
-| `components/CtaBlock.tsx` | S, ⚑style, Rv | Evantaiul de cartonașe: `style={{transform: translateX(i*10px) rotate(…)}}` → clase Tailwind fixe (5 poziții). |
-| `components/Photo.tsx` | S, ⚑style | `style={{objectPosition: focus}}` + `object-cover` = crop. Devine `<Picture>` din `astro:assets`, 2:3, fără `object-position`. |
-| `components/PageIntro.tsx` | S | |
-| `components/Faq.tsx` | S | `<details>` nativ (animația de înălțime folosește `::details-content`, doar CSS). |
+| `components/RichText.tsx` | A | `Link` → `<a href={withBase()}>`. |
+| `components/ui/ButtonLink.tsx` | A | `Link` → `<a>`. |
+| `components/Reveal.tsx`, `useReveal.ts` | I → script | Se înlocuiesc cu scriptul comun (F.4). |
+| `components/CtaBlock.tsx` | S, ⚑style, Rv | Evantaiul: clase fixe în loc de `style={{transform}}`. |
+| `components/Photo.tsx` | S, ⚑style | `object-cover` + `objectPosition` = crop. Devine `<Picture>` 2:3. |
+| `components/PageIntro.tsx`, `Faq.tsx`, `CrisisNotice.tsx`, `ServiceFormat.tsx`, `InstagramLink.tsx`, `ui/Eyebrow.tsx` | S | |
 | `components/Steps.tsx` | S, Rv | |
-| `components/CrisisNotice.tsx` | S | Lucide `Phone`. |
-| `components/ServiceFormat.tsx` | S | Lucide. |
-| `components/InstagramLink.tsx` | S | Link doar dacă `INSTAGRAM_URL` e setat (se mută în `site.config.ts`). |
-| `components/ui/Eyebrow.tsx` | S | |
-| `components/ui/PendingTag.tsx` | S | Pastila „De completat”. Garda o prinde în producție (`/de completat/i`). Vezi E. |
-| `sections/ArticleBody.tsx` | S | Nu se portează: articolele rămân în colecția Markdown. |
-| `sections/CbtEvidence.tsx` | S | |
-| `sections/home/Hero.tsx` | S | Imaginea LCP; `fetchPriority` → `fetchpriority="high"` pe `<Picture>`. |
-| `sections/home/Letter.tsx` | S, ⚑style ×2, Rv | `style={{'--rule': …}}`, `style={{lineHeight}}` → clase (`[--rule:2.125rem]`, `leading-[2.125rem]`). |
-| `sections/home/Audience.tsx` | A, Rv | `Link` → `<a>`. |
-| `sections/home/HowWeWork.tsx` | S, Rv | |
-| `sections/home/Interview.tsx` | S, Rv | |
-| `sections/home/HomeFaq.tsx` | S, Rv | |
+| `components/ui/PendingTag.tsx` | S | Pastila „De completat”. Garda o prinde în producție (E). |
+| `sections/ArticleBody.tsx` | S | Nu se portează (articolele rămân în Markdown). |
+| `sections/CbtEvidence.tsx` (v2) | S, Rv | v2: etichete + `<details>` nativ „Vezi detalii” pe coloană + link spre chestionar. Zero JS. |
+| `sections/Reviews.tsx` (v2) | S, ⚑style, Rv | `return null` cât `SHOW_REVIEWS` e fals (confirmat mai jos). Rotația pe card (`style={{transform: rotate(…)}}`) → clase `rotate-[-0.6deg]` etc. |
+| `sections/home/Hero.tsx` (v2) | S | Imaginea LCP. v2: titulaturile ca două carduri, cu iconițe lucide. |
+| `sections/home/Letter.tsx` (v2) | S, ⚑style ×3, Rv | v2: portret + bandă washi cu `style={{clipPath, backgroundImage}}` → `[clip-path:polygon(…)]` și `bg-[repeating-linear-gradient(…)]`; `--rule` și `lineHeight` → clase. |
+| `sections/home/QuizTeaser.tsx` (v2) | A, Rv | `Link` → `<a>`. Cardul de previzualizare e un link decorativ duplicat (`aria-hidden`, `tabIndex=-1`); se păstrează așa sau devine `<div>` fără link. |
+| `sections/home/Audience.tsx`, `HowWeWork.tsx`, `Interview.tsx`, `HomeFaq.tsx` | S/A, Rv | `Link` → `<a>` (Audience). |
 | `sections/home/ArticlesTeaser.tsx` | S | |
-| `sections/home/CardDeck.tsx` | I, ⚑style ×2, Rv | Vezi insulele, mai jos. |
-| `sections/home/DeckCards.tsx` | I + A | `useState` (dezvăluirea „Un prim pas”), `Link`. |
-| `sections/ContactForm.tsx` | I | react-hook-form + zod + `useState`. Vezi insulele, mai jos. |
-| `pages/Home.tsx`, `Blog.tsx`, `NotFound.tsx`, `Contact.tsx`, `About.tsx`, `Privacy.tsx` | A | `usePageMeta` → props pe layout. |
-| `pages/Article.tsx`, `pages/ServiceDetail.tsx` | A | `useParams` + `findX(slug)` → `getStaticPaths()`. |
-| `pages/Services.tsx`, `pages/Pricing.tsx` | A | `Link`, `usePageMeta`. |
+| `sections/home/CardDeck.tsx` + `DeckCards.tsx` | I, ⚑style ×2, Rv | Vanilla pe HTML complet (insulele, mai jos). |
+| `sections/ContactForm.tsx` | I | Nu se portează până nu există endpoint (F.5). |
+| `pages/Quiz.tsx` (v2) | A | `usePageMeta` → props; `Photo` cu crop (3:4 + focus) → `<Picture>` 2:3; `<QuizCard>` devine insula. |
+| `sections/quiz/QuizCard.tsx` (v2) | **I** | Mașina de stări: `useState` ×5 (răspunsuri, pas, criză, eroare, anunț), `useEffect` (focus pe titlul pasului nou), `useRef`, `onSubmit`. |
+| `sections/quiz/QuizQuestion.tsx` (v2) | I (în insulă) | `fieldset` + `legend > h2`; radio/checkbox controlate (`onChange`). |
+| `sections/quiz/QuizCrisis.tsx` (v2) | I (în insulă) | `onClick` „Înapoi la întrebare”, `tel:112`, `PhoneLink`, link spre /contact/. |
+| `sections/quiz/QuizResult.tsx` (v2) | I (în insulă) + A | `Link` → `<a>`; `onClick` „Refă chestionarul”. |
+| `sections/quiz/buildResult.ts` (v2) | logică pură | Funcție pură; nu atinge DOM-ul sau rețeaua. |
+| `pages/Home.tsx`, `Blog.tsx`, `NotFound.tsx`, `Contact.tsx` (v2), `About.tsx`, `Privacy.tsx` | A | `usePageMeta` → props. `Contact.tsx` v2: rândul „Telefon” condiționat. |
+| `pages/Article.tsx`, `ServiceDetail.tsx` | A | `useParams` → `getStaticPaths()`. |
+| `pages/Services.tsx` (v2), `Pricing.tsx` | A | `Link`; v2: link spre chestionar + `<Reviews/>`. |
 
-**Insulele și ce propun pentru fiecare.** Variantele „React” sunt cele cerute în brief; recomandarea mea e coloana a
-treia.
+**Insulele și ce propun pentru fiecare.**
 
 | Insulă | Ce face | Dacă rămâne React | Recomandare |
 | --- | --- | --- | --- |
-| Header | Nav sticky cu blur la scroll, dropdown Servicii (hover + tastatură), meniu mobil full-screen modal (Escape, focus înapoi, scroll blocat, `inert` pe restul paginii), stare activă din `useLocation`. | `client:load` (meniul trebuie să meargă imediat): ~67 KB gzip runtime pe **fiecare** pagină. | **Vanilla.** `Header.astro` are deja modelul disclosure APG, testat (`docs/mobile-nav-focus.md`). Starea activă: `Astro.url`. Blurul la scroll: o clasă pusă de IntersectionObserver pe un element santinelă, fără scroll listener. Decizie de UX: foaie modală (redesign) sau disclosure (actual). Recomand disclosure, pentru continuitatea testelor de accesibilitate. |
-| CardDeck + DeckCards | Evantai de 5 cartonașe (≥ 1280 px) sau stivă; „tragerea” arată spatele unui singur cartonaș într-o zonă `aria-live`; animații WAAPI + flip CSS; dezvăluirea „Un prim pas”; săgețile mută focusul. | `client:visible`. **Problemă:** în SSR există doar spatele cartonașului deschis inițial; ceilalți 4 nu au conținut în HTML (fără JS, pentru crawlere și pentru „Citește mai mult”). | **Vanilla, pe HTML complet** (modelul din `CutiaEmotii.astro`: toate fețele și spatele în HTML, scriptul adaugă butoanele, `inert`, `aria-expanded`). „Un prim pas” = `<details>` nativ. Evantaiul: clase CSS, nu `style=`. |
-| ContactForm | Validare RHF + zod, stări sending / error / success, reset. | `client:visible`: runtime 67 KB + formularul 40 KB gzip, pentru 4 câmpuri. | **Vanilla + validare nativă** (`required`, `type=email`, `maxlength`, mesaje cu `setCustomValidity`/`:user-invalid`), ~1–2 KB. **Doar după ce există un endpoint real** (F.5). |
-| FAQ | `<details>` nativ. | Nu e insulă. | Static. |
-| Reveal | IntersectionObserver la nivel de secțiune. | Ar însemna câte o insulă pe fiecare secțiune: exclus. | Un singur script comun (F.4). |
+| Header (v2: + Logo, telefon) | Nav sticky cu blur, dropdown, meniu mobil modal, stare activă, telefon. | `client:load` pe fiecare pagină: ~67 KB gzip runtime. | **Vanilla** (modelul disclosure existent). Logo și telefon sunt markup static. |
+| CardDeck + DeckCards | Evantai/stivă, un singur spate în zona `aria-live`. În SSR există doar spatele cartonașului deschis inițial. | `client:visible`. | **Vanilla pe HTML complet**, ca în `CutiaEmotii.astro`. |
+| ContactForm | RHF + zod, succes fals. | `client:visible`: 67 + 40 KB gzip. | Doar după endpoint; **vanilla + validare nativă**. |
+| **Chestionarul (v2)** | 5 pași, o întrebare pe ecran, listă de dificultăți dependentă de primul răspuns, panou de criză, rezultat compus din `cbt.ts`, `services.ts` și `cards.ts`, focus pe titlu la fiecare pas, regiune `aria-live`. | Măsurat (B.4): **~87 KB gzip** (67 runtime + 20,4 insula). | **Singura insulă justificată.** Recomand **Preact** (`@astrojs/preact` 4.x, linia pentru Astro 5 / Vite 6), cu `client:load` (e conținutul principal al paginii). Insula primește ca props doar datele de care are nevoie (slug, titlu, text de card, format; pasul și nota de siguranță din cartonașe), nu toate textele serviciilor. Estimare: **~15–20 KB gzip în total** (B.4). Alternativa vanilla (~8–12 KB) înseamnă rescrierea a ~650 de rânduri de JSX în manipulare DOM, cu mai mult risc pentru accesibilitate. |
+| QuizTeaser, Reviews, CbtEvidence, Logo, PhoneLink | — | Nu sunt insule. | Statice. |
+
+**Chestionarul: ce am confirmat din cod.**
+
+1. **Răspunsurile nu pleacă nicăieri.** În tot `src/` nu există `fetch`, `XMLHttpRequest`, `sendBeacon`,
+   `localStorage`, `sessionStorage`, `indexedDB`, cookie-uri, `history.pushState`, parametri de URL, `postMessage`,
+   `WebSocket`, `window.open`, gtag, dataLayer sau vreo bibliotecă de analytics:
+
+   ```
+   $ grep -rnE "fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|navigator\.|gtag|dataLayer|plausible|umami|analytics|posthog|history\.(push|replace)State|useSearchParams|URLSearchParams|location\.(search|hash)|navigate\(|window\.open|postMessage|WebSocket|EventSource|import\(" src
+   src/App.tsx:5:  const Home = lazy(() => import('./pages/Home'));      ← doar importurile lazy ale rutelor
+   …
+   src/App.tsx:15: const NotFound = lazy(() => import('./pages/NotFound'));
+   ```
+
+   Răspunsurile stau în `useState` în `QuizCard` (`answers`, `step`, `crisis`); `buildResult()` e o funcție pură;
+   `onSubmit` face `e.preventDefault()`. Formularul (`<form onSubmit noValidate>`) nu are `action`. Singurele navigări
+   sunt linkurile spre /contact/, /servicii/… și `tel:112`.
+
+   **O scăpare de verificat la port:** inputurile au `name` (`pentru-cine`, `dificultati`, `durata`…). Dacă insula
+   e randată server-side, cineva poate apăsa „Continuă” înainte de hidratare. Atunci browserul face un GET nativ spre
+   `/chestionar/?pentru-cine=adult`, iar valoarea ajunge în URL, în istoricul browserului și în logurile
+   Cloudflare. Doar primul pas e în HTML-ul inițial, deci nu pleacă date despre dificultăți, dar remedierea e simplă:
+   `client:load`, butonul `disabled` până la hidratare și un `<noscript>` care explică faptul că chestionarul cere
+   JavaScript.
+
+2. **Panoul de criză blochează rezultatul.** Opțiunea cu `crisis: true` există la `adult` („Am gânduri de a-mi face
+   rău”), `adolescent` („Are gânduri de a-și face rău”) și `parinte`. Bifarea ei apelează imediat `showCrisis()`
+   (`toggleProblem`). În `onSubmit`, la pasul 2: `if (step === 1 && selfHarmChosen) { showCrisis(); return; }`.
+   Rezultatul (`step === RESULT`) e accesibil doar prin `goTo(step + 1)` din `onSubmit`. Celelalte apeluri `goTo` sunt
+   „Înapoi” (`step - 1`), „Refă” (`0`) și „Înapoi la întrebare” din panoul de criză (`1`), deci **nu există drum spre
+   rezultat cât opțiunea e bifată**. Schimbarea publicului la pasul 1 filtrează dificultățile la lista nouă, iar
+   oricum orice drum trece din nou prin validarea pasului 2. Ce rămâne de discutat (nu e un bug):
+   - **Lista „copil” (sub 13 ani) nu are opțiunea de criză** (a fost cerut așa; notele lor spun că Roxana ar putea
+     s-o adauge). Întrebarea 13.
+   - După „Înapoi la întrebare”, vizitatorul poate debifa opțiunea și ajunge la rezultat. Rezultatul nu mai amintește
+     de criză. Mesajul 112 (`CrisisNotice`) rămâne totuși vizibil permanent sub chestionar (`Quiz.tsx`). Recomand ca
+     la port `QuizResult` să verifice și el starea (apărare în adâncime) și, dacă opțiunea a fost bifată vreodată în
+     sesiune, să afișeze nota de siguranță în rezultat.
+   - Panoul afișează `PhoneLink` (numărul Roxanei) lângă „Sună la 112”. Cât `PHONE` e gol, nu apare nimic. Odată
+     completat, numărul ei stă lângă 112, deși textul spune „Nu pot răspunde la urgențe pe loc”. De decis dacă îl
+     vrea acolo (întrebarea 13).
 
 ### B.3 Tokenuri: redesign vs. Astro (`⚠` = conflict)
+
+`tailwind.config.js` e **identic în v2**. Singurul adaos în `index.css` e animația `.quiz-step` (450 ms,
+`translateX(14px)`, oprită de regula globală pentru `prefers-reduced-motion`). Logo-ul și banda washi folosesc
+culorile din paletă sau valori arbitrare (`shadow-[0_1px_2px_rgba(47,74,58,0.08)]`). Tabelul din v1 rămâne valabil:
 
 **Culori.** Paleta de bază e aceeași („Roxana”). Diferențele sunt în nuanțele derivate și în strategia pentru accent.
 
@@ -534,7 +700,7 @@ redesign-ul, nu o derivă. Tokenurile Astro nu se „aliniază”, ci se înlocu
 ### B.4 Dependențe de runtime: cost și alternative
 
 Măsurat într-un proiect separat (`scratchpad/spike`): Astro 5.18.2 + `@astrojs/react` 4.4.2 + React 19.3.1, un
-contor `client:visible` și formularul redesign-ului (aceleași versiuni de RHF, zod, resolvers, lucide), `astro build`:
+contor `client:visible` și formularul redesign-ului, `astro build`:
 
 ```
 Counter.DkusExV0.js        223 raw     217 gzip     157 br
@@ -544,20 +710,53 @@ index.BSQ5xiZn.js         8324 raw    3244 gzip    2844 br
 jsx-runtime.D_zvdyIk.js    725 raw     481 gzip     376 br
 ```
 
+**Chestionarul (v2).** O copie a surselor în scratchpad, cu bundle făcut de esbuild (fără execuție), React extern,
+`react-router-dom` înlocuit cu un shim `<a>` (exact ce face portul):
+
+```
+$ esbuild entry.tsx --bundle --minify --format=esm --jsx=automatic --alias:react-router-dom=./rr-shim.js \
+    --external:react --external:react-dom --external:react/jsx-runtime --external:react-dom/client --metafile=meta.json
+quiz island (fără runtime React): 70664 raw / 20367 gzip / 18542 br
+  13430 sections/quiz            ← logica și markup-ul chestionarului
+  11131 content/quiz.ts
+   8294 content/services-familie.ts   ┐
+   7870 content/services.ts           │ aduse integral de findService(): ~27 KB brut din care
+   6670 content/faq.ts                │ rezultatul folosește doar titlul, slug-ul, textul de card
+   4466 content/services-evaluare.ts  ┘ și formatul
+   6365 content/cards.ts
+   5725 lucide-react
+   2135 content/cbt.ts
+   1761 content/site.ts
+    …
+```
+
+| Variantă | JS pe `/chestionar/` (gzip) |
+| --- | --- |
+| React, ca în redesign | 66,8 (runtime) + 20,4 = **~87 KB** |
+| React, cu props tăiate (doar datele folosite) | 66,8 + ~11 = ~78 KB |
+| Preact + `preact/compat` (codul TSX aproape neschimbat) | 9,7 (măsurat) + ~11 = **~21 KB** |
+| Preact + hooks (importuri `preact/hooks`, fără compat) | 5,4 (măsurat) + ~11 = **~16 KB** |
+| Vanilla (rescriere) | estimat ~8–12 KB |
+
+„~11 KB” e o estimare: logica (13,4 KB brut) + `quiz.ts` (11,1) + lucide (5,7) + feliile din `cbt`, `cards` și
+servicii (~7), în total ~37 KB brut, deci ~11 KB gzip la raportul măsurat aici. Restul site-ului nu plătește nimic:
+insula există doar pe `/chestionar/`.
+
 Separat, cu esbuild (React extern): `react-hook-form` 13,1 KB gzip; `@hookform/resolvers/zod` 2,2 KB; lucide
-1 iconiță 1,9 KB, 4 iconițe 2,2 KB (deci ~0,1 KB pe iconiță după baza comună). Zod 4 rezultă prin diferență: ~22 KB
-gzip în bundle-ul Vite. Măsurarea izolată cu esbuild a dat 92 KB, pentru că a inclus locale-urile.
+1 iconiță 1,9 KB, 4 iconițe 2,2 KB. Zod 4 rezultă prin diferență: ~22 KB gzip în bundle-ul Vite.
 
 | Dependență | Cost într-o insulă | Alternativă |
 | --- | --- | --- |
-| react + react-dom | **~67 KB gzip** (o dată pe pagină) | Fără insule: 0. |
-| lucide-react (38 de iconițe folosite) | 0 la randare statică; ~0,1–0,5 KB pe iconiță într-o insulă | `@lucide/astro@1.94.0` (componente `.astro`, 0 JS) sau extinderea `Icon.astro` cu path-urile lucide (ISC). |
-| react-hook-form | ~13 KB gzip | Validare nativă HTML + ~1 KB de script. |
-| zod 4 | ~22 KB gzip | Aceleași reguli (required, email, max) ca atribute HTML; validarea autoritară se face oricum pe server. |
+| react + react-dom | **~67 KB gzip** (o dată pe pagină) | Fără insule: 0. Pentru chestionar: Preact (5,4–9,7 KB). |
+| lucide-react (38 de iconițe în v1 + `MessageCircle`, `Phone`, `BookOpen`, `HeartHandshake`, `ShieldCheck`, `RotateCcw`, `ChevronDown` în v2) | 0 la randare statică; ~5,7 KB brut în insula chestionarului | `@lucide/astro@1.94.0` pentru componentele statice; în insulă, `lucide-preact` sau SVG inline. |
+| react-hook-form | ~13 KB gzip | Validare nativă HTML. |
+| zod 4 | ~22 KB gzip | Atribute HTML; validarea autoritară pe server. |
 | @hookform/resolvers | ~2 KB gzip | Dispare odată cu RHF. |
 | react-router-dom | (nu se portează) | `<a href>` + `withBase()`. |
 
 ### B.5 Imaginile din `public/images`
+
+`public/images/*` e **identic în v2** (verificat cu `diff -rq`).
 
 ```
 og-default.png                             1200×630   png      55.0 KB   (identic cu repo-ul: sha256 ba0bb189…)
@@ -565,28 +764,41 @@ roxana-asezata-scaunel-caiet-roz.jpg       1600×2400  jpeg    142.8 KB   (re-en
 roxana-in-picioare-zambind.jpg             1600×2400  jpeg    130.1 KB   (re-encodare a IMG_9807.JPG, 324.8 KB)
 roxana-zambind-caiet-roz.jpg               1600×2400  jpeg    164.2 KB   (re-encodare a IMG_9806.JPG, 396.1 KB)
 roxana-autor-avatar.jpg                     168×252   jpeg      6.8 KB   (IMG_9806 redimensionată, 2:3)
-favicon.ico / favicon.svg                  identice cu repo-ul
 ```
 
-Toate sunt 2:3, sRGB, fără EXIF. JPG-urile din redesign sunt **copii re-comprimate** (descărcate de pe preview) ale
-originalelor din `src/assets/photos/`. **Nu se importă.** Sursa rămâne `src/assets/photos/IMG_98xx.JPG`; altfel s-ar
-comprima a doua oară o imagine deja comprimată.
+Favicon-urile s-au schimbat în v2 (monograma nouă): `favicon.svg` 2 005 B (path-uri, fără font),
+`favicon.ico` 3 365 B (3 imagini PNG, 16 și 32 px), `apple-touch-icon.png` 180×180 (4 308 B). În repo,
+`npm run icons` generează ICO și PNG din `public/favicon.svg`. Se adoptă doar SVG-ul nou (sau monograma în
+`scripts/build-favicon-svg.py`) și se regenerează restul. Imaginea OG (`npm run og`) conține încă vechiul text; se
+regenerează doar dacă vrei monograma și pe ea (`check-og` compară textul, nu designul).
 
-Variante propuse, prin `<Picture>` din `astro:assets`, ca acum: `formats={['avif','webp']}`, fallback JPEG,
-`quality={70}`, `widths={[360, 540, 720, 960, 1440]}`, `sizes` per cadru. Hero: `loading="eager"`,
-`fetchpriority="high"`. Avatarul de autor (56×84 px afișat): `widths={[56, 112, 168]}` din `IMG_9806`. **Fără crop:**
-cadrele devin 2:3 (`aspect-[2/3]`), fără `object-cover` și fără `object-position`. Arcul (`rounded-arch`) rotunjește doar
-colțurile de sus. E un efect de mască, nu un crop al compoziției, dar taie colțurile fotografiei (întrebarea 4). Toate
-color. Redesign-ul are acum `aspect-[4/5]` (hero, interviu, servicii) și `aspect-[3/4]` (despre, cartonașe, /servicii/),
-cu `object-cover` și focus „42% 22%” etc., deci **taie 17–25 % din înălțime**.
+JPG-urile din redesign sunt **copii re-comprimate** ale originalelor din `src/assets/photos/`. **Nu se importă.**
+Variante propuse prin `<Picture>` (`astro:assets`): `formats={['avif','webp']}`, fallback JPEG, `quality={70}`,
+`widths={[360, 540, 720, 960, 1440]}`, `sizes` per cadru, hero `loading="eager"` + `fetchpriority="high"`, avatar
+`widths={[56, 112, 168]}`. **Fără crop:** cadre `aspect-[2/3]`, fără `object-cover`, fără `object-position`, fără
+`scale`; color.
+
+Cadrele cu crop din v2 (toate trebuie aduse la 2:3):
+
+| Unde | Cadru în redesign | Pierdere din fotografia 2:3 |
+| --- | --- | --- |
+| Hero, Interviu, paginile de serviciu | `aspect-[4/5]` + `object-cover` + focus | ~17 % din înălțime |
+| Despre, /servicii/, cartonașe | `aspect-[3/4]` + `object-cover` + focus | ~11 % din înălțime |
+| **Scrisoarea (v2)** | `aspect-[3/4]` + `object-cover` + **`scale-[1.2]`** | ~11 % din înălțime, apoi zoom 1,2: rămâne ~62 % din suprafață |
+| **/chestionar/ (v2)** | `aspect-[3/4]` + `object-cover` + focus „50% 22%” | ~11 % din înălțime |
+
+(Corecție față de v1: la 3:4, pierderea e 1 − (2/3)/(3/4) ≈ 11 %, nu 25 %; la 4:5, 1 − (2/3)/(4/5) ≈ 17 %.)
+
+În v2, aceeași fotografie (`seatedStool`, IMG_9825) apare de două ori pe homepage: lângă scrisoare și lângă
+cartonașe. Cu trei fotografii disponibile, fiecare fiind deja folosită o dată pe homepage (hero, scrisoare/cartonașe,
+interviu), una dintre secțiuni rămâne fără fotografie sau o repetă (întrebarea 4).
 
 ---
 
-## C. Diff de conținut
+## C. Diff de conținut (v2)
 
-Metoda: am extras literalele de text din `redesign-rox/src/content/**/*.ts` și le-am căutat în textul vizibil din
-`dist/` (Astro). Invers: blocurile `p/li/h1–h4/dd/summary/figcaption/blockquote` din `dist/` care lipsesc din
-redesign. Scriptul e în Anexă.
+Metoda: aceeași ca în v1 (scriptul din Anexă). Literalele din `redesign-rox/src/content/**/*.ts` căutate în textul
+vizibil din `dist/` (Astro), și invers.
 
 ```
 $ node cdiff.mjs ../redesign-rox dist
@@ -597,180 +809,200 @@ $ node cdiff.mjs ../redesign-rox dist
 ### audience.ts: 1 identice, 10 noi/modificate
 ### blog.ts: 11 identice, 3 noi/modificate
 ### cards.ts: 10 identice, 34 noi/modificate
-### cbt.ts: 3 identice, 21 noi/modificate
+### cbt.ts: 1 identice, 28 noi/modificate          ← v1: 3 / 21
 ### contact.ts: 19 identice, 16 noi/modificate
 ### faq.ts: 14 identice, 24 noi/modificate
-### home.ts: 18 identice, 9 noi/modificate
+### home.ts: 22 identice, 9 noi/modificate          ← v1: 18 / 9
 ### notFound.ts: 2 identice, 1 noi/modificate
 ### pricing.ts: 1 identice, 26 noi/modificate
 ### privacy.ts: 21 identice, 1 noi/modificate
+### quiz.ts: 1 identice, 116 noi/modificate        ← nou în v2
+### reviews.ts: 0 identice, 5 noi/modificate       ← nou în v2 (doar etichete; REVIEWS e gol)
 ### services-evaluare.ts: 1 identice, 37 noi/modificate
 ### services-familie.ts: 3 identice, 72 noi/modificate
 ### services.ts: 44 identice, 28 noi/modificate
-### site.ts: 22 identice, 12 noi/modificate
+### site.ts: 22 identice, 13 noi/modificate         ← v1: 22 / 12 (+ „Scrie-mi pe WhatsApp”)
 ```
 
-Legendă: **🆕 redesign mai nou** (clarificările Roxanei din decembrie 2026, textul ei, verbatim) · **✎ draft** (scris
-de Biela din notițele ei, de aprobat de Roxana) · **🔧 corectură** · **— doar în Astro**.
+Legendă: **🆕 redesign mai nou** (clarificările Roxanei din decembrie 2026, verbatim sau la cererea ei explicită) ·
+**✎ draft** (scris de Biela, de aprobat de Roxana) · **🔧 corectură** · **(v2)** = schimbat sau nou în v2.
 
 ### `/` Acasă
 
-| Element | Astro | Redesign | |
+| Element | Astro | Redesign v2 | |
 | --- | --- | --- | --- |
 | H1 | „Nu trebuie să știi exact *ce simți* ca să începi.” | „Terapia care se potrivește *nevoii tale*, oriunde te-ai afla.” | 🆕 |
 | Kicker | Psihoterapie online, în limba română | Psihoterapie CBT, în limba română | ✎ |
-| Subtitlu | Pentru românii din țară și din diaspora care simt că ceva nu mai e în echilibru… | Psihoterapie cognitiv-comportamentală pentru adulți, copii și părinți — online, în limba română, de oriunde, și față în față în Brașov. | ✎ |
+| Subtitlu | Pentru românii din țară și din diaspora… | Psihoterapie cognitiv-comportamentală pentru adulți, copii și părinți — online… și față în față în Brașov. | ✎ |
 | Fapte sub subtitlu | — | Online · Fizic: Brașov · În română · În fusul tău orar · 50 de minute | 🆕 |
-| Eticheta fotografiei | „Aici poți veni așa cum ești.” | „Nu e nevoie să știi exact ce simți ca să începi.” (vechiul H1, îndulcit la cererea ei) | 🆕 |
-| Scrisoarea | identică | identică. „Roxana Roxana” din notele lor e un artefact al crawl-ului: Astro are numele o dată în `.sr-only` și o dată vizual, cu `aria-hidden`. Nu e o greșeală în repo. | = |
-| „Pentru cine lucrez” (5 rânduri) | — | Copii și adolescenți / Părinți / Adulți / Dezvoltare personală / Evaluare psihologică, cu câte un rând fiecare | 🆕 |
-| Cartonașe: gânduri | 01, 03, 04, 05 = „Text provizoriu…”; 02 = „…și se poate duce mai ușor.” | Toate 5 au gând (✎), citat cu autor și sursă (✎), „Un prim pas” CBT (✎), note de siguranță la 03 (medic) și 04 (112), disclaimer sub pachet | ✎ |
-| Cartonașe: link-uri | `[[LINK cartonaș: …]]` ×5 | rute reale: consiliere / ședințe online / articol CBT / psihoterapie individuală / dezvoltare personală | ✎ |
-| Banda închisă: titlu | „Terapie care se potrivește vieții tale, oriunde ai fi.” | „Online sau față în față, în ritmul tău.” | ✎ |
-| Banda închisă: fapte | 4 (Online, În română, Fus orar, 50 min) | 5 (+ „Fizic: Brașov — Față în față, în Brașov, la cerere.”) | ✎ |
-| Interviu: legenda | Roxana Bădilă, despre de ce face meseria asta | Roxana Elena Bădilă, despre… | 🔧 |
-| Description | defaultDescription (doar adulți) | „…pentru adulți, copii și părinți, și evaluare psihologică — online… și față în față în Brașov.” | ✎ |
+| Titulaturile (v2) | un rând (`credentialLine`) | două carduri: „Psiholog clinician / practicant în supervizare”, „Psihoterapeut cognitiv-comportamental / practicant în supervizare” | aceeași informație, altă formă; textul rămâne `PROVISIONAL` |
+| Eticheta fotografiei | „Aici poți veni așa cum ești.” | „Nu e nevoie să știi exact ce simți ca să începi.” | 🆕 |
+| Scrisoarea (v2) | text identic, fără fotografie | text identic + portretul așezat în arc lângă scrisoare; bandă washi în loc de ștampilă | layout |
+| „Pentru cine lucrez” | — | 5 rânduri | 🆕 |
+| **Teaserul chestionarului (v2)** | — | „Vezi dacă terapia CBT este potrivită pentru tine” · „Cinci întrebări scurte, cam două minute. La final vezi ce spun studiile despre ce trăiești și de unde poți începe.” · „Răspunsurile tale nu sunt trimise și nu sunt salvate.” · „Începe chestionarul” | ✎ |
+| Cartonașe | 4 × „Text provizoriu”, 1 gând real, `[[LINK]]` ×5 | 5 gânduri + citate + „Un prim pas” + note de siguranță, rute reale | ✎ |
+| Banda închisă | „Terapie care se potrivește vieții tale, oriunde ai fi.” + 4 fapte | „Online sau față în față, în ritmul tău.” + 5 fapte | ✎ |
+| Interviu: legenda | Roxana Bădilă, despre… | Roxana Elena Bădilă, despre… | 🔧 |
+| **„Ce spun clienții” (v2)** | — | ascunsă (`REVIEWS = []`) | — |
+| Description | doar adulți | adulți, copii și părinți, evaluare | ✎ |
 
 ### `/despre/`
 
-| Element | Astro | Redesign | |
-| --- | --- | --- | --- |
-| H1 | Bună, sunt Roxana. | „Roxana Bădilă — de ce am ales meseria de psiholog” (H1), cu „Bună, sunt Roxana.” ca salut | 🆕 |
-| Paragraful 1 | „…Lucrez online cu adulți de oriunde, inclusiv din afara țării; în Brașov, și față în față, la cerere.” | „…Lucrez online cu adulți de oriunde, inclusiv din afara țării. În Brașov, lucrez și față în față, la cerere.” | 🆕 |
-| Profesor Consilier Școlar | — | „Sunt și Profesor Consilier Școlar: de doi ani lucrez cu copii și… părinți ai copiilor cu autism.” | ✎ **regula 8** |
-| Dezvoltare personală | — | „Lucrez și pe dezvoltare personală, iar pentru copii organizez grupuri… pe Instagram.” | ✎ |
-| Închiderea | „…dintr-o relație de încredere și dintr-un demers personalizat…” | „…dintr-o relație de încredere și susținere și dintr-un traseu personalizat…” | 🆕 |
-| Abordare: ultimul rând | „Lucrez doar cu adulți, individual: online sau, în Brașov, față în față, la cerere.” | „Lucrez individual cu adulți, cu copii și adolescenți și cu părinți: online sau, în Brașov, față în față.” (fără „la cerere”) | ✎ |
-| Credențiale | 3 carduri | 4 (+ „Profesor Consilier Școlar — de doi ani, cu copii și părinți”) | ✎ **regula 8** |
-| Fotografia | `IMG_9807` | slot „cu cărțile în brațe” (lipsește), înlocuit temporar de `IMG_9807` | 🆕 cerință |
-| Titlul `<title>` | Despre Roxana Bădilă · … | Despre Roxana Elena Bădilă · … | 🔧 |
-
-### `/servicii/` și paginile de serviciu existente
+Neschimbat între v1 și v2:
 
 | Element | Astro | Redesign | |
 | --- | --- | --- | --- |
-| Lead /servicii/ | „…online pentru adulți, de oriunde ai fi…” | „Psihoterapie, consiliere și evaluare psihologică pentru adulți, copii și părinți — online… și față în față în Brașov…” | ✎ |
-| Carduri | 3 | 6 (+ copii, părinți, dezvoltare), cu linii de format | 🆕 structură |
-| Secțiunea „Pentru ce este eficientă CBT” | — | nouă pe /servicii/#eficienta-cbt (adulți, copii, părinți, notă) | ✎ |
-| Nav: „Toate serviciile” în dropdown | da | eliminat (link-ul „Servicii” duce la overview) | 🔧 |
-| Psihoterapie individuală: H1 | Psihoterapie individuală online pentru adulți | Psihoterapie individuală pentru adulți | ✎ |
-| … lead / pasul 03 / nota | „online” | „online… sau față în față în Brașov” | ✎ |
-| … FAQ frecvență | „…în funcție de evoluția ta.” | „…de evoluția și nevoia ta.” + întrebarea „Pot face o pauză…” | ✎ |
-| … titlu FAQ | „Despre psihoterapie individuală (cbt)” | „(CBT)” | 🔧 (bug: `serviceType.toLowerCase()`) |
-| Evaluare psihologică | „Evaluare psihologică clinică online pentru adulți”: interviu, instrumente, feedback, recomandări; „se realizează online” | **Rescrisă integral:** copii și adulți; fișa pentru certificatul de handicap și CES (valabilă cel mult 3 luni); raport; 2–4 / până la 6 întâlniri; „recomandat față în față”; „Ce nu realizez”; 6 întrebări FAQ | ✎ **YMYL, de verificat** |
-| Consiliere psihologică | „online pentru adulți”, „online, video” | „pentru adulți”, „online… sau față în față în Brașov”, plus trimiteri spre copii și părinți | ✎ |
-| Ședințe online | identic | identic (în afară de titlul `<title>`) | = |
+| H1 | Bună, sunt Roxana. | „Roxana Bădilă — de ce am ales meseria de psiholog”, cu „Bună, sunt Roxana.” ca salut | 🆕 |
+| Paragraful 1 | „…inclusiv din afara țării; în Brașov, și față în față, la cerere.” | „…inclusiv din afara țării. În Brașov, lucrez și față în față, la cerere.” | 🆕 |
+| Profesor Consilier Școlar | — | paragraf + al 4-lea card de credențiale | ✎ **regula 8** |
+| Dezvoltare personală, grupuri, Instagram | — | paragraf nou | ✎ |
+| Închiderea | „…relație de încredere și dintr-un demers personalizat…” | „…relație de încredere și susținere și dintr-un traseu personalizat…” | 🆕 |
+| „Lucrez doar cu adulți…” | da | „Lucrez individual cu adulți, cu copii și adolescenți și cu părinți: online sau, în Brașov, față în față.” | ✎ |
+| Fotografia | IMG_9807 | slot „cu cărțile în brațe” (lipsește) | 🆕 cerință |
+
+### `/servicii/` și paginile de serviciu
+
+| Element | Astro | Redesign v2 | |
+| --- | --- | --- | --- |
+| Lead /servicii/ | „…online pentru adulți…” | „…pentru adulți, copii și părinți — online… și față în față în Brașov…” | ✎ |
+| Carduri | 3 | 6 | 🆕 structură |
+| **Link spre chestionar (v2)** | — | „Nu știi ce ți se potrivește? Fă chestionarul” (lângă „Vezi tarifele”) | ✎ |
+| **„Pentru ce este eficientă CBT” (v2)** | — | intro de 2 propoziții; trei coloane cu nume (Adulți: Anxietate, Atacuri de panică, Depresie, TOC, Insomnie, Stres posttraumatic; Copii și adolescenți: Anxietate, Dificultăți de comportament, Crize de furie, Dificultăți legate de școală; Lucrul cu părinții: Atenție pozitivă, Limite clare, Rutine), explicațiile în „Vezi detalii”, nota „Dovezile vin din studii, la nivel de grup…”, link „Vezi dacă CBT este potrivită pentru tine” | **🆕 formă (scurtată la cererea Roxanei: „text prea aglomerat”) · ✎ text** |
+| **„Ce spun clienții” (v2)** | — | ascunsă cât `REVIEWS` e gol | — |
+| Psihoterapie individuală, Consiliere, Evaluare, Ședințe online | (ca în v1: vezi tabelul de mai jos) | neschimbate în v2 | |
+
+Din v1, valabil în continuare: psihoterapia individuală adaugă „sau față în față în Brașov” (✎) și corectează
+„(cbt)” → „(CBT)” (🔧); evaluarea e rescrisă integral pentru copii și adulți, cu fișa pentru certificatul de handicap
+și CES (✎ YMYL, de verificat); consilierea psihologică adaugă formatul față în față și trimiterile spre copii și
+părinți (✎); ședințele online sunt identice.
 
 ### Pagini noi
 
 | URL | Conținut | |
 | --- | --- | --- |
-| `/servicii/psihoterapie-copii-adolescenti/` | Lead, intro (Profesor Consilier Școlar, părinți implicați), 4 situații, 4 pași, note (**„în Brașov, față în față; online, în funcție de vârstă”**, de confirmat), 3 întrebări FAQ | ✎ |
-| `/servicii/consiliere-parinti/` | Inclusiv părinți ai copiilor cu autism; nota „nu înlocuiește intervenția de specialitate… diagnosticul TSA îl pune psihiatrul” | ✎ |
-| `/servicii/dezvoltare-personala/` | Puncte forte, emoții, încredere în sine; grupuri pentru copii anunțate pe Instagram | ✎ |
-| `/tarife/` | 6 rânduri de preț + pachet de 4 ședințe, toate `null` („De completat”); politici: durată, online la același preț, anulare 24 h, plată (`null`) | ✎ toate |
+| `/servicii/psihoterapie-copii-adolescenti/` | lead, intro (Profesor Consilier Școlar), 4 situații, 4 pași, „în Brașov, față în față; online, în funcție de vârstă” (de confirmat), 3 întrebări FAQ | ✎ |
+| `/servicii/consiliere-parinti/` | inclusiv părinți ai copiilor cu autism; „nu înlocuiește intervenția de specialitate… diagnosticul TSA îl pune psihiatrul” | ✎ |
+| `/servicii/dezvoltare-personala/` | puncte forte, emoții, încredere în sine; grupuri pentru copii pe Instagram | ✎ |
+| `/tarife/` | 6 rânduri + pachet, toate `null`; politici (plata `null`) | ✎ |
+| **`/chestionar/` (v2)** | Titlu „Vezi dacă terapia CBT este potrivită pentru tine”; lead „Cinci întrebări scurte, cam două minute…”; două garanții: „Răspunsurile tale nu sunt trimise și nu sunt salvate. Rămân doar în pagina asta și dispar când o închizi.” și „Acest chestionar nu pune un diagnostic.” · Pasul 1: pentru cine (adult / copil / adolescent 13–18 / părinte pentru sine) · Pasul 2: dificultăți, cu listă dependentă de public (10 la adulți, 7 la copii, 8 la adolescenți, 6 la părinți), multiplă alegere · Pașii 3–5: durată, impact, format · Rezultatul: ce ai ales, „Ce spun studiile” (doar numele din `cbt.ts`, cu nota că nu e diagnostic), „Unde poți începe” (servicii), „Poate fi util și” (evaluarea, pentru școală/CES și autism), formatul, „Un prim pas” din cartonașul potrivit, CTA, „Refă chestionarul” · Panoul de criză (variantă adult/părinte și variantă adolescent): 112 primul, „Nu ești singur(ă) cu asta.”, „Nu pot răspunde la urgențe pe loc” · Mesajul 112 permanent sub chestionar | ✎ tot (`CONTENT_NOTES` → „Chestionar”, punctul deschis #10) |
+
+Observații de conținut pe chestionar (pentru Roxana, nu blocante tehnic):
+
+- Corespondențele „Tristețe sau lipsă de energie” → Depresie, „Gânduri care nu-ți dau pace” → TOC și „Timiditate” →
+  Anxietate pun un nume clinic pe un răspuns în cuvinte simple. Nota „nu înseamnă că ai un diagnostic” atenuează
+  riscul, dar formularea e a ei de aprobat.
+- Opțiunea părinte „Am un copil cu autism” trimite spre fișa pentru certificatul de handicap. E aceeași afirmație
+  YMYL de pe pagina de evaluare, care așteaptă confirmarea despre supervizare.
+- Panoul pentru adolescent recomandă „medicul de familie sau un psihiatru pentru copii și adolescenți”, iar formatul
+  pentru copii repetă „Cu copiii lucrez în Brașov, față în față”. Ambele depind de punctul deschis 3 (copii: online
+  sau față în față).
 
 ### `/contact/`
 
-| Element | Astro | Redesign | |
+| Element | Astro | Redesign v2 | |
 | --- | --- | --- | --- |
-| H1 / text | „Programările se deschid în curând” + paragraful despre formular | același H1; paragraful e păstrat în date, dar nu se afișează, pentru că formularul e pe pagină | ⚠ contradicție |
-| Formular | — | Nume / E-mail / Telefon (opțional) / Mesaj, mesaje de validare noi, **succes fals**; mesajul de eroare trimite spre „WhatsApp”, care nu există | ✎ **blocant** |
-| Pasul 01 | „…o primă întâlnire online.” | „…o primă întâlnire, online sau în Brașov.” | ✎ |
-| FAQ | 6, o listă | 14, în 3 grupuri (ședințe; copii, părinți și grupuri; evaluare) | ✎ |
+| H1 / text | „Programările se deschid în curând” + paragraf | același H1; paragraful nu se afișează, pentru că formularul e pe pagină | ⚠ contradicție |
+| **Telefon (v2)** | — (config: `[[TELEFON]]`) | rândul „Telefon” cu `tel:` și, opțional, „Scrie-mi pe WhatsApp”; ascuns cât `PHONE` e gol | ✎ |
+| Formular | — | succes fals; eroarea trimite spre „WhatsApp” | ✎ **blocant** |
+| Pasul 01 | „…o primă întâlnire online.” | „…online sau în Brașov.” | ✎ |
+| FAQ | 6 | 14, în 3 grupuri | ✎ |
 
-### `/blog/` și articolele
+### `/blog/`, articolele, `/confidentialitate/`, 404
 
-Textul celor trei articole e **identic** (0 literale noi). Diferențele raportate de script la articole vin doar din
-formatare (`<strong>`, linkuri care rup șirul). Recomandare: **colecția Markdown rămâne sursa**; `articles/*.ts` nu se
-portează. Noi în redesign: eticheta „Despre autoare” (caseta de autor), nota „Acest articol are caracter informativ…”
-(✎), CTA „Ai nevoie de sprijin?”. Sursele: în ambele părți lipsesc (Astro: `[[SURSE: articol …]]`; redesign: secțiune
-ascunsă).
-
-### `/confidentialitate/` și 404
-
-Identice ca text. Redesign-ul afișează „De completat” în loc de `[[CIF]]`/`[[sediu]]`/politică. 404: doar titlul
-`<title>` diferă.
+Neschimbate față de v1. Textul articolelor e identic cu Astro (colecția Markdown rămâne sursa). Confidențialitatea e
+identică ca text (redesign-ul afișează „De completat” în loc de `[[…]]`). La 404 diferă doar `<title>`.
 
 ### Ce există doar în Astro și se pierde dacă nu e păstrat explicit
 
-- marcajele `<Provizoriu>` (redesign-ul nu are echivalent pentru „draft”: doar comentarii `// Draft` în TS);
-- `credentialShort`/`credentialLine` din config (redesign-ul le hardcodează în `site.ts` și `privacy.ts`);
+- marcajele `<Provizoriu>` (redesign-ul are doar comentarii `// Draft` în TS);
+- `credentialShort`/`credentialLine` din config: v2 le **dublează de două ori** (`person.credentials` în `site.ts` și
+  `hero.credentials` ca obiecte în `home.ts`);
+- `contact.phone/phoneE164/whatsapp` din config: v2 le dublează ca `PHONE`/`PHONE_E164`/`WHATSAPP` în `site.ts`;
 - „© {an curent}” calculat (redesign: „© 2026” fix);
 - „Lucrez doar cu adulți” (eliminat intenționat);
-- FAQ-ul de pe pagina de evaluare (2 întrebări), înlocuit de 6 noi.
+- FAQ-ul vechi de pe pagina de evaluare.
 
 ---
 
-## D. Reziduuri Biela (de șters la port)
+## D. Reziduuri Biela (de șters la port), v2
 
 ```
-$ grep -rniI --exclude=package-lock.json -E "biela|pexels|hubdesk|data-ai-id|data-testid" . | grep -v '^./tests/ui/'
+$ grep -rniI --exclude=package-lock.json -E "biela|pexels|hubdesk|data-ai-id" . | grep -v '^./tests/ui/'
 ./index.html:24:  <!-- Biela: broken-image fallback — replaces missing local-path images with a neutral placeholder -->
 ./index.html:25:  <script data-biela-img-guard="1">
 ./index.html:27:      var PLACEHOLDER = 'https://images.pexels.com/photos/3184292/pexels-photo-3184292.jpeg?auto=compress&cs=tinysrgb&w=800';
-./vite.config.ts:3:import { existsSync as __bielaBridgeExists } from 'node:fs';
-./vite.config.ts:4:const bielaDesignBridgeUrl = new URL('./.biela/vite-design-bridge.mjs', import.meta.url);
-./vite.config.ts:5:const bielaDesignBridge = __bielaBridgeExists(bielaDesignBridgeUrl)
-./vite.config.ts:6:  ? (await import(bielaDesignBridgeUrl.href)).default
-./vite.config.ts:11:  plugins: [react(), bielaDesignBridge()],
-./.gitignore:32:.biela/ports.json
-./.gitignore:34:# Biela Enterprise — per-worktree ports (managed by platform, do not edit).
-./.gitignore:37:/.biela/*
-./components/Photo.tsx:21:      data-ai-id={id}
-./pages/About.tsx:92:            <Video … data-ai-id="auto-l8e1nq" />
-./components/Faq.tsx:7, ./sections/ContactForm.tsx:55…130, ./sections/home/CardDeck.tsx:79–99, … (31 × data-testid)
-$ grep -rnI -oE "https?://[a-z0-9.-]*hubdesk[a-z0-9./-]*" tests | sort -u
-tests/ui/.results-turn/summary.json:4:http://redisign-rox-26037.reserve.hubdesk.ai
-tests/ui/.results/summary.md:3:http://redisign-rox-26037.reserve.hubdesk.ai
+./vite.config.ts:3–11: bielaDesignBridge (./.biela/vite-design-bridge.mjs)
+./.gitignore:32–39: .biela/ports.json, /.biela/*, !/.biela/ports.mjs, !/.biela/ports.d.mts
+./.gitignore:41–49 (v2): # Biela — written by the platform (the agent's MCP access tokens, the security scanner's files). Never commit.
+                         /.deepsec/  /data/workspace/files/  /data/workspace/runs/  /data/workspace/reports/
+                         /data/workspace/project.json  /data/workspace/tech.json  /data/workspace/config.json  /data/workspace/INFO.md
+./Dockerfile:3: # Generated by Biela Enterprise so the deploy does not depend on a builder …
+./components/Photo.tsx:21:  data-ai-id={id}
+./pages/About.tsx:92:  data-ai-id="auto-l8e1nq"
+$ find . -name '.deepsec*' -o -name '.biela*'
+./tests/ui/.biela-managed.json
+$ ls -la data/
+(gol)
+$ grep -rho 'data-testid' src | wc -l     → 39   (v1: 31)
+$ grep -rho 'data-ui="[^"]*"' src         → 3 × one-line, 1 × may-truncate (v2, atribute pentru testele Biela)
+$ grep -rnI -oE "https?://[a-z0-9.-]*hubdesk[a-z0-9.-]*" tests | sort -u
+http://redisign-rox-26037.reserve.hubdesk.ai
 ```
 
 | Reziduu | Unde | Acțiune |
 | --- | --- | --- |
-| Scriptul `data-biela-img-guard` (înlocuiește orice imagine locală care nu se încarcă cu o fotografie Pexels gri). **Încalcă regula 7 (stock)** și CSP-ul. | `index.html:24–38` | Nu se portează (`index.html` nu are corespondent în Astro). |
+| Scriptul `data-biela-img-guard` (fallback Pexels gri; încalcă regula 7 și CSP-ul) | `index.html:24–38` | Nu se portează. |
 | `bielaDesignBridge` + `server.allowedHosts: true` | `vite.config.ts` | Nu se portează. |
-| `.biela/*` în `.gitignore` | `.gitignore:32–39` | Nu se portează. |
-| `tests/ui/*`: Playwright + axe, legat de `redisign-rox-26037.reserve.hubdesk.ai`, 307 fișiere, 21 MB (capturi, rezultate) | `tests/` | Nu se portează. Ideile utile (axe pe 1440 și 375, tastatură) se refac pe scripturile de verificare din `docs/*/`. |
-| README-ul de template („React + TypeScript + Vite”) | `README.md` | Nu se portează. |
-| `site infomatii si clarificari.docx` (documentul Roxanei, 247 KB) | rădăcină | **Nu intră în repo-ul public.** Se păstrează privat. |
-| `data-ai-id` (2) și `data-testid` (31) | componente | Se elimină la port. |
-| Referințe la `research/*.md` (evaluare, prețuri) | `CONTENT_NOTES.md`, `services.ts`, `pricing.ts` | Fișierele **nu sunt în arhivă**. Afirmațiile de pe pagina de evaluare nu au sursa atașată. |
-| `docs/variante-texte-roxana.md` | `docs/` | Material de lucru cu placeholdere (`[@contul tău de Instagram]`). Nu e cod; se poate arhiva în `docs/` doar dacă nu conține date private (de verificat). |
+| **`Dockerfile` (v2)**: Node 22 Alpine + nginx cu `try_files … /index.html` (fallback SPA, deci orice URL greșit răspunde 200 cu homepage-ul) | rădăcină | Nu se portează. Cloudflare Pages servește static și răspunde 404 cu `404.html`. |
+| **`data/` (v2)**, folder gol | rădăcină | Nu se portează. |
+| Regulile Biela din `.gitignore` (`.biela/*` din v1 și, nou în v2, `/.deepsec/` și `/data/workspace/*`: „the agent's MCP access tokens, the security scanner's files”) | `.gitignore:32–49` | Nu se portează. **`.deepsec/` nu există în arhivă** (căutat cu `find`); niciun token nu a ajuns în zip. |
+| `tests/ui/*`: Playwright + axe + `.biela-managed.json`, legat de `redisign-rox-26037.reserve.hubdesk.ai`; în v2, 117 fișiere, 7,9 MB (v1: 307, 21 MB) | `tests/` | Nu se portează. |
+| `data-ai-id` (2), `data-testid` (39), `data-ui` (4) | componente | Se elimină la port. |
+| README-ul de template | `README.md` | Nu se portează. |
+| `site infomatii si clarificari.docx` (documentul Roxanei, neschimbat) | rădăcină | **Nu intră în repo-ul public.** |
+| Referințe la `research/*.md` (evaluare, prețuri), fișiere absente din arhivă | `CONTENT_NOTES.md`, `services.ts`, `pricing.ts` | Afirmațiile de pe pagina de evaluare rămân fără sursă atașată. |
+| `docs/variante-texte-roxana.md` (neschimbat) | `docs/` | Material de lucru; nu intră în repo fără verificare. |
 
 ---
 
-## E. Placeholdere și date lipsă (ambele surse)
+## E. Placeholdere și date lipsă (ambele surse, v2)
 
 | Fișier:linie | Ce lipsește | Unde apare public | Cine furnizează |
 | --- | --- | --- | --- |
-| `src/site.config.ts:161–164` | telefon, E.164, e-mail, WhatsApp | /contact/, footer (la lansare) | Roxana |
-| `redesign src/content/contact.ts:32` | e-mail (`null`, rând ascuns) | /contact/ | Roxana (același câmp ca mai sus) |
-| `src/site.config.ts:168` | cod COPSI | (nerandat acum) | Roxana |
+| `src/site.config.ts:161–162` (`contact.phone`, `phoneE164`) · **`redesign site.ts:62–63` (`PHONE = ''`, `PHONE_E164 = ''`) (v2)** | numărul de telefon, afișat și E.164 | **Cât e gol: nicăieri.** `phone` devine `null`, iar `PhoneLink`/`WhatsAppLink` returnează `null` (verificat în cod). Când e completat: header (numărul la ≥ 1280 px, buton-iconiță sub), meniul mobil, footer (coloana Contact), /contact/ (rândul „Telefon”), **panoul de criză din chestionar, lângă „Sună la 112”** | Roxana. La port, sursa e `site.config.ts` (regula 2); constantele din `site.ts` nu se portează. |
+| `src/site.config.ts:164` (`contact.whatsapp`) · **`redesign site.ts:65` (`WHATSAPP = false`) (v2)** | dacă oferă WhatsApp pe același număr | Cât e `false` sau numărul lipsește: nicăieri. Altfel: „Scrie-mi pe WhatsApp” în meniul mobil, footer, /contact/ | Roxana (decizie + GDPR: WhatsApp e Meta; de menționat în politică) |
+| ⚠ comportament `redesign site.ts:71–75` (v2) | dacă `PHONE_E164` rămâne gol, E.164 se deduce din cifrele lui `PHONE`: `'0722 123 456'` → `tel:0722123456` (merge doar în România) și **`https://wa.me/0722123456` (link WhatsApp invalid: cere prefixul țării)** | /contact/, footer, meniu | Laurentiu: la port, E.164 obligatoriu când există numărul (o verificare la build) |
+| ⚠ `redesign contact.ts:62` | eroarea formularului trimite spre „WhatsApp”, indiferent de `WHATSAPP` | /contact/ | Laurentiu (text) |
+| `src/site.config.ts:163` / `redesign contact.ts:32` | e-mail | /contact/ | Roxana |
+| `src/site.config.ts:168` | cod COPSI | (nerandat) | Roxana |
 | `src/site.config.ts:182` | supervizor | (nerandat) | Roxana |
-| `src/site.config.ts:189` / `redesign privacy.ts:35` | CIF | /confidentialitate/ | **cunoscut: 54705159** (Laurentiu îl pune în config la port) |
-| `src/site.config.ts:190` / `redesign privacy.ts:36` | sediul înregistrat | /confidentialitate/ (doar acolo) | Roxana (poate fi domiciliul; decizia ei) |
-| `src/pages/confidentialitate.astro:74` / `redesign privacy.ts:71` | politica de confidențialitate (tot textul) | /confidentialitate/#politica | Roxana redactează; Laurentiu dă inventarul datelor (`docs/prelansare.md`); se schimbă dacă intră formularul |
-| `src/site.config.ts:268–271` (`PROVISIONAL`) | formularea titulaturilor | JSON-LD, OG, llms.txt, copertă, /despre/ | Roxana |
-| `src/site.config.ts:203` / `redesign contact.ts:26` | URL calendar | /contact/ „Alege o oră în calendar” | Roxana (contul) + Laurentiu (configurare) |
-| `redesign src/lib/sendContactMessage.ts:12` | **endpointul formularului: nu trimite nimic, dar confirmă** | /contact/ | Laurentiu (worker + furnizor e-mail), după decizia 5 |
-| `redesign contact.ts:60` | mesajul de eroare trimite spre „WhatsApp” (inexistent) | /contact/ | Laurentiu (text) |
-| `redesign pricing.ts:10` | `SHOW_PRICING = true` cu **toate prețurile `null`** | /tarife/, meniu, footer, „Vezi tarifele” | Roxana (prețuri) + decizia 6 |
-| `redesign pricing.ts:54–112` | 6 prețuri + pachetul de 4 | /tarife/ | Roxana (cercetarea lor sugerează 200–250 RON / €50–60) |
-| `redesign pricing.ts:131` | metoda de plată | /tarife/ | Roxana (fără coordonate bancare în repo: regula 3) |
-| `src/site.config.ts:194–196` | `sessionPriceRON/EUR/GBP = null` | (nerandat) | Roxana; redesign-ul nu are GBP |
+| `src/site.config.ts:189` / `redesign privacy.ts:35` | CIF | /confidentialitate/ | **cunoscut: 54705159** (Laurentiu, în config la port) |
+| `src/site.config.ts:190` / `redesign privacy.ts:36` | sediul înregistrat | /confidentialitate/ (doar acolo) | Roxana |
+| `src/pages/confidentialitate.astro:74` / `redesign privacy.ts:71` | politica de confidențialitate | /confidentialitate/#politica | Roxana; inventarul datelor de la Laurentiu. v2 adaugă de menționat: chestionarul nu colectează nimic; telefonul și WhatsApp (dacă există); mărturiile (dacă apar) |
+| `src/site.config.ts:268–271` (`PROVISIONAL`) | formularea titulaturilor | JSON-LD, OG, llms.txt, copertă, /despre/; **v2: și cardurile din hero** | Roxana |
+| `src/site.config.ts:203` / `redesign contact.ts:26` | URL calendar | /contact/ | Roxana + Laurentiu |
+| `redesign src/lib/sendContactMessage.ts:12` | **endpointul formularului (succes fals)** | /contact/ | Laurentiu, după decizia 5 |
+| `redesign pricing.ts:10` | `SHOW_PRICING = true` cu toate prețurile `null` | /tarife/, meniu, footer, /servicii/ | Roxana (prețuri) + decizia 6 |
+| `redesign pricing.ts:54–112, 131` | 6 prețuri, pachetul, metoda de plată | /tarife/ | Roxana (fără coordonate bancare: regula 3) |
+| `src/site.config.ts:194–196` | `sessionPriceRON/EUR/GBP = null` | (nerandat) | Roxana |
 | `redesign site.ts:55` | `INSTAGRAM_URL = ''` | /despre/, /servicii/dezvoltare-personala/ | Roxana |
-| `src/content/emotii.json:8,28,38,48` | gândurile cartonașelor 01, 03, 04, 05 („Text provizoriu”) | homepage | Roxana. Redesign-ul are drafturi pentru toate 5 (`cards.ts:55–136`, `pending: false`), deci **niciun cartonaș nu mai e marcat `pending`**, deși niciunul nu e aprobat. |
-| `src/content/emotii.json:9–49` | `[[LINK cartonaș: …]]` ×5 | homepage | Redesign-ul propune rute (C, Acasă). Aprobare: Roxana. |
-| `redesign about.ts:26–27` | poza „cu cărțile în brațe” | /despre/ sus | Roxana (fotografie reală; regula 7) |
-| `src/pages/blog/[slug].astro:112` / `redesign articles/*.ts (sources: [])` | sursele articolelor ×3 | fiecare articol, secțiunea „Surse” | Roxana |
-| `redesign services-familie.ts (notes copii)` | copii: online sau față în față? | /servicii/psihoterapie-copii-adolescenti/ | Roxana |
+| **`redesign reviews.ts:17` (`REVIEWS = []`) (v2)** | mărturii reale, cu consimțământ scris | **Cât e gol: nicăieri** (`SHOW_REVIEWS = false`, `Reviews()` returnează `null`; verificat). Altfel: homepage (înainte de panoul final) și /servicii/ | Roxana: consimțământ scris, anonimizare. **De verificat înainte de prima mărturie:** dacă și în ce condiții Codul deontologic COPSI (`professional.deontologyCodeUrl`) permite mărturii de la clienți. Multe coduri profesionale interzic solicitarea lor de la clienți actuali; regula exactă din codul românesc n-am verificat-o. |
+| **`redesign quiz.ts` (tot fișierul, 288 de rânduri) (v2)** | aprobarea textelor chestionarului (întrebări, liste, corespondențe cu `cbt.ts`, rezultate, panoul de criză) | /chestionar/, teaserul de pe homepage, linkurile de pe /servicii/ | Roxana (punctul deschis #10). La port: `<Provizoriu>` pe pagină și pe teaser |
+| **`redesign quiz.ts:130` (lista `copil`) (v2)** | opțiunea de criză lipsește pentru copii sub 13 ani | /chestionar/ | Roxana (întrebarea 13) |
+| `src/content/emotii.json:8,28,38,48` / `redesign cards.ts:55–136` | gândurile cartonașelor (Astro: 4 × „Text provizoriu”; redesign: 5 drafturi, **niciunul marcat `pending`**) | homepage; v2: și „Un prim pas” din rezultatul chestionarului | Roxana |
+| `src/content/emotii.json:9–49` | `[[LINK cartonaș]]` ×5 (redesign: rute propuse) | homepage | Roxana (aprobare) |
+| `redesign about.ts:26–27` | poza „cu cărțile în brațe” | /despre/ | Roxana |
+| `src/pages/blog/[slug].astro:112` / `redesign articles/*.ts` | sursele articolelor ×3 | articole | Roxana |
+| `redesign services-familie.ts` (+ v2: `quiz.ts` `quizResult.format.copii`, panoul pentru adolescent) | copii: online sau față în față? | pagina de copii, rezultatul chestionarului | Roxana |
 | `redesign CONTENT_NOTES #5, #7` | vârsta minimă; confidențialitatea la minori | FAQ (lăsate deoparte) | Roxana |
-| `redesign CONTENT_NOTES #6` | contrasemnarea supervizorului pe fișă/raport | /servicii/evaluare-psihologica/ | Roxana + supervizorul / filiala COPSI |
+| `redesign CONTENT_NOTES #6` | contrasemnarea supervizorului pe fișă/raport | evaluare; v2: și rezultatul chestionarului (școală, autism) | Roxana + supervizorul / COPSI |
 | `redesign about.ts`, `services-familie.ts` | dovada calității de „Profesor Consilier Școlar” (regula 8) | /despre/, copii | Roxana |
-| `redesign CONTENT_NOTES #8, #9` | grupuri (loc, preț); anularea târzie | /servicii/dezvoltare-personala/, /tarife/ | Roxana |
-| `src/components/home/CumLucram.astro:19,30,35` | trei fapte „DE VERIFICAT CA FAPT” (platformă securizată; programarea se ajustează singură; prima discuție fără obligații) | homepage, banda închisă (redesign-ul le păstrează) | Laurentiu (platforma, calendarul) + Roxana |
-| `src/components/home/*.astro` (Provizoriu ×13) | texte de pe homepage neconfirmate | homepage | Roxana |
-| semnătura (font provizoriu) | SVG-ul semnăturii reale | homepage, scrisoarea | Roxana |
+| `redesign CONTENT_NOTES #8, #9` | grupuri (loc, preț); anularea târzie | dezvoltare personală, /tarife/ | Roxana |
+| `src/components/home/CumLucram.astro:19,30,35` | trei fapte „DE VERIFICAT CA FAPT” | banda închisă (păstrate în redesign) | Laurentiu + Roxana |
+| `src/components/home/*.astro` (Provizoriu ×13) | texte neconfirmate pe homepage | homepage | Roxana |
+| semnătura (font provizoriu) | SVG-ul semnăturii | scrisoarea | Roxana |
+| **Logo (v2)** | aprobarea monogramei (R italic în arc, punct fucsia) și a favicon-urilor | header, footer, tab-ul browserului | Roxana |
+
 
 ---
 
@@ -905,6 +1137,15 @@ hash-uit în CSP, o singură dată pe pagină. Cu `prefers-reduced-motion: reduc
 12. **Node:** local 22.23.5, CI și Cloudflare 24. Nu blochează nimic (spike-ul și build-ul au mers pe 22), dar
     `engines` cere 24.
 13. **Originalele JPG în `dist/`** (~1 MB, A.11): o optimizare separată, nu ține de port.
+14. **(v2) Insula chestionarului și CSP-ul.** Scripturile de hidratare Astro sunt inline și primesc hash (verificat în
+    spike), iar bundle-ul insulei e extern (`'self'`). Animația `.quiz-step` și clasele condiționale sunt CSS, deci
+    nimic nu cere `unsafe-inline`. Ce trebuie evitat la port: `style={…}` în markup-ul SSR al insulei.
+15. **(v2) Trimiterea nativă înainte de hidratare** (B.2): `client:load`, buton dezactivat până la hidratare și
+    `<noscript>`. Fără asta, primul răspuns poate ajunge în URL și în logurile Cloudflare.
+16. **(v2) Telefonul în format național.** Derivarea E.164 din `PHONE` produce un link `wa.me` invalid fără prefixul
+    țării (E). La port: `phoneE164` obligatoriu, verificat de gardă (format `+` și cifre) când `phone` e completat.
+17. **(v2) Mărturiile** (`REVIEWS`): YMYL plus cod deontologic. De verificat regula COPSI înainte de prima mărturie
+    (E). Tehnic: secțiunea nu se generează deloc cât lista e goală (nici în HTML, nici în CSS).
 
 ---
 
@@ -922,10 +1163,11 @@ gărzile, iar la final o verificare manuală descrisă mai jos. Estimările sunt
 | 4 | **Servicii existente + Despre**: colecția unică de servicii (închide datoria 7), `/servicii/` (6 carduri + CbtEvidence), cele 4 pagini existente restilizate, `/despre/` (cu `<Provizoriu>` pe drafturi), `serviceSchema()` parametrizat | `src/content/servicii/*`, `src/content.config.ts`, `src/consts.ts`, `src/lib/schema.ts`, `src/pages/servicii/*`, `despre.astro`, `llms.txt.ts` | 1,5 zile | URL-uri neschimbate; JSON-LD validat (Schema Markup Validator pe preview); `llms.txt` și sitemap cu serviciile corecte; garda fără „cabinet” sau „doar online” |
 | 5 | **Pagini noi**: copii și adolescenți, părinți, dezvoltare personală (toate cu `<Provizoriu>`); `/tarife/` generată doar dacă flag-ul din `site.config.ts` e `true`, prețurile din `commercial` | `src/content/servicii/*`, `src/pages/tarife.astro`, `src/site.config.ts` | 1 zi | cu flag-ul `false`: ruta lipsește din `dist/` și din sitemap; cu `true`: „de completat” = avertisment pe develop, eroare în producție |
 | 6 | **Homepage**: Hero (LCP), Scrisoarea, „Pentru cine lucrez”, pachetul de cartonașe (vanilla, tot conținutul în HTML, `emotii.json` extins cu citat, pas și notă de siguranță), banda închisă, Interviul, FAQ, CTA, articole | `src/pages/index.astro`, `src/components/home/*` (noi), `src/content/emotii.json`, `src/content.config.ts` | 1,5–2 zile | LCP ≤ baseline (`docs/perf-hero-lcp.md`); fără JS: toate cartonașele lizibile; tastatură (Enter, săgeți, Escape); `prefers-reduced-motion`; axe 0 erori la 375 și 1440 px |
+| 6b | **(v2) Chestionarul**: `/chestionar/` ca pagină Astro statică (intro, garanții, 112) + o insulă Preact (`@astrojs/preact` 4.x, `client:load`) cu QuizCard, QuizQuestion, QuizCrisis și QuizResult portate; props tăiate la datele folosite; teaserul de pe homepage și linkurile de pe /servicii/ și din CBT statice; `<Provizoriu>` pe texte | `package.json`, `astro.config.mjs`, `src/pages/chestionar.astro`, `src/components/quiz/*`, `src/content/chestionar.ts` | 1–1,5 zile | JS pe `/chestionar/` ≤ ~25 KB gzip, 0 pe celelalte pagini; DevTools → Network: nicio cerere la răspunsuri, nimic în storage; panoul de criză blochează rezultatul (test manual pe toate cele 3 liste cu opțiunea); tastatură și cititor de ecran (focus pe titlul fiecărui pas); `prefers-reduced-motion`; fără JS: mesajul `<noscript>`, butonul nu trimite |
 | 7 | **Contact** fără formular (cât `isLive = false`): textele, calendarul, e-mail, 112, pașii, FAQ-ul pe grupuri. Formularul doar după decizia 5, ca etapă separată (Pages Function + furnizor + politică) | `src/pages/contact.astro`, `src/lib/proces.ts` | 0,5 zi (+1,5–2 zile cu formularul) | `WHEN_LIVE` funcționează; nicio confirmare fără trimitere reală; CSP neschimbat (sau `form-action` documentat) |
 | 8 | **Curățenie**: ștergerea `Base.astro`, `global.css`, `home.css`, `tokens.css` și a componentelor vechi; `CLAUDE.md` și `docs/typography-tokens.md` actualizate; comparație cu baseline-ul (timp, `dist/`, JS, CSS) | `src/layouts/Base.astro`, `src/styles/*`, `src/components/*`, `CLAUDE.md`, `docs/*` | 0,5 zi | build verde; niciun import orfan; JS inline ≤ ~2 KB gzip pe pagină; CSS ≤ ~20 KB gzip; capturi înainte/după |
 
-**Total: 7–9 zile-om** fără formular. Formularul: încă 1,5–2 zile plus decizia de furnizor. `main` nu se atinge până
+**Total: 8–10,5 zile-om** fără formular (v2: +1–1,5 zile pentru chestionar). Formularul: încă 1,5–2 zile plus decizia de furnizor. `main` nu se atinge până
 după etapa 8 și aprobarea ta.
 
 ---
@@ -955,6 +1197,14 @@ după etapa 8 și aprobarea ta.
     `design/*`) sau adaugi `redesign/*` în Branch control?
 12. **Lățimea și scara:** confirmi trecerea la 1440 px și la titlurile mari (până la 92 px) ale redesign-ului,
     păstrând o treaptă separată pentru H1-ul articolelor (F.7.9)?
+13. **(v2) Chestionarul, siguranța:** adăugăm opțiunea de criză și pentru lista „copil” (sub 13 ani)? Recomand da.
+    Numărul Roxanei rămâne lângă „Sună la 112” în panoul de criză, sau doar 112 + „Scrie-mi un mesaj”? Recomand doar
+    112, pentru că textul spune chiar „Nu pot răspunde la urgențe pe loc”.
+14. **(v2) Chestionarul, tehnic:** Preact (recomandat, ~16–21 KB) sau vanilla (~8–12 KB, rescriere completă)? În
+    React (~87 KB) nu recomand. Intră în sitemap și în `llms.txt` (recomandat) sau rămâne `noindex`?
+15. **(v2) Mărturiile:** păstrăm secțiunea pregătită (nu apare nimic cât lista e goală), cu condiția ca regula din
+    Codul deontologic COPSI să fie verificată înainte de prima mărturie? Sau o scoatem complet până atunci?
+16. **(v2) Logo și favicon:** adoptăm monograma nouă (SVG-ul ei + `npm run icons`) și o regenerăm și pe imaginea OG?
 
 ---
 
