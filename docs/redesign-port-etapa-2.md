@@ -204,3 +204,35 @@ V2 (conținut CSS/JS): nemutate identice cu baza: 8
 V5 (`capturi/v2-vs-acum-blog-*.webp`): același layout ca v2. „CTA Δx −230” e un artefact al detectorului: linkul
 activ „Blog” e fucsia, în jumătatea dreaptă a benzii, și detectorul îl lipește de cutia CTA; în captură butonul
 are aceeași poziție și lățime. Pentru articole nu există captură v2; le-am verificat pe captura completă la 320 și 1440 px.
+
+## Pasul 4: `/contact/`
+
+Designul `Contact.tsx` din v2, **fără formular** (D7). Coloana din dreapta, unde v2 avea formularul, ține acum
+datele de contact (e-mail, „Față în față, în Brașov” cu „La cerere”) și mesajul 112 (`CrisisNotice`). Coloana din
+stânga ține intro-ul și butonul de calendar. Urmează pașii (`Steps`, pe fond salvie) și întrebările frecvente.
+Ancorele `#cum-decurge` și `#intrebari` rămân, pentru că homepage-ul trimite la `/contact#intrebari`.
+
+- **Textele:** aceleași, pe ambele variante `isLive`. E-mailul rămâne text simplu, ca înainte: placeholderul
+  `[[EMAIL]]` într-un `mailto:` ar produce un link stricat.
+- **FAQ:** toate cele 6 întrebări actuale, într-o singură listă. Grupurile din v2 ar cere titluri de grup noi,
+  deci rămân pentru etapa 3 (D21).
+- **Calendarul:** `href` rămâne exact valoarea din config (`[[URL CALENDAR]]`), fără `withBase()`, fără `target`.
+- **`isLive=true`, simulat pe două copii în `/tmp`** (înainte și după pas): build exit 0, mod „LANSAT”. H1-ul,
+  paragraful, description-ul și markerul `[[PROVIZORIU: contact.texte-lansare …]]` sunt identice înainte și după
+  (page-compare între cele două copii: doar diferențele permise de header/footer). Testul negativ: cu
+  „Programările se deschid în curând” injectat în `dist/contact/`, garda WHEN_LIVE pică (exit 1, „blocul de
+  contact provizoriu”).
+- **Diferențe permise:** niciuna în `main`.
+
+```
+✓ page-compare: 14 pagini; meta, canonical, JSON-LD și text identice cu baza (în afară de cele permise); …
+V2 (conținut CSS/JS): nemutate identice cu baza: 7
+/contact/  H1 „Programările se deschid în curând” · ascunse fără JS 0 · overflow 320/375: 0/0 px · cuvinte rupte 0 · axe 0
+✓ page-check: 1 pagin(i), 320/375/1440 px, cu și fără JS: …, axe 0
+/contact/ @375: pixeli diferiți 11.7% · monogramă Δx 0 Δy 0 · CTA n/a
+/contact/ @1440: pixeli diferiți 6.6% · monogramă Δx 0 Δy 0 · CTA Δx 2 Δw -2
+```
+
+V5 (`capturi/v2-vs-acum-contact-1440.webp`): titlul, coloanele și caseta 112 au aceeași poziție ca în v2.
+Diferența mare de pixeli vine din formularul care lipsește și din ordinea blocurilor de date (în v2, e-mailul
+apărea doar în formular).
