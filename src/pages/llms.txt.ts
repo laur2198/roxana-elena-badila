@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { siteConfig, isLive, PROVISIONAL } from '../site.config';
 import { SERVICES, ONLINE_PAGE } from '../consts';
 import { absoluteUrl } from '../lib/url';
+import { phone } from '../lib/phone';
 
 /**
  * llms.txt generat — rezumat structurat pentru modelele de limbaj (GEO/AEO).
@@ -21,7 +22,8 @@ export const GET: APIRoute = () => {
 
   const contact = isLive
     ? [
-        `- Telefon: ${siteConfig.contact.phone}`,
+        // Telefonul e opțional (D14): rândul apare doar dacă există număr.
+        ...(phone ? [`- Telefon: ${phone.display}`] : []),
         `- E-mail: ${siteConfig.contact.email}`,
         `- Programare: ${siteConfig.booking.calendarUrl}`,
         `- Fus orar: ${siteConfig.booking.baseTimezone}`,

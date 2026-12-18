@@ -69,10 +69,21 @@ export interface SiteConfig {
   };
   /** Canale de contact. Placeholdere cât timp nu sunt reale și testate. */
   readonly contact: {
-    readonly phone: string;
+    /**
+     * Telefonul, așa cum se afișează (ex. '0722 123 456'). OPȚIONAL la lansare (decizia D14):
+     * șir gol = fără telefon, nimic nu se randează. `[[…]]` nu e permis aici.
+     */
+    readonly phoneDisplay: string;
+    /**
+     * Același număr în format E.164 (ex. '+40722123456'): sursa link-urilor `tel:` și `wa.me`.
+     * Obligatoriu dacă `phoneDisplay` e completat; verificat de scripts/check-config.mjs
+     * (`^\+[1-9]\d{7,14}$`), înainte de build.
+     */
     readonly phoneE164: string;
+    /** Obligatoriu la lansare (CLAUDE.md, „Ce se schimbă la lansare”). */
     readonly email: string;
-    readonly whatsapp: string;
+    /** Link WhatsApp pe același număr, generat DOAR din `phoneE164`. Fără număr, nu apare. */
+    readonly whatsapp: boolean;
   };
   /** Credențiale profesionale. NU se afirmă public până nu sunt verificate. */
   readonly professional: {
@@ -121,6 +132,12 @@ export interface SiteConfig {
     readonly calendarUrl: string;
     readonly baseTimezone: string;
   };
+  /**
+   * Mărturiile din src/content/reviews.ts se pot publica DOAR cu acest flag pus explicit pe `true`
+   * (decizia D10): consimțământ scris al fiecărui client, anonimizare și regula din Codul deontologic
+   * COPSI verificate. Garda: scripts/check-config.mjs pică dacă lista are elemente și flag-ul e `false`.
+   */
+  readonly reviewsApproved: boolean;
   /** URL-uri. `origin` + `basePath` = adresa implicită; o suprascrie doar SITE_URL la build. */
   readonly urls: {
     readonly origin: string;
@@ -158,10 +175,11 @@ export const siteConfig = {
   },
 
   contact: {
-    phone: '[[TELEFON]]',
-    phoneE164: '[[TELEFON_E164]]',
+    // Telefonul e opțional (D14): gol = fără telefon. Dacă se completează, ambele câmpuri.
+    phoneDisplay: '',
+    phoneE164: '',
     email: '[[EMAIL]]',
-    whatsapp: '[[WHATSAPP]]',
+    whatsapp: false,
   },
 
   professional: {
@@ -203,6 +221,9 @@ export const siteConfig = {
     calendarUrl: '[[URL CALENDAR]]',
     baseTimezone: 'Europe/Bucharest',
   },
+
+  // Mărturii: vezi interfața. Rămâne `false` până la verificarea completă (D10).
+  reviewsApproved: false,
 
   urls: {
     /**
