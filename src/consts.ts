@@ -4,12 +4,11 @@
  * TOT restul (identitate, contact, credențiale, prețuri, URL-uri, isLive,
  * CTA_LABEL) s-a mutat în `src/site.config.ts`, sursa unică de adevăr.
  *
- * NOTĂ — datorie tehnică cunoscută: `SERVICES` de aici și `SERVICES_CONTENT`
- * din `lib/services-content.ts` dublează slug, titlu, descriere scurtă și
- * `serviceType`. Rutele se generează din al doilea, nav/footer/carduri din
- * primul. Unificarea e task separat; vezi docs/patch-urgenta.md, datorie
- * tehnică 7.
+ * Serviciile vin din `src/content/servicii.ts` (sursa unică); aici rămân doar
+ * derivatele folosite de nav, footer, carduri și llms.txt.
  */
+
+import { SERVICII } from './content/servicii';
 
 /** Navigația principală. */
 export const NAV_LINKS = [
@@ -19,33 +18,10 @@ export const NAV_LINKS = [
   { href: '/contact', label: 'Contact' },
 ] as const;
 
-/** Serviciile — sursă pentru nav dropdown, /servicii, footer și llms.txt. */
-export const SERVICES = [
-  {
-    slug: 'psihoterapie-individuala',
-    title: 'Psihoterapie individuală adulți',
-    navLabel: 'Psihoterapie individuală adulți',
-    short:
-      'Ședințe individuale de psihoterapie cognitiv-comportamentală (CBT) pentru adulți, online.',
-    serviceType: 'Psihoterapie individuală (CBT)',
-  },
-  {
-    slug: 'evaluare-psihologica',
-    title: 'Evaluare psihologică clinică',
-    navLabel: 'Evaluare psihologică clinică',
-    short:
-      'Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare.',
-    serviceType: 'Evaluare psihologică clinică',
-  },
-  {
-    slug: 'consiliere-psihologica',
-    title: 'Consiliere psihologică',
-    navLabel: 'Consiliere psihologică',
-    short:
-      'Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.',
-    serviceType: 'Consiliere psihologică',
-  },
-] as const;
+/** Serviciile din liste (nav dropdown, /servicii, footer, llms.txt), în ordinea din `SERVICII`. */
+export const SERVICES = SERVICII.flatMap((s) =>
+  s.list ? [{ slug: s.slug, ...s.list, serviceType: s.serviceType }] : [],
+);
 
 /**
  * „Ședințe online” NU e un serviciu în listă (e felul în care se livrează toate):

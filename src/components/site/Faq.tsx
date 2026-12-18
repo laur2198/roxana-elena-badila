@@ -1,6 +1,6 @@
 /**
  * Întrebări și răspunsuri ca `<details>` nativ (tastatură, fără JS). Portat din redesign v2 (Faq.tsx).
- * Textele vin din lib/proces.ts, lib/services-content.ts sau frontmatter-ul articolelor.
+ * Textele vin din lib/proces.ts, content/servicii.ts sau frontmatter-ul articolelor.
  */
 import { Plus } from 'lucide-react';
 import { Words } from './Words';

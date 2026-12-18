@@ -5,12 +5,12 @@ import Icon from '../../components/Icon.astro';
 import Faq from '../../components/Faq.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { CTA_LABEL, siteConfig } from '../../site.config';
-import { SERVICES_CONTENT } from '../../lib/services-content';
+import { SERVICII } from '../../content/servicii';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 import { withBase } from '../../lib/url';
 
 export function getStaticPaths() {
-  return Object.values(SERVICES_CONTENT).map((s) => ({
+  return SERVICII.map((s) => ({
     params: { slug: s.slug },
     props: { service: s },
   }));

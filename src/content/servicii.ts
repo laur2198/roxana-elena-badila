@@ -1,9 +1,24 @@
 /**
- * Conținut detaliat pentru paginile de serviciu (landing local, intenție comercială).
- * Cuvinte-cheie țintă integrate natural (brief sec. 9).
+ * Serviciile: SURSA UNICĂ (închide datoria tehnică 7 din docs/patch-urgenta.md).
+ * Din lista asta se generează rutele `/servicii/<slug>/`, cardurile de pe `/servicii/`, nav-ul, footer-ul,
+ * `llms.txt` și JSON-LD-ul `Service`. `consts.ts` derivă din ea `SERVICES` (doar cele cu `list`).
+ *
+ * `list` = cum apare serviciul în liste (nav, footer, carduri, llms.txt). „Ședințe online” are `list: null`:
+ * nu e un serviciu în listă (e felul în care se livrează toate); pagina rămâne la același URL,
+ * legată din footer și din blocul verde de pe homepage (`ONLINE_PAGE` din consts.ts).
+ *
+ * Date pure, fără importuri. Ordinea contează: e ordinea din nav, footer și carduri.
  */
-export interface ServiceContent {
+export interface ServiceListing {
+  title: string;
+  navLabel: string;
+  /** Textul cardului de pe /servicii/. */
+  short: string;
+}
+
+export interface Service {
   slug: string;
+  list: ServiceListing | null;
   icon: string;
   /** H1: serviciul + localizare. */
   h1: string;
@@ -18,9 +33,15 @@ export interface ServiceContent {
   faq: { q: string; a: string }[];
 }
 
-export const SERVICES_CONTENT: Record<string, ServiceContent> = {
-  'psihoterapie-individuala': {
+export const SERVICII: readonly Service[] = [
+  {
     slug: 'psihoterapie-individuala',
+    list: {
+      title: 'Psihoterapie individuală adulți',
+      navLabel: 'Psihoterapie individuală adulți',
+      short:
+        'Ședințe individuale de psihoterapie cognitiv-comportamentală (CBT) pentru adulți, online.',
+    },
     icon: 'user',
     h1: 'Psihoterapie individuală online pentru adulți',
     metaTitle: 'Psihoterapie individuală online adulți Brașov (CBT)',
@@ -52,8 +73,14 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { q: 'Pentru ce probleme este potrivită psihoterapia individuală?', a: 'Lucrez cu adulți pe teme precum anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații.' },
     ],
   },
-  'evaluare-psihologica': {
+  {
     slug: 'evaluare-psihologica',
+    list: {
+      title: 'Evaluare psihologică clinică',
+      navLabel: 'Evaluare psihologică clinică',
+      short:
+        'Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare.',
+    },
     icon: 'clipboard',
     h1: 'Evaluare psihologică clinică online pentru adulți',
     metaTitle: 'Evaluare psihologică clinică online — Brașov',
@@ -83,8 +110,14 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { q: 'Primesc un raport scris?', a: 'În funcție de scopul evaluării, putem stabili dacă este necesar un raport scris. Discutăm acest aspect de la început.' },
     ],
   },
-  'consiliere-psihologica': {
+  {
     slug: 'consiliere-psihologica',
+    list: {
+      title: 'Consiliere psihologică',
+      navLabel: 'Consiliere psihologică',
+      short:
+        'Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.',
+    },
     icon: 'message',
     h1: 'Consiliere psihologică online pentru adulți',
     metaTitle: 'Consiliere psihologică online — Brașov',
@@ -112,8 +145,9 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { q: 'Care e diferența dintre consiliere și psihoterapie?', a: 'Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește.' },
     ],
   },
-  'sedinte-online': {
+  {
     slug: 'sedinte-online',
+    list: null,
     icon: 'monitor',
     h1: 'Ședințe de psihoterapie online pentru adulți',
     metaTitle: 'Psiholog online — ședințe psihoterapie online',
@@ -142,4 +176,4 @@ export const SERVICES_CONTENT: Record<string, ServiceContent> = {
       { q: 'De ce am nevoie pentru o ședință online?', a: 'Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt.' },
     ],
   },
-};
+];
