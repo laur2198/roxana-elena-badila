@@ -1,0 +1,39 @@
+{
+ "devSite": {
+  "body": [
+   "Instrument Sans (web) ×19"
+  ],
+  "display": [
+   "Fraunces (web) ×19"
+  ],
+  "hand": [
+   "Caveat SemiBold (web) ×6"
+  ],
+  "h1": [
+   "Fraunces (web) ×22"
+  ],
+  "lead": [
+   "Instrument Sans (web) ×140"
+  ],
+  "loaded": [
+   "Instrument Sans normal 400 700",
+   "Instrument Sans normal 400 700",
+   "Fraunces normal 100 900",
+   "Fraunces normal 100 900",
+   "Fraunces italic 500",
+   "Fraunces italic 500",
+   "Caveat normal 600"
+  ]
+ },
+ "test": {
+  "is": [
+   "Instrument Sans (web) ×11"
+  ],
+  "fr": [
+   "Fraunces (web) ×11"
+  ],
+  "cv": [
+   "Caveat SemiBold (web) ×11"
+  ]
+ }
+}

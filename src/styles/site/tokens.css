@@ -1,10 +1,10 @@
 /* =================================================================
    TOKENURI ALE SISTEMULUI NOU (redesign) — ce nu stă în tailwind.config.cjs.
 
-   FONTURI: SINGURUL LOC. Decizia de font e încă deschisă (D12/D15 în
-   docs/redesign-port-decizii.md); până atunci se folosesc fonturile DEJA
-   self-hosted în repo (src/styles/fonts.css). Tailwind citește variabilele
-   (font-display, font-sans, font-hand), deci schimbarea se face doar aici.
+   FONTURI: SINGURUL LOC. Decizia din 18.12.2026: Instrument Sans (corp),
+   Fraunces (titluri), Caveat (doar semnătura „Roxana”). Fișierele și
+   @font-face: src/styles/site/fonts.css (scripts/build-fonts-site.py).
+   Tailwind citește variabilele (font-display, font-sans, font-hand).
 
    ACCENT PE SUPRAFAȚĂ: textul de accent (link-uri, eyebrow, numerale, focus)
    își schimbă nuanța după fundal, ca să rămână AA. Valori RGB (pentru <alpha-value>).
@@ -12,9 +12,9 @@
 
 :root {
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Semnătura provizorie (src/styles/signature.css, încărcat doar unde apare). */
-  --font-hand: 'Semnatura', 'Segoe Script', cursive;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Caveat conține DOAR glifele din „Roxana”: nu-l folosi pentru alt text. */
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
 }
 
 /* fucsia pe crem, crem deschis și roz foarte pal */

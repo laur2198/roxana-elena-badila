@@ -2,14 +2,15 @@
 /**
  * Layout-ul sistemului nou (redesign). Rulează în PARALEL cu layouts/Base.astro: paginile trec
  * pe el una câte una (docs/redesign-port-decizii.md, planul de port). Importă DOAR CSS-ul nou
- * (src/styles/site/site.css, care include fonts.css), deci global.css / home.css nu ajung pe paginile lui și invers.
+ * (src/styles/site/site.css, care include src/styles/site/fonts.css), deci global.css / home.css nu ajung pe paginile lui și invers.
  *
  * `<head>`-ul e același ca în Base.astro: SEO, JSON-LD global (WebSite + Person), markerii
  * PROVISIONAL, iconițe, preload de fonturi. Scripturile inline sunt hash-uite automat în CSP.
  */
-// fonts.css e inclus prin @import în site.css (de ce: comentariul de acolo).
+// Fonturile (src/styles/site/fonts.css) sunt incluse prin @import în site.css.
 import '../styles/site/site.css';
-import interLatin from '../assets/fonts/inter-latin-normal.woff2?url';
+// Aceleași fișiere pe care le referă src/styles/site/fonts.css: același URL hashuit, fără dublă descărcare.
+import instrumentLatin from '../assets/fonts/site/instrument-sans-latin-normal.woff2?url';
 import frauncesLatin from '../assets/fonts/fraunces-latin-normal.woff2?url';
 import { siteConfig, PROVISIONAL } from '../site.config';
 import Provizoriu from '../components/Provizoriu.astro';
@@ -63,7 +64,7 @@ const globalSchema = graph(websiteSchema(), personSchema(), ...extraSchema);
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
   <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
   <meta name="theme-color" content={siteConfig.identity.themeColor} />
-  <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={instrumentLatin} as="font" type="font/woff2" crossorigin />
   <link rel="preload" href={frauncesLatin} as="font" type="font/woff2" crossorigin />
 
   <SEO

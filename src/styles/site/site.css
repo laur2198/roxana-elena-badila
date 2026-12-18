@@ -6,10 +6,10 @@
    Nu conține încă: cartonașele, chestionarul, articolele, semnătura animată —
    intră în etapele lor. Nu încarcă nimic extern (fără Google Fonts).
    ================================================================= */
-/* Fonturile (aceleași fișiere ca restul site-ului) intră prin @import, nu ca import separat în
-   layout: un modul CSS comun cu Base.astro ar fi scos într-un chunk partajat și ar fi schimbat
-   CSS-ul paginilor existente (două fișiere în loc de unul). */
-@import '../fonts.css';
+/* Fonturile sistemului nou intră prin @import, nu ca import separat în layout: un modul CSS
+   comun cu Base.astro ar fi scos într-un chunk partajat și ar fi schimbat CSS-ul paginilor
+   existente. src/styles/site/fonts.css e propriu sistemului nou. */
+@import './fonts.css';
 @import './tokens.css';
 
 @tailwind base;
