@@ -1,21 +1,32 @@
 ---
-import Base from '../layouts/Base.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import Faq from '../components/Faq.astro';
+/**
+ * Contact pe layout-ul nou (etapa 2, pasul 4). Designul: redesign v2 (pages/Contact.tsx), FĂRĂ formular (D7):
+ * coloana stângă ține intro-ul și calendarul, cea dreaptă datele de contact și mesajul 112.
+ * Urmează pașii procesului și întrebările frecvente (toate, într-o singură listă: grupurile din v2
+ * ar cere titluri noi, deci rămân pentru etapa 3).
+ *
+ * Textele depind de `isLive`: până la lansare spun că programările nu sunt deschise
+ * (garda WHEN_LIVE le respinge la `true`); la lansare devin varianta de programare,
+ * PROVIZORIE (marcată cu <Provizoriu>, deci build-ul de producție pică până e confirmată).
+ * Ancorele `#cum-decurge` și `#intrebari` rămân (homepage-ul trimite la `/contact#intrebari`).
+ */
+import { CalendarDays, Mail, MapPin } from 'lucide-react';
+import Site from '../layouts/Site.astro';
 import Provizoriu from '../components/Provizoriu.astro';
+import { Breadcrumbs } from '../components/site/Breadcrumbs';
+import { Eyebrow } from '../components/site/Eyebrow';
+import { CrisisNotice } from '../components/site/CrisisNotice';
+import { Steps } from '../components/site/Steps';
+import { Faq } from '../components/site/Faq';
 import { siteConfig, isLive } from '../site.config';
 import { breadcrumbSchema } from '../lib/schema';
 import { STEPS, FAQ_GENERAL } from '../lib/proces';
-import { URGENTA } from '../consts';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
   { name: 'Contact', path: '/contact' },
 ];
 
-// Textele depind de `isLive`: până la lansare spun că programările nu sunt deschise
-// (garda WHEN_LIVE le respinge la `true`); la lansare devin varianta de programare,
-// PROVIZORIE (marcată cu <Provizoriu>, deci build-ul de producție pică până e confirmată).
 const t = isLive
   ? {
       h1: 'Programează o primă discuție',
@@ -27,8 +38,12 @@ const t = isLive
       p: 'Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile.',
       description: 'Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.',
     };
+
+const steps = STEPS.map((s) => ({ number: s.n, title: s.t, text: s.d }));
+const item = 'relative pl-9';
+const icon = 'absolute left-0 top-1 h-5 w-5 text-accent';
 ---
-<Base
+<Site
   title="Contact"
   description={t.description}
   canonicalPath="/contact"
@@ -36,57 +51,60 @@ const t = isLive
 >
   <Breadcrumbs items={crumbs} />
 
-  <section class="sec sec-follow">
-    <div class="wrap">
-      <div class="contact-info reveal">
-        <span class="eyebrow">Contact</span>
-        {isLive && <Provizoriu id="contact.texte-lansare (H1, paragraf, description)" />}
-        <h1>{t.h1}</h1>
-        <p>{t.p}</p>
-        <!-- Placeholdere vizibile intenționat: garda blochează producția până sunt completate.
-             Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
-             Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
-        <!-- SINGURUL link direct spre calendar din tot site-ul (doar pentru ședințele online). -->
-        <p class="contact-calendar"><a class="btn" href={siteConfig.booking.calendarUrl} rel="noopener">Alege o oră în calendar</a></p>
-        <dl class="legal-id contact-date">
-          <dt>E-mail</dt>
-          <dd>{siteConfig.contact.email} — pentru întrebări înainte de programare</dd>
-          <dt>Față în față, în {siteConfig.identity.city}</dt>
-          <dd>La cerere: scrie-mi pe e-mail și stabilim.</dd>
-        </dl>
-        <p class="contact-urgenta">{URGENTA}</p>
+  <div class="shell grid gap-14 pb-24 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-8">
+    <section aria-labelledby="contact-title" class="lg:col-span-6">
+      <Eyebrow>Contact</Eyebrow>
+      {isLive && <Provizoriu id="contact.texte-lansare (H1, paragraf, description)" />}
+      <h1 id="contact-title" class="mt-6 max-w-[14ch] text-display-xl font-light">{t.h1}</h1>
+      <p class="lead mt-8 max-w-xl">{t.p}</p>
+      <!-- Placeholdere vizibile intenționat: garda blochează producția până sunt completate.
+           Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
+           Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
+      <!-- SINGURUL link direct spre calendar din tot site-ul (doar pentru ședințele online). -->
+      <p class="mt-10">
+        <a class="btn-primary" href={siteConfig.booking.calendarUrl} rel="noopener">
+          <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />Alege o oră în calendar
+        </a>
+      </p>
+    </section>
+
+    <div class="lg:col-span-5 lg:col-start-8 lg:pt-16">
+      <dl class="space-y-6 border-t border-sage/40 pt-8">
+        <!-- dt și dd rămân copii direcți ai grupului (listă validă); iconița stă în padding-ul grupului. -->
+        <div class={item}>
+          <Mail aria-hidden="true" className={icon} strokeWidth={1.75} />
+          <dt class="font-display text-xl text-forest">E-mail</dt>
+          <dd class="mt-1 break-words text-lg text-forest-soft">{siteConfig.contact.email} — pentru întrebări înainte de programare</dd>
+        </div>
+        <div class={item}>
+          <MapPin aria-hidden="true" className={icon} strokeWidth={1.75} />
+          <dt class="font-display text-xl text-forest">Față în față, în {siteConfig.identity.city}</dt>
+          <dd class="mt-1 text-lg text-forest-soft">La cerere: scrie-mi pe e-mail și stabilim.</dd>
+        </div>
+      </dl>
+      <CrisisNotice className="mt-10" />
+    </div>
+  </div>
+
+  <!-- Pașii procesului — mutați de pe homepage (docs/homepage-editorial.md, D6). -->
+  <section id="cum-decurge" aria-labelledby="process-title" class="bg-sage-light py-24 md:py-32">
+    <div class="shell">
+      <div data-reveal class="mb-14 max-w-3xl">
+        <Eyebrow>Cum decurge</Eyebrow>
+        <h2 id="process-title" class="mt-6 text-display-lg">Cum decurge un proces de terapie</h2>
+        <p class="body-copy mt-6">Fără mister și fără presiune. Iată la ce să te aștepți, de la primul contact până la finalul colaborării.</p>
       </div>
+      <Steps steps={steps} />
     </div>
   </section>
 
-  <!-- Pașii procesului — mutați de pe homepage (docs/homepage-editorial.md, D6).
-       Stau deasupra locului în care va apărea formularul / link-ul de programare. -->
-  <section class="sec sec-alt" id="cum-decurge">
-    <div class="wrap">
-      <div class="sec-head left reveal">
-        <span class="eyebrow">Cum decurge</span>
-        <h2>Cum decurge un proces de terapie</h2>
-        <p>Fără mister și fără presiune. Iată la ce să te aștepți, de la primul contact până la finalul colaborării.</p>
-      </div>
-      <div class="steps">
-        {STEPS.map((s) => (
-          <div class="step reveal">
-            <div class="num">{s.n}</div>
-            <h3 class="step-h">{s.t}</h3>
-            <p>{s.d}</p>
-          </div>
-        ))}
-      </div>
+  <section id="intrebari" aria-labelledby="contact-faq-title" class="shell grid gap-10 pt-24 md:pt-32 lg:grid-cols-12 lg:gap-8">
+    <div data-reveal class="lg:col-span-4">
+      <Eyebrow>Întrebări frecvente</Eyebrow>
+      <h2 id="contact-faq-title" class="mt-6 text-display-md">Bine de știut înainte de prima ședință</h2>
+    </div>
+    <div data-reveal class="lg:col-span-7 lg:col-start-6">
+      <Faq items={FAQ_GENERAL} openFirst />
     </div>
   </section>
-
-  <section class="sec" id="intrebari">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="eyebrow">Întrebări frecvente</span>
-        <h2>Bine de știut înainte de prima ședință</h2>
-      </div>
-      <Faq items={FAQ_GENERAL} />
-    </div>
-  </section>
-</Base>
+</Site>
