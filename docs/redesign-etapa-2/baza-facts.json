@@ -1,0 +1,1632 @@
+{
+ "/404.html": {
+  "layout": "base",
+  "meta": {
+   "title": "Pagina nu a fost găsită (404) · Roxana Elena Bădilă",
+   "description": "Pagina căutată nu există.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Pagina nu a fost găsită (404) · Roxana Elena Bădilă",
+   "og:description": "Pagina căutată nu există.",
+   "og:type": "website",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Pagina nu a fost găsită (404) · Roxana Elena Bădilă",
+   "twitter:description": "Pagina căutată nu există.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": null
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Eroare 404 Pagina nu a fost găsită Se pare că pagina pe care o cauți nu există sau a fost mutată. Hai înapoi la pagini sigure. Acasă Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/blog/atac-de-panica-ce-sa-faci/": {
+  "layout": "base",
+  "meta": {
+   "title": "Atac de panică: ce să faci în primele minute · Roxana Elena Bădilă",
+   "description": "Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Atac de panică: ce să faci în primele minute · Roxana Elena Bădilă",
+   "og:description": "Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate.",
+   "og:type": "article",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/blog/atac-de-panica-ce-sa-faci/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "article:published_time": "2026-06-10T00:00:00.000Z",
+   "article:modified_time": "2026-06-10T00:00:00.000Z",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Atac de panică: ce să faci în primele minute · Roxana Elena Bădilă",
+   "twitter:description": "Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/blog/atac-de-panica-ce-sa-faci/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Article",
+      "headline": "Atac de panică: ce să faci în primele minute",
+      "description": "Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate.",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+      "datePublished": "2026-06-10T00:00:00.000Z",
+      "dateModified": "2026-06-10T00:00:00.000Z",
+      "author": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": "https://laur2198.github.io/roxana-elena-badila/blog/atac-de-panica-ce-sa-faci/"
+      },
+      "inLanguage": "ro-RO"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Atac de panică: ce să faci în primele minute",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/atac-de-panica-ce-sa-faci/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât durează un atac de panică?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Cele mai multe atacuri de panică ating intensitatea maximă în aproximativ 10 minute și se sting de la sine în 5–30 de minute. Senzația de epuizare poate persista mai mult."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Un atac de panică este periculos?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Deși senzațiile sunt foarte intense și pot speria, atacul de panică în sine nu pune viața în pericol. Totuși, simptome precum durerea în piept ar trebui evaluate medical prima dată, pentru a exclude cauze fizice."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Cum opresc un atac de panică?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Nu îl poți opri forțat, dar îl poți traversa mai ușor: respiră rar și prelungit (expir mai lung decât inspir), ancorează-te în prezent prin simțuri și amintește-ți că senzația va trece."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Blog / Atac de panică: ce să faci în primele minute Anxietate Atac de panică: ce să faci în primele minute RE Roxana Elena Bădilă 10 iunie 2026 2 min citire Cuprins Ce se întâmplă, de fapt, în corp Ce poți face în primele minute După ce trece valul Când să ceri ajutor de specialitate Când e urgență Un atac de panică este un val brusc de frică intensă, însoțit de senzații fizice puternice (bătăi rapide ale inimii, dificultăți de respirație, amețeală, transpirație), care atinge vârful în câteva minute și apoi scade. În primele minute, cel mai util lucru este să respiri rar, să te ancorezi în prezent și să-ți amintești că senzația, oricât de intensă, va trece. Ce se întâmplă, de fapt, în corp În timpul unui atac de panică, corpul declanșează răspunsul de „luptă sau fugă”, chiar dacă nu există un pericol real. Adrenalina crește, inima bate mai repede, respirația se accelerează. Aceste reacții sunt neplăcute, dar nu periculoase — sunt aceleași mecanisme care, în alte contexte, ne-ar ajuta să reacționăm la o amenințare reală. Problema apare când interpretăm aceste senzații ca pe un semn că „ceva grav se întâmplă” (un infarct, o pierdere a controlului). Această interpretare alimentează frica, iar frica intensifică senzațiile — un cerc vicios pe care terapia cognitiv-comportamentală (CBT) îl abordează direct. Ce poți face în primele minute Respiră cu expir prelungit. Inspiră pe nas numărând până la 4, expiră lent pe gură numărând până la 6. Expirul mai lung calmează sistemul nervos. Ancorează-te în prezent. Numește 5 lucruri pe care le vezi, 4 pe care le auzi, 3 pe care le poți atinge. Aduci atenția înapoi în „aici și acum”. Nu lupta cu senzațiile. Încercarea de a le suprima le poate amplifica. În schimb, permite-le să existe, amintindu-ți că sunt temporare. Repetă o frază realistă. De exemplu: „Este un atac de panică. Este neplăcut, dar nu periculos. Va trece.” După ce trece valul Atacurile de panică sunt epuizante. După ce intensitatea scade, oferă-ți blândețe: bea apă, odihnește-te câteva minute, evită să te critici. Un singur atac de panică nu înseamnă că ai o problemă gravă. Când să ceri ajutor de specialitate Dacă atacurile se repetă, dacă începi să eviți locuri sau situații de teama unui nou atac, sau dacă frica îți afectează viața de zi cu zi, este un semn bun să ceri sprijin. Tulburarea de panică răspunde foarte bine la psihoterapie, în special la CBT, unde înveți să înțelegi și să întrerupi cercul vicios al panicii. Când e urgență Cele mai multe atacuri de panică trec singure, în câteva minute. Sunt însă câteva situații în care e bine să nu aștepți și să suni la 112 : simptome noi sau diferite de cele pe care le recunoști de obicei; durere în piept; dificultăți de respirație care nu cedează; gânduri de a-ți face rău. Prima dată când apar simptome fizice intense, ele se verifică medical. Nu presupune că e un atac de panică până când un medic nu a exclus alte cauze. Surse [[SURSE: articol atac-de-panica-ce-sa-faci]] Roxana Elena Bădilă Psiholog clinician și psihoterapeut CBT, în supervizare Ultima actualizare: 10 iunie 2026 Notă: Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic. Întrebări frecvente Pe scurt Cât durează un atac de panică? Cele mai multe atacuri de panică ating intensitatea maximă în aproximativ 10 minute și se sting de la sine în 5–30 de minute. Senzația de epuizare poate persista mai mult. Un atac de panică este periculos? Deși senzațiile sunt foarte intense și pot speria, atacul de panică în sine nu pune viața în pericol. Totuși, simptome precum durerea în piept ar trebui evaluate medical prima dată, pentru a exclude cauze fizice. Cum opresc un atac de panică? Nu îl poți opri forțat, dar îl poți traversa mai ușor: respiră rar și prelungit (expir mai lung decât inspir), ancorează-te în prezent prin simțuri și amintește-ți că senzația va trece. Ai nevoie de sprijin? Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/blog/ce-este-terapia-cognitiv-comportamentala/": {
+  "layout": "base",
+  "meta": {
+   "title": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează · Roxana Elena Bădilă",
+   "description": "Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează · Roxana Elena Bădilă",
+   "og:description": "Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință.",
+   "og:type": "article",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/blog/ce-este-terapia-cognitiv-comportamentala/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "article:published_time": "2026-06-05T00:00:00.000Z",
+   "article:modified_time": "2026-06-05T00:00:00.000Z",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează · Roxana Elena Bădilă",
+   "twitter:description": "Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/blog/ce-este-terapia-cognitiv-comportamentala/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Article",
+      "headline": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează",
+      "description": "Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință.",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+      "datePublished": "2026-06-05T00:00:00.000Z",
+      "dateModified": "2026-06-05T00:00:00.000Z",
+      "author": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": "https://laur2198.github.io/roxana-elena-badila/blog/ce-este-terapia-cognitiv-comportamentala/"
+      },
+      "inLanguage": "ro-RO"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/ce-este-terapia-cognitiv-comportamentala/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât durează o terapie CBT?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "CBT este o terapie de regulă scurtă și focalizată. Pentru multe dificultăți, procesul durează între câteva luni, cu ședințe de obicei săptămânale, însă durata se adaptează nevoilor fiecărei persoane."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Pentru ce probleme funcționează CBT?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "CBT are eficacitate demonstrată științific pentru anxietate, atacuri de panică, depresie, stres, fobii, tulburări de somn și multe alte dificultăți emoționale."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "CBT presupune teme pentru acasă?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Da, adesea. Exercițiile între ședințe sunt o parte importantă a CBT, pentru că schimbarea reală se construiește prin practică, în viața de zi cu zi."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Blog / Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează Despre terapie Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează RE Roxana Elena Bădilă 5 iunie 2026 2 min citire Cuprins Cum funcționează, pe scurt Pentru ce probleme este eficientă Cum decurge o ședință de CBT Ce nu este CBT Terapia cognitiv-comportamentală (CBT) este o formă de psihoterapie structurată și validată științific, care pornește de la ideea că gândurile, emoțiile și comportamentele noastre sunt strâns legate — iar modul în care interpretăm situațiile ne influențează direct felul în care ne simțim și acționăm. Lucrând cu aceste tipare, putem schimba felul în care ne raportăm la dificultăți. Cum funcționează, pe scurt Imaginează-ți două persoane care primesc același mesaj scurt de la un prieten: „Trebuie să vorbim.” Una se gândește „probabil vrea să-mi spună ceva drăguț” și rămâne calmă. Cealaltă se gândește „sigur am greșit cu ceva” și simte imediat anxietate. Aceeași situație, interpretări diferite, emoții diferite. CBT te ajută să observi aceste interpretări automate, să le pui sub semnul întrebării atunci când sunt nerealiste și să construiești perspective mai echilibrate. În paralel, lucrează și la nivel comportamental: pas cu pas, schimbăm reacțiile care întrețin dificultatea. Pentru ce probleme este eficientă CBT are unul dintre cele mai solide fundamente științifice dintre toate formele de psihoterapie. Este eficientă pentru: anxietate și griji excesive; atacuri de panică și tulburarea de panică; depresie; stres și burnout; fobii și anxietate socială; dificultăți de somn; stimă de sine scăzută. Cum decurge o ședință de CBT O ședință durează de obicei 50 de minute. La început stabilim împreună obiectivele și înțelegem ce întreține dificultatea. Apoi lucrăm aplicat: identificăm gânduri și tipare, exersăm instrumente concrete și, adesea, stabilim mici exerciții între ședințe. Tocmai pentru că este structurată și orientată spre obiective, CBT este de regulă o terapie relativ scurtă. Ce nu este CBT CBT nu înseamnă „gândire pozitivă” forțată și nu promite soluții instant. Nu îți cere să-ți ignori emoțiile, ci să le înțelegi și să le gestionezi mai sănătos. Schimbarea reală vine din practică și dintr-o relație terapeutică bazată pe încredere. Dacă te confrunți cu una dintre dificultățile de mai sus, CBT poate fi un sprijin real. Primul pas este o conversație în care clarificăm dacă ți se potrivește. Psihoterapia nu e un serviciu de urgență. Dacă ai gânduri de a-ți face rău, nu aștepta o programare: sună la 112 . Surse [[SURSE: articol ce-este-terapia-cognitiv-comportamentala]] Roxana Elena Bădilă Psiholog clinician și psihoterapeut CBT, în supervizare Ultima actualizare: 5 iunie 2026 Notă: Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic. Întrebări frecvente Pe scurt Cât durează o terapie CBT? CBT este o terapie de regulă scurtă și focalizată. Pentru multe dificultăți, procesul durează între câteva luni, cu ședințe de obicei săptămânale, însă durata se adaptează nevoilor fiecărei persoane. Pentru ce probleme funcționează CBT? CBT are eficacitate demonstrată științific pentru anxietate, atacuri de panică, depresie, stres, fobii, tulburări de somn și multe alte dificultăți emoționale. CBT presupune teme pentru acasă? Da, adesea. Exercițiile între ședințe sunt o parte importantă a CBT, pentru că schimbarea reală se construiește prin practică, în viața de zi cu zi. Ai nevoie de sprijin? Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online. Programează o primă discuție Citește în continuare Articole similare Despre terapie Diferența dintre psiholog, psihoterapeut și psihiatru Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta. 28 mai 2026",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+  "layout": "base",
+  "meta": {
+   "title": "Diferența dintre psiholog, psihoterapeut și psihiatru · Roxana Elena Bădilă",
+   "description": "Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Diferența dintre psiholog, psihoterapeut și psihiatru · Roxana Elena Bădilă",
+   "og:description": "Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta.",
+   "og:type": "article",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/blog/diferenta-psiholog-psihoterapeut-psihiatru/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "article:published_time": "2026-05-28T00:00:00.000Z",
+   "article:modified_time": "2026-05-28T00:00:00.000Z",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Diferența dintre psiholog, psihoterapeut și psihiatru · Roxana Elena Bădilă",
+   "twitter:description": "Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/blog/diferenta-psiholog-psihoterapeut-psihiatru/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Article",
+      "headline": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+      "description": "Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta.",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+      "datePublished": "2026-05-28T00:00:00.000Z",
+      "dateModified": "2026-05-28T00:00:00.000Z",
+      "author": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "mainEntityOfPage": {
+       "@type": "WebPage",
+       "@id": "https://laur2198.github.io/roxana-elena-badila/blog/diferenta-psiholog-psihoterapeut-psihiatru/"
+      },
+      "inLanguage": "ro-RO"
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/diferenta-psiholog-psihoterapeut-psihiatru/"
+       }
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "La cine apelez prima dată: psiholog sau psihiatru?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Depinde de nevoia ta. Pentru dificultăți emoționale și de viață, un psiholog sau psihoterapeut este de regulă un bun prim pas. Dacă suspectezi o problemă care necesită tratament medicamentos, un psihiatru este indicat. Cele două roluri pot lucra complementar."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Psihologul poate prescrie medicamente?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Nu. Doar psihiatrul, fiind medic, poate prescrie medicație. Psihologul și psihoterapeutul lucrează prin metode psihologice, fără medicamente."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Un psihoterapeut este și psiholog?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Adesea da, dar nu obligatoriu. Psihoterapia este o formare specializată suplimentară. Important este ca specialistul să fie acreditat de Colegiul Psihologilor din România (COPSI)."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Blog / Diferența dintre psiholog, psihoterapeut și psihiatru Despre terapie Diferența dintre psiholog, psihoterapeut și psihiatru RE Roxana Elena Bădilă 28 mai 2026 2 min citire Cuprins Psihologul Psihoterapeutul Psihiatrul La cine apelez? Diferența principală este simplă: psihologul și psihoterapeutul lucrează prin metode psihologice (conversație, tehnici terapeutice), în timp ce psihiatrul este medic și poate prescrie medicamente. Toți trei se ocupă de sănătatea mintală, dar au formare diferită și roluri complementare. Psihologul Psihologul a absolvit o facultate de psihologie și este atestat de Colegiul Psihologilor din România (COPSI). Poate face evaluare psihologică, psihodiagnostic și consiliere. Psihologul clinician se specializează în înțelegerea și evaluarea dificultăților psihice. Psihologul nu prescrie medicamente. Psihoterapeutul Psihoterapeutul este un specialist (de regulă psiholog) care a urmat, în plus, o formare specializată într-o anumită formă de psihoterapie — de exemplu terapia cognitiv-comportamentală (CBT). El lucrează în profunzime, pe parcursul mai multor ședințe, la tiparele emoționale și comportamentale care întrețin o dificultate. Și psihoterapeutul lucrează fără medicamente. Psihiatrul Psihiatrul este medic specializat în psihiatrie. Poate pune diagnostice medicale și poate prescrie tratament medicamentos. Apelezi la psihiatru mai ales când dificultățile sunt severe sau când este nevoie de medicație (de exemplu, în unele forme de depresie sau anxietate). La cine apelez? Pentru dificultăți emoționale, stres, anxietate, momente dificile de viață: un psiholog sau psihoterapeut este de regulă un bun prim pas. Pentru un proces de schimbare în profunzime: un psihoterapeut, prin ședințe regulate. Când suspectezi o problemă care necesită medicație sau un diagnostic medical: un psihiatru. Într-o situație de urgență (gânduri de a-ți face rău, un pericol imediat pentru tine sau pentru altcineva): sună la 112 , fără să aștepți o programare. De multe ori, cele trei roluri lucrează împreună. De exemplu, o persoană poate urma psihoterapie cu un psihoterapeut și, în paralel, un tratament prescris de psihiatru. Important este ca specialistul la care apelezi să fie acreditat și să te simți în siguranță în relația cu el. Dacă nu ești sigur ce ți se potrivește, un specialist acreditat te poate ajuta să clarifici de ce tip de sprijin ai nevoie. Surse [[SURSE: articol diferenta-psiholog-psihoterapeut-psihiatru]] Roxana Elena Bădilă Psiholog clinician și psihoterapeut CBT, în supervizare Ultima actualizare: 28 mai 2026 Notă: Acest articol are caracter informativ și nu înlocuiește consultația de specialitate. Dacă te confrunți cu dificultăți, ia legătura cu un psiholog sau medic. Întrebări frecvente Pe scurt La cine apelez prima dată: psiholog sau psihiatru? Depinde de nevoia ta. Pentru dificultăți emoționale și de viață, un psiholog sau psihoterapeut este de regulă un bun prim pas. Dacă suspectezi o problemă care necesită tratament medicamentos, un psihiatru este indicat. Cele două roluri pot lucra complementar. Psihologul poate prescrie medicamente? Nu. Doar psihiatrul, fiind medic, poate prescrie medicație. Psihologul și psihoterapeutul lucrează prin metode psihologice, fără medicamente. Un psihoterapeut este și psiholog? Adesea da, dar nu obligatoriu. Psihoterapia este o formare specializată suplimentară. Important este ca specialistul să fie acreditat de Colegiul Psihologilor din România (COPSI). Ai nevoie de sprijin? Dacă te regăsești în cele de mai sus, putem lucra împreună, în ședințe online. Programează o primă discuție Citește în continuare Articole similare Despre terapie Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință. 5 iunie 2026",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/blog/": {
+  "layout": "base",
+  "meta": {
+   "title": "Blog — anxietate, depresie și terapie CBT · Roxana Elena Bădilă",
+   "description": "Articole despre anxietate, atacuri de panică, depresie, stres și terapia cognitiv-comportamentală (CBT), scrise de psihoterapeut. Resurse pe înțelesul tuturor.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Blog — anxietate, depresie și terapie CBT · Roxana Elena Bădilă",
+   "og:description": "Articole despre anxietate, atacuri de panică, depresie, stres și terapia cognitiv-comportamentală (CBT), scrise de psihoterapeut. Resurse pe înțelesul tuturor.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/blog/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Blog — anxietate, depresie și terapie CBT · Roxana Elena Bădilă",
+   "twitter:description": "Articole despre anxietate, atacuri de panică, depresie, stres și terapia cognitiv-comportamentală (CBT), scrise de psihoterapeut. Resurse pe înțelesul tuturor.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/blog/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://laur2198.github.io/roxana-elena-badila/blog/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Blog Blog Resurse despre sănătatea ta emoțională Articole despre anxietate, depresie, stres și terapia cognitiv-comportamentală — informații clare, prudente și utile. Anxietate Atac de panică: ce să faci în primele minute Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate. 10 iunie 2026 2 min citire Despre terapie Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință. 5 iunie 2026 2 min citire Despre terapie Diferența dintre psiholog, psihoterapeut și psihiatru Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta. 28 mai 2026 2 min citire",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/confidentialitate/": {
+  "layout": "base",
+  "meta": {
+   "title": "Confidențialitate și date de identificare · Roxana Elena Bădilă",
+   "description": "Datele de identificare ale furnizorului serviciilor de psihologie și psihoterapie online și ale operatorului de date personale.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Confidențialitate și date de identificare · Roxana Elena Bădilă",
+   "og:description": "Datele de identificare ale furnizorului serviciilor de psihologie și psihoterapie online și ale operatorului de date personale.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/confidentialitate/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Confidențialitate și date de identificare · Roxana Elena Bădilă",
+   "twitter:description": "Datele de identificare ale furnizorului serviciilor de psihologie și psihoterapie online și ale operatorului de date personale.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/confidentialitate/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Confidențialitate",
+        "item": "https://laur2198.github.io/roxana-elena-badila/confidentialitate/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Confidențialitate Confidențialitate Confidențialitate și date de identificare Date de identificare Furnizorul serviciilor descrise pe acest site și operatorul datelor personale transmise prin el: Denumire Cabinet individual de psihologie Bădilă Roxana-Elena Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică 1BV18269 Cod de identificare fiscală [[CIF]] Sediu înregistrat [[sediu]] Titular Roxana Elena Bădilă Titlu profesional Psiholog clinician practicant în supervizare · Psihoterapeut cognitiv-comportamental practicant în supervizare Statul în care a fost acordat România Atestat de liberă practică nr. 34335 · Registrul Unic COPSI Organism profesional Colegiul Psihologilor din România (COPSI) Reguli profesionale aplicabile Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică, înființarea, organizarea și funcționarea Colegiului Psihologilor din România, cu modificările și completările ulterioare Codul deontologic al profesiei de psiholog cu drept de liberă practică , aprobat prin Hotărârea Convenției Naționale a Colegiului Psihologilor din România (CN) nr. 1/2018, publicată în Monitorul Oficial al României (MO) nr. 143 din 22 februarie 2019, modificat prin Hotărârea CN nr. 4/2023 (MO nr. 405 din 11 mai 2023). Ședințele au loc online; față în față în Brașov, ocazional, la cerere, într-un spațiu închiriat. Sediul înregistrat este o mențiune legală, nu un loc în care se primesc clienți. Politica de confidențialitate [[politica-confidentialitate]]",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/contact/": {
+  "layout": "base",
+  "meta": {
+   "title": "Contact · Roxana Elena Bădilă",
+   "description": "Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Contact · Roxana Elena Bădilă",
+   "og:description": "Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/contact/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Contact · Roxana Elena Bădilă",
+   "twitter:description": "Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/contact/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Contact",
+        "item": "https://laur2198.github.io/roxana-elena-badila/contact/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Contact Contact Programările se deschid în curând Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile. Alege o oră în calendar E-mail [[EMAIL]] — pentru întrebări înainte de programare Față în față, în Brașov La cerere: scrie-mi pe e-mail și stabilim. În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). Cum decurge Cum decurge un proces de terapie Fără mister și fără presiune. Iată la ce să te aștepți, de la primul contact până la finalul colaborării. 01 Primul contact Îmi scrii. Stabilim împreună o primă întâlnire online. 02 Ședința de evaluare Ne cunoaștem, înțeleg ce te aduce în terapie și clarificăm obiectivele. 03 Lucrul propriu-zis Ședințe regulate (de regulă săptămânale), în care construim instrumente concrete. 04 Consolidare & final Pe măsură ce apar schimbările, rărim întâlnirile și încheiem când te simți pregătit. Întrebări frecvente Bine de știut înainte de prima ședință Cât durează o ședință și cât de des au loc? O ședință durează în mod obișnuit 50 de minute. La început întâlnirile sunt de regulă săptămânale, iar pe parcurs frecvența se poate adapta în funcție de evoluția ta. Ce se discută rămâne confidențial? Da. Tot ce discutăm este confidențial, în limitele stabilite de codul deontologic al profesiei de psiholog. Confidențialitatea este o bază esențială a relației terapeutice. Cât de eficiente sunt ședințele online? Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet. De ce am nevoie pentru o ședință online? Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt. Ne putem vedea și față în față? Dacă ești în Brașov și preferi să ne vedem față în față, se poate, la cerere — scrie-mi și stabilim. Care e diferența dintre consiliere și psihoterapie? Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește.",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/despre/": {
+  "layout": "base",
+  "meta": {
+   "title": "Despre Roxana Bădilă · Psihoterapie CBT online",
+   "description": "Roxana Elena Bădilă — psiholog clinician și psihoterapeut CBT, în supervizare, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Despre Roxana Bădilă · Psihoterapie CBT online",
+   "og:description": "Roxana Elena Bădilă — psiholog clinician și psihoterapeut CBT, în supervizare, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Despre Roxana Bădilă · Psihoterapie CBT online",
+   "twitter:description": "Roxana Elena Bădilă — psiholog clinician și psihoterapeut CBT, în supervizare, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/despre/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Despre mine",
+        "item": "https://laur2198.github.io/roxana-elena-badila/despre/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Despre mine Despre mine Bună, sunt Roxana. Sunt psiholog clinician și psihoterapeut CBT, în supervizare, cu master absolvit la Universitatea Babeș-Bolyai din Cluj-Napoca. Lucrez online cu adulți de oriunde, inclusiv din afara țării; în Brașov, și față în față, la cerere. CBT este o abordare riguroasă și validată științific: împreună înțelegem legătura dintre gânduri, emoții și comportamente și construim, pas cu pas, instrumente concrete pe care le poți folosi și în afara ședințelor. Nu ofer rețete rapide. Îți ofer un spațiu în care să fii ascultat și ajutat să mergi acolo unde e nevoie — în ritmul tău. Cred că schimbarea apare dintr-o relație de încredere și dintr-un demers personalizat, în care fiecare pas contează. Abordarea mea Ce este terapia cognitiv-comportamentală Terapia cognitiv-comportamentală (CBT) este una dintre cele mai studiate forme de psihoterapie, cu eficacitate demonstrată pentru anxietate, depresie, atacuri de panică, stres și multe alte dificultăți. Pornim de la o idee simplă: modul în care interpretăm situațiile ne influențează emoțiile și comportamentele. Lucrând împreună cu aceste tipare, putem schimba felul în care ne simțim și reacționăm. Practic, în ședințe: înțelegem ce te aduce în terapie și ce ți-ai dori să fie diferit; identificăm gândurile, emoțiile și comportamentele care întrețin dificultatea; exersăm instrumente concrete, adaptate ție, pe care le poți folosi și între ședințe; urmărim progresul și ajustăm planul pe parcurs. Lucrez doar cu adulți, individual: online sau, în Brașov, față în față, la cerere. Formare & acreditări Pregătire profesională Practica mea este construită pe formare riguroasă și pe respectarea standardelor profesiei. Master în psihologie Universitatea Babeș-Bolyai, Cluj-Napoca Psiholog clinician practicant, în supervizare Psihoterapeut CBT practicant, în supervizare Membră a Colegiul Psihologilor din România (COPSI). Atestat de liberă practică nr. 34335 · verificabil în Registrul Unic COPSI Contact Crezi că aș putea fi psihologul potrivit pentru tine? Cel mai bun mod de a afla este o primă întâlnire. Putem clarifica împreună dacă pot fi de ajutor. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/": {
+  "layout": "base",
+  "meta": {
+   "title": "Roxana Elena Bădilă · Psihoterapie CBT online",
+   "description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Roxana Elena Bădilă · Psihoterapie CBT online",
+   "og:description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Roxana Elena Bădilă · Psihoterapie CBT online",
+   "twitter:description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât durează o ședință și cât de des au loc?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "O ședință durează în mod obișnuit 50 de minute. La început întâlnirile sunt de regulă săptămânale, iar pe parcurs frecvența se poate adapta în funcție de evoluția ta."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Ce se discută rămâne confidențial?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Da. Tot ce discutăm este confidențial, în limitele stabilite de codul deontologic al profesiei de psiholog. Confidențialitatea este o bază esențială a relației terapeutice."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Cât de eficiente sunt ședințele online?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "De ce am nevoie pentru o ședință online?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Psihoterapie online, în limba română Nu trebuie să știi exact ce simți ca să începi. Pentru românii din țară și din diaspora care simt că ceva nu mai e în echilibru și vor să vorbească despre asta în limba lor. Programează o primă discuție Psiholog clinician practicant în supervizare · Psihoterapeut cognitiv-comportamental practicant în supervizare „Aici poți veni așa cum ești.” O scrisoare de la Roxana Dragă tu, care citești asta poate târziu în noapte, poate departe de casă, nu e nevoie să ai o problemă „destul de mare” ca să-ți fie greu. Uneori e doar o oboseală care nu trece, un dor fără nume sau senzația că vorbești cu toată lumea, dar nu cu tine. În ședințele noastre nu te grăbește nimeni. Căutăm împreună cuvintele, în ritmul tău. Roxana Roxana Trage un cartonaș. Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas. 01 Copleșire 01 · Copleșire Text provizoriu: gândul îl scrie Roxana. Citește mai mult 02 Dor de casă 02 · Dor de casă Dorul nu e o slăbiciune. E felul în care inima ține legătura cu ce a lăsat în urmă, și se poate duce mai ușor. Citește mai mult 03 Nopți fără somn 03 · Nopți fără somn Text provizoriu: gândul îl scrie Roxana. Citește mai mult 04 Un gol pe care nu-l pot numi 04 · Un gol pe care nu-l pot numi Text provizoriu: gândul îl scrie Roxana. Citește mai mult 05 Nu sunt destul 05 · Nu sunt destul Text provizoriu: gândul îl scrie Roxana. Citește mai mult Terapie care se potrivește vieții tale, oriunde ai fi. Online Pe o platformă video securizată, de acasă. Cum funcționează terapia online În română Pentru că emoțiile se spun mai ușor în limba maternă. În fusul tău orar Germania, Italia, UK sau România: programarea se ajustează singură. 50 de minute Prima discuție e una de cunoaștere, fără obligații. Programează o primă discuție Vezi serviciile Despre Roxana „Terapia nu înseamnă să fii reparat. Înseamnă să fii, în sfârșit, ascultat.” Roxana Bădilă, despre de ce face meseria asta Lucrez online cu oameni din România și din diaspora. Practic psihoterapia în supervizare, adică munca mea e discutată periodic cu un psiholog cu experiență. Povestea mea Întrebări frecvente Cât durează o ședință și cât de des au loc? O ședință durează în mod obișnuit 50 de minute. La început întâlnirile sunt de regulă săptămânale, iar pe parcurs frecvența se poate adapta în funcție de evoluția ta. Ce se discută rămâne confidențial? Da. Tot ce discutăm este confidențial, în limitele stabilite de codul deontologic al profesiei de psiholog. Confidențialitatea este o bază esențială a relației terapeutice. Cât de eficiente sunt ședințele online? Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet. De ce am nevoie pentru o ședință online? Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt. Toate întrebările Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție Din articole Atac de panică: ce să faci în primele minute Ghid practic despre atacul de panică: ce este, de ce apare și ce poți face în primele minute pentru a-l gestiona, plus când să ceri ajutor de specialitate. Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează Pe înțelesul tuturor: ce este terapia cognitiv-comportamentală (CBT), cum funcționează, pentru ce probleme este eficientă și cum decurge o ședință. Diferența dintre psiholog, psihoterapeut și psihiatru Psiholog, psihoterapeut sau psihiatru? Explicăm clar diferențele de formare, ce face fiecare și la cine să apelezi în funcție de nevoia ta. Toate articolele",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/servicii/consiliere-psihologica/": {
+  "layout": "base",
+  "meta": {
+   "title": "Consiliere psihologică online — Brașov · Roxana Elena Bădilă",
+   "description": "Consiliere psihologică online pentru adulți, de oriunde — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Consiliere psihologică online — Brașov · Roxana Elena Bădilă",
+   "og:description": "Consiliere psihologică online pentru adulți, de oriunde — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/servicii/consiliere-psihologica/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Consiliere psihologică online — Brașov · Roxana Elena Bădilă",
+   "twitter:description": "Consiliere psihologică online pentru adulți, de oriunde — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/servicii/consiliere-psihologica/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Service",
+      "name": "Consiliere psihologică online pentru adulți",
+      "description": "Consiliere psihologică online pentru adulți, de oriunde — sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă.",
+      "serviceType": "Consiliere psihologică",
+      "url": "https://laur2198.github.io/roxana-elena-badila/servicii/consiliere-psihologica/",
+      "provider": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Brașov",
+        "containedInPlace": {
+         "@type": "Country",
+         "name": "România"
+        }
+       },
+       "Worldwide"
+      ],
+      "availableChannel": {
+       "@type": "ServiceChannel",
+       "name": "Ședințe online",
+       "serviceUrl": "https://laur2198.github.io/roxana-elena-badila/servicii/consiliere-psihologica/"
+      },
+      "audience": {
+       "@type": "PeopleAudience",
+       "suggestedMinAge": 18
+      }
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Care e diferența dintre consiliere și psihoterapie?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește."
+        }
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Servicii",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Consiliere psihologică online pentru adulți",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/consiliere-psihologica/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Servicii / Consiliere psihologică online pentru adulți Serviciu Consiliere psihologică online pentru adulți Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă. Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Programează o primă discuție Consilierea psihologică oferă sprijin pentru situații concrete de viață: o perioadă dificilă, o decizie importantă sau un moment în care simți că te-ai blocat. Spre deosebire de psihoterapia de durată, consilierea este de regulă mai scurtă și focalizată pe o temă anume. Pentru cine Acest serviciu te poate ajuta dacă… Treci printr-o schimbare majoră sau o perioadă tensionată. Ai de luat o decizie importantă și vrei claritate. Simți nevoia de un sprijin punctual, nu neapărat un proces lung. Cum decurge Pașii colaborării 01 Clarificarea temei Identificăm împreună situația concretă în care ai nevoie de sprijin. 02 Explorare Înțelegem contextul, resursele tale și opțiunile disponibile. 03 Strategii practice Lucrăm la pași concreți, adaptați situației tale. Consilierea se desfășoară online, video. Întrebări frecvente Despre consiliere psihologică Care e diferența dintre consiliere și psihoterapie? Consilierea este de regulă mai scurtă și focalizată pe o situație concretă, iar psihoterapia abordează în profunzime tipare de durată. Putem clarifica împreună ce ți se potrivește. Contact Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/servicii/evaluare-psihologica/": {
+  "layout": "base",
+  "meta": {
+   "title": "Evaluare psihologică clinică online — Brașov · Roxana Elena Bădilă",
+   "description": "Evaluare și psihodiagnostic clinic online pentru adulți, de oriunde, în context terapeutic sau la solicitare.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Evaluare psihologică clinică online — Brașov · Roxana Elena Bădilă",
+   "og:description": "Evaluare și psihodiagnostic clinic online pentru adulți, de oriunde, în context terapeutic sau la solicitare.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/servicii/evaluare-psihologica/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Evaluare psihologică clinică online — Brașov · Roxana Elena Bădilă",
+   "twitter:description": "Evaluare și psihodiagnostic clinic online pentru adulți, de oriunde, în context terapeutic sau la solicitare.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/servicii/evaluare-psihologica/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Service",
+      "name": "Evaluare psihologică clinică online pentru adulți",
+      "description": "Evaluare și psihodiagnostic clinic online pentru adulți, de oriunde, în context terapeutic sau la solicitare.",
+      "serviceType": "Evaluare psihologică clinică",
+      "url": "https://laur2198.github.io/roxana-elena-badila/servicii/evaluare-psihologica/",
+      "provider": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Brașov",
+        "containedInPlace": {
+         "@type": "Country",
+         "name": "România"
+        }
+       },
+       "Worldwide"
+      ],
+      "availableChannel": {
+       "@type": "ServiceChannel",
+       "name": "Ședințe online",
+       "serviceUrl": "https://laur2198.github.io/roxana-elena-badila/servicii/evaluare-psihologica/"
+      },
+      "audience": {
+       "@type": "PeopleAudience",
+       "suggestedMinAge": 18
+      }
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât durează o evaluare psihologică?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Depinde de tipul evaluării; de regulă presupune una sau mai multe întâlniri. Stabilim împreună la primul contact."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Primesc un raport scris?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "În funcție de scopul evaluării, putem stabili dacă este necesar un raport scris. Discutăm acest aspect de la început."
+        }
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Servicii",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Evaluare psihologică clinică online pentru adulți",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/evaluare-psihologica/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Servicii / Evaluare psihologică clinică online pentru adulți Serviciu Evaluare psihologică clinică online pentru adulți Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare. Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Programează o primă discuție Evaluarea psihologică clinică ajută la înțelegerea clară a dificultăților cu care te confrunți și la stabilirea celui mai potrivit plan de intervenție. Poate fi parte din procesul terapeutic sau o solicitare punctuală, în funcție de nevoia ta. Pentru cine Acest serviciu te poate ajuta dacă… Vrei o înțelegere clară a stării tale psihologice actuale. Ai nevoie de un psihodiagnostic înainte de a începe un demers terapeutic. Cauți o evaluare clinică structurată, realizată de un specialist. Cum decurge Pașii colaborării 01 Interviu clinic Discutăm despre istoricul tău, dificultățile actuale și obiective. 02 Instrumente validate Folosesc, după caz, instrumente psihologice standardizate. 03 Interpretare & feedback Îți explic rezultatele într-un limbaj clar și accesibil. 04 Recomandări Stabilim împreună pașii următori cei mai potriviți pentru tine. Evaluarea se realizează online. Dacă un instrument anume nu poate fi aplicat astfel, îți spun de la început. Întrebări frecvente Despre evaluare psihologică clinică Cât durează o evaluare psihologică? Depinde de tipul evaluării; de regulă presupune una sau mai multe întâlniri. Stabilim împreună la primul contact. Primesc un raport scris? În funcție de scopul evaluării, putem stabili dacă este necesar un raport scris. Discutăm acest aspect de la început. Contact Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/servicii/": {
+  "layout": "base",
+  "meta": {
+   "title": "Servicii de psihologie și psihoterapie online — Brașov · Roxana Elena Bădilă",
+   "description": "Servicii de psihologie online pentru adulți, de oriunde: psihoterapie individuală (CBT), evaluare psihologică clinică și consiliere psihologică. Față în față în Brașov, la cerere.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Servicii de psihologie și psihoterapie online — Brașov · Roxana Elena Bădilă",
+   "og:description": "Servicii de psihologie online pentru adulți, de oriunde: psihoterapie individuală (CBT), evaluare psihologică clinică și consiliere psihologică. Față în față în Brașov, la cerere.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/servicii/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Servicii de psihologie și psihoterapie online — Brașov · Roxana Elena Bădilă",
+   "twitter:description": "Servicii de psihologie online pentru adulți, de oriunde: psihoterapie individuală (CBT), evaluare psihologică clinică și consiliere psihologică. Față în față în Brașov, la cerere.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Servicii",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Servicii Servicii Cum te pot ajuta Servicii de psihologie și psihoterapie online pentru adulți, de oriunde ai fi — inclusiv din afara țării; față în față în Brașov, la cerere. Alege serviciul potrivit pentru tine — sau scrie-mi și clarificăm împreună. Psihoterapie individuală adulți Ședințe individuale de psihoterapie cognitiv-comportamentală (CBT) pentru adulți, online. Detalii Evaluare psihologică clinică Evaluare și psihodiagnostic clinic pentru adulți, în context terapeutic sau la solicitare. Detalii Consiliere psihologică Sprijin punctual pentru perioade dificile, decizii importante sau momente de cumpănă. Detalii Contact Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/servicii/psihoterapie-individuala/": {
+  "layout": "base",
+  "meta": {
+   "title": "Psihoterapie individuală online adulți Brașov (CBT) · Roxana Elena Bădilă",
+   "description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Anxietate, depresie, stres. Față în față în Brașov, la cerere.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Psihoterapie individuală online adulți Brașov (CBT) · Roxana Elena Bădilă",
+   "og:description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Anxietate, depresie, stres. Față în față în Brașov, la cerere.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Psihoterapie individuală online adulți Brașov (CBT) · Roxana Elena Bădilă",
+   "twitter:description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Anxietate, depresie, stres. Față în față în Brașov, la cerere.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Service",
+      "name": "Psihoterapie individuală online pentru adulți",
+      "description": "Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Anxietate, depresie, stres. Față în față în Brașov, la cerere.",
+      "serviceType": "Psihoterapie individuală (CBT)",
+      "url": "https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala/",
+      "provider": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Brașov",
+        "containedInPlace": {
+         "@type": "Country",
+         "name": "România"
+        }
+       },
+       "Worldwide"
+      ],
+      "availableChannel": {
+       "@type": "ServiceChannel",
+       "name": "Ședințe online",
+       "serviceUrl": "https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala/"
+      },
+      "audience": {
+       "@type": "PeopleAudience",
+       "suggestedMinAge": 18
+      }
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât durează o ședință de psihoterapie?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "O ședință durează în mod obișnuit 50 de minute."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Cât de des au loc ședințele?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "La început sunt de regulă săptămânale, iar pe parcurs frecvența se adaptează în funcție de evoluția ta."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "Pentru ce probleme este potrivită psihoterapia individuală?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Lucrez cu adulți pe teme precum anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații."
+        }
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Servicii",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Psihoterapie individuală online pentru adulți",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/psihoterapie-individuala/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Servicii / Psihoterapie individuală online pentru adulți Serviciu Psihoterapie individuală online pentru adulți Ședințe individuale de psihoterapie cognitiv-comportamentală pentru adulți — online, în ritmul tău. Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Programează o primă discuție Psihoterapia individuală este un spațiu confidențial, doar al tău, în care lucrăm împreună asupra dificultăților care îți afectează viața de zi cu zi. Folosesc terapia cognitiv-comportamentală (CBT), o abordare structurată și validată științific. Lucrăm la obiective clare, cu instrumente concrete pe care le poți folosi și în afara ședințelor. Nu există rețete rapide — există un demers personalizat, adaptat ție. Pentru cine Acest serviciu te poate ajuta dacă… Te confrunți cu anxietate, griji excesive sau atacuri de panică. Treci printr-o perioadă de depresie, lipsă de energie sau de sens. Simți stres cronic, suprasolicitare sau te apropii de burnout. Vrei să-ți înțelegi mai bine emoțiile, tiparele și relațiile. Cum decurge Pașii colaborării 01 Evaluare inițială În primele ședințe înțeleg ce te aduce în terapie și stabilim împreună obiectivele. 02 Plan personalizat Construim un plan de lucru adaptat nevoilor tale, cu pași concreți. 03 Ședințe regulate De regulă săptămânale, a câte 50 de minute, online. 04 Consolidare Pe măsură ce apar schimbările, rărim întâlnirile și încheiem când te simți pregătit. Ședințele au loc online, video. Pentru psihoterapia adulților, lucrul online este o formă de sine stătătoare, cu eficacitate susținută de cercetare. Întrebări frecvente Despre psihoterapie individuală (cbt) Cât durează o ședință de psihoterapie? O ședință durează în mod obișnuit 50 de minute. Cât de des au loc ședințele? La început sunt de regulă săptămânale, iar pe parcurs frecvența se adaptează în funcție de evoluția ta. Pentru ce probleme este potrivită psihoterapia individuală? Lucrez cu adulți pe teme precum anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații. Contact Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ },
+ "/servicii/sedinte-online/": {
+  "layout": "base",
+  "meta": {
+   "title": "Psiholog online — ședințe psihoterapie online · Roxana Elena Bădilă",
+   "description": "Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT), de oriunde te-ai afla.",
+   "robots": "noindex, nofollow",
+   "author": "Roxana Elena Bădilă",
+   "og:title": "Psiholog online — ședințe psihoterapie online · Roxana Elena Bădilă",
+   "og:description": "Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT), de oriunde te-ai afla.",
+   "og:type": "website",
+   "og:url": "https://laur2198.github.io/roxana-elena-badila/servicii/sedinte-online/",
+   "og:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "og:locale": "ro_RO",
+   "og:site_name": "Roxana Elena Bădilă",
+   "twitter:card": "summary_large_image",
+   "twitter:title": "Psiholog online — ședințe psihoterapie online · Roxana Elena Bădilă",
+   "twitter:description": "Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT), de oriunde te-ai afla.",
+   "twitter:image": "https://laur2198.github.io/roxana-elena-badila/images/og-default.png",
+   "canonical": "https://laur2198.github.io/roxana-elena-badila/servicii/sedinte-online/"
+  },
+  "ld": [
+   {
+    "@context": "https://schema.org",
+    "@graph": [
+     {
+      "@type": "WebSite",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#website",
+      "url": "https://laur2198.github.io/roxana-elena-badila/",
+      "name": "Roxana Elena Bădilă",
+      "inLanguage": "ro-RO",
+      "publisher": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      }
+     },
+     {
+      "@type": "Person",
+      "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana",
+      "name": "Roxana Elena Bădilă",
+      "jobTitle": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+      "url": "https://laur2198.github.io/roxana-elena-badila/despre/",
+      "image": "https://laur2198.github.io/roxana-elena-badila/images/roxana-badila.jpg",
+      "alumniOf": {
+       "@type": "CollegeOrUniversity",
+       "name": "Universitatea Babeș-Bolyai, Cluj-Napoca"
+      },
+      "knowsAbout": [
+       "Terapie cognitiv-comportamentală (CBT)",
+       "Psihologie clinică",
+       "Anxietate",
+       "Depresie"
+      ],
+      "memberOf": {
+       "@type": "Organization",
+       "name": "Colegiul Psihologilor din România (COPSI)"
+      },
+      "hasOccupation": {
+       "@type": "Occupation",
+       "name": "Psiholog clinician și psihoterapeut CBT, în supervizare",
+       "occupationalCategory": "Psiholog / Psihoterapeut"
+      },
+      "sameAs": [
+       "https://www.linkedin.com/in/roxana-elena-badila-542b5632b/"
+      ]
+     },
+     {
+      "@type": "Service",
+      "name": "Ședințe de psihoterapie online pentru adulți",
+      "description": "Ședințe de psihoterapie online pentru adulți, în terapie cognitiv-comportamentală (CBT), de oriunde te-ai afla.",
+      "serviceType": "Psihoterapie online",
+      "url": "https://laur2198.github.io/roxana-elena-badila/servicii/sedinte-online/",
+      "provider": {
+       "@id": "https://laur2198.github.io/roxana-elena-badila/#roxana"
+      },
+      "areaServed": [
+       {
+        "@type": "City",
+        "name": "Brașov",
+        "containedInPlace": {
+         "@type": "Country",
+         "name": "România"
+        }
+       },
+       "Worldwide"
+      ],
+      "availableChannel": {
+       "@type": "ServiceChannel",
+       "name": "Ședințe online",
+       "serviceUrl": "https://laur2198.github.io/roxana-elena-badila/servicii/sedinte-online/"
+      },
+      "audience": {
+       "@type": "PeopleAudience",
+       "suggestedMinAge": 18
+      }
+     },
+     {
+      "@type": "FAQPage",
+      "mainEntity": [
+       {
+        "@type": "Question",
+        "name": "Cât de eficiente sunt ședințele online?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet."
+        }
+       },
+       {
+        "@type": "Question",
+        "name": "De ce am nevoie pentru o ședință online?",
+        "acceptedAnswer": {
+         "@type": "Answer",
+         "text": "Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt."
+        }
+       }
+      ]
+     },
+     {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+       {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Acasă",
+        "item": "https://laur2198.github.io/roxana-elena-badila/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Servicii",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/"
+       },
+       {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Ședințe de psihoterapie online pentru adulți",
+        "item": "https://laur2198.github.io/roxana-elena-badila/servicii/sedinte-online/"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "main": "Acasă / Servicii / Ședințe de psihoterapie online pentru adulți Serviciu Ședințe de psihoterapie online pentru adulți Ședințe online, de oriunde te-ai afla — comod și confidențial. Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Programează o primă discuție Ședințele online îți oferă acces la psihoterapie indiferent de locul în care te afli — util dacă ai un program încărcat, locuiești în alt oraș sau în altă țară sau preferi pur și simplu confortul propriei case. Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Pentru cine Acest serviciu te poate ajuta dacă… Locuiești în altă localitate sau călătorești des. Ai un program încărcat și ai nevoie de flexibilitate. Preferi confortul și intimitatea propriei case. Cum decurge Pașii colaborării 01 Programare Stabilim împreună ziua și ora. 02 Conexiune Primești un link de întâlnire; ai nevoie doar de un loc liniștit și internet stabil. 03 Ședința Lucrăm 50 de minute, cu aceeași structură și confidențialitate. Lucrul se desfășoară online, indiferent de orașul sau țara în care te afli. Dacă ești în Brașov și preferi să ne vedem față în față, se poate, la cerere — scrie-mi și stabilim. Întrebări frecvente Despre psihoterapie online Cât de eficiente sunt ședințele online? Pentru psihoterapia adulților, lucrul online are eficacitate susținută de cercetare. Ai nevoie doar de un loc liniștit și o conexiune bună la internet. De ce am nevoie pentru o ședință online? Un dispozitiv cu cameră și microfon, o conexiune stabilă la internet și un spațiu privat, în care să nu fii întrerupt. Contact Hai să facem primul pas împreună Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede. Programează o primă discuție",
+  "header": "Roxana Elena Bădilă Psihoterapie CBT online Despre mine Servicii Toate serviciile Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Blog Programează o primă discuție",
+  "footer": "Roxana Elena Bădilă Psihoterapie CBT online Online, de oriunde ai fi — inclusiv din afara țării. Față în față în Brașov, la cerere. Navigare Despre mine Servicii Blog Cum funcționează terapia online Contact Servicii Psihoterapie individuală adulți Evaluare psihologică clinică Consiliere psihologică Contact Contact Brașov, România În caz de urgență sau dacă te gândești să-ți faci rău, sună la 112 (funcționează în toată UE și în Marea Britanie). © 2026 Roxana Elena Bădilă. Toate drepturile rezervate. Membră Colegiul Psihologilor din România (COPSI) Confidențialitate și date de identificare"
+ }
+}
