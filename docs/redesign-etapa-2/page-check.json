@@ -1,8 +1,8 @@
 {
- "/despre/": {
+ "/contact/": {
   "fara-js 320": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,
@@ -13,7 +13,7 @@
   },
   "fara-js 375": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,
@@ -24,7 +24,7 @@
   },
   "fara-js 1440": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,
@@ -35,7 +35,7 @@
   },
   "js 320": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,
@@ -46,7 +46,7 @@
   },
   "js 375": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,
@@ -58,287 +58,7 @@
   "axe 375": [],
   "js 1440": {
    "h1": {
-    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/servicii/consiliere-psihologica/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 1440": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Consiliere psihologică pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/servicii/dezvoltare-personala/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 1440": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Dezvoltare personală și grupuri",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/servicii/sedinte-online/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 1440": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Ședințe de psihoterapie online pentru adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/servicii/evaluare-psihologica/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 1440": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Evaluare psihologică — copii și adulți",
+    "text": "Programările se deschid în curând",
     "opacity": 1
    },
    "hidden": 0,

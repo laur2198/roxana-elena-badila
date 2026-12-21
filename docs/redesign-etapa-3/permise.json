@@ -8,9 +8,7 @@
     }
   },
   "/contact/": {
-    "main": [
-      "-Alege o oră în calendar E-mail [[EMAIL]] — pentru întrebări înainte de programare"
-    ]
+    "replaced": "conținut v3 (pasul 4)"
   },
   "*": {
     "header": [

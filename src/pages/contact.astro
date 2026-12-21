@@ -1,30 +1,33 @@
 ---
 /**
- * Contact pe layout-ul nou (etapa 2, pasul 4). Designul: redesign v2 (pages/Contact.tsx), FĂRĂ formular (D7):
- * coloana stângă ține intro-ul și calendarul, cea dreaptă datele de contact și mesajul 112.
- * Urmează pașii procesului și întrebările frecvente (toate, într-o singură listă: grupurile din v2
- * ar cere titluri noi, deci rămân pentru etapa 3).
+ * /contact/ (etapa 3, pasul 4). Conținutul și structura: redesign v3 (pages/Contact.tsx, content/contact.ts,
+ * content/faq.ts → contactFaqGroups), verbatim (D36). FĂRĂ formular (D7): în locul lui, nota de stare (ca în v3 cu
+ * CONTACT_FORM_ENABLED = false).
  *
- * Textele depind de `isLive`: până la lansare spun că programările nu sunt deschise
- * (garda WHEN_LIVE le respinge la `true`); la lansare devin varianta de programare,
- * PROVIZORIE (marcată cu <Provizoriu>, deci build-ul de producție pică până e confirmată).
- * Ancorele `#cum-decurge` și `#intrebari` rămân (homepage-ul trimite la `/contact#intrebari`).
+ * Textele depind de `isLive`: până la lansare spun că programările nu sunt deschise (garda WHEN_LIVE le respinge la
+ * `true`); la lansare devin varianta de programare, PROVIZORIE (<Provizoriu>, deci producția pică până e confirmată).
+ * D38: e-mailul e OBLIGATORIU (cât lipsește, rândul nu apare și producția e blocată); calendarul și telefonul sunt
+ * OPȚIONALE (ascunse cât sunt goale). Ancorele `#cum-decurge` și `#intrebari` rămân.
  */
-import { CalendarDays, Mail, MapPin } from 'lucide-react';
+import { CalendarDays, Mail, MapPin, Phone } from 'lucide-react';
 import Site from '../layouts/Site.astro';
 import Provizoriu from '../components/Provizoriu.astro';
 import { Breadcrumbs } from '../components/site/Breadcrumbs';
 import { Eyebrow } from '../components/site/Eyebrow';
 import { CrisisNotice } from '../components/site/CrisisNotice';
+import { PhoneLink, WhatsAppLink } from '../components/site/PhoneLink';
 import { Steps } from '../components/site/Steps';
 import { Faq } from '../components/site/Faq';
+import { Words } from '../components/site/Words';
 import { siteConfig, isLive } from '../site.config';
+import { phone } from '../lib/phone';
+import { contactIntro, contactProcess, contactFaqSection } from '../content/contact';
+import { contactFaqGroups } from '../content/faq';
 import { breadcrumbSchema } from '../lib/schema';
-import { STEPS, FAQ_GENERAL } from '../lib/proces';
 
 const crumbs = [
   { name: 'Acasă', path: '/' },
-  { name: 'Contact', path: '/contact' },
+  { name: contactIntro.breadcrumb, path: '/contact' },
 ];
 
 const t = isLive
@@ -34,85 +37,95 @@ const t = isLive
       description: `Programează o primă discuție online cu ${siteConfig.identity.name} sau scrie-i pe e-mail. Față în față în ${siteConfig.identity.city}, la cerere.`,
     }
   : {
-      h1: 'Programările se deschid în curând',
-      p: 'Formularul de contact și datele de contact vor fi publicate pe această pagină în momentul în care programările devin disponibile.',
+      h1: contactIntro.title,
+      p: contactIntro.statusNote,
       description: 'Programările se deschid în curând. Datele de contact vor fi publicate pe această pagină.',
     };
 
-const steps = STEPS.map((s) => ({ number: s.n, title: s.t, text: s.d }));
+const { email } = siteConfig.contact;
+const calendarUrl = siteConfig.booking.calendarUrl;
 const item = 'relative pl-9';
 const icon = 'absolute left-0 top-1 h-5 w-5 text-accent';
+const emailDetail = contactIntro.details[0];
 ---
-<Site
-  title="Contact"
-  description={t.description}
-  canonicalPath="/contact"
-  extraSchema={[breadcrumbSchema(crumbs)]}
->
+<Site title="Contact" description={t.description} canonicalPath="/contact" extraSchema={[breadcrumbSchema(crumbs)]}>
   <Breadcrumbs items={crumbs} />
 
   <div class="shell grid gap-14 pb-24 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-8">
-    <section aria-labelledby="contact-title" class="lg:col-span-6">
-      <Eyebrow>Contact</Eyebrow>
+    <section aria-labelledby="contact-title" class="lg:col-span-5">
+      <Eyebrow>{contactIntro.eyebrow}</Eyebrow>
       {isLive && <Provizoriu id="contact.texte-lansare (H1, paragraf, description)" />}
-      <h1 id="contact-title" class="mt-6 max-w-[14ch] text-display-xl font-light">{t.h1}</h1>
-      <p class="lead mt-8 max-w-xl">{t.p}</p>
-      <!-- Placeholdere vizibile intenționat: garda blochează producția până sunt completate.
-           Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
-           Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
-      <!-- SINGURUL link direct spre calendar din tot site-ul (doar pentru ședințele online). -->
-      {/* Calendarul e OPȚIONAL (D38): fără URL, link-ul nu apare. */}
-      {siteConfig.booking.calendarUrl && (
-        <p class="mt-10">
-          <a class="btn-primary" href={siteConfig.booking.calendarUrl} rel="noopener">
-            <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />Alege o oră în calendar
+      <h1 id="contact-title" class="mt-6 text-display-xl font-light"><Words text={t.h1} /></h1>
+      {/* Calendarul: OPȚIONAL (D38), doar cu URL. SINGURUL link direct spre calendar din site (doar pentru online). */}
+      {calendarUrl && (
+        <p class="mt-8">
+          <a href={calendarUrl} rel="noopener" class="link-quiet">
+            <CalendarDays aria-hidden="true" className="h-4 w-4" />
+            {contactIntro.calendar.label}
           </a>
         </p>
       )}
-    </section>
-
-    <div class="lg:col-span-5 lg:col-start-8 lg:pt-16">
-      <dl class="space-y-6 border-t border-sage/40 pt-8">
-        <!-- dt și dd rămân copii direcți ai grupului (listă validă); iconița stă în padding-ul grupului. -->
-        {/* E-mailul e OBLIGATORIU la lansare (D38): cât lipsește, rândul nu apare (ca în v3) și producția e blocată. */}
-        {siteConfig.contact.email ? (
+      <dl class="mt-10 space-y-6 border-t border-sage/40 pt-8">
+        {/* Telefonul: OPȚIONAL (D14/D38), doar cu număr (src/lib/phone.ts). dt și dd rămân copii direcți ai grupului. */}
+        {phone && (
+          <div class={item}>
+            <Phone aria-hidden="true" className={icon} strokeWidth={1.75} />
+            <dt class="font-display text-xl text-forest">{contactIntro.phone.term}</dt>
+            <dd class="mt-1 flex flex-wrap items-center gap-x-6 text-lg">
+              <PhoneLink className="font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em] hover:text-accent-hover [&_svg]:hidden" />
+              <WhatsAppLink className="text-forest-soft underline decoration-sage underline-offset-[0.2em] hover:text-accent-hover" />
+            </dd>
+          </div>
+        )}
+        {email ? (
           <div class={item}>
             <Mail aria-hidden="true" className={icon} strokeWidth={1.75} />
-            <dt class="font-display text-xl text-forest">E-mail</dt>
-            <dd class="mt-1 break-words text-lg text-forest-soft"><a href={`mailto:${siteConfig.contact.email}`} class="break-words font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em]">{siteConfig.contact.email}</a> — pentru întrebări înainte de programare</dd>
+            <dt class="font-display text-xl text-forest">{emailDetail.term}</dt>
+            <dd class="mt-1 text-lg text-forest-soft">
+              <a href={`mailto:${email}`} class="break-words font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em]">{email}</a> — {emailDetail.note}
+            </dd>
           </div>
         ) : (
           <Provizoriu id="blocker:contact-email" text="Adresa de e-mail pentru contact nu e completată (src/site.config.ts, contact.email). Obligatorie la lansare." />
         )}
         <div class={item}>
           <MapPin aria-hidden="true" className={icon} strokeWidth={1.75} />
-          <dt class="font-display text-xl text-forest">Față în față, în {siteConfig.identity.city}</dt>
-          <dd class="mt-1 text-lg text-forest-soft">La cerere: scrie-mi pe e-mail și stabilim.</dd>
+          <dt class="font-display text-xl text-forest">{contactIntro.inPerson.term}</dt>
+          <dd class="mt-1 text-lg text-forest-soft">{contactIntro.inPerson.text}</dd>
         </div>
       </dl>
       <CrisisNotice className="mt-10" />
+    </section>
+
+    <div class="lg:col-span-6 lg:col-start-7">
+      {/* În locul formularului (D7): nota de stare, ca în v3; la lansare, varianta de programare. */}
+      <p class="rounded-[1.5rem] border border-sage/30 bg-cream-light p-8 text-lg text-forest-soft shadow-paper md:p-12">{t.p}</p>
     </div>
   </div>
 
-  <!-- Pașii procesului — mutați de pe homepage (docs/homepage-editorial.md, D6). -->
-  <section id="cum-decurge" aria-labelledby="process-title" class="bg-sage-light py-24 md:py-32">
+  <section id={contactProcess.id} aria-labelledby="process-title" class="bg-sage-light py-24 md:py-32">
     <div class="shell">
       <div data-reveal class="mb-14 max-w-3xl">
-        <Eyebrow>Cum decurge</Eyebrow>
-        <h2 id="process-title" class="mt-6 text-display-lg">Cum decurge un proces de terapie</h2>
-        <p class="body-copy mt-6">Fără mister și fără presiune. Iată la ce să te aștepți, de la primul contact până la finalul colaborării.</p>
+        <Eyebrow>{contactProcess.eyebrow}</Eyebrow>
+        <h2 id="process-title" class="mt-6 text-display-lg"><Words text={contactProcess.title} /></h2>
+        <p class="body-copy mt-6">{contactProcess.intro}</p>
       </div>
-      <Steps steps={steps} />
+      <Steps steps={contactProcess.steps} />
     </div>
   </section>
 
-  <section id="intrebari" aria-labelledby="contact-faq-title" class="shell grid gap-10 pt-24 md:pt-32 lg:grid-cols-12 lg:gap-8">
+  <section id={contactFaqSection.id} aria-labelledby="contact-faq-title" class="shell grid gap-10 pt-24 md:pt-32 lg:grid-cols-12 lg:gap-8">
     <div data-reveal class="lg:col-span-4">
-      <Eyebrow>Întrebări frecvente</Eyebrow>
-      <h2 id="contact-faq-title" class="mt-6 text-display-md">Bine de știut înainte de prima ședință</h2>
+      <Eyebrow>{contactFaqSection.eyebrow}</Eyebrow>
+      <h2 id="contact-faq-title" class="mt-6 text-display-md"><Words text={contactFaqSection.title} /></h2>
     </div>
-    <div data-reveal class="lg:col-span-7 lg:col-start-6">
-      <Faq items={FAQ_GENERAL} openFirst />
+    <div class="space-y-14 lg:col-span-7 lg:col-start-6">
+      {contactFaqGroups.map((group, i) => (
+        <div data-reveal class:list={[i === 0 && '[--reveal-delay:90ms]']}>
+          <h3 id={`faq-${group.id}`} class="mb-2 font-sans text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">{group.title}</h3>
+          <Faq items={group.items} />
+        </div>
+      ))}
     </div>
   </section>
 </Site>

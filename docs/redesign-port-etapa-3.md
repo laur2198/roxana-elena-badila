@@ -87,3 +87,21 @@ v3-text-check: /despre/ 39/39 verbatim (excepții: D37, atestatul din config, de
 ✓ page-check: /despre/ + 4 pagini de serviciu, după schimbarea din RichText · ✓ page-compare
 Lighthouse /despre/: FCP 1359, LCP 2106 (etapa 2: 1355 / 2103), HTML 10,5 KB gz
 ```
+
+## Pasul 4: `/contact/`
+
+Structura și textele din `Contact.tsx` / `contact.ts` (v3), în `src/content/contact.ts`; FAQ-ul pe cele 3 grupuri din
+`contactFaqGroups` (14 întrebări, drafturile cu ID-urile din `faq.ts`, aceleași ca pe paginile de serviciu). Formularul
+nu se portează (D7): coloana lui arată nota de stare, ca în v3 cu formularul oprit. Pasul 01: „…o primă întâlnire, online
+sau în Brașov.” (text v3). Calendarul și telefonul: ascunse cât sunt goale (D38); e-mailul: ascuns, cu
+`blocker:contact-email`. Variantele `isLive` și markerul `contact.texte-lansare` rămân.
+
+```
+v3-text-check: /contact/ contactIntro 9/9 (fără calendar/e-mail/telefon, goale), contactProcess 15/15, secțiunea FAQ 2/2,
+               FAQ pe grupuri 14/14 întrebări + 3 titluri de grup, verbatim
+✓ page-check: /contact/ · ✓ page-compare (pagina marcată „înlocuită”)
+isLive=true, simulat pe un worktree în /tmp: build exit 0, mod LANSAT; H1 „Programează o primă discuție”, markerul
+  contact.texte-lansare, textul de programare; test negativ: „Programările se deschid în curând” injectat → exit 1
+  („blocul de contact provizoriu”)
+Lighthouse /contact/: FCP 909, LCP 1806 (etapa 2: 905 / 1803), HTML 10,1 KB gz
+```
