@@ -85,7 +85,9 @@ for (const file of walk(DIST)) {
     const endAt = Math.min(...ends.map((e) => { const i = html.indexOf(e, from); return i < 0 ? Infinity : i; }));
     let text;
     if (endAt !== Infinity) {
-      text = textOf(html.slice(from, endAt));
+      const seg = html.slice(from, endAt);
+      const note = seg.match(/<!-- pz-text: ([\s\S]*?) -->/);
+      text = note ? note[1].trim() : textOf(seg);
     } else {
       if (/^(draft|blocker):/.test(id)) errors.push(`${url}: markerul „${id}” nu are sfârșit (<Provizoriu id="…">…</Provizoriu>)`);
       // Forma veche: textul primului bloc de după marker.

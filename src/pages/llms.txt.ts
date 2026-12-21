@@ -24,8 +24,8 @@ export const GET: APIRoute = () => {
     ? [
         // Telefonul e opțional (D14): rândul apare doar dacă există număr.
         ...(phone ? [`- Telefon: ${phone.display}`] : []),
-        `- E-mail: ${siteConfig.contact.email}`,
-        `- Programare: ${siteConfig.booking.calendarUrl}`,
+        ...(siteConfig.contact.email ? [`- E-mail: ${siteConfig.contact.email}`] : []),
+        ...(siteConfig.booking.calendarUrl ? [`- Programare: ${siteConfig.booking.calendarUrl}`] : []),
         `- Fus orar: ${siteConfig.booking.baseTimezone}`,
       ].join('\n')
     : '- Programările nu sunt încă deschise. Datele de contact vor fi publicate pe pagina de contact.';

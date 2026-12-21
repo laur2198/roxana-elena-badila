@@ -35,8 +35,7 @@ const articles = (await getCollection('blog', ({ data }) => !data.draft))
   canonicalPath="/"
   extraSchema={[faqSchema(FAQ_HOME)]}
 >
-  {/* D32: description-ul („Psihoterapie individuală online pentru adulți, …”) exclude copiii; etapa 3. */}
-  <Provizoriu id="D32 /: description „…online pentru adulți…” (identity.defaultDescription; v2: content/home.ts, homeMeta.description)" />
+  <Provizoriu id="draft:acasa:meta" text={`Descrierea paginii (în Google și la distribuire): ${siteConfig.identity.defaultDescription}`} />
   <Hero />
   <Letter />
   <CardDeck />

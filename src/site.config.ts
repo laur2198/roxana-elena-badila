@@ -172,8 +172,9 @@ export const siteConfig = {
       'Psiholog clinician practicant în supervizare · Psihoterapeut cognitiv-comportamental practicant în supervizare',
     cardName: 'Roxana Bădilă',
     defaultTitle: 'Roxana Elena Bădilă · Psihoterapie CBT online',
+    // = homeMeta.description din redesign v3 (draft: `draft:acasa:meta` pe homepage). Folosit și de llms.txt.
     defaultDescription:
-      'Psihoterapie individuală online pentru adulți, de oriunde, în terapie cognitiv-comportamentală (CBT). Față în față în Brașov, la cerere.',
+      'Psihoterapie cognitiv-comportamentală (CBT) pentru adulți, copii și părinți, și evaluare psihologică — online, în limba română, de oriunde, și față în față în Brașov.',
     lang: 'ro',
     locale: 'ro_RO',
     city: 'Brașov',
@@ -185,7 +186,8 @@ export const siteConfig = {
     // Telefonul e opțional (D14): gol = fără telefon. Dacă se completează, ambele câmpuri.
     phoneDisplay: '',
     phoneE164: '',
-    email: '[[EMAIL]]',
+    // OBLIGATORIU la lansare (D38): gol = lipsește; /contact/ ascunde rândul și emite `blocker:contact-email`.
+    email: '',
     whatsapp: false,
     instagramUrl: '',
   },
@@ -227,7 +229,8 @@ export const siteConfig = {
 
   booking: {
     // Doar pentru ședințele ONLINE. Ședințele față în față se stabilesc prin e-mail (/contact).
-    calendarUrl: '[[URL CALENDAR]]',
+    // OPȚIONAL (D38): gol = link-ul spre calendar nu apare, fără blocaj.
+    calendarUrl: '',
     baseTimezone: 'Europe/Bucharest',
   },
 

@@ -5,6 +5,10 @@
  *   <Provizoriu id="draft:despre:copii-parinti"><p>…</p></Provizoriu>   — ÎNCADREAZĂ textul (forma etapei 3)
  *   <Provizoriu id="home.scrisoare.paragraf-1" />                       — doar început, înaintea textului (forma veche)
  *
+ *   <Provizoriu id="draft:acasa:meta" text="…" />                       — text care nu se vede în pagină
+ *                                                                        (description, un fapt lipsă): emis ca
+ *                                                                        `<!-- pz-text: … -->`, cu început și sfârșit
+ *
  * Emite `<!-- [[PROVIZORIU: id]] -->` la început și, când încadrează, `<!-- /provizoriu: id -->` la sfârșit.
  * Garda (scripts/check-placeholders.mjs) găsește începutul în dist/: build-ul de PRODUCȚIE pică, iar în rest apare
  * ca avertisment. Sfârșitul nu are forma `[[…]]`, deci nu se numără a doua oară. Vizitatorul nu vede nimic.
@@ -14,10 +18,12 @@
  * Același text pe mai multe pagini = același ID. Fără `]` și fără newline.
  * Din componentele Preact: src/components/site/Draft.tsx (aceeași pereche, prin <template>).
  */
-interface Props { id: string }
-const { id } = Astro.props;
+interface Props { id: string; text?: string }
+const { id, text } = Astro.props;
 const safe = id.replace(/[\]\n]/g, ' ');
-const wraps = Astro.slots.has('default');
-const inner = wraps ? await Astro.slots.render('default') : '';
+// Într-un comentariu HTML nu pot apărea „--” și „>”; „[[” ar arăta ca un placeholder nou.
+const note = text ? `<!-- pz-text: ${text.replace(/-{2,}/g, '–').replace(/>/g, '›').replace(/\[\[|\]\]/g, '')} -->` : '';
+const wraps = Astro.slots.has('default') || Boolean(text);
+const inner = Astro.slots.has('default') ? await Astro.slots.render('default') : note;
 ---
 <Fragment set:html={`<!-- [[PROVIZORIU: ${safe}]] -->${inner}${wraps ? `<!-- /provizoriu: ${safe} -->` : ''}`} />

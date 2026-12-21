@@ -40,7 +40,7 @@
  * Scanează DOAR `dist/`. O valoare sensibilă pusă în `src/site.config.ts` și
  * nerandată NU e prinsă aici — dar ajunge oricum publică în repo. Vezi CLAUDE.md.
  */
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, extname } from 'node:path';
 import { isProductionBuild, buildReason } from './build-env.mjs';
 import { siteConfig } from '../src/site.config.ts';
@@ -219,18 +219,29 @@ const why = buildReason();
 const blocking = isLive ? [...ALWAYS, ...WHEN_LIVE] : ALWAYS;
 const hard = scan(files, production ? [...PLACEHOLDER, ...blocking] : blocking);
 
-// D34 (docs/redesign-port-decizii.md): llms.txt nu poate purta un marker <Provizoriu>. Cât timp site-ul are
-// markere D32 (fraze „pentru adulți” care exclud copiii), producția pică și dacă llms.txt spune același lucru.
-const D32_MARKER = /\[\[PROVIZORIU: D32 /;
-const LLMS_EXCLUDE_KIDS = {
-  // „Public: adulți” fără altă categorie după (virgulă = urmează copii/părinți) și „doar/numai/exclusiv (cu/pentru) adulți”.
-  re: /Public:\s*adulți(?![\p{L},])|(?<!\p{L})(?:doar|numai|exclusiv)\s+(?:cu\s+|pentru\s+)?adulți(?!\p{L})/giu,
-  why: 'llms.txt exclude copiii, iar site-ul are încă markere D32 (D34)',
+// D34, actualizat în etapa 3 (docs/redesign-port-etapa-3-plan.md §8). Doar în producție:
+//   - llms.txt nu poate spune „doar/numai/exclusiv (cu/pentru) adulți”;
+//   - linia „Public:” din llms.txt trebuie să numească fiecare public pentru care există o pagină de serviciu.
+const LLMS_EXCLUSIVE = {
+  re: /(?<!\p{L})(?:doar|numai|exclusiv)\s+(?:cu\s+|pentru\s+)?adulți(?!\p{L})/giu,
+  why: 'llms.txt exclude copiii sau părinții (D34)',
 };
+const AUDIENCE_PAGES = [
+  { page: 'servicii/psihoterapie-copii-adolescenti/index.html', word: 'copii', label: 'copii și adolescenți' },
+  { page: 'servicii/consiliere-parinti/index.html', word: 'părinți', label: 'părinți' },
+];
 if (production) {
-  const llms = files.filter((f) => relative(DIST, f).replace(/\\/g, '/') === 'llms.txt');
-  const hasD32 = files.some((f) => extname(f) === '.html' && D32_MARKER.test(readFileSync(f, 'utf8')));
-  if (hasD32 && llms.length) hard.push(...scan(llms, [LLMS_EXCLUDE_KIDS]));
+  const llmsFile = files.find((f) => relative(DIST, f).replace(/\\/g, '/') === 'llms.txt');
+  if (llmsFile) {
+    hard.push(...scan([llmsFile], [LLMS_EXCLUSIVE]));
+    const text = readFileSync(llmsFile, 'utf8');
+    const line = (text.match(/^- Public: (.*)$/m) || [, ''])[1];
+    for (const a of AUDIENCE_PAGES) {
+      if (existsSync(join(DIST, a.page)) && !line.toLowerCase().includes(a.word)) {
+        hard.push({ file: relative(process.cwd(), llmsFile).replace(/\\/g, '/'), line: 0, match: `- Public: ${line}`, why: `llms.txt nu numește publicul „${a.label}”, deși pagina /${a.page.replace('index.html', '')} există (D34)`, context: `- Public: ${line}` });
+      }
+    }
+  }
 }
 const soft = production ? [] : scan(files, PLACEHOLDER);
 const findings = hard;

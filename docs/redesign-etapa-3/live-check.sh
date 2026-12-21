@@ -15,7 +15,7 @@ for i in $(seq 1 40); do
   sleep 15
 done
 [ "$s" = "completed success" ] || { echo "✗ deploy Cloudflare neterminat: $s"; exit 1; }
-echo "✓ deploy Cloudflare: $SHA"
+echo "✓ deploy Cloudflare: $SHA (aștept 75 s propagarea alias-ului de branch)"; sleep 75
 fail=0
 for p in "${PAGES[@]}" /pagina-care-nu-exista-$RANDOM/; do
   h=$(curl -sI -m 30 "$U$p"); code=$(echo "$h" | awk '/^HTTP\/2/{print $2}'); xr=$(echo "$h" | grep -ic '^x-robots-tag: noindex')

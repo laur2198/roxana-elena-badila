@@ -1,0 +1,15 @@
+{
+  "_": "Diferențele intenționate față de baza etapei 3 (finalul etapei 2), pe pași. Folosit cu docs/redesign-etapa-2/page-compare.cjs --allow.",
+  "/": {
+    "meta": {
+      "description": "Psihoterapie cognitiv-comportamentală (CBT) pentru adulți, copii și părinți, și evaluare psihologică — online, în limba română, de oriunde, și față în față în Brașov.",
+      "og:description": "Psihoterapie cognitiv-comportamentală (CBT) pentru adulți, copii și părinți, și evaluare psihologică — online, în limba română, de oriunde, și față în față în Brașov.",
+      "twitter:description": "Psihoterapie cognitiv-comportamentală (CBT) pentru adulți, copii și părinți, și evaluare psihologică — online, în limba română, de oriunde, și față în față în Brașov."
+    }
+  },
+  "/contact/": {
+    "main": [
+      "-Alege o oră în calendar E-mail [[EMAIL]] — pentru întrebări înainte de programare"
+    ]
+  }
+}

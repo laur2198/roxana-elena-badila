@@ -61,21 +61,29 @@ const icon = 'absolute left-0 top-1 h-5 w-5 text-accent';
            Calendarul e un link extern obișnuit (fără iframe, fără target), ca CSP-ul să rămână închis.
            Calendarul e DOAR pentru ședințele online; față în față se stabilește prin e-mail. -->
       <!-- SINGURUL link direct spre calendar din tot site-ul (doar pentru ședințele online). -->
-      <p class="mt-10">
-        <a class="btn-primary" href={siteConfig.booking.calendarUrl} rel="noopener">
-          <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />Alege o oră în calendar
-        </a>
-      </p>
+      {/* Calendarul e OPȚIONAL (D38): fără URL, link-ul nu apare. */}
+      {siteConfig.booking.calendarUrl && (
+        <p class="mt-10">
+          <a class="btn-primary" href={siteConfig.booking.calendarUrl} rel="noopener">
+            <CalendarDays aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={2} />Alege o oră în calendar
+          </a>
+        </p>
+      )}
     </section>
 
     <div class="lg:col-span-5 lg:col-start-8 lg:pt-16">
       <dl class="space-y-6 border-t border-sage/40 pt-8">
         <!-- dt și dd rămân copii direcți ai grupului (listă validă); iconița stă în padding-ul grupului. -->
-        <div class={item}>
-          <Mail aria-hidden="true" className={icon} strokeWidth={1.75} />
-          <dt class="font-display text-xl text-forest">E-mail</dt>
-          <dd class="mt-1 break-words text-lg text-forest-soft">{siteConfig.contact.email} — pentru întrebări înainte de programare</dd>
-        </div>
+        {/* E-mailul e OBLIGATORIU la lansare (D38): cât lipsește, rândul nu apare (ca în v3) și producția e blocată. */}
+        {siteConfig.contact.email ? (
+          <div class={item}>
+            <Mail aria-hidden="true" className={icon} strokeWidth={1.75} />
+            <dt class="font-display text-xl text-forest">E-mail</dt>
+            <dd class="mt-1 break-words text-lg text-forest-soft"><a href={`mailto:${siteConfig.contact.email}`} class="break-words font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em]">{siteConfig.contact.email}</a> — pentru întrebări înainte de programare</dd>
+          </div>
+        ) : (
+          <Provizoriu id="blocker:contact-email" text="Adresa de e-mail pentru contact nu e completată (src/site.config.ts, contact.email). Obligatorie la lansare." />
+        )}
         <div class={item}>
           <MapPin aria-hidden="true" className={icon} strokeWidth={1.75} />
           <dt class="font-display text-xl text-forest">Față în față, în {siteConfig.identity.city}</dt>
