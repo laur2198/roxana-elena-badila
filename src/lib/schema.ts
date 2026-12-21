@@ -70,12 +70,42 @@ export function personSchema() {
 }
 
 /** Service — pagini de serviciu. */
+/** Publicul unui serviciu (D42). */
+export type ServiceAudience = 'adulti' | 'copii' | 'parinti' | 'toti';
+/** Canalele unui serviciu: online (cu URL) sau față în față în Brașov (DOAR nume: fără adresă, `Place`, coordonate). */
+export type ServiceChannelKind = 'online' | 'fizic' | 'grup';
+
+const AUDIENCE: Record<ServiceAudience, Record<string, unknown> | null> = {
+  adulti: { '@type': 'PeopleAudience', suggestedMinAge: 18 },
+  copii: { '@type': 'PeopleAudience', audienceType: 'Copii și adolescenți', suggestedMaxAge: 18 },
+  parinti: { '@type': 'PeopleAudience', audienceType: 'Părinți' },
+  toti: null,
+};
+const CHANNEL_NAME: Record<ServiceChannelKind, string> = {
+  online: 'Ședințe online',
+  fizic: 'Față în față, în Brașov, la cerere',
+  grup: 'Grupuri pentru copii',
+};
+
+/**
+ * Service — o pagină de serviciu. Fără `address`, `areaServed` cu coordonate, `Place` sau `LocalBusiness` (regula 1, D42):
+ * canalul față în față e un `ServiceChannel` doar cu `name`. Implicit (fără `audience`/`channels`): adulți, doar online.
+ */
 export function serviceSchema(opts: {
   name: string;
   description: string;
   serviceType: string;
   url: string;
+  audience?: ServiceAudience;
+  channels?: readonly ServiceChannelKind[];
 }) {
+  const channels = opts.channels ?? ['online'];
+  const available = channels.map((c) =>
+    c === 'online'
+      ? { '@type': 'ServiceChannel', name: CHANNEL_NAME.online, serviceUrl: abs(opts.url) }
+      : { '@type': 'ServiceChannel', name: CHANNEL_NAME[c] },
+  );
+  const audience = AUDIENCE[opts.audience ?? 'adulti'];
   return {
     '@type': 'Service',
     name: opts.name,
@@ -84,12 +114,8 @@ export function serviceSchema(opts: {
     url: abs(opts.url),
     provider: { '@id': PERSON_ID },
     areaServed: AREA_SERVED,
-    availableChannel: {
-      '@type': 'ServiceChannel',
-      name: 'Ședințe online',
-      serviceUrl: abs(opts.url),
-    },
-    audience: { '@type': 'PeopleAudience', suggestedMinAge: 18 },
+    availableChannel: available.length === 1 ? available[0] : available,
+    ...(audience ? { audience } : {}),
   };
 }
 

@@ -84,6 +84,11 @@ export interface SiteConfig {
     readonly email: string;
     /** Link WhatsApp pe același număr, generat DOAR din `phoneE164`. Fără număr, nu apare. */
     readonly whatsapp: boolean;
+    /**
+     * Profilul de Instagram, unde Roxana anunță grupurile pentru copii. OPȚIONAL (D38): gol = „pe Instagram”
+     * rămâne text simplu, fără link și fără blocaj.
+     */
+    readonly instagramUrl: string;
   };
   /** Credențiale profesionale. NU se afirmă public până nu sunt verificate. */
   readonly professional: {
@@ -182,6 +187,7 @@ export const siteConfig = {
     phoneE164: '',
     email: '[[EMAIL]]',
     whatsapp: false,
+    instagramUrl: '',
   },
 
   professional: {
