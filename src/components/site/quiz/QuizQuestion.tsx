@@ -3,7 +3,7 @@
  * Portat din redesign v3 (sections/quiz/QuizQuestion.tsx). `single` = rânduri radio (săgețile mută între ele),
  * `multi` = etichete checkbox. Input-ul real e ascuns vizual; eticheta poartă aspectul, starea și inelul de focus.
  */
-import { Check, Plus } from 'lucide-react';
+import { Check, Plus } from '../icons';
 import type { Ref } from 'preact';
 import type { QuizChoice } from '../../../content/chestionar';
 

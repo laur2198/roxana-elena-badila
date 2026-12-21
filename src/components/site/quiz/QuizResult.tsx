@@ -2,7 +2,7 @@
  * Rezultatul: niciodată un diagnostic. Ce are CBT dovezi, de unde poți începe, formatul și un mic prim pas.
  * Portat din redesign v3 (sections/quiz/QuizResult.tsx); `Link` → `<a href={withBase()}>`.
  */
-import { ArrowRight, Info, RotateCcw } from 'lucide-react';
+import { ArrowRight, Info, RotateCcw } from '../icons';
 import type { ComponentChildren, Ref } from 'preact';
 import { quizResult as copy, type Audience } from '../../../content/chestionar';
 import { withBase } from '../../../lib/url';

@@ -4,7 +4,7 @@
  * Portat din redesign v3 (sections/quiz/QuizCrisis.tsx). D3: fără telefonul Roxanei (fără PhoneLink).
  * D4/D40: varianta `child` pentru copiii sub 13 ani.
  */
-import { ArrowLeft, HeartHandshake, Phone } from 'lucide-react';
+import { ArrowLeft, HeartHandshake, Phone } from '../icons';
 import type { Ref } from 'preact';
 import { quizCrisis, type CrisisVariant } from '../../../content/chestionar';
 import { ButtonLink } from '../ButtonLink';

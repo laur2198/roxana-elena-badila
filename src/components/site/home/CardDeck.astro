@@ -8,8 +8,8 @@
  *   cu JS   → `html.js` arată doar cartonașul tras (`.is-open` din HTML: fără salt de layout); scriptul transformă
  *             titlurile în butoane (h3 > button, aria-expanded + aria-controls), pune `inert` pe cele închise și
  *             anunță gândul tras (aria-live).
- * „Un prim pas” e un <details> nativ în cartonaș (tastatură, fără JS). Markere: draft:cartonase:<id>:gand și :pas
- * (cu nota de siguranță), blocker:citat-verificat:<id> pe fiecare citat, draft:cartonase:disclaimer.
+ * „Un prim pas” e un <details> nativ în cartonaș (tastatură, fără JS). Markere: draft:cartonase:<id>:gand (gândul și
+ * citatul, D47) și :pas (cu nota de siguranță), draft:cartonase:disclaimer.
  */
 import { ArrowRight, Footprints, Info, Plus } from 'lucide-react';
 import Provizoriu from '../../Provizoriu.astro';
@@ -94,10 +94,9 @@ const fotoAlt = `${siteConfig.identity.name}, așezată pe un scăunel de lemn, 
                   <span class="font-display text-xl normal-case italic tracking-normal text-accent tabular-nums">{c.number}</span>
                   <Words text={c.title} />
                 </p>
+                {/* D47: citatul (verificat: autor, operă, an) stă sub draftul cartonașului, cu gândul: Roxana aprobă textul. */}
                 <Provizoriu id={`draft:cartonase:${c.id}:gand`}>
                   <p class="mt-5 font-display text-2xl italic leading-snug text-forest">{c.thought}</p>
-                </Provizoriu>
-                <Provizoriu id={`blocker:citat-verificat:${c.id}`}>
                   <figure class="mt-6 border-l-2 border-sage/60 pl-4">
                     <blockquote><p class="text-lg italic leading-relaxed text-forest-soft">{c.quote.text}</p></blockquote>
                     <figcaption class="mt-2 text-sm leading-snug text-forest-muted">— {c.quote.author}, <cite>{c.quote.source}</cite></figcaption>

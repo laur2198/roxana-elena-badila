@@ -3,7 +3,7 @@
  * Portat din redesign v2 (components/ui/ButtonLink.tsx): `Link` → `<a href={withBase()}>`.
  * `href` e o cale internă logică ('/contact') sau un URL absolut.
  */
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from './icons';
 import type { ComponentChildren } from 'preact';
 import { withBase } from '../../lib/url';
 

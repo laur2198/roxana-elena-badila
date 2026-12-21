@@ -8,7 +8,7 @@
  * nu poate trimite nimic), iar după hidratare `onSubmit` oprește trimiterea și doar schimbă pasul.
  * Testul: docs/redesign-etapa-3/quiz-check.cjs.
  */
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from '../icons';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { JSX } from 'preact';
 import {

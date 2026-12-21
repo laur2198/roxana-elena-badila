@@ -353,3 +353,31 @@ CLS ≤ 0,002 și TBT 0 peste tot. LCP-ul `/confidentialitate/` (1802) e la nive
    `preact/compat`, ar câștiga ~3–4 KB.
 4. **Textul nou** `draft:chestionar:fara-js` (nota fără JavaScript; nu există în v3) și formatul „60 EUR sau 50 GBP” de pe
    `/tarife/` (Î6: GBP apare doar dacă e completat; v3 nu are GBP).
+
+## După raport: D43–D47
+
+- **D43** (props-urile chestionarului) și **D46** (textele noi rămân draft) sunt înregistrate, fără schimbare de cod.
+- **D44:** `scripts/check-dev-absent.mjs` rulează în `npm run build` și `npm run check`. În producție pică dacă
+  `dist/dev/` există, dacă sitemap-ul are un URL `/dev/` sau dacă vreo pagină trimite spre `/dev/`.
+  - Testat: `PRODUCTION_BUILD=1` → „✓ fără /dev/” (build-ul pică apoi, cum trebuie, la markere: 166 găsiri).
+  - Demo negativ: `dist/dev/` creat de mână → exit 1; un URL `/dev/` în sitemap → exit 1.
+- **D45:** `src/components/site/icons.tsx` (SVG-uri locale, aceleași atribute, clase și aliasuri ca lucide-react) în
+  componentele insulei, `ButtonLink` și `ServiceFormat`. `preact/compat` nu mai intră în insulă.
+  - HTML-ul static e identic, byte cu byte (după hash-uri), pe toate paginile.
+  - JS încărcat pe `/chestionar/`: **20,1 → 16,0 KB gz**: QuizCard 9,1 + Preact 4,5 + renderer 1,3 + hooks 1,2.
+  - Bucata `signals` (3,1 KB) se încarcă doar pentru insulele cu signals; aici nu se încarcă (verificat în browser).
+  - Lighthouse `/chestionar/`: FCP 1204 (înainte 1279), LCP 2252, TBT 0. quiz-check (69) trece.
+- **D47:** cele 5 `blocker:citat-verificat` au ieșit. Citatul stă acum în `draft:cartonase:<id>:gand`, cu gândul.
+  - Sursa se termină la toate cinci cu „(traducere liberă)”.
+  - deck-check și page-check trec; față de pasul 8 diferă doar cele 4 sufixe noi.
+
+**Blocajele rămase (8):**
+
+- `blocker:contact-email`;
+- `blocker:confidentialitate-sediu`, `blocker:confidentialitate-politica`;
+- `blocker:articol-surse:` ×3;
+- `blocker:evaluare-contrasemnatura`;
+- `blocker:credentiala-consilier-scolar`.
+
+Plus `blocker:tarife:plata` când apare `/tarife/`. Documentul de aprobare: 109 texte (85 drafturi, 8 fapte de confirmat,
+16 mai vechi).

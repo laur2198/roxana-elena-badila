@@ -1,6 +1,6 @@
 # Texte de aprobat (generat)
 
-> Generat de `scripts/build-aprobari.mjs --md` din markerele `<Provizoriu>` din dist/. Nu edita manual. 114 texte (85 drafturi, 13 fapte de confirmat, 16 texte mai vechi, încă neconfirmate) pe 15 pagini.
+> Generat de `scripts/build-aprobari.mjs --md` din markerele `<Provizoriu>` din dist/. Nu edita manual. 109 texte (85 drafturi, 8 fapte de confirmat, 16 texte mai vechi, încă neconfirmate) pe 15 pagini.
 
 ## Terapia care se potrivește nevoii tale, oriunde te-ai afla. (`/`)
 
@@ -30,25 +30,22 @@
   > Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas.
 - [ ] `draft:cartonase:coplesire:gand`
   > Când totul pare prea mult deodată, nu înseamnă că tu ești prea puțin. Înseamnă doar că duci mult de prea multă vreme. Nu e nevoie să rezolvi tot azi — e destul să găsești următorul lucru mic.
-- [ ] `blocker:citat-verificat:coplesire`
   > „Nu poți opri valurile, dar poți învăța să faci surf.”
-  > — Jon Kabat-Zinn, Wherever You Go, There You Are (1994)
+  > — Jon Kabat-Zinn, Wherever You Go, There You Are (1994) (traducere liberă)
 - [ ] `draft:cartonase:coplesire:pas`
   > Un prim pas
   > CBT · descărcare și prioritizare
   > Ia o foaie și scrie tot ce ai în minte acum, fără ordine. Apoi încercuiește un singur lucru care durează sub 10 minute și fă-l. Restul listei rămâne pe hârtie — nu mai e nevoie să-l ții minte.
 - [ ] `draft:cartonase:dor-de-casa:gand`
   > Dorul nu e o slăbiciune. E felul în care inima ține legătura cu ce a lăsat în urmă. Nu e nevoie să alegi între viața de acolo și cea de aici — poți face loc amândurora.
-- [ ] `blocker:citat-verificat:dor-de-casa`
   > „Dorul de casă trăiește în fiecare dintre noi: locul sigur în care putem merge așa cum suntem, fără să fim întrebați.”
-  > — Maya Angelou, All God’s Children Need Traveling Shoes (1986)
+  > — Maya Angelou, All God’s Children Need Traveling Shoes (1986) (traducere liberă)
 - [ ] `draft:cartonase:dor-de-casa:pas`
   > Un prim pas
   > CBT · plăcere și conexiune
   > Alege săptămâna asta un mic ritual care îți aduce acasă aproape: o rețetă de-a ta, o melodie, un apel cu cineva drag, la oră fixă. Notează-ți înainte și după cum te simți (de la 0 la 10). Te poate ajuta să vezi ce te hrănește cu adevărat.
 - [ ] `draft:cartonase:nopti-fara-somn:gand`
   > Noaptea, grijile par mai mari decât sunt. Nu e nevoie să le rezolvi la 3 dimineața — ele vor fi tot acolo și mâine, iar tu le vei vedea mai limpede.
-- [ ] `blocker:citat-verificat:nopti-fara-somn`
   > „…somnul ce deșiră ghemul încâlcit al grijii.”
   > — William Shakespeare, Macbeth, actul II, scena 2 (traducere liberă)
 - [ ] `draft:cartonase:nopti-fara-somn:pas`
@@ -58,9 +55,8 @@
   > Dacă nopțile fără somn durează de câteva săptămâni, îți afectează ziua sau vin împreună cu alte schimbări (sforăit puternic, dureri, stări de tristețe intensă), e o idee bună să vorbești și cu un medic. Insomnia are adesea mai multe cauze, iar unele merită verificate medical.
 - [ ] `draft:cartonase:un-gol:gand`
   > Nu e nevoie să știi exact ce simți ca să începi. Uneori golul e doar locul în care încă nu au ajuns cuvintele — și le putem căuta împreună.
-- [ ] `blocker:citat-verificat:un-gol`
   > „Fii răbdător cu tot ce e nerezolvat în inima ta și încearcă să iubești întrebările însele.”
-  > — Rainer Maria Rilke, Scrisori către un tânăr poet (scrisoarea a IV-a, 1903)
+  > — Rainer Maria Rilke, Scrisori către un tânăr poet (scrisoarea a IV-a, 1903) (traducere liberă)
 - [ ] `draft:cartonase:un-gol:pas`
   > Un prim pas
   > CBT · activare comportamentală
@@ -68,9 +64,8 @@
   > Dacă golul durează de mai multe săptămâni, vine cu tristețe constantă, lipsă de speranță sau gânduri că nu mai are rost să trăiești, te rog să ceri ajutor acum — de la un specialist, de la un medic sau, în urgență, la 112. Nu e nevoie să duci asta singur(ă).
 - [ ] `draft:cartonase:nu-sunt-destul:gand`
   > Vocea care îți spune că nu ești destul a învățat să vorbească de mult, dar asta nu o face adevărată. Valoarea ta nu se câștigă prin cât reușești azi.
-- [ ] `blocker:citat-verificat:nu-sunt-destul`
   > „Paradoxul curios este că atunci când mă accept exact așa cum sunt, abia atunci pot să mă schimb.”
-  > — Carl Rogers, A deveni o persoană (On Becoming a Person, 1961)
+  > — Carl Rogers, A deveni o persoană (On Becoming a Person, 1961) (traducere liberă)
 - [ ] `draft:cartonase:nu-sunt-destul:pas`
   > Un prim pas
   > CBT · verificarea gândului

@@ -2,7 +2,7 @@
  * Cum se oferă un serviciu: „Online — de oriunde…”, „Fizic — în Brașov, la cerere”. Portat din redesign v3
  * (ServiceFormat.tsx). Niciodată o adresă: în Brașov, „la cerere”, într-un spațiu închiriat (regula 1).
  */
-import { MapPin, MonitorSmartphone, UsersRound } from 'lucide-react';
+import { MapPin, MonitorSmartphone, UsersRound } from './icons';
 
 export interface Format {
   kind: 'online' | 'fizic' | 'grup';

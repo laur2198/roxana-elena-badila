@@ -1,8 +1,9 @@
 /**
  * „Trage un cartonaș.”: cele cinci cartonașe din redesign v3 (content/cards.ts), VERBATIM (D36), generate o dată din sursă.
  * Gândurile, „Un prim pas”, notele de siguranță și disclaimerul sunt DRAFTURI (draft:cartonase:<id>:gand / :pas,
- * draft:cartonase:disclaimer). Citatele (text, autor, sursă) sunt exact cele din v3, nemodificate și neverificate de noi:
- * fiecare are `blocker:citat-verificat:<id>` până la confirmarea verificării (D36, regula G).
+ * draft:cartonase:disclaimer). Citatele: textul și autorul din v3; autorul, opera și anul verificate (D47). Sursa se
+ * termină la toate cinci cu „(traducere liberă)” (D47; în v3 doar la Shakespeare). Stau sub draftul gândului
+ * (draft:cartonase:<id>:gand): Roxana aprobă textul.
  * Link-urile: rutele din v3 (05 → Dezvoltare personală). Date pure, fără importuri.
  */
 export interface CardQuote {
@@ -57,7 +58,7 @@ export const cards: Card[] = [
     quote: {
       text: '„Nu poți opri valurile, dar poți învăța să faci surf.”',
       author: 'Jon Kabat-Zinn',
-      source: 'Wherever You Go, There You Are (1994)',
+      source: 'Wherever You Go, There You Are (1994) (traducere liberă)',
     },
     firstStep: {
       approach: 'CBT · descărcare și prioritizare',
@@ -76,7 +77,7 @@ export const cards: Card[] = [
     quote: {
       text: '„Dorul de casă trăiește în fiecare dintre noi: locul sigur în care putem merge așa cum suntem, fără să fim întrebați.”',
       author: 'Maya Angelou',
-      source: 'All God’s Children Need Traveling Shoes (1986)',
+      source: 'All God’s Children Need Traveling Shoes (1986) (traducere liberă)',
     },
     firstStep: {
       approach: 'CBT · plăcere și conexiune',
@@ -116,7 +117,7 @@ export const cards: Card[] = [
     quote: {
       text: '„Fii răbdător cu tot ce e nerezolvat în inima ta și încearcă să iubești întrebările însele.”',
       author: 'Rainer Maria Rilke',
-      source: 'Scrisori către un tânăr poet (scrisoarea a IV-a, 1903)',
+      source: 'Scrisori către un tânăr poet (scrisoarea a IV-a, 1903) (traducere liberă)',
     },
     firstStep: {
       approach: 'CBT · activare comportamentală',
@@ -138,7 +139,7 @@ export const cards: Card[] = [
     quote: {
       text: '„Paradoxul curios este că atunci când mă accept exact așa cum sunt, abia atunci pot să mă schimb.”',
       author: 'Carl Rogers',
-      source: 'A deveni o persoană (On Becoming a Person, 1961)',
+      source: 'A deveni o persoană (On Becoming a Person, 1961) (traducere liberă)',
     },
     firstStep: {
       approach: 'CBT · verificarea gândului',
