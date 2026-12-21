@@ -1,11 +1,14 @@
 /**
  * „Pentru ce este eficientă CBT” (D9): adulți, copii și adolescenți, lucrul cu părinții — dovezi, nu promisiuni.
- * Portat din redesign v2 (sections/CbtEvidence.tsx), fără link-ul spre chestionar (etapa 3).
+ * Portat din redesign v2/v3 (sections/CbtEvidence.tsx), cu link-ul spre chestionar (v3, draft:chestionar:link-cbt).
  * O coloană: linie fină cu punct (ca la pași), titlu serif, denumirile ca etichete de hârtie și explicațiile
  * după „Vezi detalii” (`<details>` nativ: tastatură, fără JS).
  */
 import { ChevronDown, Info } from 'lucide-react';
 import { CBT_EVIDENCE, type CbtGroup } from '../../content/cbt';
+import { quizLinks } from '../../content/chestionar';
+import { ButtonLink } from './ButtonLink';
+import { Draft } from './Draft';
 import { Eyebrow } from './Eyebrow';
 import { revealDelay } from './reveal';
 import { Words } from './Words';
@@ -66,6 +69,13 @@ export function CbtEvidence() {
           <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
           <p className="text-lg leading-relaxed text-forest-soft">{CBT_EVIDENCE.footnote}</p>
         </div>
+        <Draft id="draft:chestionar:link-cbt">
+          <div data-reveal className="mt-8">
+            <ButtonLink href={quizLinks.cbt.to} variant="quiet" wrap>
+              {quizLinks.cbt.label}
+            </ButtonLink>
+          </div>
+        </Draft>
       </div>
     </section>
   );

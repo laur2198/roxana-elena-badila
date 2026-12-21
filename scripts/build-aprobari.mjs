@@ -80,7 +80,12 @@ for (const file of walk(DIST)) {
   while ((m = START.exec(html)) !== null) {
     const id = (m[1] ?? m[2]).trim();
     if (id.startsWith('config ')) continue; // câmpurile din config: secțiunea separată
-    const from = START.lastIndex;
+    // Forma Preact (<template data-pz>[[PROVIZORIU: id]]</template>): textul începe după </template>, nu în el.
+    let from = START.lastIndex;
+    if (m[2] !== undefined) {
+      const close = html.indexOf('</template>', from);
+      if (close >= 0) from = close + '</template>'.length;
+    }
     const ends = [`<!-- /provizoriu: ${id} -->`, `<template data-pz-end="${id}"></template>`];
     const endAt = Math.min(...ends.map((e) => { const i = html.indexOf(e, from); return i < 0 ? Infinity : i; }));
     let text;

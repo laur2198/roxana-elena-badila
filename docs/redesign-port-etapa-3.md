@@ -151,3 +151,73 @@ HTML-ul homepage-ului a crescut de la 15,6 la 19,7 KB gz:
 
 Metricile nu s-au mișcat, pentru că LCP-ul e dat de fonturi și de fotografie. Depășirea ferestrei TCP era deja acceptată
 (D33). Fără schimbare de decizie.
+
+## Pasul 6: `/chestionar/`
+
+Structura și textele: `Quiz.tsx`, `sections/quiz/*`, `quiz.ts` (v3), în `src/content/chestionar.ts`.
+
+- Fișierul e generat din `quiz.ts` prin transformare de text; `diff`-ul față de v3 are doar abaterile de mai jos.
+- Insula Preact (`QuizCard`, `client:load`) e în `src/components/site/quiz/`, doar pe `/chestionar/`.
+- Teaserul de pe homepage (după „Pentru cine lucrez”) și link-urile de pe `/servicii/` și din secțiunea CBT sunt statice
+  (0 JS).
+
+Abaterile de la v3, toate decise:
+
+- **D2.** Formularul nu are `action`. Până la hidratare, fieldset-ul și butonul sunt `disabled`, deci nici Enter nu poate
+  trimite nimic nativ. Cu JS dezactivat apare `<noscript>`, cu link spre `/contact/`; textul e nou: `draft:chestionar:fara-js`.
+  - Insula primește proiecții minime, construite în pagină: serviciile (`slug`, titlul scurt, textul cardului, formatul),
+    cartonașele (titlul și primul pas) și denumirile din `cbt.ts`.
+  - **De confirmat:** D2 spune „doar `{ slug, title }`”, dar rezultatul din v3 arată textul cardului și formatul primului
+    serviciu. Le-am adăugat pe acestea două, nimic altceva (aproximativ 0,5 KB gz în props). Dacă ții la litera D2,
+    rândurile de serviciu pierd textul și blocul „Format” pierde lista, adică se abate de la v3.
+- **D3.** Panoul de criză are doar „Sună la 112” și „Scrie-mi un mesaj”. Telefonul Roxanei nu apare nicăieri pe pagină
+  (testat: singurul `tel:` e 112).
+- **D4/D40.** Lista pentru copii primește „Are gânduri de a-și face rău sau vorbește despre asta”. Panoul `child` are
+  textul pentru adolescent, cu „Când copilul tău are gânduri…”.
+- Animația dintre pași (`quiz-step`) pornește doar după o alegere a vizitatorului, nu la încărcare și nu la hidratare.
+  Cu reduced motion e oprită.
+- D6: o singură fotografie, întreagă (2:3); v3 o decupa 3:4 cu `object-cover`.
+
+Markerele stau în pagină, în jurul insulei. Textele pașilor următori nu sunt în HTML-ul static, așa că fiecare marker le
+poartă ca notă invizibilă, din `chestionar.ts`:
+
+- `draft:chestionar:intro`, `:intrebari`, `:criza-adult`, `:criza-adolescent`, `:criza-copil`, `:rezultat`,
+  `:format-rezultat`, `:fara-js`;
+- `:teaser` (homepage), `:link-servicii`, `:link-cbt`.
+
+JSON-LD pe `/chestionar/`: doar `BreadcrumbList`, plus `WebSite` și `Person` globale (D17). Pagina e în sitemap și în
+`llms.txt` („nu pune un diagnostic; răspunsurile nu sunt trimise și nu sunt salvate”).
+
+`build-aprobari`: markerele emise din componentele Preact (forma `<template>`) lăsau `[[PROVIZORIU: …]]` în textul
+afișat. Erau 19 texte, unele din pașii 2–5; acum sunt 0.
+
+```
+✓ quiz-check (docs/redesign-etapa-3/quiz-check.cjs, 69 verificări, sub CSP-ul din dist/_headers, de 3 ori la rând):
+  HTML static cu fieldset și buton disabled, fără action/method; fără JS niciun control activ; noscript spre /contact/
+  după hidratare: 0 încălcări CSP, butonul activ; validare role=alert; săgeți, Space, Enter; focus pe titlul nou, aria-live
+  drumul complet (adult, 375 și 1440): URL, localStorage, sessionStorage și cookie-uri goale după fiecare pas
+  rezultatul: dovezile (Anxietate, Insomnie), serviciile, primul pas din „Nopți fără somn”, „nu pune un diagnostic”
+  după încărcare: nicio cerere care poate purta date (doar 2 fonturi Fraunces italic, statice, din /_astro/, fără query)
+  criza, pe toate cele 4 publicuri: panoul potrivit imediat, doar tel:112, „Înapoi”, iar „Continuă” cu opțiunea bifată
+    readuce panoul
+  copil + școală: dovada, nota de evaluare (CES) și formatul pentru copii · reduced motion: 0 s · axe 0 pe fiecare pas
+v3-text-check: /chestionar/ intro 7/7, prima întrebare 5/5 (meta description verificat în <head>) · teaser 4/4 ·
+               link-urile /servicii/ 2/2
+✓ page-check: /chestionar/, /, /servicii/ · ✓ deck-check · ✓ page-compare (18 pagini, /chestionar/ nouă)
+astro check: 0 erori · build-aprobari: 110 texte (85 drafturi, 8 fapte de confirmat, 17 mai vechi) pe 15 pagini
+Lighthouse /chestionar/: FCP 1278, LCP 2252, CLS 0, TBT 0 · /: 1654 / 2402 (neschimbat) · /servicii/: 905 / 1802 (neschimbat)
+```
+
+Mărimea insulei: **20,1 KB gz**, față de ținta de ~11 KB din D2.
+
+| Fișier | KB gz |
+| --- | --- |
+| Preact (`preact.module`) | 4,7 |
+| hooks | 1,2 |
+| renderer | 1,3 |
+| `QuizCard` (componentele, textele chestionarului, `preact/compat` pentru iconițele lucide-react) | 12,8 |
+
+TBT e 0. Ce ar câștiga cel mai mult: iconițele ca SVG locale, fără `preact/compat`, adică aproximativ 3–4 KB.
+
+HTML-ul `/chestionar/` are 15,5 KB gz, dintre care 2,6 KB sunt markerele cu textele chestionarului. Fără markere: 12,9 KB,
+sub fereastra TCP.

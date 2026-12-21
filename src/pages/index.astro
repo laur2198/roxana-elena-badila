@@ -1,7 +1,7 @@
 ---
 /**
- * Homepage (etapa 3, pasul 5). Conținutul și structura: redesign v3 (pages/Home.tsx), verbatim (D36). Teaserul
- * chestionarului intră la pasul 6, odată cu /chestionar/. Fără fotografie lângă scrisoare (D6).
+ * Homepage (etapa 3, pașii 5 și 6). Conținutul și structura: redesign v3 (pages/Home.tsx), verbatim (D36), cu teaserul
+ * chestionarului după „Pentru cine lucrez” (pasul 6). Fără fotografie lângă scrisoare (D6).
  *
  * Mărturiile: nimic de randat (REVIEWS e gol, iar check-config oprește build-ul fără `reviewsApproved`).
  * Componenta vine în etapa 3: titlul ei și nota de consimțământ din v2 sunt texte noi.
@@ -14,6 +14,7 @@ import Provizoriu from '../components/Provizoriu.astro';
 import Hero from '../components/site/home/Hero.astro';
 import Letter from '../components/site/home/Letter.astro';
 import Audience from '../components/site/home/Audience.astro';
+import QuizTeaser from '../components/site/home/QuizTeaser.astro';
 import CardDeck from '../components/site/home/CardDeck.astro';
 import HowWeWork from '../components/site/home/HowWeWork.astro';
 import Interview from '../components/site/home/Interview.astro';
@@ -40,6 +41,7 @@ const articles = (await getCollection('blog', ({ data }) => !data.draft))
   <Hero />
   <Letter />
   <Audience />
+  <QuizTeaser />
   <CardDeck />
   <HowWeWork />
   <Interview />

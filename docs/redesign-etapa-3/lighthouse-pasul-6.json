@@ -1,0 +1,38 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3; server local cu gzip. ref = valoarea din etapa 3 la pasul anterior (sau o pagină comparabilă, pentru pagina nouă).",
+ "pagini": {
+  "chestionar": {
+   "fcp": 1278,
+   "lcp": 2252,
+   "cls": 0,
+   "tbt": 0,
+   "html": 15872,
+   "js": 20864,
+   "ref": "despre (pagină interioară cu fotografie; pagină nouă)",
+   "refFcp": 1359,
+   "refLcp": 2106
+  },
+  "acasa": {
+   "fcp": 1654,
+   "lcp": 2402,
+   "cls": 0.002,
+   "tbt": 0,
+   "html": 20544,
+   "js": 915,
+   "ref": "acasa, pasul 5",
+   "refFcp": 1655,
+   "refLcp": 2404
+  },
+  "servicii": {
+   "fcp": 905,
+   "lcp": 1802,
+   "cls": 0.0,
+   "tbt": 0,
+   "html": 12584,
+   "js": 0,
+   "ref": "servicii, pasul 2",
+   "refFcp": 906,
+   "refLcp": 1803
+  }
+ }
+}

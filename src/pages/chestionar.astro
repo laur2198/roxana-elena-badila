@@ -1,0 +1,147 @@
+---
+/**
+ * /chestionar/ — „Vezi dacă terapia CBT este potrivită pentru tine” (etapa 3, pasul 6). Structura și textele: redesign v3
+ * (pages/Quiz.tsx, content/quiz.ts), verbatim (D36), din src/content/chestionar.ts. Tot textul e DRAFT.
+ *
+ * Insula (`QuizCard`, client:load) e singurul JS de pe site în afara scripturilor mici din layout. D2: primește doar
+ * proiecții minime (serviciile: slug, titlul scurt, textul cardului, formatul; cartonașele: titlul și primul pas;
+ * dovezile CBT: denumirile), nu obiectele întregi. Nu trimite și nu salvează nimic: test în
+ * docs/redesign-etapa-3/quiz-check.cjs.
+ *
+ * Markerele stau aici, în jurul insulei: textele pașilor următori nu sunt în HTML-ul static, așa că fiecare marker
+ * poartă textele lui (din chestionar.ts) ca notă invizibilă, pentru documentul de aprobare.
+ * D6: o singură fotografie, întreagă (2:3, fără decupare). JSON-LD: doar BreadcrumbList (D17).
+ */
+import Site from '../layouts/Site.astro';
+import Provizoriu from '../components/Provizoriu.astro';
+import Photo from '../components/site/Photo.astro';
+import { Breadcrumbs } from '../components/site/Breadcrumbs';
+import { PageIntro } from '../components/site/PageIntro';
+import { CrisisNotice } from '../components/site/CrisisNotice';
+import { ButtonLink } from '../components/site/ButtonLink';
+import { QuizCard } from '../components/site/quiz/QuizCard';
+import type { QuizData } from '../components/site/quiz/buildResult';
+import { Info, Lock } from 'lucide-react';
+import inPicioare from '../assets/photos/IMG_9807.jpg';
+import { CTA_LABEL, siteConfig } from '../site.config';
+import { SERVICII } from '../content/servicii';
+import { cards, cardsSection } from '../content/cartonase';
+import { CBT_EVIDENCE } from '../content/cbt';
+import {
+  QUIZ_PATH,
+  audienceQuestion,
+  durationQuestion,
+  formatQuestion,
+  impactQuestion,
+  problemOptions,
+  problemsTitle,
+  quizCrisis,
+  quizIntro,
+  quizMeta,
+  quizNoScript,
+  quizResult,
+  quizUi,
+  QUIZ_STEPS,
+} from '../content/chestionar';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [
+  { name: 'Acasă', path: '/' },
+  { name: quizIntro.breadcrumb, path: QUIZ_PATH.replace(/\/$/, '') },
+];
+const extraSchema = [breadcrumbSchema(crumbs)];
+
+// D2: doar ce arată rezultatul.
+const data: QuizData = {
+  services: SERVICII.map((s) => ({ slug: s.slug, title: s.shortName, text: s.cardText ?? null, format: s.format })),
+  cards: cards.map((c) => ({ id: c.id, title: c.title, firstStep: c.firstStep, safetyNote: c.safetyNote })),
+  cardsDisclaimer: cardsSection.disclaimer,
+  evidence: { groups: CBT_EVIDENCE.groups.map((g) => ({ title: g.title, lead: g.lead, items: g.items })), footnote: CBT_EVIDENCE.footnote },
+  ctaLabel: CTA_LABEL,
+};
+
+// Textele insulei, pentru documentul de aprobare (/dev/aprobari/). Același conținut ca în insulă, din chestionar.ts.
+const AUD_LABEL = Object.fromEntries(audienceQuestion.options.map((o) => [o.id, o.label])) as Record<string, string>;
+const choices = (opts: { label: string }[]) => opts.map((o) => o.label).join(' / ');
+const pz = {
+  intrebari: [
+    `${quizUi.progress(1, QUIZ_STEPS)}. ${audienceQuestion.title} ${choices(audienceQuestion.options)}.`,
+    ...Object.entries(problemOptions).map(([who, opts]) => `Pasul 2 (${AUD_LABEL[who]}): ${problemsTitle[who as keyof typeof problemsTitle]} ${quizUi.multiHint} ${choices(opts)}.`),
+    `Pasul 3: ${durationQuestion.title} ${choices(durationQuestion.options)}.`,
+    `Pasul 4: ${Object.values(impactQuestion.title).filter((t, i, a) => a.indexOf(t) === i).join(' / ')} ${choices(impactQuestion.options)}.`,
+    `Pasul 5: ${formatQuestion.title} ${choices(formatQuestion.options)}.`,
+    `Butoane și mesaje: ${quizUi.back} / ${quizUi.next} / ${quizUi.seeResult}. ${quizUi.requiredSingle} ${quizUi.requiredMulti}`,
+  ].join(' ¶ '),
+  criza: (v: keyof typeof quizCrisis & ('self' | 'teen' | 'child')) =>
+    [quizCrisis[v].title, ...quizCrisis[v].paragraphs, `[${quizCrisis.call.label}]`, quizCrisis.contactText, `[${quizCrisis.contactLink.label}]`, `[${quizCrisis.back}]`].join(' ¶ '),
+  rezultat: [
+    `${quizResult.eyebrow}: ${quizResult.title}`,
+    ...Object.entries(quizResult.intro).map(([who, t]) => `(${AUD_LABEL[who]}) ${t}`),
+    quizResult.unknown,
+    ...Object.values(quizResult.duration),
+    ...Object.values(quizResult.impact),
+    quizResult.notDiagnosis,
+    `${quizResult.chosenTitle} · ${quizResult.evidenceTitle}: ${quizResult.evidenceLead} … ${quizResult.evidenceNamesNote}`,
+    quizResult.noEvidence,
+    `[${quizResult.evidenceLink.label}]`,
+    `${quizResult.servicesTitle} · ${quizResult.evaluationTitle}: ${quizResult.evaluationFormat}`,
+    `${quizResult.firstStepTitle}: ${quizResult.firstStepFrom('…')}`,
+    quizResult.ctaText,
+    `[${quizResult.restart}]`,
+  ].join(' ¶ '),
+  format: Object.entries(quizResult.format)
+    .map(([group, notes]) => `(${group}) ${Object.values(notes).join(' / ')}`)
+    .join(' ¶ '),
+};
+const photoAlt = `${siteConfig.identity.name}, în picioare, zâmbind, într-o bluză roz și o fustă neagră`;
+---
+<Site fullTitle={quizMeta.title} description={quizMeta.description} canonicalPath={QUIZ_PATH} extraSchema={extraSchema}>
+  <Breadcrumbs items={crumbs} />
+  <Provizoriu id="draft:chestionar:intro" text={`Titlul și descrierea paginii (în Google și la distribuire): ${quizMeta.title} — ${quizMeta.description}`}>
+    <PageIntro id="quiz-title" eyebrow={quizIntro.eyebrow} title={quizIntro.title} lead={quizIntro.lead} asideClassName="hidden lg:block">
+      <ul class="mt-8 grid max-w-[62ch] gap-3 text-lg leading-relaxed text-forest-soft">
+        <li class="flex items-start gap-3">
+          <Lock aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <span><strong class="font-semibold text-forest">{quizIntro.privacy}</strong> {quizIntro.privacyDetail}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <span><strong class="font-semibold text-forest">{quizIntro.notDiagnosis}</strong> {quizIntro.notDiagnosisDetail}</span>
+        </li>
+      </ul>
+      <Fragment slot="aside">
+        <Photo
+          src={inPicioare}
+          alt={photoAlt}
+          sizes="16rem"
+          widths={[360, 540, 720]}
+          eager
+          arch="outline"
+          side="right"
+          class="mx-auto max-w-[16rem]"
+        />
+      </Fragment>
+    </PageIntro>
+  </Provizoriu>
+
+  <div class="shell pb-24 md:pb-32">
+    <div class="mx-auto max-w-4xl lg:mx-0">
+      <Provizoriu id="draft:chestionar:intrebari" text={pz.intrebari} />
+      <Provizoriu id="draft:chestionar:criza-adult" text={`Pentru adulți și părinți: ${pz.criza('self')}`} />
+      <Provizoriu id="draft:chestionar:criza-adolescent" text={`Pentru un adolescent: ${pz.criza('teen')}`} />
+      <Provizoriu id="draft:chestionar:criza-copil" text={`Pentru un copil (D4/D40): ${pz.criza('child')}`} />
+      <Provizoriu id="draft:chestionar:rezultat" text={pz.rezultat} />
+      <Provizoriu id="draft:chestionar:format-rezultat" text={`Nota de format din rezultat: ${pz.format}`} />
+      <QuizCard client:load data={data} />
+      <noscript>
+        <Provizoriu id="draft:chestionar:fara-js">
+          <div class="mt-6 flex items-start gap-3 rounded-card border border-sage/40 bg-cream-light p-5 text-lg leading-relaxed text-forest-soft">
+            <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+            <p>{quizNoScript.text} <ButtonLink href={quizNoScript.link.to} variant="quiet" wrap>{quizNoScript.link.label}</ButtonLink></p>
+          </div>
+        </Provizoriu>
+      </noscript>
+      <CrisisNotice className="mt-6" />
+    </div>
+  </div>
+</Site>

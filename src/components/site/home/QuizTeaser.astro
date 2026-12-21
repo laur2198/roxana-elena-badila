@@ -1,0 +1,59 @@
+---
+/**
+ * Invitația la chestionar, pe homepage, imediat după „Pentru cine lucrez” (etapa 3, pasul 6). Conținutul și structura:
+ * redesign v3 (sections/home/QuizTeaser.tsx, content/quiz.ts → quizTeaser), verbatim. Static (0 JS). DRAFT:
+ * draft:chestionar:teaser.
+ * Cartonașul din dreapta e prima întrebare, desenată (decorativ): link scos din ordinea tastaturii și ascuns cititoarelor
+ * de ecran; link-ul real e „Începe chestionarul”.
+ */
+import { Lock } from 'lucide-react';
+import Provizoriu from '../../Provizoriu.astro';
+import { Eyebrow } from '../Eyebrow';
+import { ButtonLink } from '../ButtonLink';
+import { audienceQuestion, QUIZ_STEPS, quizTeaser, quizUi } from '../../../content/chestionar';
+import { withBase } from '../../../lib/url';
+---
+<Provizoriu id="draft:chestionar:teaser">
+  <section aria-labelledby="quiz-teaser-title" class="shell mt-24 md:mt-32">
+    <div data-reveal class="relative overflow-hidden rounded-[1.5rem] bg-blush-50 px-6 py-14 sm:px-12 md:rounded-tl-[10rem] md:px-16 md:py-20">
+      <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-6 lg:pl-6">
+          <Eyebrow>{quizTeaser.eyebrow}</Eyebrow>
+          <h2 id="quiz-teaser-title" class="mt-6 max-w-[18ch] text-display-lg">{quizTeaser.title}</h2>
+          <p class="body-copy mt-6">{quizTeaser.text}</p>
+          <p class="mt-5 flex items-start gap-3 text-lg leading-relaxed text-forest-soft">
+            <Lock aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+            {quizTeaser.privacy}
+          </p>
+          <div class="mt-9">
+            <ButtonLink href={quizTeaser.cta.to} variant="quiet" wrap>{quizTeaser.cta.label}</ButtonLink>
+          </div>
+        </div>
+        <div class="lg:col-span-5 lg:col-start-8">
+          <a href={withBase(quizTeaser.cta.to)} tabindex="-1" aria-hidden="true" class="group relative mx-auto block w-full max-w-md">
+            <span class="absolute inset-0 translate-x-3 translate-y-3 rotate-[3deg] rounded-card border border-forest/10 bg-sage-light"></span>
+            <span class="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-[1.5deg] rounded-card border border-forest/10 bg-cream"></span>
+            <span class="relative block overflow-hidden rounded-card rounded-tr-[3rem] border border-sage/30 bg-cream-light p-6 shadow-paper transition-all duration-300 ease-calm group-hover:-translate-y-1.5 group-hover:shadow-lift sm:p-8">
+              <span class="absolute inset-x-0 top-0 h-2 bg-blush"></span>
+              <span class="flex items-start justify-between gap-4">
+                <span class="text-sm font-semibold uppercase tracking-[0.08em] text-forest-muted">{quizUi.progress(1, QUIZ_STEPS)}</span>
+                <span class="font-display text-4xl italic leading-none text-accent">{quizTeaser.previewNumber}</span>
+              </span>
+              <span class="mt-4 block font-display text-2xl leading-snug text-forest">{audienceQuestion.title}</span>
+              <span class="mt-5 grid gap-2">
+                {audienceQuestion.options.map((o, i) => (
+                  <span class:list={['flex items-center gap-3 rounded-xl border px-4 py-2.5 text-base leading-snug text-forest', i === 0 ? 'border-fuchsia-deep bg-blush' : 'border-sage/50 bg-cream-light']}>
+                    <span class:list={['grid h-4 w-4 shrink-0 place-items-center rounded-full border-2', i === 0 ? 'border-fuchsia-deep' : 'border-sage-deep']}>
+                      {i === 0 && <span class="h-2 w-2 rounded-full bg-fuchsia-deep"></span>}
+                    </span>
+                    {o.label}
+                  </span>
+                ))}
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Provizoriu>

@@ -3,6 +3,7 @@ import { siteConfig, isLive, PROVISIONAL } from '../site.config';
 import { SERVICES, ONLINE_PAGE } from '../consts';
 import { absoluteUrl } from '../lib/url';
 import { phone } from '../lib/phone';
+import { QUIZ_PATH } from '../content/chestionar';
 
 /**
  * llms.txt generat — rezumat structurat pentru modelele de limbaj (GEO/AEO).
@@ -59,6 +60,7 @@ dezvoltării și evaluarea cognitivă).
 - Despre mine: ${abs('/despre')}
 - Servicii: ${abs('/servicii')}
 - ${ONLINE_PAGE.label}: ${abs(ONLINE_PAGE.path)}
+- Chestionar „Vezi dacă terapia CBT este potrivită pentru tine”: ${abs(QUIZ_PATH)} (cinci întrebări; nu pune un diagnostic; răspunsurile nu sunt trimise și nu sunt salvate)
 - Blog: ${abs('/blog')}
 - Contact: ${abs('/contact')}
 

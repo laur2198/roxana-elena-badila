@@ -4,7 +4,7 @@
  * servicesIndex și cardurile), verbatim (D36). Fotografia `IMG_9806` (D20, doar de la lg, ca în v3, `lazy`).
  * Cardurile: cele 6 servicii cu `onOverview`, cu formatul fiecăruia (D22 retras, D36). Textele cardurilor care nu sunt
  * ale Roxanei (din „Pentru cine lucrez”) sunt drafturi, cu markerul lor. Secțiunea CBT = D9, `draft:cbt:sectiune`.
- * Link-ul spre chestionar intră odată cu /chestionar/ (pasul 6); mărturiile rămân ascunse (D10); tarifele, ascunse (Î6).
+ * Link-ul spre chestionar (pasul 6): `draft:chestionar:link-servicii`; mărturiile rămân ascunse (D10); tarifele, ascunse (Î6).
  */
 import { ArrowRight, Baby, ClipboardList, HeartHandshake, MessagesSquare, Sprout, UsersRound } from 'lucide-react';
 import Site from '../../layouts/Site.astro';
@@ -15,6 +15,8 @@ import { PageIntro } from '../../components/site/PageIntro';
 import { ServiceFormat } from '../../components/site/ServiceFormat';
 import { CbtEvidence } from '../../components/site/CbtEvidence';
 import { CtaBlock } from '../../components/site/CtaBlock';
+import { ButtonLink } from '../../components/site/ButtonLink';
+import { quizLinks } from '../../content/chestionar';
 import { Words } from '../../components/site/Words';
 import { revealDelay } from '../../components/site/reveal';
 import { SERVICII, servicesIndex, servicesMeta } from '../../content/servicii';
@@ -81,6 +83,11 @@ const cards = SERVICII.filter((s) => s.onOverview);
       );
     })}
   </ul>
+  <Provizoriu id="draft:chestionar:link-servicii">
+    <div class="shell mt-10 flex flex-wrap items-center gap-x-10 gap-y-3">
+      <ButtonLink href={quizLinks.services.to} variant="quiet" wrap>{quizLinks.services.label}</ButtonLink>
+    </div>
+  </Provizoriu>
 
   <Provizoriu id="draft:cbt:sectiune"><CbtEvidence /></Provizoriu>
 

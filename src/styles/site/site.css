@@ -2,7 +2,7 @@
    SISTEMUL DE STILURI AL SITE-ULUI (redesign), portat din redesign-rox/src/index.css (v2).
    Importat de src/layouts/Site.astro. Procesat de Tailwind prin postcss.config.cjs.
 
-   Nu conține încă chestionarul (etapa 3). Nu încarcă nimic extern (fără Google Fonts).
+   Include chestionarul (/chestionar/, etapa 3). Nu încarcă nimic extern (fără Google Fonts).
    ================================================================= */
 /* Fonturile și tokenurile intră prin @import: un singur fișier CSS pe pagină. */
 @import './fonts.css';
@@ -371,6 +371,22 @@ html.js [data-reveal='pending'] {
   transform: none;
   transition: opacity 900ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* ── Chestionarul (/chestionar/): pasul nou intră o dată, după alegerea vizitatorului (niciodată la încărcare);
+   cu reduced motion, oprit de regula de mai jos. Din redesign v3 (index.css). */
+.quiz-step {
+  animation: quiz-step-in 450ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes quiz-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
