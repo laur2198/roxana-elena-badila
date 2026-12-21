@@ -14,6 +14,9 @@ const blog = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: z.string().optional(),
       draft: z.boolean().default(false),
+      /** Sursele articolului (D38: obligatorii la lansare). Goală = secțiunea „Surse” nu apare, iar pagina emite
+       *  `blocker:articol-surse:<slug>` (producția rămâne oprită). */
+      sources: z.array(z.string()).default([]),
       faq: z
         .array(
           z.object({

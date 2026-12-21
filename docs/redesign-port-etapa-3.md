@@ -265,3 +265,91 @@ Build de test (copie în /tmp, cu 7 prețuri completate, plus pachetul):
   JSON-LD /tarife/: BreadcrumbList + WebSite/Person globale; fără IBAN sau alt cont
 astro check: 0 erori
 ```
+
+## Pasul 8: documentul de aprobare și verificările finale
+
+**D38 pe paginile rămase.** Planul (§2.9) le lăsa neschimbate; D38, decis după plan, le cuprinde.
+
+- **Articolele:** secțiunea „Surse” apare doar cu surse reale (`sources` în frontmatter, gol implicit), ca în v3. Până
+  atunci fiecare articol emite `blocker:articol-surse:<slug>`; înlocuiește `[[SURSE: …]]`.
+- **`/confidentialitate/`:** sediul (config: `registeredAddress: ''`) și politica apar „De completat”, ca în v3, cu
+  `blocker:confidentialitate-sediu` și `blocker:confidentialitate-politica`. Înlocuiesc `[[sediu]]`,
+  `[[politica-confidentialitate]]` și markerul vechi `confidentialitate.politica`.
+  - `docs/prelansare.md` e actualizat.
+- **404:** titlul ca în v3, „Pagina nu a fost găsită · Roxana Elena Bădilă”, fără „(404)”.
+- Textele articolelor, ale paginii `/blog/` și ale `/confidentialitate/` sunt identice cu v3 (34/34, 30/30, 30/30, 3/3,
+  25/25).
+
+**D39, markerele vechi.** Cele trei secțiuni de urgență din articole și `legal.entityName` încadrează acum textul.
+
+- Înainte, documentul de aprobare arăta pentru ele textul greșit (blocul următor): „1BV18269” la denumirea juridică,
+  „Surse” la urgența din articolul despre psiholog/psihiatru, `[[politica-confidentialitate]]` la politică.
+- În articolul „Diferența dintre psiholog…” markerul stătea la finalul fișierului, fără text după el. Acum e pe
+  rândul de urgență din listă („Într-o situație de urgență…”, același text ca în v3). Rândul e scris în HTML (`<strong>`),
+  pentru că un comentariu la începutul rândului îl transformă, în Markdown, în bloc HTML.
+- `home.cartonase.foto-alt` poartă textul alternativ, ca notă.
+
+**Garda „cabinet”** (`check-placeholders.mjs`) permite denumirea juridică exactă și în `dist/dev/aprobari/index.html`.
+Pagina aceea există doar în afara producției, are noindex și nu e în sitemap; acolo Roxana trebuie să vadă denumirea ca
+s-o confirme. Orice alt „cabinet” pică în continuare, inclusiv acolo.
+
+**`build-aprobari`:** elementele decorative (`aria-hidden`) nu mai intră în textul de aprobat (ex. cartonașul desenat din
+teaser).
+
+### Verificările finale (toate paginile)
+
+```
+build normal: exit 0 · PRODUCTION_BUILD=1: exit 1 (171 găsiri, 118 distincte: markerele, „De completat” ×2 pe
+              /confidentialitate/, „de înlocuit” ×2 din ID-ul markerului semnăturii)
+✓ page-check: 18 pagini (17 + 404), 320/375/1440 px, cu și fără JS: fără conținut ascuns, fără overflow,
+  fără cuvinte rupte, axe 0
+✓ page-compare față de finalul etapei 2: 18 pagini; diferențele = exact cele din permise.json
+✓ quiz-check (69) · ✓ deck-check · astro check: 0 erori, 0 avertismente
+JSON-LD pe toate paginile: 0 address/geo/PostalAddress/GeoCoordinates/openingHours/hasMap/LocalBusiness/Psychologist/
+  Place/City/Offer; „Profesor Consilier” în 0; Service pe toate cele 7 pagini de serviciu.
+  `Person.memberOf` (COPSI) e cel dinainte, neschimbat față de etapa 2 (sursa: docs/prelansare.md).
+v3-text-check: toate paginile portate verbatim (pașii 2–6; articolele, /blog/, /confidentialitate/, 404 la pasul 8)
+```
+
+Lighthouse mobil, mediana din 3, toate paginile (`docs/redesign-etapa-3/lighthouse-final.json`):
+
+| Pagina | FCP | LCP | HTML gz | JS gz | Etapa 2 (FCP / LCP) |
+| --- | --- | --- | --- | --- | --- |
+| `/` | 1654 | 2402 | 20,5 KB | 0,9 KB | 1656 / 2404 |
+| `/despre/` | 1354 | 2103 | 10,5 KB | — | 1355 / 2103 |
+| `/chestionar/` (nouă) | 1279 | 2252 | 15,9 KB | 20,9 KB | — |
+| `/servicii/` | 908 | 1805 | 12,6 KB | — | 905 / 1803 |
+| paginile de serviciu (7) | 904–907 | 1803–1955 | 9,7–13,0 KB | — | 906–908 / 1954–1955 |
+| `/contact/`, `/blog/`, articolele, 404 | 903–904 | 1801–1803 | 7,1–10,6 KB | — | 904–905 / 1803–1804 |
+| `/confidentialitate/` | 903 | 1802 | 8,5 KB | — | 906 / 1654 |
+
+CLS ≤ 0,002 și TBT 0 peste tot. LCP-ul `/confidentialitate/` (1802) e la nivelul celorlalte pagini de text; cifra de
+1654 din etapa 2 era sub ele.
+
+### Documentul de aprobare
+
+**https://design-redesign-port.roxana-elena-badila.pages.dev/dev/aprobari/** (și versionat: `docs/aprobari-roxana.md`,
+`npm run aprobari`): **114 texte pe 15 pagini**.
+
+- **85 drafturi.**
+- **13 fapte de confirmat (blocaje):**
+  - `blocker:contact-email`;
+  - `blocker:confidentialitate-sediu`, `-politica`;
+  - `blocker:articol-surse:` ×3;
+  - `blocker:citat-verificat:` ×5;
+  - `blocker:evaluare-contrasemnatura`;
+  - `blocker:credentiala-consilier-scolar`.
+- **16 texte mai vechi, încă neconfirmate (D39).**
+- Câmpurile provizorii din config (`PROVISIONAL`), separat.
+- Textele de pe `/tarife/` intră în document odată cu pagina, adică după completarea prețurilor:
+  `draft:tarife:*` ×6 și `blocker:tarife:plata`, testate în pasul 7.
+
+### De confirmat de tine (nu le-am decis eu)
+
+1. **D2, proiecțiile din chestionar** (pasul 6): insula primește, pe lângă `{ slug, title }`, textul cardului și
+   formatul fiecărui serviciu, pentru că rezultatul din v3 le arată.
+2. **Garda „cabinet”** permite denumirea juridică exactă în documentul de aprobare de pe preview (mai sus).
+3. **Mărimea insulei** chestionarului: 20,1 KB gz, față de ținta de ~11 KB din D2. TBT e 0. Iconițele SVG locale, fără
+   `preact/compat`, ar câștiga ~3–4 KB.
+4. **Textul nou** `draft:chestionar:fara-js` (nota fără JavaScript; nu există în v3) și formatul „60 EUR sau 50 GBP” de pe
+   `/tarife/` (Î6: GBP apare doar dacă e completat; v3 nu are GBP).

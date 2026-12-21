@@ -70,10 +70,10 @@
   },
   "axe 1440": []
  },
- "/servicii/": {
+ "/blog/": {
   "fara-js 320": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
     "opacity": 1
    },
    "hidden": 0,
@@ -84,7 +84,7 @@
   },
   "fara-js 375": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
     "opacity": 1
    },
    "hidden": 0,
@@ -93,10 +93,10 @@
    "overflowX": 0,
    "broken": []
   },
-  "înălțime fără JS 375": 8750,
+  "înălțime fără JS 375": 4288,
   "fara-js 1440": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
     "opacity": 1
    },
    "hidden": 0,
@@ -107,7 +107,7 @@
   },
   "js 320": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
     "opacity": 1
    },
    "hidden": 0,
@@ -118,7 +118,7 @@
   },
   "js 375": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
     "opacity": 1
    },
    "hidden": 0,
@@ -130,7 +130,220 @@
   "axe 375": [],
   "js 1440": {
    "h1": {
-    "text": "Cum te pot ajuta",
+    "text": "Resurse despre sănătatea ta emoțională",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/blog/atac-de-panica-ce-sa-faci/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7662,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Atac de panică: ce să faci în primele minute",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/blog/ce-este-terapia-cognitiv-comportamentala/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7885,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7643,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
     "opacity": 1
    },
    "hidden": 0,
@@ -202,6 +415,858 @@
   "js 1440": {
    "h1": {
     "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/confidentialitate/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 4904,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Confidențialitate și date de identificare",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/contact/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 6614,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Programările se deschid în curând",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/despre/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 8326,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Roxana Bădilă — de ce am ales meseria de psiholog",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 8750,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/consiliere-parinti/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7579,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Consiliere pentru părinți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/consiliere-psihologica/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 6972,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Consiliere psihologică pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/dezvoltare-personala/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7230,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Dezvoltare personală și grupuri",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/evaluare-psihologica/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 9934,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Evaluare psihologică — copii și adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/psihoterapie-copii-adolescenti/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7737,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Psihoterapie pentru copii și adolescenți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/psihoterapie-individuala/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 7806,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Psihoterapie individuală pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/servicii/sedinte-online/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 6964,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Ședințe de psihoterapie online pentru adulți",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/404.html": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 2887,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Pagina nu a fost găsită",
     "opacity": 1
    },
    "hidden": 0,

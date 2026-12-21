@@ -102,7 +102,7 @@ conversație; nu le-am putut verifica direct, pentru că `copsi.ro` nu e accesib
 | `entityName` | „Cabinet individual de psihologie Bădilă Roxana-Elena”. **Provizoriu**: denumirea exactă o confirmă Roxana. |
 | `rupNumber` | `1BV18269` |
 | `fiscalCode` | `[[CIF]]` |
-| `registeredAddress` | `[[sediu]]`. Nu l-am completat din registru: poate fi domiciliul, decide Roxana. |
+| `registeredAddress` | gol (etapa 3, D38): pe pagină apare „De completat”, cu `blocker:confidentialitate-sediu`. Nu l-am completat din registru: poate fi domiciliul, decide Roxana. |
 
 ### Pagina nouă `/confidentialitate`
 
@@ -113,7 +113,7 @@ Nu exista nicio pagină legală. Secțiunea **„Date de identificare”**, dup�
 | Denumire | „Cabinet individual de psihologie Bădilă Roxana-Elena” (provizoriu) | `legal.entityName` |
 | Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică | 1BV18269 | `legal.rupNumber` |
 | Cod de identificare fiscală | `[[CIF]]` | `legal.fiscalCode` |
-| Sediu înregistrat | `[[sediu]]` | `legal.registeredAddress` |
+| Sediu înregistrat | gol → „De completat” + `blocker:confidentialitate-sediu` | `legal.registeredAddress` |
 | Titular | Roxana Elena Bădilă | `identity.name` |
 | Titlu profesional | „Psiholog clinician practicant în supervizare · Psihoterapeut cognitiv-comportamental practicant în supervizare” | `identity.credentialLine` (provizoriu) |
 | Statul în care a fost acordat | România | — |
@@ -125,8 +125,8 @@ Sub tabel: „Ședințele au loc exclusiv online. Sediul înregistrat este o men
 în care se primesc clienți.”
 
 **Secțiunea „Politica de confidențialitate” (runda 2):** am scos fraza mea. Secțiunea conține acum
-doar placeholder-ul **`[[politica-confidentialitate]]`**, vizibil pe preview, care oprește build-ul
-de producție, plus un `<Provizoriu>`. Nu am redactat nimic din politică. Inventarul de la care
+doar eticheta **„De completat”** (etapa 3, D38, ca în v3), cu `blocker:confidentialitate-politica`, care oprește build-ul
+de producție. Nu am redactat nimic din politică. Inventarul de la care
 pornește politica: §5.
 
 **Acces:** pagina e în sitemap. Footer-ul are pe toate paginile link-ul „Confidențialitate și date
@@ -177,8 +177,8 @@ altundeva, nici în JSON-LD.”
   `/cabinet/gi`, blocant mereu.
 - **O singură excepție:** șirul exact `legal.entityName`, citit din config, doar în
   `dist/confidentialitate/index.html`.
-- `[[CIF]]` și `[[sediu]]` sunt placeholdere obișnuite, deci blochează build-ul de producție.
-- **Runda 2, sediul:** când `legal.registeredAddress` nu mai e placeholder, garda adaugă singură o
+- `[[CIF]]` e un placeholder obișnuit; sediul gol apare ca „De completat” cu `blocker:confidentialitate-sediu` (D38). Ambele blochează build-ul de producție.
+- **Runda 2, sediul:** când `legal.registeredAddress` e completat, garda adaugă singură o
   regulă pentru șirul exact al adresei, permisă doar pe `/confidentialitate/`. Așa aplică excepția
   din CLAUDE.md și pentru adresă, nu doar pentru denumire.
 
@@ -188,7 +188,7 @@ altundeva, nici în JSON-LD.”
 | --- | --- |
 | aceeași denumire pusă pe `/despre` | pică: `dist/despre/index.html … găsit: Cabinet` |
 | alt „cabinet” pe pagina legală („al cabinetului”) | pică: `dist/confidentialitate/index.html … găsit: cabinet` |
-| `PRODUCTION_BUILD=1` | pică, între altele, pe `[[CIF]]` și `[[sediu]]` |
+| `PRODUCTION_BUILD=1` | pică, între altele, pe `[[CIF]]`, pe „De completat” și pe `blocker:confidentialitate-sediu` / `-politica` |
 | „Nu există cabinet fizic.” în `llms.txt` (prins la primul build) | pică; reformulat |
 | (runda 2) sediu completat temporar cu „Str. Exemplu nr. 1, Brașov”, pus și pe `/despre` | pică doar pe `/despre` (motiv: „sediul înregistrat apare doar în «Date de identificare»”); pe `/confidentialitate` trece |
 
@@ -331,8 +331,8 @@ pozițiile sunt identice cu referința. Nu am schimbat-o.
 - 5 `[[LINK cartonaș]]`;
 - `[[URL CALENDAR]]`;
 - `[[CIF]]`;
-- `[[sediu]]`;
-- `[[politica-confidentialitate]]`.
+- sediul (`blocker:confidentialitate-sediu`, „De completat”);
+- politica de confidențialitate (`blocker:confidentialitate-politica`, „De completat”).
 
 `[[link-cod-deontologic]]` a dispărut în runda 3. Față de 53, diferența vine din placeholderele
 legale și din marcajele provizorii noi: `/despre`, `/confidentialitate`, `llms.txt` și pagina

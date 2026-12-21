@@ -51,3 +51,5 @@ Cele mai multe atacuri de panică trec singure, în câteva minute. Sunt însă 
 - gânduri de a-ți face rău.
 
 Prima dată când apar simptome fizice intense, ele se verifică medical. Nu presupune că e un atac de panică până când un medic nu a exclus alte cauze.
+
+<!-- /provizoriu: blog.atac-de-panica.cand-e-urgenta (text nou, de validat de Roxana) -->

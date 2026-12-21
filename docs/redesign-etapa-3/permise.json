@@ -52,5 +52,34 @@
   ],
   "/despre/": {
     "replaced": "conținut v3 (pasul 3)"
+  },
+  "/blog/atac-de-panica-ce-sa-faci/": {
+    "main": [
+      "-Surse [[SURSE: articol atac-de-panica-ce-sa-faci]]"
+    ]
+  },
+  "/blog/ce-este-terapia-cognitiv-comportamentala/": {
+    "main": [
+      "-Surse [[SURSE: articol ce-este-terapia-cognitiv-comportamentala]]"
+    ]
+  },
+  "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+    "main": [
+      "-Surse [[SURSE: articol diferenta-psiholog-psihoterapeut-psihiatru]]"
+    ]
+  },
+  "/confidentialitate/": {
+    "main": [
+      "-[[sediu]]",
+      "+De completat",
+      "-[[politica-confidentialitate]]"
+    ]
+  },
+  "/404.html": {
+    "meta": {
+      "title": "Pagina nu a fost găsită · Roxana Elena Bădilă",
+      "og:title": "Pagina nu a fost găsită · Roxana Elena Bădilă",
+      "twitter:title": "Pagina nu a fost găsită · Roxana Elena Bădilă"
+    }
   }
 }

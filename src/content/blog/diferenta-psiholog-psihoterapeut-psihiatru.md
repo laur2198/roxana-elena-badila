@@ -35,10 +35,8 @@ Psihiatrul este **medic** specializat în psihiatrie. Poate pune diagnostice med
 - **Pentru dificultăți emoționale, stres, anxietate, momente dificile de viață:** un psiholog sau psihoterapeut este de regulă un bun prim pas.
 - **Pentru un proces de schimbare în profunzime:** un psihoterapeut, prin ședințe regulate.
 - **Când suspectezi o problemă care necesită medicație sau un diagnostic medical:** un psihiatru.
-- **Într-o situație de urgență** (gânduri de a-ți face rău, un pericol imediat pentru tine sau pentru altcineva): sună la **112**, fără să aștepți o programare.
+- <!-- [[PROVIZORIU: blog.diferenta.urgenta (text nou, de validat de Roxana)]] --><strong>Într-o situație de urgență</strong> (gânduri de a-ți face rău, un pericol imediat pentru tine sau pentru altcineva): sună la <strong>112</strong>, fără să aștepți o programare.<!-- /provizoriu: blog.diferenta.urgenta (text nou, de validat de Roxana) -->
 
 De multe ori, cele trei roluri lucrează împreună. De exemplu, o persoană poate urma psihoterapie cu un psihoterapeut și, în paralel, un tratament prescris de psihiatru. Important este ca specialistul la care apelezi să fie acreditat și să te simți în siguranță în relația cu el.
 
 Dacă nu ești sigur ce ți se potrivește, un specialist acreditat te poate ajuta să clarifici de ce tip de sprijin ai nevoie.
-
-<!-- [[PROVIZORIU: blog.diferenta.urgenta (text nou, de validat de Roxana)]] -->

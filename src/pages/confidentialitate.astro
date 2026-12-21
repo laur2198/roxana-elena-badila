@@ -6,12 +6,14 @@
  * garda (check-placeholders.mjs) permite „cabinet” doar ca acest șir exact, doar aici.
  * Fără JSON-LD pentru entitate.
  *
- * Designul: redesign v2 (pages/Privacy.tsx): cuprins lateral pe desktop, lista de definiții, nota
- * într-o casetă. Textele: cele de dinainte (D21). Politica: placeholder-ul [[politica-confidentialitate]],
- * care blochează producția până o redactează titularul.
+ * Designul: redesign v2/v3 (pages/Privacy.tsx): cuprins lateral pe desktop, lista de definiții, nota
+ * într-o casetă. Textele: aceleași ca în v3 (verificat, etapa 3). D38: sediul și politica, cât lipsesc, apar ca în v3
+ * („De completat”), cu `blocker:confidentialitate-sediu` / `-politica`, care opresc producția.
  */
 import Site from '../layouts/Site.astro';
 import Provizoriu from '../components/Provizoriu.astro';
+import { PendingTag } from '../components/site/PendingTag';
+import { BLOCKERS } from '../content/aprobari';
 import { Breadcrumbs } from '../components/site/Breadcrumbs';
 import { Eyebrow } from '../components/site/Eyebrow';
 import { siteConfig } from '../site.config';
@@ -23,6 +25,8 @@ const crumbs = [
   { name: 'Confidențialitate', path: '/confidentialitate' },
 ];
 const { legal, professional, identity } = siteConfig;
+/** Eticheta pentru valorile încă nedate (v3, content/privacy.ts → pendingValueLabel). */
+const PENDING = 'De completat';
 const sections = [
   { id: 'date-de-identificare', title: 'Date de identificare' },
   { id: 'politica', title: 'Politica de confidențialitate' },
@@ -57,10 +61,12 @@ const dd = 'text-lg leading-relaxed text-forest-soft md:col-span-7 [&_a]:text-ac
         <h2 id="date-de-identificare" class="text-display-md">Date de identificare</h2>
         <p class="body-copy mt-5">Furnizorul serviciilor descrise pe acest site și operatorul datelor personale transmise prin el:</p>
         <dl class="mt-10 border-t border-sage/40">
-          <div class={row}><dt class={dt}>Denumire</dt><dd class={dd}><Provizoriu id="legal.entityName (denumirea exactă o confirmă Roxana)" />{legal.entityName}</dd></div>
+          <div class={row}><dt class={dt}>Denumire</dt><dd class={dd}><Provizoriu id="legal.entityName (denumirea exactă o confirmă Roxana)">{legal.entityName}</Provizoriu></dd></div>
           <div class={row}><dt class={dt}>Număr în Registrul Unic al Psihologilor cu Drept de Liberă Practică</dt><dd class={dd}>{legal.rupNumber}</dd></div>
           <div class={row}><dt class={dt}>Cod de identificare fiscală</dt><dd class={dd}>{legal.fiscalCode}</dd></div>
-          <div class={row}><dt class={dt}>Sediu înregistrat</dt><dd class={dd}>{legal.registeredAddress}</dd></div>
+          <div class={row}><dt class={dt}>Sediu înregistrat</dt><dd class={dd}>{legal.registeredAddress || (
+            <Provizoriu id="blocker:confidentialitate-sediu" text={BLOCKERS['blocker:confidentialitate-sediu']}><PendingTag label={PENDING} /></Provizoriu>
+          )}</dd></div>
           <div class={row}><dt class={dt}>Titular</dt><dd class={dd}>{identity.name}</dd></div>
           <div class={row}><dt class={dt}>Titlu profesional</dt><dd class={dd}>{identity.credentialLine}</dd></div>
           <div class={row}><dt class={dt}>Statul în care a fost acordat</dt><dd class={dd}>România</dd></div>
@@ -80,8 +86,10 @@ const dd = 'text-lg leading-relaxed text-forest-soft md:col-span-7 [&_a]:text-ac
         </p>
 
         <h2 id="politica" class="mt-20 text-display-md">Politica de confidențialitate</h2>
-        <Provizoriu id="confidentialitate.politica (o redactează titularul; inventar: docs/prelansare.md, „Inventarul datelor colectate”)" />
-        <p class="body-copy mt-6">[[politica-confidentialitate]]</p>
+        {/* D38: ca în v3, „De completat” până există textul politicii; blocajul oprește producția. */}
+        <Provizoriu id="blocker:confidentialitate-politica" text={BLOCKERS['blocker:confidentialitate-politica']}>
+          <p class="mt-6"><PendingTag label={PENDING} size="lg" /></p>
+        </Provizoriu>
       </div>
     </div>
   </section>

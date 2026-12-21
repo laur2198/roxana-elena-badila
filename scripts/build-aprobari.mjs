@@ -46,8 +46,30 @@ function walk(dir, out = []) {
 
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
 const BLOCK = /<\/?(?:p|h[1-6]|li|ul|ol|dt|dd|dl|div|section|article|figure|figcaption|blockquote|summary|details|br|tr|td|th)\b[^>]*>/gi;
+/** Scoate elementele decorative (`aria-hidden="true"`) cu tot conținutul lor, inclusiv elementele imbricate. */
+function stripHidden(html) {
+  const open = /<([a-z][a-z0-9-]*)\b[^>]*\saria-hidden="true"[^>]*>/gi;
+  let out = html;
+  for (let m = open.exec(out); m; m = open.exec(out)) {
+    const tag = m[1].toLowerCase();
+    if (m[0].endsWith('/>')) { out = out.slice(0, m.index) + out.slice(m.index + m[0].length); open.lastIndex = m.index; continue; }
+    const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
+    re.lastIndex = m.index + m[0].length;
+    let depth = 1, end = -1;
+    for (let t = re.exec(out); t; t = re.exec(out)) {
+      depth += t[1] ? -1 : 1;
+      if (depth === 0) { end = t.index + t[0].length; break; }
+    }
+    if (end < 0) break;
+    // Fără spațiu în loc: elementele decorative stau de obicei lipite de text (sublinierea din H1).
+    out = out.slice(0, m.index) + out.slice(end);
+    open.lastIndex = m.index;
+  }
+  return out;
+}
+
 function textOf(html) {
-  return html
+  return stripHidden(html)
     .replace(/<template[\s\S]*?<\/template>/gi, ' ')
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')

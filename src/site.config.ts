@@ -229,7 +229,9 @@ export const siteConfig = {
     entityName: 'Cabinet individual de psihologie Bădilă Roxana-Elena',
     rupNumber: '1BV18269',
     fiscalCode: '54705159',
-    registeredAddress: '[[sediu]]',
+    // OBLIGATORIU la lansare (D38). Gol = „De completat” pe /confidentialitate/ + blocker:confidentialitate-sediu
+    // (producția rămâne oprită). Apare doar acolo (regula 1; garda din check-placeholders).
+    registeredAddress: '',
   },
 
   // Prețurile sunt informație publică (regula 3): rămân aici. Coordonatele de plată NU (niciodată în repo).

@@ -23,15 +23,16 @@ import { cards, cardsSection } from '../../../content/cartonase';
 // Fața fiecărui cartonaș: crem, roz pal, salvie deschis, pe rând (ca în v3). Clase literale, pentru Tailwind.
 const TABS = ['bg-cream-light', 'bg-blush', 'bg-sage-light', 'bg-cream-light', 'bg-blush'];
 const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
+const fotoAlt = `${siteConfig.identity.name}, așezată pe un scăunel de lemn, cu un caiet roz în mâini`;
 ---
 <section aria-labelledby="cards-title" class="relative py-24 md:py-32" data-deck>
   <div class="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
     <div data-reveal class="order-2 lg:order-1 lg:col-span-4">
       <div class="mx-auto max-w-sm lg:sticky lg:top-28">
-        <Provizoriu id="home.cartonase.foto-alt">
+        <Provizoriu id="home.cartonase.foto-alt" text={`Textul alternativ al fotografiei: ${fotoAlt}`}>
         <Photo
           src={foto}
-          alt={`${siteConfig.identity.name}, așezată pe un scăunel de lemn, cu un caiet roz în mâini`}
+          alt={fotoAlt}
           sizes="(min-width: 1024px) 24rem, min(24rem, calc(100vw - 2.5rem))"
           widths={[360, 540, 720]}
           arch="outline"

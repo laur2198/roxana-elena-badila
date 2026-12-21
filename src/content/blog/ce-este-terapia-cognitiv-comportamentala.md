@@ -48,3 +48,4 @@ Dacă te confrunți cu una dintre dificultățile de mai sus, CBT poate fi un sp
 
 <!-- [[PROVIZORIU: blog.cbt.urgenta (text nou, de validat de Roxana)]] -->
 Psihoterapia nu e un serviciu de urgență. Dacă ai gânduri de a-ți face rău, nu aștepta o programare: sună la **112**.
+<!-- /provizoriu: blog.cbt.urgenta (text nou, de validat de Roxana) -->

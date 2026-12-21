@@ -50,6 +50,9 @@ const CONFIG = 'src/site.config.ts';
 const SCANNED_EXT = new Set(['.html', '.txt', '.xml', '.json', '.md']);
 /** Singura pagină pe care apare denumirea juridică (vezi regula „cabinet”). */
 const LEGAL_PAGE = 'dist/confidentialitate/index.html';
+/** Documentul de aprobare (scripts/build-aprobari.mjs): există DOAR în afara producției, cu noindex, în afara sitemap-ului.
+ *  Roxana trebuie să vadă acolo denumirea juridică ca s-o confirme (markerul `legal.entityName`). */
+const APPROVALS_PAGE = 'dist/dev/aprobari/index.html';
 const ENTITY_NAME = siteConfig.legal.entityName;
 
 /** `index` cade în interiorul unei apariții exacte a lui `needle` în `line`? */
@@ -82,10 +85,11 @@ const ALWAYS = [
   // denumirea juridică `legal.entityName` („Cabinet individual de psihologie …”,
   // forma de exercitare), DOAR pe pagina legală /confidentialitate/ (Legea
   // 365/2002, art. 5). Pe orice altă pagină, inclusiv aceeași denumire, pică.
+  // Singura altă excepție: aceeași denumire exactă în documentul de aprobare de pe preview (APPROVALS_PAGE).
   {
     re: /cabinet/gi,
     why: 'afirmă un cabinet fizic (nu există); denumirea juridică e permisă doar pe /confidentialitate/',
-    allow: (file, line, index) => file === LEGAL_PAGE && occursAt(line, ENTITY_NAME, index),
+    allow: (file, line, index) => (file === LEGAL_PAGE || file === APPROVALS_PAGE) && occursAt(line, ENTITY_NAME, index),
   },
   // Ședințele față în față în Brașov sunt reale (ocazional, la cerere, spațiu închiriat):
   // „față în față” e permis. Interzise sunt afirmațiile de EXCLUSIVITATE online, care

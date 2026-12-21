@@ -1,0 +1,185 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3, pe toate paginile, la finalul etapei 3; server local cu gzip. ref = finalul etapei 2 (docs/redesign-etapa-2/lighthouse-final.json; fB/lB = după).",
+ "pagini": {
+  "404.html": {
+   "fcp": 903,
+   "lcp": 1802,
+   "cls": 0,
+   "tbt": 0,
+   "html": 7070,
+   "js": 0,
+   "refFcp": 904,
+   "refLcp": 1803
+  },
+  "acasa": {
+   "fcp": 1654,
+   "lcp": 2402,
+   "cls": 0.002,
+   "tbt": 0,
+   "html": 20542,
+   "js": 915,
+   "refFcp": 1656,
+   "refLcp": 2404
+  },
+  "blog": {
+   "fcp": 904,
+   "lcp": 1803,
+   "cls": 0,
+   "tbt": 0,
+   "html": 7756,
+   "js": 0,
+   "refFcp": 905,
+   "refLcp": 1803
+  },
+  "blog_atac-de-panica-ce-sa-faci": {
+   "fcp": 904,
+   "lcp": 1803,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10533,
+   "js": 0,
+   "refFcp": 904,
+   "refLcp": 1803
+  },
+  "blog_ce-este-terapia-cognitiv-comportamentala": {
+   "fcp": 903,
+   "lcp": 1802,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10562,
+   "js": 0,
+   "refFcp": 905,
+   "refLcp": 1803
+  },
+  "blog_diferenta-psiholog-psihoterapeut-psihiatru": {
+   "fcp": 904,
+   "lcp": 1803,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10239,
+   "js": 0,
+   "refFcp": 905,
+   "refLcp": 1804
+  },
+  "chestionar": {
+   "fcp": 1279,
+   "lcp": 2252,
+   "cls": 0,
+   "tbt": 0,
+   "html": 15869,
+   "js": 20864,
+   "refFcp": null,
+   "refLcp": null
+  },
+  "confidentialitate": {
+   "fcp": 903,
+   "lcp": 1802,
+   "cls": 0,
+   "tbt": 0,
+   "html": 8485,
+   "js": 0,
+   "refFcp": 906,
+   "refLcp": 1654
+  },
+  "contact": {
+   "fcp": 903,
+   "lcp": 1801,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10086,
+   "js": 0,
+   "refFcp": 905,
+   "refLcp": 1803
+  },
+  "despre": {
+   "fcp": 1354,
+   "lcp": 2103,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10540,
+   "js": 0,
+   "refFcp": 1355,
+   "refLcp": 2103
+  },
+  "servicii": {
+   "fcp": 908,
+   "lcp": 1805,
+   "cls": 0.0,
+   "tbt": 0,
+   "html": 12583,
+   "js": 0,
+   "refFcp": 905,
+   "refLcp": 1803
+  },
+  "servicii_consiliere-parinti": {
+   "fcp": 905,
+   "lcp": 1953,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10497,
+   "js": 0,
+   "refFcp": null,
+   "refLcp": null
+  },
+  "servicii_consiliere-psihologica": {
+   "fcp": 904,
+   "lcp": 1953,
+   "cls": 0,
+   "tbt": 0,
+   "html": 9790,
+   "js": 0,
+   "refFcp": 906,
+   "refLcp": 1954
+  },
+  "servicii_dezvoltare-personala": {
+   "fcp": 905,
+   "lcp": 1954,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10401,
+   "js": 0,
+   "refFcp": null,
+   "refLcp": null
+  },
+  "servicii_evaluare-psihologica": {
+   "fcp": 905,
+   "lcp": 1803,
+   "cls": 0,
+   "tbt": 0,
+   "html": 13005,
+   "js": 0,
+   "refFcp": 906,
+   "refLcp": 1954
+  },
+  "servicii_psihoterapie-copii-adolescenti": {
+   "fcp": 906,
+   "lcp": 1954,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10787,
+   "js": 0,
+   "refFcp": null,
+   "refLcp": null
+  },
+  "servicii_psihoterapie-individuala": {
+   "fcp": 907,
+   "lcp": 1955,
+   "cls": 0,
+   "tbt": 0,
+   "html": 10350,
+   "js": 0,
+   "refFcp": 908,
+   "refLcp": 1955
+  },
+  "servicii_sedinte-online": {
+   "fcp": 905,
+   "lcp": 1953,
+   "cls": 0,
+   "tbt": 0,
+   "html": 9745,
+   "js": 0,
+   "refFcp": 907,
+   "refLcp": 1955
+  }
+ }
+}
