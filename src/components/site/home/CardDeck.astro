@@ -1,29 +1,26 @@
 ---
 /**
- * „Trage un cartonaș.” pe layout-ul nou (etapa 2, pasul 7). Designul: redesign v2 (sections/home/CardDeck.tsx,
- * DeckCards.tsx): evantai de cinci cartonașe (pe ecrane mici, un teanc de fișe) și, dedesubt, cartonașul tras.
- * Portul e vanilla și TOT conținutul e în HTML (în v2, 4 din 5 gânduri lipseau din HTML).
+ * „Trage un cartonaș.” (etapa 3, pasul 5). Conținutul: redesign v3 (content/cards.ts), verbatim (D36), din
+ * src/content/cartonase.ts; structura: sections/home/CardDeck.tsx + DeckCards.tsx. Portul e vanilla și TOT conținutul
+ * e în HTML (în v3, doar cartonașul tras era în pagină).
  *
- *   fără JS → lista titlurilor (h3), apoi toate gândurile, fiecare cu numărul și titlul lui. Nimic ascuns.
- *   cu JS   → `html.js` (pus înainte de randare) arată doar gândul deschis (`.is-open` din HTML: fără salt de
- *             layout). Scriptul transformă titlurile în butoane (h3 > button, aria-expanded + aria-controls),
- *             pune `inert` pe gândurile închise și anunță gândul tras (aria-live).
- *
- * Textele: cele de dinainte (D21): titlul, intro-ul, gândurile („Text provizoriu: …” rămâne vizibil, ca înainte),
- * „Citește mai mult”. Fără citat, „Un prim pas”, note de siguranță și disclaimer din v2 (texte noi, etapa 3).
- * Link-urile: rutele din D23, provizorii (<Provizoriu> pe fiecare cartonaș).
+ *   fără JS → lista titlurilor (h3), apoi toate cartonașele întoarse, fiecare cu numărul și titlul lui. Nimic ascuns.
+ *   cu JS   → `html.js` arată doar cartonașul tras (`.is-open` din HTML: fără salt de layout); scriptul transformă
+ *             titlurile în butoane (h3 > button, aria-expanded + aria-controls), pune `inert` pe cele închise și
+ *             anunță gândul tras (aria-live).
+ * „Un prim pas” e un <details> nativ în cartonaș (tastatură, fără JS). Markere: draft:cartonase:<id>:gand și :pas
+ * (cu nota de siguranță), blocker:citat-verificat:<id> pe fiecare citat, draft:cartonase:disclaimer.
  */
-import { getCollection } from 'astro:content';
-import { ArrowRight, Feather } from 'lucide-react';
+import { ArrowRight, Footprints, Info, Plus } from 'lucide-react';
 import Provizoriu from '../../Provizoriu.astro';
 import Photo from '../Photo.astro';
 import { Words } from '../Words';
 import foto from '../../../assets/photos/IMG_9825.jpg';
 import { siteConfig } from '../../../site.config';
 import { withBase } from '../../../lib/url';
+import { cards, cardsSection } from '../../../content/cartonase';
 
-const cards = (await getCollection('emotii')).sort((a, b) => a.data.ordine - b.data.ordine).map((c) => c.data);
-// Fața fiecărui cartonaș: crem, roz pal, salvie deschis, pe rând (ca în v2). Clase literale, pentru Tailwind.
+// Fața fiecărui cartonaș: crem, roz pal, salvie deschis, pe rând (ca în v3). Clase literale, pentru Tailwind.
 const TABS = ['bg-cream-light', 'bg-blush', 'bg-sage-light', 'bg-cream-light', 'bg-blush'];
 const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
 ---
@@ -31,7 +28,7 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
   <div class="shell grid gap-14 lg:grid-cols-12 lg:gap-8">
     <div data-reveal class="order-2 lg:order-1 lg:col-span-4">
       <div class="mx-auto max-w-sm lg:sticky lg:top-28">
-        <Provizoriu id="home.cartonase.foto-alt" />
+        <Provizoriu id="home.cartonase.foto-alt">
         <Photo
           src={foto}
           alt={`${siteConfig.identity.name}, așezată pe un scăunel de lemn, cu un caiet roz în mâini`}
@@ -40,14 +37,14 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
           arch="outline"
           side="right"
         />
+        </Provizoriu>
       </div>
     </div>
 
     <div class="order-1 lg:order-2 lg:col-span-7 lg:col-start-6 xl:col-span-8 xl:col-start-5">
       <div data-reveal>
-        <h2 id="cards-title" class="text-display-lg">Trage un cartonaș.</h2>
-        <Provizoriu id="home.cartonase.intro" />
-        <p class="lead mt-6">Alege ce seamănă cel mai mult cu ce trăiești acum. Pe spate găsești un gând de la mine și un prim pas.</p>
+        <h2 id="cards-title" class="text-display-lg">{cardsSection.title}</h2>
+        <Provizoriu id="home.cartonase.intro"><p class="lead mt-6">{cardsSection.intro}</p></Provizoriu>
       </div>
 
       <div data-reveal class="mt-12 rounded-[1.75rem] bg-sage-light/60 px-4 pb-8 pt-6 sm:px-8 lg:mt-14 xl:px-8 xl:pb-12 xl:pt-20">
@@ -57,9 +54,8 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
               class:list={['relative hover:!z-20 has-[:focus-visible]:!z-20', Z[i], i > 0 && '-mt-2 xl:-ml-6 xl:mt-0']}
               data-deck-item
               data-back={`card-back-${c.id}`}
-              data-title={c.titlu}
+              data-title={c.title}
             >
-              {c.placeholder && <Provizoriu id={`emotii.json ${c.id} (gândul și link-ul, D23)`} />}
               <h3 class="font-sans text-base">
                 <span
                   data-deck-label
@@ -69,8 +65,8 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
                   <span class:list={['relative flex items-center gap-4 overflow-hidden rounded-2xl border border-forest/10 py-4 pl-0 pr-5 text-left xl:h-full xl:flex-col xl:items-start xl:justify-between xl:gap-3 xl:p-4 xl:pt-7', TABS[i]]}>
                     <span aria-hidden="true" class="pointer-events-none absolute -right-7 -top-7 h-16 w-16 rounded-full border border-sage"></span>
                     <span aria-hidden="true" class="h-12 w-2.5 shrink-0 rounded-r-full bg-sage xl:hidden"></span>
-                    <span aria-hidden="true" class="w-9 font-display text-2xl italic text-accent tabular-nums xl:w-auto xl:text-4xl">{c.numar}</span>
-                    <span class="font-display text-xl leading-snug text-forest xl:text-lg xl:leading-tight"><Words text={c.titlu} /></span>
+                    <span aria-hidden="true" class="w-9 font-display text-2xl italic text-accent tabular-nums xl:w-auto xl:text-4xl">{c.number}</span>
+                    <span class="font-display text-xl leading-snug text-forest xl:text-lg xl:leading-tight"><Words text={c.title} /></span>
                   </span>
                 </span>
               </h3>
@@ -78,7 +74,7 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
           ))}
         </ul>
 
-        <div class:list={['deck-stage mx-auto mt-10 max-w-xl space-y-8 lg:mt-14', cards.some((c) => c.deschis) && 'has-open']} data-deck-stage>
+        <div class:list={['deck-stage mx-auto mt-10 max-w-xl space-y-8 lg:mt-14', cards.some((c) => c.id === cardsSection.initiallyOpenId) && 'has-open']} data-deck-stage>
           {/* Cartonașul cu fața în jos (nimic tras): pânză verde cu un model fin. Decor, doar cu JS. */}
           <div aria-hidden="true" class="deck-cloth card-cloth relative min-h-[18rem] place-items-center overflow-hidden rounded-2xl border-[10px] border-cream-light bg-forest shadow-lift">
             <span class="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full border border-sage"></span>
@@ -88,41 +84,58 @@ const Z = ['z-[0]', 'z-[1]', 'z-[2]', 'z-[3]', 'z-[4]'];
             <article
               id={`card-back-${c.id}`}
               aria-labelledby={`card-title-${c.id}`}
-              class:list={['deck-back relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-forest/10 shadow-lift', c.gandScris ? 'paper-ruled' : 'bg-cream-light', c.deschis && 'is-open']}
+              class:list={['deck-back relative flex min-h-[18rem] flex-col overflow-hidden rounded-2xl border border-forest/10 shadow-lift', c.pending ? 'bg-cream-light' : 'paper-ruled', c.id === cardsSection.initiallyOpenId && 'is-open']}
             >
               <span aria-hidden="true" class:list={['absolute inset-y-0 left-0 w-3 border-r border-sage/60', TABS[i]]}></span>
               <span aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full border border-sage"></span>
               <div class="flex flex-1 flex-col px-6 pb-8 pl-9 pt-7 sm:px-10 sm:pl-14">
                 <p id={`card-title-${c.id}`} class="flex items-baseline gap-3 font-sans text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">
-                  <span class="font-display text-xl normal-case italic tracking-normal text-accent tabular-nums">{c.numar}</span>
-                  <Words text={c.titlu} />
+                  <span class="font-display text-xl normal-case italic tracking-normal text-accent tabular-nums">{c.number}</span>
+                  <Words text={c.title} />
                 </p>
-                {c.gandScris ? (
-                  <p class="mt-5 font-display text-2xl italic leading-snug text-forest">{c.gand}</p>
-                ) : (
-                  <div class="mt-6 flex flex-1 flex-col">
-                    <p class="flex items-start gap-3 text-lg leading-relaxed text-forest-muted">
-                      <Feather aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-sage" strokeWidth={1.5} />
-                      <span class="italic">{c.gand}</span>
+                <Provizoriu id={`draft:cartonase:${c.id}:gand`}>
+                  <p class="mt-5 font-display text-2xl italic leading-snug text-forest">{c.thought}</p>
+                </Provizoriu>
+                <Provizoriu id={`blocker:citat-verificat:${c.id}`}>
+                  <figure class="mt-6 border-l-2 border-sage/60 pl-4">
+                    <blockquote><p class="text-lg italic leading-relaxed text-forest-soft">{c.quote.text}</p></blockquote>
+                    <figcaption class="mt-2 text-sm leading-snug text-forest-muted">— {c.quote.author}, <cite>{c.quote.source}</cite></figcaption>
+                  </figure>
+                </Provizoriu>
+                <Provizoriu id={`draft:cartonase:${c.id}:pas`}>
+                  <details class="group/step mt-7 rounded-xl border border-sage/30 bg-cream-light shadow-paper">
+                    <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-5 py-3.5 text-left transition-colors hover:bg-sage-light/60 [&::-webkit-details-marker]:hidden">
+                      <span class="flex items-center gap-3">
+                        <Footprints aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.5} />
+                        <span class="font-display text-xl text-forest">{cardsSection.firstStepLabel}</span>
+                      </span>
+                      <span aria-hidden="true" class="faq-icon !mt-0 group-open/step:rotate-45 group-open/step:bg-blush"><Plus className="h-4 w-4" strokeWidth={1.75} /></span>
+                    </summary>
+                    <div class="border-t border-dashed border-sage/50 px-5 pb-5 pt-4">
+                      <p class="text-sm font-semibold uppercase tracking-[0.08em] text-accent">{c.firstStep.approach}</p>
+                      <p class="mt-2 text-lg leading-relaxed text-forest-soft">{c.firstStep.text}</p>
+                    </div>
+                  </details>
+                  {c.safetyNote && (
+                    <p class="mt-4 flex items-start gap-3 rounded-xl bg-blush-50 p-4 text-lg leading-relaxed text-forest-soft">
+                      <Info aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+                      <span>{c.safetyNote}</span>
                     </p>
-                    {/* Rânduri goale: o pagină păstrată pentru cuvintele Roxanei. Decor. */}
-                    <span aria-hidden="true" class="mt-7 block space-y-7">
-                      <span class="block h-px w-full border-t border-dashed border-sage/70"></span>
-                      <span class="block h-px w-4/5 border-t border-dashed border-sage/70"></span>
-                      <span class="block h-px w-3/5 border-t border-dashed border-sage/70"></span>
-                    </span>
+                  )}
+                </Provizoriu>
+                <Provizoriu id={c.linkDraft ? `draft:cartonase:${c.id}:link` : ''} text={`destinația link-ului: ${c.link.to}`}>
+                  <div class="mt-8">
+                    <a class="link-quiet" href={withBase(c.link.to)} aria-describedby={`card-title-${c.id}`}>
+                      {c.link.label}
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                    </a>
                   </div>
-                )}
-                <div class="mt-8">
-                  <a class="link-quiet" href={withBase(c.link)} aria-describedby={`card-title-${c.id}`}>
-                    Citește mai mult
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </a>
-                </div>
+                </Provizoriu>
               </div>
             </article>
           ))}
         </div>
+        <Provizoriu id="draft:cartonase:disclaimer"><p class="mx-auto mt-8 max-w-xl text-base leading-relaxed text-forest-muted">{cardsSection.disclaimer}</p></Provizoriu>
         <p class="sr-only" aria-live="polite" data-anunt></p>
       </div>
     </div>

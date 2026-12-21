@@ -87,7 +87,8 @@ for (const file of walk(DIST)) {
     if (endAt !== Infinity) {
       const seg = html.slice(from, endAt);
       const note = seg.match(/<!-- pz-text: ([\s\S]*?) -->/);
-      text = note ? note[1].trim() : textOf(seg);
+      // Textul vizibil și, dacă există, nota invizibilă (description, destinația unui link).
+      text = [textOf(seg.replace(/<!-- pz-text: [\s\S]*? -->/, '')), note && note[1].trim()].filter(Boolean).join(' · ');
     } else {
       if (/^(draft|blocker):/.test(id)) errors.push(`${url}: markerul „${id}” nu are sfârșit (<Provizoriu id="…">…</Provizoriu>)`);
       // Forma veche: textul primului bloc de după marker.

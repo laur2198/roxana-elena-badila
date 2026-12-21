@@ -114,7 +114,12 @@ const PROBE = () => {
         }
         if (!js && w === 375) {
           await page.screenshot({ path: path.join(OUT, `${slug}-fara-js-375.png`), fullPage: true });
-          await sharp(path.join(OUT, `${slug}-fara-js-375.png`)).resize({ width: 375 }).webp({ quality: 60 }).toFile(path.join(OUT, `${slug}-fara-js-375.webp`));
+          // WebP are limita de 16383 px pe înălțime; paginile mai lungi ies JPEG.
+          const img = sharp(path.join(OUT, `${slug}-fara-js-375.png`)).resize({ width: 375 });
+          const { height } = await sharp(path.join(OUT, `${slug}-fara-js-375.png`)).metadata();
+          R[p]['înălțime fără JS 375'] = height;
+          if (height > 16383) await img.jpeg({ quality: 60 }).toFile(path.join(OUT, `${slug}-fara-js-375.jpg`));
+          else await img.webp({ quality: 60 }).toFile(path.join(OUT, `${slug}-fara-js-375.webp`));
           fs.unlinkSync(path.join(OUT, `${slug}-fara-js-375.png`));
         }
         await ctx.close();

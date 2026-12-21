@@ -105,3 +105,49 @@ isLive=true, simulat pe un worktree în /tmp: build exit 0, mod LANSAT; H1 „Pr
   („blocul de contact provizoriu”)
 Lighthouse /contact/: FCP 909, LCP 1806 (etapa 2: 905 / 1803), HTML 10,1 KB gz
 ```
+
+## Pasul 5: homepage-ul
+
+Structura și textele din `Home.tsx` / `home.ts`, `audience.ts`, `cards.ts` (v3), în `src/content/acasa.ts` și
+`src/content/cartonase.ts`. Ordinea secțiunilor: hero, scrisoarea, „Pentru cine lucrez” (nouă, `Audience.astro`),
+cartonașele, banda „Online sau față în față”, interviul, FAQ, CTA, articolele.
+
+- Textele Roxanei, fără marker: H1-ul („…nevoii tale, oriunde te-ai afla.”), banda de fapte de sub el, cele cinci rânduri
+  din „Pentru cine lucrez”.
+- Drafturi (lista din CONTENT_NOTES): `draft:acasa:kicker`, `:subtitlu`, `:eticheta-foto`, `:banda-titlu`, `:fapt-fizic`,
+  `:meta`.
+  - Pentru fiecare cartonaș: `draft:cartonase:<id>:gand` și `:pas` (primul pas, cu nota de siguranță).
+  - Plus `draft:cartonase:disclaimer` și `draft:cartonase:nu-sunt-destul:link` (destinația nouă, Dezvoltare personală).
+- Citatele de pe cartonașe: autorul și sursa exact ca în v3, fiecare cu `blocker:citat-verificat:<id>` (regula G).
+- D39: markerele vechi (scrisoarea, interviul, faptele „de verificat” din bandă) rămân și acum încadrează textul.
+- D6: fotografia de lângă scrisoare nu se portează.
+  - Cele trei fotografii ale paginii sunt diferite: caietul în hero, scăunelul la cartonașe, în picioare la interviu.
+- CTA-ul final e „Scrie-mi un mesaj”, ca în v3.
+- Eliminate: `src/lib/proces.ts` și colecția `emotii` (cartonașele vechi), înlocuite de `cartonase.ts`.
+
+`Provizoriu` cu `text` și conținut emite acum ambele, iar documentul de aprobare le arată împreună („Citește mai mult ·
+destinația link-ului: …”).
+
+Instrumentele:
+
+- `v3-text-check` citește și `alt`, `aria-label` și `title`: „Pe scurt” și alt-ul fotografiei de la interviu erau
+  raportate lipsă, deși erau în pagină, ca atribute.
+- `page-check` salvează captura fără JS ca JPEG când depășește limita WebP (16 383 px).
+
+```
+v3-text-check: / hero 15/15 · scrisoarea 4/4 · banda 13/13 · interviul 5/5 · articole 2/2 · „Pentru cine lucrez” 13/13 ·
+               cartonașe 47/47 · FAQ 10/10   (toate verbatim; meta title și description verificate în <head>)
+✓ page-check: / (320/375/1440, cu și fără JS, axe 0)
+✓ deck-check: tastatură, mouse, Escape, aria-live, inert, reduced motion, fără JS (5 gânduri vizibile)
+✓ page-compare: 17 pagini (/ marcată „înlocuită”) · JSON-LD pe /: 0 Place/City/address/geo/LocalBusiness
+astro check: 0 erori · build-aprobari: 99 texte (74 drafturi, 8 fapte de confirmat, 17 mai vechi) pe 14 pagini
+Lighthouse /: FCP 1655, LCP 2404, CLS 0,002, TBT 0 (etapa 2: 1656 / 2404, D33)
+```
+
+HTML-ul homepage-ului a crescut de la 15,6 la 19,7 KB gz:
+
+- din conținutul v3: secțiunea nouă, citatele, primii pași, a cincea bandă de fapte;
+- aproximativ 1,1 KB din markere, care dispar după aprobare.
+
+Metricile nu s-au mișcat, pentru că LCP-ul e dat de fonturi și de fotografie. Depășirea ferestrei TCP era deja acceptată
+(D33). Fără schimbare de decizie.

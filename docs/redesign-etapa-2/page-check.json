@@ -1,8 +1,8 @@
 {
- "/contact/": {
+ "/": {
   "fara-js 320": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,
@@ -13,7 +13,7 @@
   },
   "fara-js 375": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,
@@ -22,9 +22,10 @@
    "overflowX": 0,
    "broken": []
   },
+  "înălțime fără JS 375": 18188,
   "fara-js 1440": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,
@@ -35,7 +36,7 @@
   },
   "js 320": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,
@@ -46,7 +47,7 @@
   },
   "js 375": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,
@@ -58,7 +59,7 @@
   "axe 375": [],
   "js 1440": {
    "h1": {
-    "text": "Programările se deschid în curând",
+    "text": "Terapia care se potrivește nevoii tale, oriunde te-ai afla.",
     "opacity": 1
    },
    "hidden": 0,

@@ -1,0 +1,15 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3; server local cu gzip. ref = valoarea finală din etapa 2.",
+ "pagini": {
+  "acasa": {
+   "fcp": 1655,
+   "lcp": 2404,
+   "cls": 0.002,
+   "tbt": 0,
+   "html": 19722,
+   "refFcp": 1656,
+   "refLcp": 2404,
+   "refHtml": 15649
+  }
+ }
+}

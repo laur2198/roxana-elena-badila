@@ -2,7 +2,7 @@
 /**
  * /dev/componente/ — componentele de conținut ale etapei 2 (docs/redesign-port-etapa-2.md, pasul 0),
  * cu texte REALE din site: cele mai lungi titluri (verificarea D24 la 320/375 px), pașii și
- * întrebările din lib/proces.ts, invitația de final din ContactCta.astro, o fotografie (D20).
+ * întrebările din content/faq.ts, invitația de final, o fotografie (D20).
  * Doar în afara producției, noindex, exclusă din sitemap.
  */
 import { getCollection } from 'astro:content';
@@ -14,7 +14,8 @@ import { Steps } from '../../../components/site/Steps';
 import { Faq } from '../../../components/site/Faq';
 import { CtaBlock } from '../../../components/site/CtaBlock';
 import Photo from '../../../components/site/Photo.astro';
-import { STEPS, FAQ_GENERAL } from '../../../lib/proces';
+import { contactProcess } from '../../../content/contact';
+import { contactFaqGroups } from '../../../content/faq';
 import { SERVICII } from '../../../content/servicii';
 import { siteConfig } from '../../../site.config';
 import portret from '../../../assets/photos/IMG_9807.jpg';
@@ -26,7 +27,7 @@ export function getStaticPaths() {
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const longestArticle = posts.map((p) => p.data.title).sort((a, b) => b.length - a.length)[0];
 const longestService = SERVICII.map((s) => s.title).sort((a, b) => b.length - a.length)[0];
-const steps = STEPS.map((s) => ({ number: s.n, title: s.t, text: s.d }));
+const steps = contactProcess.steps;
 ---
 <Site title="Componentele etapei 2" description="Pagină de dezvoltare. Componentele de conținut ale sistemului nou." canonicalPath="/dev/componente" noindex={true}>
   <Breadcrumbs items={[{ name: 'Acasă', path: '/' }, { name: 'Componente', path: '/dev/componente' }]} />
@@ -44,7 +45,7 @@ const steps = STEPS.map((s) => ({ number: s.n, title: s.t, text: s.d }));
 
   <section class="shell py-16" aria-labelledby="intrebari">
     <h2 id="intrebari" class="text-display-md">Întrebări frecvente</h2>
-    <Faq items={FAQ_GENERAL} className="mt-10" />
+    <Faq items={contactFaqGroups[0].items} className="mt-10" />
   </section>
 
   <section class="shell grid gap-16 py-16 md:grid-cols-2" aria-labelledby="foto">

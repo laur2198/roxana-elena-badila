@@ -25,7 +25,8 @@ const safe = id.replace(/[\]\n]/g, ' ');
 // Într-un comentariu HTML nu pot apărea „--” și „>”; „[[” ar arăta ca un placeholder nou.
 const note = text ? `<!-- pz-text: ${text.replace(/-{2,}/g, '–').replace(/>/g, '›').replace(/\[\[|\]\]/g, '')} -->` : '';
 const wraps = Astro.slots.has('default') || Boolean(text);
-const inner = Astro.slots.has('default') ? await Astro.slots.render('default') : note;
+// Cu `text` și conținut: nota (invizibilă) precede conținutul, ca documentul de aprobare să arate ambele.
+const inner = (Astro.slots.has('default') ? await Astro.slots.render('default') : '') + note;
 ---
 {/* Fără ID (bloc care nu e draft): doar conținutul, fără marker. */}
 <Fragment set:html={id ? `<!-- [[PROVIZORIU: ${safe}]] -->${inner}${wraps ? `<!-- /provizoriu: ${safe} -->` : ''}` : inner} />

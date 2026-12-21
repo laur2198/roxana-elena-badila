@@ -1,0 +1,41 @@
+---
+/**
+ * „Pentru cine lucrez” (etapa 3, pasul 5). Conținutul și structura: redesign v3 (sections/home/Audience.tsx,
+ * content/audience.ts). Titlurile și descrierile sunt ale Roxanei, cuvânt cu cuvânt: fără marker.
+ * Un index editorial: numeral italic, titlu serif, o descriere, linii fine între rânduri; fiecare rând deschide pagina serviciului.
+ */
+import { ArrowRight } from 'lucide-react';
+import { Eyebrow } from '../Eyebrow';
+import { ButtonLink } from '../ButtonLink';
+import { revealDelay } from '../reveal';
+import { audienceRows, audienceSection } from '../../../content/acasa';
+import { withBase } from '../../../lib/url';
+---
+<section aria-labelledby="audience-home-title" class="relative pt-24 md:pt-32">
+  <div class="shell">
+    <div data-reveal class="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div class="lg:col-span-6">
+        <Eyebrow>{audienceSection.eyebrow}</Eyebrow>
+        <h2 id="audience-home-title" class="mt-6 text-display-lg">{audienceSection.title}</h2>
+      </div>
+      <div class="lg:col-span-5 lg:col-start-8 lg:justify-self-end">
+        <ButtonLink href={audienceSection.cbtLink.to} variant="quiet" wrap>{audienceSection.cbtLink.label}</ButtonLink>
+      </div>
+    </div>
+
+    <ol class="mt-12 border-t border-forest/15 md:mt-16">
+      {audienceRows.map((row, i) => (
+        <li data-reveal class:list={['border-b border-sage/40', revealDelay(i)]}>
+          <a href={withBase(row.to)} class="group grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-baseline gap-x-4 rounded-md py-6 md:grid-cols-[4rem_minmax(0,1fr)_auto] md:gap-x-6 md:py-8">
+            <span aria-hidden="true" class="font-display text-2xl italic leading-none text-accent tabular-nums md:text-3xl">{String(i + 1).padStart(2, '0')}</span>
+            <span class="grid gap-2 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-baseline md:gap-8">
+              <span class="font-display text-display-sm text-forest transition-colors duration-200 group-hover:text-accent-hover">{row.title}</span>
+              <span class="max-w-[52ch] text-lg leading-relaxed text-forest-soft">{row.text}</span>
+            </span>
+            <ArrowRight aria-hidden="true" className="h-5 w-5 self-center text-accent transition-transform duration-300 ease-calm group-hover:translate-x-1" strokeWidth={1.75} />
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

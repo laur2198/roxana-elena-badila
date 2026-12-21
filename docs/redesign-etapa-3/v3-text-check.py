@@ -54,7 +54,9 @@ def visible(path):
     t = open(path, encoding='utf8').read()
     t = re.sub(r'<(script|style|template)[\s\S]*?</\1>', ' ', t)
     t = re.sub(r'<!--[\s\S]*?-->', ' ', t)
-    t = re.sub(r'<[^>]+>', ' ', t)
+    # Atributele citite de cititoarele de ecran fac parte din conținut.
+    attrs = ' '.join(re.findall(r'\s(?:alt|aria-label|title)="([^"]*)"', t))
+    t = re.sub(r'<[^>]+>', ' ', t) + ' ' + attrs
     t = H.unescape(t).replace('\u00a0', ' ')
     return re.sub(r'\s+', ' ', t)
 
