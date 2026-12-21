@@ -69,3 +69,21 @@ astro check: 0 erori · build-aprobari: 82 texte (52 drafturi, 3 de confirmat, 2
 Lighthouse mobil (`docs/redesign-etapa-3/lighthouse-pasul-2.json`), față de finalul etapei 2: `/servicii/` FCP 906 / LCP 1803
 (egal); paginile de serviciu FCP 904–909, LCP 1952–1956 (egal; D31); cele 3 pagini noi la același nivel. HTML-ul cel mai
 mare: evaluarea, 13,0 KB gz, sub fereastra TCP.
+
+## Pasul 3: `/despre/`
+
+Structura și textele din `About.tsx` / `about.ts` (v3), în `src/content/despre.ts`. H1-ul Roxanei („Roxana Bădilă — de ce am
+ales meseria de psiholog”), salutul, paragraful 1 și încheierea „…de încredere și susținere…”: fără marker (textele ei).
+Drafturi: `draft:despre:meta`, `:copii-parinti`, `:dezvoltare-grupuri`, `:abordare-incheiere`, `:card-profesor-consilier`;
+`blocker:credentiala-consilier-scolar` (același text ca pe pagina pentru copii). Markerul vechi `despre.carduri-formare`
+rămâne pe cele 3 carduri existente (D39); `despre.paragraf-1` și D32 au dispărut. Al 4-lea card și link-ul „Pentru ce este
+eficientă CBT” → `/servicii/#eficienta-cbt` sunt noi. Excepții deliberate: „Membră a Colegiului…” (D37); atestatul și
+registrul vin din config (regula 2; aceleași valori). Credențiala nu apare în JSON-LD (grep: 0).
+
+`RichText` folosește acum `Words`: „Cluj-Napoca” nu se mai rupe la 320 px (page-check îl prinsese).
+
+```
+v3-text-check: /despre/ 39/39 verbatim (excepții: D37, atestatul din config, description-ul verificat separat în <meta>)
+✓ page-check: /despre/ + 4 pagini de serviciu, după schimbarea din RichText · ✓ page-compare
+Lighthouse /despre/: FCP 1359, LCP 2106 (etapa 2: 1355 / 2103), HTML 10,5 KB gz
+```

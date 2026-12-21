@@ -54,5 +54,8 @@
     "/servicii/psihoterapie-copii-adolescenti/",
     "/servicii/consiliere-parinti/",
     "/servicii/dezvoltare-personala/"
-  ]
+  ],
+  "/despre/": {
+    "replaced": "conținut v3 (pasul 3)"
+  }
 }

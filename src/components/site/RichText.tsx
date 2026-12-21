@@ -5,6 +5,7 @@
  */
 import { withBase } from '../../lib/url';
 import { siteConfig } from '../../site.config';
+import { Words } from './Words';
 
 export type Inline =
   | string
@@ -17,7 +18,8 @@ export type Rich = readonly Inline[];
 const LINK = 'font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em] hover:decoration-accent';
 
 function Piece({ piece }: { piece: Inline }) {
-  if (typeof piece === 'string') return <>{piece}</>;
+  // Cuvintele cu cratimă și o parte scurtă („Cluj-Napoca”, „să-ți”) nu se rup la cratimă (Words).
+  if (typeof piece === 'string') return <Words text={piece} />;
   if ('strong' in piece) return <strong className="font-semibold text-forest">{piece.strong}</strong>;
   if ('em' in piece) return <em>{piece.em}</em>;
   if ('instagram' in piece) {

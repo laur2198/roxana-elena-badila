@@ -1,72 +1,66 @@
 ---
 /**
- * /despre/ pe layout-ul nou (etapa 2, pasul 6). Designul: redesign v2 (pages/About.tsx): intro cu portretul
- * (D20: 2:3, întreg, forma decorativă în spate), citatul pe o bandă largă, abordarea cu lista numerotată,
- * formarea (cele 3 carduri actuale, D30) și invitația.
- * Textele: cele de dinainte (D21), cu corectura D18 („Membră a Colegiului…”). Credențialele nu se schimbă (Î9).
+ * /despre/ (etapa 3, pasul 3). Conținutul și structura: redesign v3 (pages/About.tsx, content/about.ts), verbatim (D36),
+ * din src/content/despre.ts. Textele Roxanei fără marker; drafturile cu <Provizoriu> (ID stabil).
+ * Excepții deliberate: „Membră a Colegiului…” (D18/D37); fotografia „cu cărțile în brațe” lipsește încă, deci rămâne
+ * portretul în picioare (2:3 întreg, D20), o singură dată pe pagină (D6).
+ * Credențiala „Profesor Consilier Școlar”: `blocker:credentiala-consilier-scolar` (regula 8); nu intră în JSON-LD.
  */
-import { BadgeCheck, BookOpen, GraduationCap, HeartHandshake, Video } from 'lucide-react';
+import { BadgeCheck, BookOpen, GraduationCap, HeartHandshake, School, Video } from 'lucide-react';
 import Site from '../layouts/Site.astro';
 import Provizoriu from '../components/Provizoriu.astro';
 import Photo from '../components/site/Photo.astro';
 import { Breadcrumbs } from '../components/site/Breadcrumbs';
 import { Eyebrow } from '../components/site/Eyebrow';
+import { ButtonLink } from '../components/site/ButtonLink';
 import { CtaBlock } from '../components/site/CtaBlock';
+import { RichText } from '../components/site/RichText';
 import { Words } from '../components/site/Words';
 import { revealDelay } from '../components/site/reveal';
 import portret from '../assets/photos/IMG_9807.jpg';
 import { siteConfig } from '../site.config';
+import { aboutMeta, aboutIntro, aboutApproach, aboutCredentials, aboutCta } from '../content/despre';
+import { BLOCKERS } from '../content/aprobari';
 import { breadcrumbSchema } from '../lib/schema';
 
+const { identity, professional } = siteConfig;
 const crumbs = [
   { name: 'Acasă', path: '/' },
-  { name: 'Despre mine', path: '/despre' },
+  { name: aboutIntro.breadcrumb, path: '/despre' },
 ];
-
-const { credentialShort } = siteConfig.identity;
-// „Psiholog clinician și psihoterapeut CBT, în supervizare” → în mijlocul frazei.
-const credentialInText = credentialShort.charAt(0).toLowerCase() + credentialShort.slice(1);
-
-// Registrul Unic COPSI (09.12.2026): ambele calități „practicant, în supervizare”.
-const creds = [
-  { Icon: GraduationCap, title: 'Master în psihologie', sub: siteConfig.professional.university },
-  { Icon: BookOpen, title: 'Psiholog clinician', sub: 'practicant, în supervizare' },
-  { Icon: HeartHandshake, title: 'Psihoterapeut CBT', sub: 'practicant, în supervizare' },
-];
-
-const approach = [
-  'înțelegem ce te aduce în terapie și ce ți-ai dori să fie diferit;',
-  'identificăm gândurile, emoțiile și comportamentele care întrețin dificultatea;',
-  'exersăm instrumente concrete, adaptate ție, pe care le poți folosi și între ședințe;',
-  'urmărim progresul și ajustăm planul pe parcurs.',
-];
-
+const title = `Despre ${identity.name} · ${aboutMeta.titleSuffix}`;
+// Paragrafele intro-ului: [0] al Roxanei, [1] și [2] drafturi, [3] text existent.
+const PARA_DRAFTS = [undefined, 'draft:despre:copii-parinti', 'draft:despre:dezvoltare-grupuri', undefined];
+const ICONS = [GraduationCap, BookOpen, HeartHandshake, School];
+// Cardurile [1] și [2] poartă titulatura (markerul vechi `despre.carduri-formare`, D39); [3] e draftul nou.
+const existingCards = aboutCredentials.items.slice(0, 3);
+const newCard = aboutCredentials.items[3];
 // `personSchema()` e emisă global din layout — nu o adăugăm aici, ar duplica @id-ul.
 const extraSchema = [breadcrumbSchema(crumbs)];
 ---
-<Site
-  fullTitle={`Despre ${siteConfig.identity.cardName} · ${siteConfig.identity.subtitle}`}
-  description={`${siteConfig.identity.name} — ${credentialInText}, master la Universitatea Babeș-Bolyai. Despre formare, abordare și valori.`}
-  canonicalPath="/despre"
-  extraSchema={extraSchema}
->
+<Site fullTitle={title} description={aboutMeta.description} canonicalPath="/despre" extraSchema={extraSchema}>
   <Breadcrumbs items={crumbs} />
+  <Provizoriu id="draft:despre:meta" text={`Titlul și descrierea paginii (în Google și la distribuire): ${title} — ${aboutMeta.description}`} />
+  <Provizoriu id="blocker:credentiala-consilier-scolar" text={BLOCKERS['blocker:credentiala-consilier-scolar']} />
 
   <section aria-labelledby="about-title">
     <div class="shell grid gap-14 pb-20 pt-10 md:pt-14 lg:grid-cols-12 lg:gap-8">
       <div class="lg:col-span-6 lg:pt-8">
-        <Eyebrow>Despre mine</Eyebrow>
-        <h1 id="about-title" class="mt-6 max-w-[18ch] text-display-lg font-light">Bună, sunt Roxana.</h1>
-        <div class="mt-10 space-y-6">
-          <Provizoriu id="despre.paragraf-1 (titulatura: identity.credentialShort)" />
-          <p class="lead text-forest">Sunt {credentialInText}, cu master absolvit la Universitatea Babeș-Bolyai din <span class="whitespace-nowrap">Cluj-Napoca.</span> Lucrez online cu adulți de oriunde, inclusiv din afara țării; în Brașov, și față în față, la cerere.</p>
-          <p class="body-copy">CBT este o abordare riguroasă și validată științific: împreună înțelegem legătura dintre gânduri, emoții și comportamente și construim, pas cu pas, instrumente concrete pe care le poți folosi și în afara ședințelor.</p>
+        <Eyebrow>{aboutIntro.eyebrow}</Eyebrow>
+        <h1 id="about-title" class="mt-6 max-w-[18ch] text-display-lg font-light"><Words text={aboutIntro.title} /></h1>
+        <p class="mt-10 font-display text-display-sm italic text-accent">{aboutIntro.greeting}</p>
+        <div class="mt-6 space-y-6">
+          {aboutIntro.paragraphs.map((p, i) => (
+            <Provizoriu id={PARA_DRAFTS[i] ?? ''}>
+              <p class={i === 0 ? 'lead text-forest' : 'body-copy'}><RichText content={p} /></p>
+            </Provizoriu>
+          ))}
         </div>
       </div>
-      <!-- Pe desktop, portretul e în primul ecran: eager. Pe mobil vine după text. -->
+      {/* Pe desktop, portretul e în primul ecran: eager. Pe mobil vine după text. */}
       <Photo
         src={portret}
-        alt={`${siteConfig.identity.name}, în picioare, zâmbind, într-o bluză roz și o fustă neagră`}
+        alt={`${identity.name}, în picioare, zâmbind, într-o bluză roz și o fustă neagră`}
         sizes="(min-width: 1024px) 34vw, min(28rem, calc(100vw - 2.5rem))"
         widths={[360, 540, 720, 960]}
         eager
@@ -76,16 +70,16 @@ const extraSchema = [breadcrumbSchema(crumbs)];
       />
     </div>
 
-    <!-- Citatul, pe o bandă largă și liniștită. -->
+    {/* Citatul, pe o bandă largă și liniștită. */}
     <div class="bg-blush-50 py-20 md:py-28">
       <div data-reveal class="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
         <blockquote class="lg:col-span-8 lg:col-start-2">
           <p class="font-display text-display-md font-light italic text-forest">
             <span aria-hidden="true" class="mr-1 text-sage">—</span>
-            Nu ofer rețete rapide. Îți ofer un spațiu în care să fii ascultat și ajutat să mergi acolo unde e nevoie — în ritmul tău.
+            {aboutIntro.quote}
           </p>
         </blockquote>
-        <p class="body-copy border-t border-sage pt-6 lg:col-span-6 lg:col-start-6">Cred că schimbarea apare dintr-o relație de încredere și dintr-un demers personalizat, în care fiecare pas contează.</p>
+        <p class="body-copy border-t border-sage pt-6 lg:col-span-6 lg:col-start-6">{aboutIntro.closing}</p>
       </div>
     </div>
   </section>
@@ -93,27 +87,30 @@ const extraSchema = [breadcrumbSchema(crumbs)];
   <section aria-labelledby="approach-title" class="shell grid gap-12 py-24 md:py-32 lg:grid-cols-12 lg:gap-8">
     <div data-reveal class="lg:col-span-5">
       <div class="lg:sticky lg:top-32">
-        <Eyebrow>Abordarea mea</Eyebrow>
-        <h2 id="approach-title" class="mt-6 max-w-[14ch] text-display-md"><Words text="Ce este terapia cognitiv-comportamentală" /></h2>
+        <Eyebrow>{aboutApproach.eyebrow}</Eyebrow>
+        <h2 id="approach-title" class="mt-6 max-w-[14ch] text-display-md"><Words text={aboutApproach.title} /></h2>
       </div>
     </div>
     <div class="lg:col-span-6 lg:col-start-7">
       <div data-reveal class="space-y-6">
-        <p class="body-copy">Terapia cognitiv-comportamentală (CBT) este una dintre cele mai studiate forme de psihoterapie, cu eficacitate demonstrată pentru anxietate, depresie, atacuri de panică, stres și multe alte dificultăți.</p>
-        <p class="body-copy">Pornim de la o idee simplă: modul în care interpretăm situațiile ne influențează emoțiile și comportamentele. Lucrând împreună cu aceste tipare, putem schimba felul în care ne simțim și reacționăm. Practic, în ședințe:</p>
+        {aboutApproach.paragraphs.map((p) => <p class="body-copy">{p}</p>)}
       </div>
       <ol class="mt-10 border-t border-sage/40">
-        {approach.map((item, i) => (
+        {aboutApproach.list.map((item, i) => (
           <li data-reveal class:list={['flex gap-6 border-b border-sage/40 py-6', revealDelay(i)]}>
             <span aria-hidden="true" class="w-10 shrink-0 font-display text-3xl italic leading-none text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
             <span class="text-lg leading-relaxed text-forest">{item}</span>
           </li>
         ))}
       </ol>
-      <div data-reveal class="mt-10 flex items-start gap-4 rounded-card bg-sage-light p-6">
-        <Video aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
-        <Provizoriu id="D32 /despre/: „Lucrez doar cu adulți, individual…” (v2: content/about.ts, aboutApproach.closing)" />
-        <p class="text-lg leading-relaxed text-forest-soft">Lucrez doar cu adulți, individual: online sau, în Brașov, față în față, la cerere.</p>
+      <Provizoriu id="draft:despre:abordare-incheiere">
+        <div data-reveal class="mt-10 flex items-start gap-4 rounded-card bg-sage-light p-6">
+          <Video aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
+          <p class="text-lg leading-relaxed text-forest-soft">{aboutApproach.closing}</p>
+        </div>
+      </Provizoriu>
+      <div data-reveal class="mt-8">
+        <ButtonLink href={aboutApproach.cbtLink.to} variant="quiet" wrap>{aboutApproach.cbtLink.label}</ButtonLink>
       </div>
     </div>
   </section>
@@ -121,31 +118,42 @@ const extraSchema = [breadcrumbSchema(crumbs)];
   <section aria-labelledby="credentials-title" class="bg-sage-light py-24 md:py-32">
     <div class="shell">
       <div data-reveal class="max-w-3xl">
-        <Eyebrow>Formare &amp; acreditări</Eyebrow>
-        <h2 id="credentials-title" class="mt-6 text-display-lg">Pregătire profesională</h2>
-        <p class="body-copy mt-6">Practica mea este construită pe formare riguroasă și pe respectarea standardelor profesiei.</p>
+        <Eyebrow>{aboutCredentials.eyebrow}</Eyebrow>
+        <h2 id="credentials-title" class="mt-6 text-display-lg"><Words text={aboutCredentials.title} /></h2>
+        <p class="body-copy mt-6">{aboutCredentials.intro}</p>
       </div>
-      <Provizoriu id="despre.carduri-formare (titulatura: practicant, în supervizare)" />
-      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {creds.map(({ Icon, title, sub }, i) => (
-          <li data-reveal class:list={['flex h-full flex-col rounded-card rounded-tr-[3rem] border border-sage/30 bg-cream-light p-8 shadow-paper', revealDelay(i)]}>
-            <Icon aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
-            <p class="mt-8 font-display text-2xl text-forest">{title}</p>
-            <p class="mt-2 text-lg text-forest-soft">{sub}</p>
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <Provizoriu id="despre.carduri-formare (titulatura: practicant, în supervizare)">
+          {existingCards.map((c, i) => {
+            const Icon = ICONS[i];
+            return (
+              <li data-reveal class:list={['flex h-full flex-col rounded-card rounded-tr-[3rem] border border-sage/30 bg-cream-light p-8 shadow-paper', revealDelay(i)]}>
+                <Icon aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
+                <p class="mt-8 font-display text-2xl text-forest">{c.title}</p>
+                <p class="mt-2 text-lg text-forest-soft">{c.detail}</p>
+              </li>
+            );
+          })}
+        </Provizoriu>
+        <Provizoriu id="draft:despre:card-profesor-consilier">
+          <li data-reveal class:list={['flex h-full flex-col rounded-card rounded-tr-[3rem] border border-sage/30 bg-cream-light p-8 shadow-paper', revealDelay(3)]}>
+            <School aria-hidden="true" className="h-6 w-6 text-accent" strokeWidth={1.5} />
+            <p class="mt-8 font-display text-2xl text-forest">{newCard.title}</p>
+            <p class="mt-2 text-lg text-forest-soft">{newCard.detail}</p>
           </li>
-        ))}
+        </Provizoriu>
       </ul>
       <div data-reveal class="mt-10 flex flex-col gap-4 border-t border-sage/50 pt-8 text-lg text-forest-soft md:flex-row md:items-center md:justify-between">
         <p class="flex items-center gap-3">
           <BadgeCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-accent" strokeWidth={1.75} />
-          <span>Membră a {siteConfig.professional.copsiMembershipGenitive}.</span>
+          <span>Membră a {professional.copsiMembershipGenitive}.</span>
         </p>
         <p class="tabular-nums">
-          Atestat de liberă practică nr. {siteConfig.professional.attestationNumber} · verificabil în <a href={siteConfig.professional.registryUrl} rel="noopener" class="font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em] hover:decoration-accent">Registrul Unic COPSI</a>
+          Atestat de liberă practică nr. {professional.attestationNumber} · verificabil în <a href={professional.registryUrl} rel="noopener" class="font-semibold text-accent underline decoration-accent/30 underline-offset-[0.2em] hover:decoration-accent">Registrul Unic COPSI</a>
         </p>
       </div>
     </div>
   </section>
 
-  <CtaBlock title="Crezi că aș putea fi psihologul potrivit pentru tine?" text="Cel mai bun mod de a afla este o primă întâlnire. Putem clarifica împreună dacă pot fi de ajutor." />
+  <CtaBlock eyebrow={aboutCta.eyebrow} title={aboutCta.title} text={aboutCta.text} />
 </Site>
