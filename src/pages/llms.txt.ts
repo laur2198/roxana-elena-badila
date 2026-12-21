@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { siteConfig, isLive, PROVISIONAL } from '../site.config';
-import { SERVICES, ONLINE_PAGE } from '../consts';
+import { SERVICES, ONLINE_PAGE, PRICING_LINK } from '../consts';
 import { absoluteUrl } from '../lib/url';
 import { phone } from '../lib/phone';
 import { QUIZ_PATH } from '../content/chestionar';
@@ -61,7 +61,7 @@ dezvoltării și evaluarea cognitivă).
 - Servicii: ${abs('/servicii')}
 - ${ONLINE_PAGE.label}: ${abs(ONLINE_PAGE.path)}
 - Chestionar „Vezi dacă terapia CBT este potrivită pentru tine”: ${abs(QUIZ_PATH)} (cinci întrebări; nu pune un diagnostic; răspunsurile nu sunt trimise și nu sunt salvate)
-- Blog: ${abs('/blog')}
+${PRICING_LINK ? `- Tarife: ${abs(PRICING_LINK.href)}\n` : ''}- Blog: ${abs('/blog')}
 - Contact: ${abs('/contact')}
 
 ## Contact

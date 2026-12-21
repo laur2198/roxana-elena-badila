@@ -1,0 +1,94 @@
+---
+/**
+ * /tarife/ (etapa 3, pasul 7). Conținutul și structura: redesign v3 (pages/Pricing.tsx, content/pricing.ts), verbatim
+ * (D36), din src/content/tarife.ts; prețurile din `siteConfig.commercial`.
+ *
+ * D16/Î6: ruta se generează DOAR când toate prețurile de bază sunt completate (`PRICING_READY`, src/lib/tarife.ts).
+ * Până atunci `getStaticPaths` nu întoarce nimic: nu există pagină, link în nav sau footer, rând în sitemap.
+ * (Fișier cu parametru, ca ruta să poată lipsi cu totul; singura valoare posibilă e „tarife”. Numele `[slug]` e neutru
+ * intenționat: Vite numește CSS-ul comun după prima rută, iar `[tarife]` ar fi pus „tarife” în URL-ul CSS-ului de pe
+ * toate paginile.)
+ *
+ * Regula 3: niciodată IBAN, cont sau altă coordonată de plată. Rândul „Plată” arată doar numele metodei; cât nu e
+ * decis, „De completat” + blocker:tarife:plata (producția e oprită oricum de eticheta „De completat”).
+ * JSON-LD: doar BreadcrumbList (fără Offer).
+ */
+import Site from '../layouts/Site.astro';
+import Provizoriu from '../components/Provizoriu.astro';
+import { Breadcrumbs } from '../components/site/Breadcrumbs';
+import { PageIntro } from '../components/site/PageIntro';
+import { CtaBlock } from '../components/site/CtaBlock';
+import { PendingTag } from '../components/site/PendingTag';
+import { PriceLine } from '../components/site/PriceLine';
+import { PACKAGE_ROW, PRICE_ROWS, PRICING_READY } from '../lib/tarife';
+import { pricingCta, pricingLink, pricingMeta, pricingPage, pricingPolicies } from '../content/tarife';
+import { BLOCKERS } from '../content/aprobari';
+import { breadcrumbSchema } from '../lib/schema';
+
+export function getStaticPaths() {
+  return PRICING_READY ? [{ params: { slug: 'tarife' } }] : [];
+}
+
+const path = pricingLink.to.replace(/\/$/, '');
+const crumbs = [
+  { name: 'Acasă', path: '/' },
+  { name: pricingPage.breadcrumb, path },
+];
+const paymentPending = pricingPolicies.items.some((i) => i.text === null);
+---
+<Site fullTitle={pricingMeta.title} description={pricingMeta.description} canonicalPath={path} extraSchema={[breadcrumbSchema(crumbs)]}>
+  <Breadcrumbs items={crumbs} />
+  <Provizoriu id="draft:tarife:meta" text={`Titlul și descrierea paginii (în Google și la distribuire): ${pricingMeta.title} — ${pricingMeta.description}`} />
+  {paymentPending && <Provizoriu id="blocker:tarife:plata" text={BLOCKERS['blocker:tarife:plata']} />}
+  <PageIntro id="pricing-title" eyebrow={pricingPage.eyebrow} title={pricingPage.title} lead={pricingPage.lead} draft="draft:tarife:intro" />
+
+  <section aria-labelledby="price-list-title" class="shell grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <div data-reveal class="lg:col-span-3">
+      <h2 id="price-list-title" class="text-display-md lg:sticky lg:top-32">{pricingPage.listTitle}</h2>
+    </div>
+
+    <div class="lg:col-span-8 lg:col-start-5">
+      <Provizoriu id="draft:tarife:randuri">
+        <div data-reveal class="relative overflow-hidden rounded-card rounded-tr-[4rem] border border-sage/30 bg-cream-light px-6 shadow-paper sm:px-10">
+          <span aria-hidden="true" class="absolute inset-x-0 top-0 flex h-2">
+            <span class="flex-1 bg-blush"></span>
+            <span class="flex-1 bg-sage-light"></span>
+            <span class="flex-1 bg-sage"></span>
+            <span class="flex-1 bg-sage-light"></span>
+            <span class="flex-1 bg-blush"></span>
+          </span>
+          <ul data-testid="price-list" class="divide-y divide-sage/30 pt-2">
+            {PRICE_ROWS.map((row) => <li><PriceLine row={row} pendingLabel={pricingPage.pendingLabel} /></li>)}
+          </ul>
+        </div>
+      </Provizoriu>
+
+      {PACKAGE_ROW && (
+        <Provizoriu id="draft:tarife:pachet">
+          <div data-reveal class="mt-6 rounded-card border border-dashed border-sage-deep px-6 sm:px-10">
+            <p class="pt-6 text-sm font-semibold uppercase tracking-[0.1em] text-accent">{pricingPage.packageLabel}</p>
+            <PriceLine row={PACKAGE_ROW} pendingLabel={pricingPage.pendingLabel} />
+          </div>
+        </Provizoriu>
+      )}
+
+      <Provizoriu id="draft:tarife:politici">
+        <div data-reveal class="mt-16">
+          <h2 id="pricing-policies-title" class="text-display-md">{pricingPolicies.title}</h2>
+          <dl aria-labelledby="pricing-policies-title" class="mt-8 grid gap-px overflow-hidden rounded-card bg-sage-light sm:grid-cols-2">
+            {pricingPolicies.items.map((item) => (
+              <div class="bg-sage-light p-6 md:p-8">
+                <dt class="font-display text-xl text-forest">{item.term}</dt>
+                <dd class="mt-2 text-lg leading-relaxed text-forest-soft">{item.text ?? <PendingTag label={pricingPage.pendingLabel} />}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Provizoriu>
+    </div>
+  </section>
+
+  <Provizoriu id="draft:tarife:cta">
+    <CtaBlock eyebrow={pricingCta.eyebrow} title={pricingCta.title} text={pricingCta.text} />
+  </Provizoriu>
+</Site>

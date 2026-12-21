@@ -1,75 +1,4 @@
 {
- "/chestionar/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "înălțime fără JS 375": 4301,
-  "fara-js 1440": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
  "/": {
   "fara-js 320": {
    "h1": {
@@ -202,6 +131,77 @@
   "js 1440": {
    "h1": {
     "text": "Cum te pot ajuta",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
+ "/chestionar/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 4301,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Vezi dacă terapia CBT este potrivită pentru tine",
     "opacity": 1
    },
    "hidden": 0,

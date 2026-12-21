@@ -17,6 +17,8 @@ import { CbtEvidence } from '../../components/site/CbtEvidence';
 import { CtaBlock } from '../../components/site/CtaBlock';
 import { ButtonLink } from '../../components/site/ButtonLink';
 import { quizLinks } from '../../content/chestionar';
+import { pricingServicesLabel } from '../../content/tarife';
+import { PRICING_LINK } from '../../consts';
 import { Words } from '../../components/site/Words';
 import { revealDelay } from '../../components/site/reveal';
 import { SERVICII, servicesIndex, servicesMeta } from '../../content/servicii';
@@ -83,11 +85,12 @@ const cards = SERVICII.filter((s) => s.onOverview);
       );
     })}
   </ul>
-  <Provizoriu id="draft:chestionar:link-servicii">
-    <div class="shell mt-10 flex flex-wrap items-center gap-x-10 gap-y-3">
+  <div class="shell mt-10 flex flex-wrap items-center gap-x-10 gap-y-3">
+    <Provizoriu id="draft:chestionar:link-servicii">
       <ButtonLink href={quizLinks.services.to} variant="quiet" wrap>{quizLinks.services.label}</ButtonLink>
-    </div>
-  </Provizoriu>
+    </Provizoriu>
+    {PRICING_LINK && <ButtonLink href={PRICING_LINK.href} variant="quiet">{pricingServicesLabel}</ButtonLink>}
+  </div>
 
   <Provizoriu id="draft:cbt:sectiune"><CbtEvidence /></Provizoriu>
 

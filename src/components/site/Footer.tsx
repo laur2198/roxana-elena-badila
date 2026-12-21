@@ -4,7 +4,7 @@
  * Portat din redesign v2 (components/Footer.tsx). Textele vin din config/consts, nu din redesign:
  * „Membră a Colegiului …” (corectura D18, aplicată odată cu footer-ul public).
  */
-import { ONLINE_PAGE, SERVICES } from '../../consts';
+import { ONLINE_PAGE, PRICING_LINK, SERVICES } from '../../consts';
 import { siteConfig } from '../../site.config';
 import { phone } from '../../lib/phone';
 import { withBase } from '../../lib/url';
@@ -21,6 +21,7 @@ const COLUMNS: { title: string; links: { href: string; label: string }[]; note?:
     links: [
       { href: '/despre', label: 'Despre mine' },
       { href: '/servicii', label: 'Servicii' },
+      ...(PRICING_LINK ? [PRICING_LINK] : []),
       { href: '/blog', label: 'Blog' },
       { href: ONLINE_PAGE.path, label: ONLINE_PAGE.label },
       { href: '/contact', label: 'Contact' },

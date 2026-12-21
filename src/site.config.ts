@@ -128,9 +128,22 @@ export interface SiteConfig {
   };
   /** Condiții comerciale. Informație publică — se afișează pe /preturi. */
   readonly commercial: {
+    /** Ședință individuală, adulți (psihoterapie sau consiliere). */
     readonly sessionPriceRON: number | null;
+    /** Online, din afara țării (rândul în euro). */
     readonly sessionPriceEUR: number | null;
+    /** Același rând, pentru Marea Britanie: afișat lângă euro doar dacă e completat (Î6). */
     readonly sessionPriceGBP: number | null;
+    /** Ședință pentru copii și adolescenți. */
+    readonly childSessionPriceRON: number | null;
+    /** Ședință de consiliere pentru părinți. */
+    readonly parentSessionPriceRON: number | null;
+    /** Evaluare psihologică: prețul de pornire („de la”). */
+    readonly evaluationFromRON: number | null;
+    /** O întâlnire de grup pentru copii. */
+    readonly groupMeetingPriceRON: number | null;
+    /** Pachetul opțional de 4 ședințe: rândul apare doar dacă e completat. */
+    readonly packageOf4PriceRON: number | null;
     readonly sessionDurationMin: number;
     readonly cancellationNoticeHours: number;
   };
@@ -219,10 +232,17 @@ export const siteConfig = {
     registeredAddress: '[[sediu]]',
   },
 
+  // Prețurile sunt informație publică (regula 3): rămân aici. Coordonatele de plată NU (niciodată în repo).
+  // /tarife/ se generează abia când toate prețurile de bază sunt completate (D16/Î6); GBP și pachetul sunt opționale.
   commercial: {
     sessionPriceRON: null,
     sessionPriceEUR: null,
     sessionPriceGBP: null,
+    childSessionPriceRON: null,
+    parentSessionPriceRON: null,
+    evaluationFromRON: null,
+    groupMeetingPriceRON: null,
+    packageOf4PriceRON: null,
     sessionDurationMin: 50,
     cancellationNoticeHours: 24,
   },

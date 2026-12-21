@@ -219,5 +219,49 @@ Mărimea insulei: **20,1 KB gz**, față de ținta de ~11 KB din D2.
 
 TBT e 0. Ce ar câștiga cel mai mult: iconițele ca SVG locale, fără `preact/compat`, adică aproximativ 3–4 KB.
 
+Pe preview-ul live (sub CSP-ul real Cloudflare):
+
+- CSP prezent, 0 încălcări;
+- insula se hidratează;
+- drumul de criză pentru copil afișează panoul `child`;
+- URL-ul, storage-ul și cookie-urile rămân goale;
+- nicio cerere după încărcare; toate cererile merg spre același host.
+
 HTML-ul `/chestionar/` are 15,5 KB gz, dintre care 2,6 KB sunt markerele cu textele chestionarului. Fără markere: 12,9 KB,
 sub fereastra TCP.
+
+## Pasul 7: `/tarife/` (ascunsă)
+
+Textele: `pricing.ts` (v3), în `src/content/tarife.ts`, generat prin transformare de text.
+
+- Fiecare rând numește un câmp din `siteConfig.commercial`, sursa unică a prețurilor (regula 2).
+  - La cele trei câmpuri existente (`sessionPriceRON`, `sessionPriceEUR`, `sessionPriceGBP`) s-au adăugat
+    `childSessionPriceRON`, `parentSessionPriceRON`, `evaluationFromRON`, `groupMeetingPriceRON` și
+    `packageOf4PriceRON`. Toate sunt `null`.
+- `src/lib/tarife.ts` pune prețurile pe rânduri. `PRICING_READY` e `true` doar când cele 6 prețuri de bază sunt completate.
+  - Pachetul de 4 ședințe apare doar cu preț.
+  - GBP apare lângă euro doar dacă e completat (Î6): „60 EUR sau 50 GBP”.
+  - Durata și termenul de anulare din textele v3 („50 de minute”, „24 de ore”) se verifică la build față de `commercial`:
+    dacă nu mai corespund, build-ul se oprește.
+- Ruta e `src/pages/[slug].astro`, cu `getStaticPaths` gol cât `PRICING_READY` e `false` (D16). Fără prețuri nu există
+  pagina, link-ul „Tarife” din nav (după „Servicii”, ca în v3), link-ul din footer, „Vezi tarifele” de pe `/servicii/`,
+  rândul din `llms.txt` sau rândul din sitemap.
+  - Numele `[slug]` e intenționat neutru: cu `[tarife]`, Vite numea CSS-ul comun `_tarife_.css`, pe toate paginile.
+- Regula 3: rândul „Plată” e „De completat”, cu `blocker:tarife:plata`. Acolo intră doar numele metodei. Nicio coordonată.
+- Markere: `draft:tarife:meta`, `:intro`, `:randuri`, `:pachet`, `:politici`, `:cta`, `blocker:tarife:plata`.
+  - Textele apar în documentul de aprobare odată cu pagina, adică după ce sunt completate prețurile (plan, §2.7).
+- JSON-LD: doar `BreadcrumbList`, fără `Offer`.
+- `PriceLine`: fiecare sumă rămâne pe un rând, dar rândul se poate rupe între sume și înainte de unitate.
+  - Cu GBP, v3 (`whitespace-nowrap` pe tot prețul) ieșea din ecran cu 97 px la 320 px.
+
+```
+Build normal: dist/tarife/ lipsește; „tarife” apare în 0 fișiere din dist/ (HTML, XML, TXT, CSS, _headers);
+              page-compare față de pasul 6: identic (18 pagini)
+Build de test (copie în /tmp, cu 7 prețuri completate, plus pachetul):
+  /tarife/ generată; link-ul în nav și footer (3 link-uri pe homepage); în sitemap; în llms.txt; „Vezi tarifele” pe /servicii/
+  textele v3 verbatim: pricingPage 5/5, rândurile și pachetul 24/24, politicile 8/8, CTA 3/3, meta în <head>
+  ✓ page-check: /tarife/, /, /servicii/ (320/375/1440, cu și fără JS, axe 0, overflow 0)
+  PRODUCTION_BUILD=1 → exit 1: cele 7 markere /tarife/ și „De completat” (rândul Plată) prinse de gardă
+  JSON-LD /tarife/: BreadcrumbList + WebSite/Person globale; fără IBAN sau alt cont
+astro check: 0 erori
+```
