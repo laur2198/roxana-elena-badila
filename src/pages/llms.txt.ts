@@ -40,7 +40,7 @@ export const GET: APIRoute = () => {
 - Formare: master în psihologie, ${professional.university}
 - Apartenență: ${professional.copsiMembership}
 - Public geografic: online, de oriunde (inclusiv diaspora); față în față în ${identity.city}, ocazional, la cerere
-- Public: adulți
+- Public: adulți, copii și adolescenți, părinți
 - Modalități: ședințe online; față în față în ${identity.city}, ocazional, la cerere.
 - Durata unei ședințe: ${siteConfig.commercial.sessionDurationMin} de minute
 
@@ -49,7 +49,10 @@ ${services}
 
 ## Arii de lucru
 Anxietate, atacuri de panică, depresie, stres, burnout, stimă de sine și dificultăți în relații
-(aceeași listă ca pe pagina „Psihoterapie individuală adulți”).
+(aceeași listă ca pe pagina „Psihoterapie adulți”). Pentru copii și adolescenți: emoții mari, frici, crize,
+schimbări greu de dus. Pentru părinți: consiliere, inclusiv pentru părinții copiilor cu autism. Evaluare
+psihologică pentru copii și adulți (fișa pentru certificatul de handicap și orientarea școlară, evaluarea
+dezvoltării și evaluarea cognitivă).
 
 ## Pagini cheie
 - Acasă: ${abs('/')}

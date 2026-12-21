@@ -19,6 +19,7 @@
  * Din componentele Preact: src/components/site/Draft.tsx (aceeași pereche, prin <template>).
  */
 interface Props { id: string; text?: string }
+// `id` gol = bloc fără draft: componenta randează doar conținutul (șabloanele pot încadra orice bloc).
 const { id, text } = Astro.props;
 const safe = id.replace(/[\]\n]/g, ' ');
 // Într-un comentariu HTML nu pot apărea „--” și „>”; „[[” ar arăta ca un placeholder nou.
@@ -26,4 +27,5 @@ const note = text ? `<!-- pz-text: ${text.replace(/-{2,}/g, '–').replace(/>/g,
 const wraps = Astro.slots.has('default') || Boolean(text);
 const inner = Astro.slots.has('default') ? await Astro.slots.render('default') : note;
 ---
-<Fragment set:html={`<!-- [[PROVIZORIU: ${safe}]] -->${inner}${wraps ? `<!-- /provizoriu: ${safe} -->` : ''}`} />
+{/* Fără ID (bloc care nu e draft): doar conținutul, fără marker. */}
+<Fragment set:html={id ? `<!-- [[PROVIZORIU: ${safe}]] -->${inner}${wraps ? `<!-- /provizoriu: ${safe} -->` : ''}` : inner} />

@@ -1,0 +1,59 @@
+{
+ "_": "Lighthouse 12.8.2 mobil (simulat), mediana din 3; server local cu gzip. ref = valoarea finală din etapa 2.",
+ "pagini": {
+  "servicii": {
+   "fcp": 906,
+   "lcp": 1803,
+   "cls": 0,
+   "html": 12412,
+   "ref": "servicii",
+   "refFcp": 905,
+   "refLcp": 1803
+  },
+  "servicii_consiliere-parinti": {
+   "fcp": 906,
+   "lcp": 1952,
+   "cls": 0,
+   "html": 10498,
+   "ref": "servicii_psihoterapie-individuala (pagina nouă: referința e o pagină de serviciu)",
+   "refFcp": 908,
+   "refLcp": 1955
+  },
+  "servicii_dezvoltare-personala": {
+   "fcp": 909,
+   "lcp": 1956,
+   "cls": 0,
+   "html": 10402,
+   "ref": "servicii_psihoterapie-individuala (pagina nouă: referința e o pagină de serviciu)",
+   "refFcp": 908,
+   "refLcp": 1955
+  },
+  "servicii_evaluare-psihologica": {
+   "fcp": 904,
+   "lcp": 1952,
+   "cls": 0,
+   "html": 13006,
+   "ref": "servicii_evaluare-psihologica",
+   "refFcp": 906,
+   "refLcp": 1954
+  },
+  "servicii_psihoterapie-copii-adolescenti": {
+   "fcp": 907,
+   "lcp": 1955,
+   "cls": 0,
+   "html": 10788,
+   "ref": "servicii_psihoterapie-individuala (pagina nouă: referința e o pagină de serviciu)",
+   "refFcp": 908,
+   "refLcp": 1955
+  },
+  "servicii_psihoterapie-individuala": {
+   "fcp": 906,
+   "lcp": 1954,
+   "cls": 0,
+   "html": 10352,
+   "ref": "servicii_psihoterapie-individuala",
+   "refFcp": 908,
+   "refLcp": 1955
+  }
+ }
+}

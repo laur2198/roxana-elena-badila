@@ -14,6 +14,11 @@ interface CtaBlockProps {
   title?: string;
   text?: string;
   id?: string;
+  /**
+   * `primary` = butonul „Programează o primă discuție”; `message` = link-ul liniștit „Scrie-mi un mesaj” (redesign v3),
+   * pe paginile care au deja butonul principal o dată (îndemnul apare cel mult o dată pe pagină).
+   */
+  action?: 'primary' | 'message';
 }
 
 // Cinci cartonașe: deplasare 0–40 px și rotație −10°…10°, în jurul unui punct de sub teanc.
@@ -30,6 +35,7 @@ export function CtaBlock({
   title = 'Hai să facem primul pas împreună',
   text = 'Poți începe cu o întrebare, cu nevoia de a clarifica ceva sau direct cu o programare. Îți răspund cât pot de repede.',
   id = 'cta-block-title',
+  action = 'primary',
 }: CtaBlockProps) {
   return (
     <section aria-labelledby={id} className="shell mt-24 md:mt-32">
@@ -41,7 +47,7 @@ export function CtaBlock({
           </h2>
           <p className="body-copy mt-5 text-forest-soft">{text}</p>
           <div className="mt-9">
-            <ButtonLink href="/contact">{CTA_LABEL}</ButtonLink>
+            {action === 'primary' ? <ButtonLink href="/contact">{CTA_LABEL}</ButtonLink> : <ButtonLink href="/contact" variant="quiet">Scrie-mi un mesaj</ButtonLink>}
           </div>
         </div>
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-10 right-8 hidden h-64 w-56 md:block lg:right-20">

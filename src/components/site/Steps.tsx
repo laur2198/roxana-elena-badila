@@ -3,12 +3,15 @@
  * Portat din redesign v2 (Steps.tsx). Titlul pasului e `h3` (sub un `h2` de secțiune).
  */
 import { revealDelay } from './reveal';
+import { Draft } from './Draft';
 import { Words } from './Words';
 
 export interface Step {
   number: string;
   title: string;
   text: string;
+  /** ID-ul markerului de aprobare pentru un singur pas. */
+  draft?: string;
 }
 
 export function Steps({ steps }: { steps: readonly Step[] }) {
@@ -23,8 +26,10 @@ export function Steps({ steps }: { steps: readonly Step[] }) {
               {step.number}
             </span>
           </div>
-          <h3 className="mt-5 text-2xl"><Words text={step.title} /></h3>
-          <p className="mt-3 text-lg leading-relaxed text-forest-soft">{step.text}</p>
+          <Draft id={step.draft}>
+            <h3 className="mt-5 text-2xl"><Words text={step.title} /></h3>
+            <p className="mt-3 text-lg leading-relaxed text-forest-soft">{step.text}</p>
+          </Draft>
         </li>
       ))}
     </ol>

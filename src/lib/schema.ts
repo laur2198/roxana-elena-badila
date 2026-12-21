@@ -30,10 +30,8 @@ const PERSON_ID = `${SITE_ROOT}#roxana`;
  * oriunde (text „Worldwide”), plus Brașov pentru ședințele față în față la cerere.
  * Brașov e un `City`, nu un `Place` cu adresă: nu indică un sediu.
  */
-const AREA_SERVED = [
-  { '@type': 'City', name: siteConfig.identity.city, containedInPlace: { '@type': 'Country', name: siteConfig.identity.country } },
-  'Worldwide',
-];
+// D42: fără `Place` (și deci fără `City`, care e subtip de `Place`), fără adresă, fără coordonate: text simplu.
+const AREA_SERVED = [`${siteConfig.identity.city}, ${siteConfig.identity.country}`, 'Worldwide'];
 
 /** WebSite — global, toate paginile. */
 export function websiteSchema() {
@@ -97,14 +95,17 @@ export function serviceSchema(opts: {
   serviceType: string;
   url: string;
   audience?: ServiceAudience;
-  channels?: readonly ServiceChannelKind[];
+  /** Rândurile de format ale paginii (ServiceFormat): numele canalului = exact rândul afișat. */
+  channels?: readonly (ServiceChannelKind | { kind: ServiceChannelKind; label: string; value: string })[];
 }) {
   const channels = opts.channels ?? ['online'];
-  const available = channels.map((c) =>
-    c === 'online'
-      ? { '@type': 'ServiceChannel', name: CHANNEL_NAME.online, serviceUrl: abs(opts.url) }
-      : { '@type': 'ServiceChannel', name: CHANNEL_NAME[c] },
-  );
+  const available = channels.map((c) => {
+    const kind = typeof c === 'string' ? c : c.kind;
+    const name = typeof c === 'string' || kind === 'online' ? CHANNEL_NAME[kind] : `${c.label} — ${c.value}`;
+    return kind === 'online'
+      ? { '@type': 'ServiceChannel', name, serviceUrl: abs(opts.url) }
+      : { '@type': 'ServiceChannel', name };
+  });
   const audience = AUDIENCE[opts.audience ?? 'adulti'];
   return {
     '@type': 'Service',

@@ -19,9 +19,13 @@ export const NAV_LINKS = [
 ] as const;
 
 /** Serviciile din liste (nav dropdown, /servicii, footer, llms.txt), în ordinea din `SERVICII`. */
-export const SERVICES = SERVICII.flatMap((s) =>
-  s.list ? [{ slug: s.slug, ...s.list, serviceType: s.serviceType }] : [],
-);
+export const SERVICES = SERVICII.filter((s) => s.onOverview).map((s) => ({
+  slug: s.slug,
+  title: s.shortName,
+  navLabel: s.shortName,
+  short: s.cardText ?? '',
+  serviceType: s.serviceType,
+}));
 
 /**
  * „Ședințe online” NU e un serviciu în listă (e felul în care se livrează toate):

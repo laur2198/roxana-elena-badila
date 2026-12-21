@@ -1,0 +1,71 @@
+# Etapa 3 a portului: conținutul v3 (raport)
+
+Planul aprobat: `docs/redesign-port-etapa-3-plan.md` (commit `a3ca41e`). Deciziile: D36–D42 în
+`docs/redesign-port-decizii.md`. După fiecare pas: commit + push pe `design/redesign-port`, verificarea preview-ului
+live (`docs/redesign-etapa-3/live-check.sh`: deploy Cloudflare reușit, status, `X-Robots-Tag: noindex`, meta noindex,
+canonical pe `*.pages.dev`, o pagină inexistentă cu 404 + noindex). Nimic pe `develop` sau `main`.
+
+Documentul de aprobare pentru Roxana: **https://design-redesign-port.roxana-elena-badila.pages.dev/dev/aprobari/**
+(pe preview, actualizat la fiecare deploy).
+
+## Instrumentele etapei
+
+| Instrument | Ce face |
+| --- | --- |
+| `src/components/Provizoriu.astro` | marker cu început și sfârșit (`<Provizoriu id="…">…</Provizoriu>`), sau cu `text="…"` pentru ce nu se vede în pagină (description-uri, blocaje); fără ID randează doar conținutul |
+| `src/components/site/Draft.tsx` | aceeași pereche din Preact, prin `<template>` inerte |
+| `scripts/build-aprobari.mjs` | după `astro build`: verifică markerele (oprește build-ul dacă un `draft:`/`blocker:` nu are sfârșit sau dacă același ID încadrează texte diferite) și scrie `/dev/aprobari/` (doar în afara producției); `npm run aprobari` scrie și `docs/aprobari-roxana.md` |
+| `src/content/aprobari.ts` | textele blocajelor (`blocker:…`), unul pe ID |
+| `docs/redesign-etapa-3/v3-text-check.py` | D36: fiecare șir de text din sursele v3 ale unei pagini apare verbatim în pagina generată (sursele v3 se citesc ca text, nu se execută) |
+| `docs/redesign-etapa-3/baza-facts.json`, `permise.json` | baza de comparație (finalul etapei 2) și diferențele permise; paginile înlocuite integral de v3 sunt marcate `replaced` și se verifică cu `v3-text-check` |
+| `docs/redesign-etapa-3/live-check.sh` | verificarea preview-ului live după push |
+
+## Pasul 0: infrastructura
+
+Markerele noi, documentul de aprobare, `serviceSchema()` cu public și canale (D42; ieșirea pentru paginile de atunci
+a rămas identică), `RichText`, `ServiceFormat`. Demonstrat pe o copie în `/tmp`: un `draft:` fără sfârșit → exit 1;
+același ID cu texte diferite pe două pagini → exit 1; același text → trece, cu „Apare și pe: /despre/”.
+Live: noindex pe `/`, `/despre/`, `/servicii/`, `/contact/`, `/dev/aprobari/`, 404. Observație: imediat după deploy,
+alias-ul de branch servește câteva zeci de secunde deployment-ul anterior; scriptul așteaptă acum 75 s.
+
+## Pasul 1: datele comune
+
+- `identity.defaultDescription` = `homeMeta.description` din v3, marcat `draft:acasa:meta` pe homepage.
+- **D38:** `contact.email` gol = lipsește → rândul nu apare pe `/contact/` (ca în v3), cu `blocker:contact-email`;
+  `booking.calendarUrl` gol = opțional, link-ul nu apare, fără blocaj; `contact.instagramUrl` (nou, opțional).
+  `llms.txt` arată e-mailul și calendarul doar dacă există.
+- **D34 rescris:** în producție, `llms.txt` pică dacă linia „Public:” nu numește un public pentru care există o pagină
+  de serviciu (copii și adolescenți, părinți) sau dacă spune „doar/numai/exclusiv (cu/pentru) adulți”. Demonstrat pe
+  `/tmp`: fără publicuri → 2 erori D34; cu „adulți, copii și adolescenți, părinți” → 0; cu „doar cu adulți” → 1.
+
+## Pasul 2: paginile de serviciu
+
+- **`src/content/servicii.ts`** e generat din sursele v3 (`services.ts`, `services-familie.ts`, `services-evaluare.ts`,
+  `service-shared.ts`) prin transformări de text, în ordinea v3; **`src/content/faq.ts`**, din `faq.ts` v3. Câmpuri
+  adăugate: `serviceType`, publicul JSON-LD, fotografia, ID-urile de draft.
+- **Paginile:** cele 7 pagini de serviciu (3 noi: copii și adolescenți, părinți, dezvoltare personală) după
+  `ServiceDetail.tsx`, cu `ServiceFormat`, „La ce folosește” și „Ce nu realizez” pe evaluare, notele cu link-uri,
+  invitația „Scrie-mi un mesaj”. `/servicii/` cu cele 6 carduri și formatul fiecăruia; secțiunea CBT (D9) devine
+  `draft:cbt:sectiune`. Nav-ul și footer-ul: cele 6 servicii, cu numele din v3. Fotografii: una pe pagină (D6), 2:3 întregi.
+- **JSON-LD (D42):** `Service` cu publicul paginii (adulți `suggestedMinAge 18`; copii și adolescenți
+  `audienceType` + `suggestedMaxAge 18`; părinți `audienceType`; evaluare și dezvoltare fără limită) și un
+  `ServiceChannel` pentru fiecare rând de format, cu numele exact afișat („Fizic — în Brașov, față în față”). Canalul
+  față în față are doar `name`. `areaServed` devine text („Brașov, România”, „Worldwide”): `City` e subtip de `Place`.
+  Verificat: 0 `Place`/`City`/`address`/`geo` pe cele 7 pagini.
+- **Markerele D32** de pe `/servicii/` și evaluare au dispărut (textele v3 le înlocuiesc). `blocker:evaluare-contrasemnatura`
+  pe evaluare; `blocker:credentiala-consilier-scolar` pe pagina pentru copii (intro-ul afirmă credențiala).
+- **Link-urile spre chestionar** (sub carduri și în secțiunea CBT) intră la pasul 6, odată cu pagina; până atunci
+  ar duce la 404.
+- `llms.txt`: „Public: adulți, copii și adolescenți, părinți”, cele 6 servicii, ariile de lucru pentru copii, părinți și evaluare.
+
+```
+v3-text-check: /servicii/ 36/36 (CBT) + carduri 12/12 · individuală 31/31 · copii 35/35 · părinți 30/30 ·
+               dezvoltare 31/31 · evaluare 55/55 · consiliere 25/25 · ședințe online 25/25   (toate verbatim)
+✓ page-check: 8 pagini, 320/375/1440 px, cu și fără JS: fără conținut ascuns, fără overflow, fără cuvinte rupte, axe 0
+✓ page-compare: 17 pagini (3 noi permise; restul: doar nav și footer), JSON-LD și meta neschimbate pe paginile neportate
+astro check: 0 erori · build-aprobari: 82 texte (52 drafturi, 3 de confirmat, 27 mai vechi)
+```
+
+Lighthouse mobil (`docs/redesign-etapa-3/lighthouse-pasul-2.json`), față de finalul etapei 2: `/servicii/` FCP 906 / LCP 1803
+(egal); paginile de serviciu FCP 904–909, LCP 1952–1956 (egal; D31); cele 3 pagini noi la același nivel. HTML-ul cel mai
+mare: evaluarea, 13,0 KB gz, sub fereastra TCP.

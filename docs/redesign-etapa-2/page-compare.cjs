@@ -33,13 +33,17 @@ function wordDiff(a, b) {
 let fail = 0;
 const report = [];
 const pagesA = Object.keys(A), pagesB = Object.keys(B);
-const missing = pagesA.filter((p) => !B[p]), extra = pagesB.filter((p) => !A[p]);
+// Paginile noi permise (etapa 3): ALLOW._noi = ["/servicii/…/"].
+const missing = pagesA.filter((p) => !B[p]), extra = pagesB.filter((p) => !A[p] && !(ALLOW._noi || []).includes(p));
+if ((ALLOW._noi || []).length) report.push(`· pagini noi permise: ${(ALLOW._noi || []).filter((p) => B[p]).join(', ')}`);
 if (missing.length || extra.length) { fail++; report.push(`✗ lista de pagini diferă: lipsă ${JSON.stringify(missing)}, în plus ${JSON.stringify(extra)}`); }
 
 for (const p of pagesA.filter((q) => B[q])) {
   const a = A[p], b = B[p];
   // Diferențele de header/footer valabile pe orice pagină mutată stau sub cheia "*".
   const star = b.layout === 'site' ? ALLOW['*'] || {} : {};
+  // Etapa 3 (D36): o pagină al cărei conținut e înlocuit de v3 se verifică cu docs/redesign-etapa-3/v3-text-check.py.
+  if ((ALLOW[p] || {}).replaced) { report.push(`· ${p} [înlocuită: ${ALLOW[p].replaced}]`); continue; }
   const own = ALLOW[p] || {};
   const al = { ...own, header: [...(star.header || []), ...(own.header || [])], footer: [...(star.footer || []), ...(own.footer || [])] };
   const lines = [];

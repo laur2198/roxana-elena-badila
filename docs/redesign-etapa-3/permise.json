@@ -11,5 +11,48 @@
     "main": [
       "-Alege o oră în calendar E-mail [[EMAIL]] — pentru întrebări înainte de programare"
     ]
-  }
+  },
+  "*": {
+    "header": [
+      "+Psihoterapie copii și adolescenți Consiliere pentru părinți Dezvoltare personală și grupuri",
+      "+adulți",
+      "-clinică",
+      "-individuală"
+    ],
+    "footer": [
+      "+Psihoterapie copii și adolescenți Consiliere pentru părinți Dezvoltare personală și grupuri",
+      "+adulți",
+      "-clinică",
+      "-individuală"
+    ]
+  },
+  "/servicii/psihoterapie-individuala/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/psihoterapie-copii-adolescenti/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/consiliere-parinti/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/dezvoltare-personala/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/evaluare-psihologica/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/consiliere-psihologica/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/sedinte-online/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "/servicii/": {
+    "replaced": "conținut v3 (pasul 2)"
+  },
+  "_noi": [
+    "/servicii/psihoterapie-copii-adolescenti/",
+    "/servicii/consiliere-parinti/",
+    "/servicii/dezvoltare-personala/"
+  ]
 }
