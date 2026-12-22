@@ -131,7 +131,7 @@
 - [ ] `draft:articol-surse:diferenta-psiholog-psihoterapeut-psihiatru`
   > Surse
   > Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică. Parlamentul României, 2004. M. Of. nr. 492/1.06.2004.
-  > Poziție privind statutul psihoterapiei. Colegiul Psihologilor din România, 2026.
+  > Comunicat de poziție privind inițiativa legislativă de desprindere a psihoterapiei de sub reglementarea profesiei de psiholog și de înființare a unui organism profesional distinct. Colegiul Psihologilor din România, 2026.
   > Registrul Unic al psihologilor cu drept de liberă practică. Colegiul Psihologilor din România. · Link-urile: https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375 · https://www.copsi.ro/images/Comunicat_Pozitie_privind_statutul_psihoterapiei_Consiliul_CPR.pdf · https://www.copsi.ro/registre
 
 ## Vezi dacă terapia CBT este potrivită pentru tine (`/chestionar/`)

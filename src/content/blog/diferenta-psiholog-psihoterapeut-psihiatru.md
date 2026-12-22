@@ -20,9 +20,8 @@ sources:
     by: "Parlamentul României"
     year: 2004
     details: "M. Of. nr. 492/1.06.2004"
-    # Neverificat automat: verificare anti-bot (Cloudflare). De confirmat în browser.
     url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375"
-  - title: "Poziție privind statutul psihoterapiei"
+  - title: "Comunicat de poziție privind inițiativa legislativă de desprindere a psihoterapiei de sub reglementarea profesiei de psiholog și de înființare a unui organism profesional distinct"
     by: "Colegiul Psihologilor din România"
     year: 2026
     url: "https://www.copsi.ro/images/Comunicat_Pozitie_privind_statutul_psihoterapiei_Consiliul_CPR.pdf"

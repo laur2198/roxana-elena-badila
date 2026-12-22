@@ -1,4 +1,75 @@
 {
+ "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
+  "fara-js 320": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "fara-js 375": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "înălțime fără JS 375": 8130,
+  "fara-js 1440": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 320": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "js 375": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 375": [],
+  "js 1440": {
+   "h1": {
+    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
+    "opacity": 1
+   },
+   "hidden": 0,
+   "footer": true,
+   "urgenta": true,
+   "overflowX": 0,
+   "broken": []
+  },
+  "axe 1440": []
+ },
  "/blog/atac-de-panica-ce-sa-faci/": {
   "fara-js 320": {
    "h1": {
@@ -60,148 +131,6 @@
   "js 1440": {
    "h1": {
     "text": "Atac de panică: ce să faci în primele minute",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/blog/ce-este-terapia-cognitiv-comportamentala/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "înălțime fără JS 375": 8552,
-  "fara-js 1440": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționea",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 1440": []
- },
- "/blog/diferenta-psiholog-psihoterapeut-psihiatru/": {
-  "fara-js 320": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "fara-js 375": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "înălțime fără JS 375": 8026,
-  "fara-js 1440": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 320": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "js 375": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
-    "opacity": 1
-   },
-   "hidden": 0,
-   "footer": true,
-   "urgenta": true,
-   "overflowX": 0,
-   "broken": []
-  },
-  "axe 375": [],
-  "js 1440": {
-   "h1": {
-    "text": "Diferența dintre psiholog, psihoterapeut și psihiatru",
     "opacity": 1
    },
    "hidden": 0,

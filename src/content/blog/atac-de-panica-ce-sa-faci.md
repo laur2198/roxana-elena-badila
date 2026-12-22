@@ -27,7 +27,6 @@ sources:
     url: "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/panic-attacks"
   - title: "Panic attacks"
     by: "Mind"
-    # Neverificat automat: site-ul răspunde roboților cu o verificare anti-bot (Cloudflare). De confirmat în browser.
     url: "https://www.mind.org.uk/panic-attacks"
   - title: "Generalised anxiety disorder and panic disorder in adults: management"
     by: "NICE"

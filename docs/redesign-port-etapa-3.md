@@ -416,3 +416,18 @@ astro check: 0 erori · build-aprobari: 110 texte (89 drafturi, 5 fapte de confi
 
 Blocaje rămase (5): `blocker:contact-email`, `blocker:confidentialitate-sediu`, `blocker:confidentialitate-politica`,
 `blocker:evaluare-contrasemnatura`, `blocker:credentiala-consilier-scolar`.
+
+## D50: sursele, finalizare
+
+- Nota „Neverificat automat” e scoasă din cele două articole; link-urile Mind și legislatie.just.ro rămân.
+- Comunicatul COPSI are acum titlul oficial complet din PDF, cu anul 2026.
+- Anii și emitentul „Parlamentul României” au rămas cum erau.
+- **Adresa unică a Legii nr. 213/2004: nefăcută, în așteptarea confirmării.** D50 cere `DetaliiDocumentAfis/52375` peste
+  tot, dar decizia din 16.12.2026 (`docs/prelansare.md`, tabelul link-urilor legale, și comentariul din `site.config.ts`)
+  a ales forma consolidată `DetaliiDocument/155198` și a exclus explicit 52375, ca formă de bază. Pe `/confidentialitate/`
+  textul spune „cu modificările și completările ulterioare”, ceea ce se potrivește cu forma consolidată. Până la răspuns:
+  config-ul și `/confidentialitate/` rămân pe 155198, iar articolul pe 52375.
+
+```
+✓ build · ✓ page-check pe cele 2 articole modificate · build-aprobari: 110 texte (89 drafturi, 5 blocaje, 16 mai vechi)
+```
