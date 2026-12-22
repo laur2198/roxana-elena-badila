@@ -1,6 +1,6 @@
 # Texte de aprobat (generat)
 
-> Generat de `scripts/build-aprobari.mjs --md` din markerele `<Provizoriu>` din dist/. Nu edita manual. 109 texte (85 drafturi, 8 fapte de confirmat, 16 texte mai vechi, încă neconfirmate) pe 15 pagini.
+> Generat de `scripts/build-aprobari.mjs --md` din markerele `<Provizoriu>` din dist/. Nu edita manual. 110 texte (89 drafturi, 5 fapte de confirmat, 16 texte mai vechi, încă neconfirmate) pe 15 pagini.
 
 ## Terapia care se potrivește nevoii tale, oriunde te-ai afla. (`/`)
 
@@ -102,22 +102,37 @@
   > dificultăți de respirație care nu cedează;
   > gânduri de a-ți face rău.
   > Prima dată când apar simptome fizice intense, ele se verifică medical. Nu presupune că e un atac de panică până când un medic nu a exclus alte cauze.
-- [ ] `blocker:articol-surse:atac-de-panica-ce-sa-faci`
-  > Sursele articolului „Atac de panică: ce să faci în primele minute”: lista o adaugă autoarea (obligatorie la lansare, D38). Până atunci secțiunea „Surse” nu apare, ca în v3.
+- [ ] `draft:articol-surse:atac-de-panica-ce-sa-faci`
+  > Surse
+  > Panic disorder. NHS, 2023.
+  > Panic attacks. Mental Health Foundation.
+  > Panic attacks. Mind.
+  > Generalised anxiety disorder and panic disorder in adults: management. NICE, 2011. Ghidul CG113, actualizat în 2020. · Link-urile: https://www.nhs.uk/mental-health/conditions/panic-disorder/ · https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/panic-attacks · https://www.mind.org.uk/panic-attacks · https://www.nice.org.uk/guidance/cg113
+- [ ] `draft:articol-atac-panica:durata`
+  > Cât durează un atac de panică?
+  > Cele mai multe atacuri de panică ating intensitatea maximă în aproximativ 10 minute și se sting de la sine în 5–20 de minute. Senzația de epuizare poate persista mai mult.
 
 ## Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează (`/blog/ce-este-terapia-cognitiv-comportamentala/`)
 
 - [ ] `blog.cbt.urgenta (text nou, de validat de Roxana)`
   > Psihoterapia nu e un serviciu de urgență. Dacă ai gânduri de a-ți face rău, nu aștepta o programare: sună la 112.
-- [ ] `blocker:articol-surse:ce-este-terapia-cognitiv-comportamentala`
-  > Sursele articolului „Ce este terapia cognitiv-comportamentală (CBT) și pentru ce funcționează”: lista o adaugă autoarea (obligatorie la lansare, D38). Până atunci secțiunea „Surse” nu apare, ca în v3.
+- [ ] `draft:articol-surse:ce-este-terapia-cognitiv-comportamentala`
+  > Surse
+  > The Efficacy of Cognitive Behavioral Therapy: A Review of Meta-analyses. Hofmann, Asnaani, Vonk, Sawyer, Fang, 2012. Cognitive Therapy and Research, 36(5), 427–440.
+  > The empirical status of cognitive-behavioral therapy: a review of meta-analyses. Butler, Chapman, Forman, Beck, 2006. Clinical Psychology Review, 26(1), 17–31.
+  > Generalised anxiety disorder and panic disorder in adults: management. NICE, 2011. Ghidul CG113, actualizat în 2020.
+  > Depression in adults: treatment and management. NICE, 2022. Ghidul NG222.
+  > Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians. Qaseem et al., 2016. Annals of Internal Medicine, 165(2), 125–133. · Link-urile: https://pmc.ncbi.nlm.nih.gov/articles/PMC3584580/ · https://pubmed.ncbi.nlm.nih.gov/16199119/ · https://www.nice.org.uk/guidance/cg113 · https://www.nice.org.uk/guidance/ng222 · https://doi.org/10.7326/M15-2175
 
 ## Diferența dintre psiholog, psihoterapeut și psihiatru (`/blog/diferenta-psiholog-psihoterapeut-psihiatru/`)
 
 - [ ] `blog.diferenta.urgenta (text nou, de validat de Roxana)`
   > Într-o situație de urgență (gânduri de a-ți face rău, un pericol imediat pentru tine sau pentru altcineva): sună la 112, fără să aștepți o programare.
-- [ ] `blocker:articol-surse:diferenta-psiholog-psihoterapeut-psihiatru`
-  > Sursele articolului „Diferența dintre psiholog, psihoterapeut și psihiatru”: lista o adaugă autoarea (obligatorie la lansare, D38). Până atunci secțiunea „Surse” nu apare, ca în v3.
+- [ ] `draft:articol-surse:diferenta-psiholog-psihoterapeut-psihiatru`
+  > Surse
+  > Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică. Parlamentul României, 2004. M. Of. nr. 492/1.06.2004.
+  > Poziție privind statutul psihoterapiei. Colegiul Psihologilor din România, 2026.
+  > Registrul Unic al psihologilor cu drept de liberă practică. Colegiul Psihologilor din România. · Link-urile: https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375 · https://www.copsi.ro/images/Comunicat_Pozitie_privind_statutul_psihoterapiei_Consiliul_CPR.pdf · https://www.copsi.ro/registre
 
 ## Vezi dacă terapia CBT este potrivită pentru tine (`/chestionar/`)
 

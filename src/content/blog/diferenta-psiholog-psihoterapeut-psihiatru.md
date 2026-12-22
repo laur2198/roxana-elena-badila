@@ -14,6 +14,21 @@ faq:
     a: "Nu. Doar psihiatrul, fiind medic, poate prescrie medicație. Psihologul și psihoterapeutul lucrează prin metode psihologice, fără medicamente."
   - q: "Un psihoterapeut este și psiholog?"
     a: "Adesea da, dar nu obligatoriu. Psihoterapia este o formare specializată suplimentară. Important este ca specialistul să fie acreditat de Colegiul Psihologilor din România (COPSI)."
+# D48: sursele (draft:articol-surse:diferenta-psiholog-psihoterapeut-psihiatru). Format: titlu, editor/autori, an, link; doar link-uri verificate.
+sources:
+  - title: "Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică"
+    by: "Parlamentul României"
+    year: 2004
+    details: "M. Of. nr. 492/1.06.2004"
+    # Neverificat automat: verificare anti-bot (Cloudflare). De confirmat în browser.
+    url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375"
+  - title: "Poziție privind statutul psihoterapiei"
+    by: "Colegiul Psihologilor din România"
+    year: 2026
+    url: "https://www.copsi.ro/images/Comunicat_Pozitie_privind_statutul_psihoterapiei_Consiliul_CPR.pdf"
+  - title: "Registrul Unic al psihologilor cu drept de liberă practică"
+    by: "Colegiul Psihologilor din România"
+    url: "https://www.copsi.ro/registre"
 ---
 
 Diferența principală este simplă: **psihologul și psihoterapeutul lucrează prin metode psihologice (conversație, tehnici terapeutice), în timp ce psihiatrul este medic și poate prescrie medicamente.** Toți trei se ocupă de sănătatea mintală, dar au formare diferită și roluri complementare.

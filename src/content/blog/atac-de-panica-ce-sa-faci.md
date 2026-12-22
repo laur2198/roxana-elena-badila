@@ -9,11 +9,31 @@ tags: ["anxietate", "atac de panică", "CBT"]
 draft: false
 faq:
   - q: "Cât durează un atac de panică?"
-    a: "Cele mai multe atacuri de panică ating intensitatea maximă în aproximativ 10 minute și se sting de la sine în 5–30 de minute. Senzația de epuizare poate persista mai mult."
+    a: "Cele mai multe atacuri de panică ating intensitatea maximă în aproximativ 10 minute și se sting de la sine în 5–20 de minute. Senzația de epuizare poate persista mai mult."
+    # D49: corectură de fapt, 5–30 → 5–20 de minute (NHS, Mind și Mental Health Foundation dau 5–20).
+    draft: "draft:articol-atac-panica:durata"
   - q: "Un atac de panică este periculos?"
     a: "Deși senzațiile sunt foarte intense și pot speria, atacul de panică în sine nu pune viața în pericol. Totuși, simptome precum durerea în piept ar trebui evaluate medical prima dată, pentru a exclude cauze fizice."
   - q: "Cum opresc un atac de panică?"
     a: "Nu îl poți opri forțat, dar îl poți traversa mai ușor: respiră rar și prelungit (expir mai lung decât inspir), ancorează-te în prezent prin simțuri și amintește-ți că senzația va trece."
+# D48: sursele (draft:articol-surse:atac-de-panica-ce-sa-faci). Format: titlu, editor/autori, an, link; doar link-uri verificate.
+sources:
+  - title: "Panic disorder"
+    by: "NHS"
+    year: 2023
+    url: "https://www.nhs.uk/mental-health/conditions/panic-disorder/"
+  - title: "Panic attacks"
+    by: "Mental Health Foundation"
+    url: "https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/panic-attacks"
+  - title: "Panic attacks"
+    by: "Mind"
+    # Neverificat automat: site-ul răspunde roboților cu o verificare anti-bot (Cloudflare). De confirmat în browser.
+    url: "https://www.mind.org.uk/panic-attacks"
+  - title: "Generalised anxiety disorder and panic disorder in adults: management"
+    by: "NICE"
+    year: 2011
+    details: "Ghidul CG113, actualizat în 2020"
+    url: "https://www.nice.org.uk/guidance/cg113"
 ---
 
 Un atac de panică este un val brusc de frică intensă, însoțit de senzații fizice puternice (bătăi rapide ale inimii, dificultăți de respirație, amețeală, transpirație), care atinge vârful în câteva minute și apoi scade. **În primele minute, cel mai util lucru este să respiri rar, să te ancorezi în prezent și să-ți amintești că senzația, oricât de intensă, va trece.**

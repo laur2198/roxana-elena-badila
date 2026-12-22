@@ -14,6 +14,33 @@ faq:
     a: "CBT are eficacitate demonstrată științific pentru anxietate, atacuri de panică, depresie, stres, fobii, tulburări de somn și multe alte dificultăți emoționale."
   - q: "CBT presupune teme pentru acasă?"
     a: "Da, adesea. Exercițiile între ședințe sunt o parte importantă a CBT, pentru că schimbarea reală se construiește prin practică, în viața de zi cu zi."
+# D48: sursele (draft:articol-surse:ce-este-terapia-cognitiv-comportamentala). Format: titlu, editor/autori, an, link; doar link-uri verificate.
+sources:
+  - title: "The Efficacy of Cognitive Behavioral Therapy: A Review of Meta-analyses"
+    by: "Hofmann, Asnaani, Vonk, Sawyer, Fang"
+    year: 2012
+    details: "Cognitive Therapy and Research, 36(5), 427–440"
+    url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3584580/"
+  - title: "The empirical status of cognitive-behavioral therapy: a review of meta-analyses"
+    by: "Butler, Chapman, Forman, Beck"
+    year: 2006
+    details: "Clinical Psychology Review, 26(1), 17–31"
+    url: "https://pubmed.ncbi.nlm.nih.gov/16199119/"
+  - title: "Generalised anxiety disorder and panic disorder in adults: management"
+    by: "NICE"
+    year: 2011
+    details: "Ghidul CG113, actualizat în 2020"
+    url: "https://www.nice.org.uk/guidance/cg113"
+  - title: "Depression in adults: treatment and management"
+    by: "NICE"
+    year: 2022
+    details: "Ghidul NG222"
+    url: "https://www.nice.org.uk/guidance/ng222"
+  - title: "Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians"
+    by: "Qaseem et al."
+    year: 2016
+    details: "Annals of Internal Medicine, 165(2), 125–133"
+    url: "https://doi.org/10.7326/M15-2175"
 ---
 
 Terapia cognitiv-comportamentală (CBT) este o formă de psihoterapie structurată și validată științific, care pornește de la ideea că **gândurile, emoțiile și comportamentele noastre sunt strâns legate** — iar modul în care interpretăm situațiile ne influențează direct felul în care ne simțim și acționăm. Lucrând cu aceste tipare, putem schimba felul în care ne raportăm la dificultăți.

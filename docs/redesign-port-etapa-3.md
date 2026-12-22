@@ -381,3 +381,38 @@ CLS ≤ 0,002 și TBT 0 peste tot. LCP-ul `/confidentialitate/` (1802) e la nive
 
 Plus `blocker:tarife:plata` când apare `/tarife/`. Documentul de aprobare: 109 texte (85 drafturi, 8 fapte de confirmat,
 16 mai vechi).
+
+## D48–D49: sursele articolelor și corectura de durată
+
+**Sursele.** În frontmatter-ul fiecărui articol (`sources`), cu titlul ca link, editorul sau autorii, anul și detaliile.
+Lista e încadrată de `draft:articol-surse:<slug>`; nota invizibilă poartă link-urile, ca Roxana să le vadă în documentul de
+aprobare. Cele 3 `blocker:articol-surse:*` au ieșit. Dacă un articol rămâne fără surse, blocajul revine automat.
+
+Verificarea link-urilor pe live (rețeaua mediului a primit site-urile surselor, cu aprobarea ta):
+
+| Link | Rezultat |
+| --- | --- |
+| NHS — Panic disorder | 200; „Page last reviewed: 22 August 2023” → anul 2023 |
+| Mental Health Foundation — Panic attacks | 301 → `…/explore-mental-health/a-z-topics/panic-attacks` (200): am pus URL-ul final; fără dată proprie pe pagină, deci fără an |
+| Mind — Panic attacks | **neverificat**: Cloudflare cere o verificare anti-bot (403 pentru roboți, și în browser headless) |
+| NICE CG113 | 200; publicat 26 ianuarie 2011, actualizat 15 iunie 2020 → 2011, „actualizat în 2020” |
+| NICE NG222 | 200; publicat 29 iunie 2022 → 2022 |
+| PMC3584580 (Hofmann et al. 2012) | pagina servește reCAPTCHA roboților; înregistrarea confirmată prin NCBI E-utilities (titlu, autori, revistă, 36(5), 427–440, 2012) |
+| PubMed 16199119 (Butler et al. 2006) | 203 + reCAPTCHA pentru roboți; înregistrarea confirmată prin E-utilities (titlu, autori, 26(1), 17–31, 2006) |
+| Qaseem et al. 2016 | DOI `10.7326/M15-2175`: înregistrat la doi.org (302 spre acpjournals.org); titlu, autori, Annals 165(2), 125–133, 2016 confirmate de Crossref și de PubMed (PMID 27136449) → link `https://doi.org/10.7326/M15-2175` |
+| Legea nr. 213/2004 (legislatie.just.ro) | **neverificat**: Cloudflare, ca la Mind. „M. Of. nr. 492 din 1 iunie 2004” confirmat din comunicatul COPSI (nota 5) |
+| COPSI — comunicatul (PDF) | 200, `application/pdf`; ședința Consiliului din 3 iunie 2026 → anul 2026 |
+| COPSI — Registrul Unic | 200 |
+
+**Corectura D49.** „…se sting de la sine în 5–20 de minute.” (restul identic), în FAQ și în JSON-LD `FAQPage`. E marcată
+`draft:articol-atac-panica:durata`. NHS („Most panic attacks last between 5 and 20 minutes”) și Mental Health Foundation
+(„usually last between 5 and 20 minutes”) confirmă pe pagină; Mind nu s-a putut deschide.
+
+```
+✓ page-check: cele 3 articole (320/375/1440, cu și fără JS, axe 0, overflow 0)
+✓ page-compare: 18 pagini (articolele marcate D48/D49) · v3: singurul text diferit e fraza D49
+astro check: 0 erori · build-aprobari: 110 texte (89 drafturi, 5 fapte de confirmat, 16 mai vechi)
+```
+
+Blocaje rămase (5): `blocker:contact-email`, `blocker:confidentialitate-sediu`, `blocker:confidentialitate-politica`,
+`blocker:evaluare-contrasemnatura`, `blocker:credentiala-consilier-scolar`.

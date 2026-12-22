@@ -14,14 +14,30 @@ const blog = defineCollection({
       tags: z.array(z.string()).default([]),
       cover: z.string().optional(),
       draft: z.boolean().default(false),
-      /** Sursele articolului (D38: obligatorii la lansare). Goală = secțiunea „Surse” nu apare, iar pagina emite
-       *  `blocker:articol-surse:<slug>` (producția rămâne oprită). */
-      sources: z.array(z.string()).default([]),
+      /** Sursele articolului (D38: obligatorii la lansare; D48: completate). Goală = secțiunea „Surse” nu apare, iar
+       *  pagina emite `blocker:articol-surse:<slug>`. Cu surse: lista apare, marcată `draft:articol-surse:<slug>`.
+       *  Format (D48): titlu, editor sau autori, an, link. `year` și `url` lipsesc când nu au fost confirmate. */
+      sources: z
+        .array(
+          z.object({
+            title: z.string(),
+            /** Editorul (instituția) sau autorii. */
+            by: z.string(),
+            year: z.union([z.number(), z.string()]).optional(),
+            /** Revista, volumul, paginile; sau precizări (ex. numărul ghidului). */
+            details: z.string().optional(),
+            /** Doar un link verificat (status 200 sau redirect valid). */
+            url: z.string().url().optional(),
+          })
+        )
+        .default([]),
       faq: z
         .array(
           z.object({
             q: z.string(),
             a: z.string(),
+            /** ID-ul markerului de aprobare, pentru o întrebare cu text de aprobat (ex. o corectură). */
+            draft: z.string().optional(),
           })
         )
         .optional(),
