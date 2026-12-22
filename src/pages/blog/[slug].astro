@@ -34,6 +34,8 @@ export const getStaticPaths = (async () => {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const url = `/blog/${post.id}`;
+// Sursele, cu link-urile din config rezolvate (D51: `urlFrom`, sursă unică pentru adresa Legii 213/2004).
+const sources = post.data.sources.map((x) => ({ ...x, url: x.url ?? (x.urlFrom ? siteConfig.professional[x.urlFrom] : undefined) }));
 const published = post.data.publishDate;
 const updated = post.data.updatedDate ?? published;
 const minutes = readingTime(post.body ?? '');
@@ -111,13 +113,14 @@ const extraSchema = [
         {/* Sursele (D38, ca în v3): secțiunea apare doar cu surse reale; până atunci, blocajul oprește producția.
             D48: lista e un draft (draft:articol-surse:<slug>); nota invizibilă poartă link-urile, pentru documentul de
             aprobare. Formatul: titlu (link, dacă e verificat), editor sau autori, an, detalii. */}
+        {/* D51: un link poate veni din config (`urlFrom`), ca să existe o singură adresă pe tot site-ul. */}
         {post.data.sources.length > 0 ? (
-          <Provizoriu id={`draft:articol-surse:${post.id}`} text={`Link-urile: ${post.data.sources.map((x) => x.url ?? `${x.title}: fără link`).join(' · ')}`}>
+          <Provizoriu id={`draft:articol-surse:${post.id}`} text={`Link-urile: ${sources.map((x) => x.url ?? `${x.title}: fără link`).join(' · ')}`}>
             <section aria-labelledby="surse" class="mt-14 max-w-measure border-t border-sage/40 pt-8">
               <h2 id="surse" class="font-sans text-sm font-semibold uppercase tracking-[0.1em] text-forest-muted">Surse</h2>
               <ol class="mt-4 space-y-3 text-base leading-relaxed text-forest-soft">
                 {/* Titlul și restul pe același rând: un rând nou în șablon ar pune un spațiu înainte de punct. */}
-                {post.data.sources.map((x) => (
+                {sources.map((x) => (
                   <li>{x.url ? <a href={x.url} rel="noopener" class="text-forest underline decoration-sage underline-offset-[0.2em] transition-colors hover:text-accent-hover hover:decoration-accent"><cite class="not-italic">{x.title}</cite></a> : <cite class="not-italic text-forest">{x.title}</cite>}{`. ${x.by}${x.year ? `, ${x.year}` : ''}${x.details ? `. ${x.details}` : ''}.`}</li>
                 ))}
               </ol>

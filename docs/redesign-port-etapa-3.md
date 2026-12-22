@@ -431,3 +431,17 @@ Blocaje rămase (5): `blocker:contact-email`, `blocker:confidentialitate-sediu`,
 ```
 ✓ build · ✓ page-check pe cele 2 articole modificate · build-aprobari: 110 texte (89 drafturi, 5 blocaje, 16 mai vechi)
 ```
+
+## D51: Legea 213/2004, o singură adresă
+
+- Forma consolidată, `DetaliiDocument/155198`, vine din `professional.lawUrl` și e folosită de `/confidentialitate/` și
+  de sursa articolului. Sursele pot lua link-ul din config cu `urlFrom: lawUrl`, deci adresa e într-un singur loc.
+- Sursa articolului: „Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică (M. Of.
+  nr. 492/1.06.2004), cu modificările și completările ulterioare. Parlamentul României, 2004.”
+- Forma de bază: 0 apariții în `dist/` și în `src/`. Mai e pomenită doar în istoricul deciziilor (`docs/prelansare.md`,
+  16.12, unde e exclusă; rândul D50; secțiunile D48 și D50 de mai sus).
+
+```
+✓ build · ✓ page-check: articolul și /confidentialitate/ · astro check: 0 erori · link-uri spre legislatie.just.ro în
+  dist/: doar 155198 (Legea 213/2004) și 267043 (Codul deontologic)
+```

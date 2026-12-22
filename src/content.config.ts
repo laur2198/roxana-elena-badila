@@ -28,6 +28,8 @@ const blog = defineCollection({
             details: z.string().optional(),
             /** Doar un link verificat (status 200 sau redirect valid). */
             url: z.string().url().optional(),
+            /** Link-ul vine din config (sursă unică, D51), ex. `lawUrl` = `professional.lawUrl`. Exclude `url`. */
+            urlFrom: z.enum(['lawUrl']).optional(),
           })
         )
         .default([]),

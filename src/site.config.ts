@@ -213,8 +213,9 @@ export const siteConfig = {
     copsiMembershipGenitive: 'Colegiului Psihologilor din România (COPSI)',
     copsiUrl: 'https://www.copsi.ro/',
     registryUrl: 'https://www.copsi.ro/registre',
-    // (A) = formă consolidată pe portal; verificat manual 16.12.2026.
-    // „LEGE (A) 213 27/05/2004” (forma de bază, 52375, nu se folosește).
+    // (A) = formă consolidată pe portal; verificat manual 16.12.2026 (D51 o confirmă).
+    // „LEGE (A) 213 27/05/2004”. Sursa unică: /confidentialitate/ și sursele articolelor (`urlFrom: lawUrl`).
+    // Forma de bază nu se folosește nicăieri.
     lawUrl: 'https://legislatie.just.ro/Public/DetaliiDocument/155198',
     // (A) = formă consolidată pe portal; verificat manual 16.12.2026.
     // „COD DEONT (A) 24/11/2018”, cu modificările din Hotărârea CN nr. 4/2023 (MO nr. 405/11.05.2023).

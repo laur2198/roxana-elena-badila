@@ -16,11 +16,11 @@ faq:
     a: "Adesea da, dar nu obligatoriu. Psihoterapia este o formare specializată suplimentară. Important este ca specialistul să fie acreditat de Colegiul Psihologilor din România (COPSI)."
 # D48: sursele (draft:articol-surse:diferenta-psiholog-psihoterapeut-psihiatru). Format: titlu, editor/autori, an, link; doar link-uri verificate.
 sources:
-  - title: "Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică"
+  - title: "Legea nr. 213/2004 privind exercitarea profesiei de psiholog cu drept de liberă practică (M. Of. nr. 492/1.06.2004), cu modificările și completările ulterioare"
     by: "Parlamentul României"
     year: 2004
-    details: "M. Of. nr. 492/1.06.2004"
-    url: "https://legislatie.just.ro/Public/DetaliiDocumentAfis/52375"
+    # D51: forma consolidată, din config (professional.lawUrl), aceeași ca pe /confidentialitate/.
+    urlFrom: "lawUrl"
   - title: "Comunicat de poziție privind inițiativa legislativă de desprindere a psihoterapiei de sub reglementarea profesiei de psiholog și de înființare a unui organism profesional distinct"
     by: "Colegiul Psihologilor din România"
     year: 2026
